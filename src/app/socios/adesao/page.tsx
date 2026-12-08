@@ -40,20 +40,20 @@ export default function Adesao() {
           <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
             <MetodosPagamento />
 
-            <div className="rounded-xl border border-mar-900/10 p-6">
-              <h2 className="font-cond text-lg font-semibold text-mar-900">
+            <div className="rounded-xl border border-tinta-200 p-7">
+              <h2 className="text-xl font-medium tracking-tight text-tinta-950">
                 Antes de preencher
               </h2>
-              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-basalto-700">
+              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-tinta-700">
                 <li>
-                  Consulte as{" "}
+                  A quota é única e anual. Veja os{" "}
                   <Link
-                    href="/socios#categorias"
-                    className="font-medium text-ouro-700 underline underline-offset-4"
+                    href="/socios"
+                    className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
                   >
-                    categorias e quotas
-                  </Link>{" "}
-                  para escolher a que lhe corresponde.
+                    benefícios de sócio
+                  </Link>
+                  .
                 </li>
                 <li>
                   Menores de 18 anos precisam do nome do encarregado de
@@ -63,7 +63,7 @@ export default function Adesao() {
                   Os dados servem apenas para a gestão de sócios. Veja a{" "}
                   <Link
                     href="/privacidade"
-                    className="font-medium text-ouro-700 underline underline-offset-4"
+                    className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
                   >
                     política de privacidade
                   </Link>

@@ -41,16 +41,16 @@ export default function Quotas() {
           <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
             <MetodosPagamento />
 
-            <div className="rounded-xl border border-mar-900/10 p-6">
-              <h2 className="font-cond text-lg font-semibold text-mar-900">
+            <div className="rounded-xl border border-tinta-200 p-7">
+              <h2 className="text-xl font-medium tracking-tight text-tinta-950">
                 Ainda não é sócio?
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-basalto-700">
+              <p className="mt-3 text-sm leading-relaxed text-tinta-700">
                 Esta página é para quem já tem inscrição. Para se inscrever,
                 preencha o{" "}
                 <Link
                   href="/socios/adesao"
-                  className="font-medium text-ouro-700 underline underline-offset-4"
+                  className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
                 >
                   pedido de adesão
                 </Link>

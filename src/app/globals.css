@@ -1,53 +1,34 @@
 @import "tailwindcss";
 
 @theme {
-  /* Azuis da casa: o azul-claro do emblema e o azul-petróleo/navy que o
-     site anterior já usava nos fundos e nos cartões. */
-  --color-mar-50: #f0f6f9;
-  --color-mar-100: #d9e9f0;
-  --color-mar-200: #b3d2de;
+  /* Tinta: a escala neutra que suporta quase tudo. */
+  --color-tinta-50: #fafafa;
+  --color-tinta-100: #f4f4f3;
+  --color-tinta-200: #e7e7e5;
+  --color-tinta-300: #d2d2cf;
+  --color-tinta-400: #a1a1a0;
+  --color-tinta-500: #74746f;
+  --color-tinta-700: #3f3f3c;
+  --color-tinta-900: #171716;
+  --color-tinta-950: #0b0b0a;
+
+  /* Mar: a única cor do site, tirada do emblema. Usada com conta. */
+  --color-mar-50: #eef6f9;
+  --color-mar-100: #d8ebf2;
+  --color-mar-200: #aed6e4;
   --color-mar-300: #8dc0dc;
-  --color-mar-400: #5496ad;
-  --color-mar-500: #2d7b94;
-  --color-mar-600: #1f6480;
-  --color-mar-700: #1a4f66;
-  --color-mar-800: #143d52;
-  --color-mar-900: #11293c;
-  --color-mar-950: #0b1c2a;
+  --color-mar-500: #2a87a8;
+  --color-mar-600: #1b6d8c;
+  --color-mar-700: #175870;
 
-  /* Dourado: a cor de acento do site anterior — rótulos, filetes e realces. */
-  --color-ouro-50: #fdf9ec;
-  --color-ouro-100: #f7edcf;
-  --color-ouro-200: #efdca2;
-  --color-ouro-300: #e3c56a;
-  --color-ouro-400: #d9b13c;
-  --color-ouro-500: #c9a227;
-  --color-ouro-600: #ab8718;
-  --color-ouro-700: #8a6b12;
+  /* Alerta: só para erros de formulário. */
+  --color-alerta-50: #fdf4f2;
+  --color-alerta-300: #e8ab98;
+  --color-alerta-600: #b33f24;
+  --color-alerta-700: #8e301a;
 
-  /* Alerta: vermelho-telha, só para erros e avisos. */
-  --color-alerta-50: #fdf3f0;
-  --color-alerta-100: #fbe4de;
-  --color-alerta-300: #e5a08c;
-  --color-alerta-600: #b4442a;
-  --color-alerta-700: #8f331d;
-
-  /* Basalto: cinzentos da pedra vulcânica, para texto sobre fundo claro. */
-  --color-basalto-50: #f6f6f5;
-  --color-basalto-200: #dcdcd8;
-  --color-basalto-400: #9b9d98;
-  --color-basalto-600: #5b5f5b;
-  --color-basalto-800: #2d312e;
-  --color-basalto-900: #1b1f1d;
-
-  /* Areia: o creme dos blocos claros. */
-  --color-areia-50: #faf7ef;
-  --color-areia-100: #f5f0e4;
-  --color-areia-200: #e9e1cd;
-
-  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
-  --font-cond: var(--font-oswald), var(--font-barlow), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -74,23 +55,28 @@
   }
 
   body {
-    @apply bg-white text-basalto-900 font-sans antialiased;
+    @apply bg-white font-sans text-tinta-900 antialiased;
     font-synthesis-weight: none;
   }
 
-  /* Títulos de secção em serifa itálica; subtítulos e cartões em condensada. */
+  /* Títulos: pouco peso, muito corpo, entreletra apertada. */
   h1,
-  h2 {
-    @apply font-display tracking-tight text-balance;
-  }
-
+  h2,
   h3,
   h4 {
-    @apply font-cond tracking-tight text-balance;
+    @apply font-medium tracking-tight text-balance text-tinta-950;
+  }
+
+  h1 {
+    letter-spacing: -0.035em;
+  }
+
+  h2 {
+    letter-spacing: -0.03em;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-ouro-500;
+    @apply outline-2 outline-offset-2 outline-mar-600;
   }
 
   button,
@@ -98,13 +84,22 @@
   summary {
     touch-action: manipulation;
   }
+
+  ::selection {
+    @apply bg-mar-200 text-tinta-950;
+  }
 }
 
 @utility container-page {
-  @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8 lg:px-12;
 }
 
-/** Rótulo pequeno em maiúsculas que antecede os títulos de secção. */
+/** Rótulo monoespaçado que antecede títulos e metadados. */
 @utility rotulo {
-  @apply font-cond text-sm font-medium tracking-[0.18em] text-ouro-500 uppercase;
+  @apply font-mono text-[0.6875rem] tracking-[0.12em] text-tinta-500 uppercase;
+}
+
+/** Numeração editorial dos cartões (01, 02, …). */
+@utility numeral {
+  @apply font-mono text-[0.6875rem] tracking-[0.08em] text-tinta-400 tabular-nums;
 }

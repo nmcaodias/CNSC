@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { atividades, eventos, resumoAtividades } from "@/content/atividades";
 import { clube } from "@/content/clube";
-import { iconesAtividades } from "@/components/icons";
-import { ButtonLink, Card, PageHeader, Section, SectionTitle } from "@/components/ui";
+import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Atividades",
@@ -19,129 +18,132 @@ export default function Atividades() {
         descricao={resumoAtividades}
       />
 
-      {/* Cartões, como no site anterior: fundo escuro, ícone, nome, resumo */}
-      <div className="bg-mar-950">
-        <div className="container-page py-14 sm:py-20">
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {atividades.map((a) => {
-              const Icone = iconesAtividades[a.icone];
-              return (
-                <li key={a.slug}>
-                  <a
-                    href={`#${a.slug}`}
-                    className="flex h-full flex-col items-center rounded-lg border border-white/15 bg-white/5 p-8 text-center transition-colors hover:border-ouro-400/60 hover:bg-white/10"
-                  >
-                    <Icone className="h-9 w-9 text-ouro-300" />
-                    <h3 className="mt-5 text-xl font-medium text-white">
-                      {a.nome}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-mar-200">
-                      {a.resumo}
-                    </p>
-                  </a>
-                </li>
-              );
-            })}
+      {/* Índice rápido */}
+      <div className="border-b border-tinta-200">
+        <nav aria-label="Atividades" className="container-page py-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {atividades.map((a, i) => (
+              <li key={a.slug}>
+                <a
+                  href={`#${a.slug}`}
+                  className="group inline-flex items-baseline gap-2 text-[0.9375rem] text-tinta-500 transition-colors hover:text-tinta-950"
+                >
+                  <span className="numeral">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {a.nome}
+                </a>
+              </li>
+            ))}
           </ul>
-        </div>
+        </nav>
       </div>
 
-      {/* Detalhe de cada atividade */}
+      {/* Cada atividade, em linha editorial */}
       <Section>
-        <SectionTitle rotulo="Em detalhe">Modalidade a modalidade</SectionTitle>
-
-        <ul className="mt-12 space-y-10">
-          {atividades.map((a) => {
-            const Icone = iconesAtividades[a.icone];
-            return (
-              <li
-                key={a.slug}
-                id={a.slug}
-                className="scroll-mt-24 border-l-2 border-ouro-400 pl-6 sm:pl-8"
-              >
-                <div className="flex items-center gap-3">
-                  <Icone className="h-7 w-7 text-mar-600" />
-                  <h3 className="text-2xl font-medium text-mar-900">{a.nome}</h3>
+        <ul className="divide-y divide-tinta-200 border-b border-tinta-200">
+          {atividades.map((a, i) => (
+            <li
+              key={a.slug}
+              id={a.slug}
+              className="scroll-mt-24 py-12 first:pt-0 sm:py-16"
+            >
+              <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+                <div>
+                  <span className="numeral">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h2 className="mt-4 text-3xl sm:text-[2.5rem] sm:leading-[1.1]">
+                    {a.nome}
+                  </h2>
                 </div>
-                <p className="mt-3 max-w-3xl text-lg leading-relaxed text-basalto-800">
-                  {a.descricao}
-                </p>
-                {a.detalhes && (
-                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-basalto-600">
-                    {a.detalhes}
+
+                <div>
+                  <p className="text-xl leading-relaxed text-tinta-900">
+                    {a.resumo}
                   </p>
-                )}
-              </li>
-            );
-          })}
+                  <p className="mt-5 leading-relaxed text-tinta-700">
+                    {a.descricao}
+                  </p>
+                  {a.detalhes && (
+                    <p className="mt-4 border-l border-tinta-300 pl-4 text-[0.9375rem] leading-relaxed text-tinta-500">
+                      {a.detalhes}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </li>
+          ))}
         </ul>
       </Section>
 
-      {/* Eventos do clube */}
-      <div className="bg-areia-100">
-        <Section>
-          <SectionTitle rotulo="Calendário">Provas e encontros</SectionTitle>
-          <p className="mt-6 max-w-2xl leading-relaxed text-basalto-700">
-            As datas de cada edição são anunciadas em Notícias e nas redes
-            sociais do clube.
-          </p>
+      {/* Provas e encontros */}
+      <Section className="!pt-0">
+        <SectionTitle rotulo="Calendário">Provas e encontros</SectionTitle>
+        <p className="mt-6 max-w-xl leading-relaxed text-tinta-700">
+          As datas de cada edição são anunciadas em Notícias e nas redes
+          sociais do clube.
+        </p>
 
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {eventos.map((e) => (
-              <li key={e.nome}>
-                <Card className="h-full">
-                  <p className="rotulo text-ouro-600">{e.quando}</p>
-                  <h3 className="mt-2 text-lg font-medium text-mar-900">
-                    {e.nome}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-basalto-700">
-                    {e.detalhe}
-                  </p>
-                </Card>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      </div>
+        <dl className="mt-12 divide-y divide-tinta-200 border-y border-tinta-200">
+          {eventos.map((e) => (
+            <div
+              key={e.nome}
+              className="grid gap-2 py-6 sm:grid-cols-[14rem_1fr] sm:gap-8"
+            >
+              <dt>
+                <span className="text-lg font-medium tracking-tight text-tinta-950">
+                  {e.nome}
+                </span>
+                <span className="rotulo mt-1 block">{e.quando}</span>
+              </dt>
+              <dd className="leading-relaxed text-tinta-700">{e.detalhe}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
 
       {/* Participar */}
-      <Section>
-        <div className="border border-mar-900/10 bg-mar-50 p-8 sm:p-10">
-          <SectionTitle rotulo="Participar">Como entrar numa companha</SectionTitle>
-          <ul className="mt-8 grid gap-4 text-basalto-800 sm:grid-cols-2">
-            {[
-              "Não é preciso experiência prévia: quase toda a gente começa pelo remo.",
-              "Menores precisam de autorização escrita do encarregado de educação.",
-              "Comunique ao responsável qualquer condição de saúde relevante.",
-              "As sessões dependem do estado do mar e podem ser canceladas no próprio dia.",
-            ].map((item) => (
-              <li key={item} className="flex gap-3">
-                <svg
-                  viewBox="0 0 20 20"
-                  className="mt-1 h-4 w-4 shrink-0 text-ouro-600"
-                  aria-hidden="true"
-                  fill="currentColor"
-                >
-                  <path d="M8.2 14.4 4.4 10.6l1.3-1.3 2.5 2.5 6-6 1.3 1.3-7.3 7.3Z" />
-                </svg>
-                <span className="leading-relaxed">{item}</span>
-              </li>
-            ))}
-          </ul>
+      <section className="border-t border-tinta-200">
+        <div className="container-page py-16 sm:py-24">
+          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+            <SectionTitle rotulo="Participar">
+              Como entrar numa companha
+            </SectionTitle>
 
-          <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href="/socios/adesao" variante="primario">
-              Tornar-me sócio
-            </ButtonLink>
-            <ButtonLink
-              href={`mailto:${clube.contactos.email}?subject=Informa%C3%A7%C3%B5es%20sobre%20atividades`}
-              variante="claro"
-            >
-              Pedir informações
-            </ButtonLink>
+            <div>
+              <ul className="space-y-4">
+                {[
+                  "Não é preciso experiência prévia: quase toda a gente começa pelo remo.",
+                  "Menores precisam de autorização escrita do encarregado de educação.",
+                  "Comunique ao responsável qualquer condição de saúde relevante.",
+                  "As sessões dependem do estado do mar e podem ser canceladas no próprio dia.",
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="flex gap-4 border-b border-tinta-200 pb-4 leading-relaxed text-tinta-700 last:border-0"
+                  >
+                    <span aria-hidden="true" className="text-tinta-300">
+                      —
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-10 flex flex-wrap gap-3">
+                <ButtonLink href="/socios/adesao">Tornar-me sócio</ButtonLink>
+                <ButtonLink
+                  href={`mailto:${clube.contactos.email}?subject=Informa%C3%A7%C3%B5es%20sobre%20atividades`}
+                  variante="secundario"
+                >
+                  Pedir informações
+                </ButtonLink>
+              </div>
+            </div>
           </div>
         </div>
-      </Section>
+      </section>
     </>
   );
 }

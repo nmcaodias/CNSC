@@ -4,11 +4,11 @@ import { Card } from "@/components/ui";
 /** Cartões de confiança: métodos aceites e alternativa por transferência. */
 export function MetodosPagamento() {
   return (
-    <Card className="bg-areia-50">
-      <h2 className="font-cond text-lg font-semibold text-mar-900">
+    <Card className="bg-tinta-50">
+      <h2 className="text-xl font-medium tracking-tight text-tinta-950">
         Como pode pagar
       </h2>
-      <ul className="mt-4 space-y-3 text-sm text-basalto-800">
+      <ul className="mt-4 space-y-3 text-sm text-tinta-700">
         <li className="flex gap-3">
           <Marca>MB WAY</Marca>
           <span className="leading-relaxed">
@@ -30,8 +30,8 @@ export function MetodosPagamento() {
         </li>
       </ul>
 
-      <div className="mt-6 border-t border-mar-900/10 pt-5 text-sm leading-relaxed text-basalto-700">
-        <p className="font-medium text-basalto-900">
+      <div className="mt-6 border-t border-tinta-200 pt-5 text-sm leading-relaxed text-tinta-700">
+        <p className="font-medium text-tinta-900">
           Prefere transferência bancária?
         </p>
         <p className="mt-1">
@@ -39,7 +39,7 @@ export function MetodosPagamento() {
           envie o comprovativo para{" "}
           <a
             href={`mailto:${clube.contactos.emailSocios}`}
-            className="font-medium text-ouro-700 underline underline-offset-4"
+            className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
           >
             {clube.contactos.emailSocios}
           </a>
@@ -47,7 +47,7 @@ export function MetodosPagamento() {
         </p>
       </div>
 
-      <p className="mt-5 text-xs leading-relaxed text-basalto-600">
+      <p className="mt-5 text-xs leading-relaxed text-tinta-500">
         Os pagamentos são processados pela Stripe. O clube não guarda dados de
         cartão nem tem acesso a eles.
       </p>
@@ -57,7 +57,7 @@ export function MetodosPagamento() {
 
 function Marca({ children }: { children: string }) {
   return (
-    <span className="inline-flex h-6 shrink-0 items-center rounded border border-mar-300 bg-white px-2 text-xs font-semibold text-mar-800">
+    <span className="rotulo inline-flex h-6 shrink-0 items-center rounded-full border border-tinta-300 bg-white px-2.5 !text-tinta-900">
       {children}
     </span>
   );

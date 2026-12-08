@@ -1,7 +1,10 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-/** Cabeçalho padrão de página interior. */
+/**
+ * Cabeçalho de página: rótulo pequeno, título grande e um subtítulo curto,
+ * separados do conteúdo por um filete fino. Sem fundo nem caixa.
+ */
 export function PageHeader({
   sobretitulo,
   titulo,
@@ -12,25 +15,19 @@ export function PageHeader({
   descricao?: string;
 }) {
   return (
-    <div className="border-b border-mar-900/10 bg-mar-950">
-      <div className="container-page py-14 sm:py-20">
-        {sobretitulo && (
-          <p className="rotulo text-ouro-300">{sobretitulo}</p>
-        )}
-        <h1 className="mt-3 max-w-3xl text-4xl font-normal text-white italic sm:text-5xl">
+    <header className="border-b border-tinta-200">
+      <div className="container-page pt-16 pb-14 sm:pt-24 sm:pb-20">
+        {sobretitulo && <p className="rotulo">{sobretitulo}</p>}
+        <h1 className="mt-5 max-w-4xl text-[2.5rem] leading-[1.05] sm:text-6xl">
           {titulo}
         </h1>
-        <span
-          aria-hidden="true"
-          className="mt-6 block h-0.5 w-16 bg-ouro-400"
-        />
         {descricao && (
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mar-100">
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-tinta-700 sm:text-xl">
             {descricao}
           </p>
         )}
       </div>
-    </div>
+    </header>
   );
 }
 
@@ -40,16 +37,16 @@ export function Section({
   ...props
 }: ComponentProps<"section">) {
   return (
-    <section className={`container-page py-14 sm:py-20 ${className}`} {...props}>
+    <section
+      className={`container-page py-16 sm:py-24 ${className}`}
+      {...props}
+    >
       {children}
     </section>
   );
 }
 
-/**
- * Título de secção no estilo da casa: rótulo em maiúsculas douradas,
- * título em serifa itálica e um filete dourado por baixo.
- */
+/** Título de secção: rótulo pequeno por cima, título grande por baixo. */
 export function SectionTitle({
   children,
   rotulo,
@@ -62,23 +59,20 @@ export function SectionTitle({
   return (
     <div>
       {rotulo && (
-        <p className={`rotulo ${claro ? "text-ouro-300" : ""}`}>{rotulo}</p>
+        <p className={`rotulo ${claro ? "text-tinta-400" : ""}`}>{rotulo}</p>
       )}
       <h2
-        className={`mt-2 text-3xl font-normal italic sm:text-4xl ${
-          claro ? "text-white" : "text-mar-900"
+        className={`mt-4 max-w-2xl text-3xl leading-[1.1] sm:text-[2.75rem] ${
+          claro ? "text-white" : ""
         }`}
       >
         {children}
       </h2>
-      <span
-        aria-hidden="true"
-        className="mt-5 block h-0.5 w-16 bg-ouro-400"
-      />
     </div>
   );
 }
 
+/** Cartão discreto: filete em vez de sombra. */
 export function Card({
   children,
   className = "",
@@ -86,7 +80,7 @@ export function Card({
 }: ComponentProps<"div">) {
   return (
     <div
-      className={`rounded-xl border border-mar-900/10 bg-white p-6 shadow-sm ${className}`}
+      className={`rounded-xl border border-tinta-200 bg-white p-7 ${className}`}
       {...props}
     >
       {children}
@@ -95,21 +89,17 @@ export function Card({
 }
 
 const estilos = {
-  // Dourado com texto navy: o acento da casa, com contraste suficiente
-  // (texto a branco sobre dourado não passaria no mínimo de 4,5:1).
-  primario:
-    "bg-ouro-500 text-mar-950 hover:bg-ouro-400 focus-visible:outline-ouro-600",
+  primario: "bg-tinta-950 text-white hover:bg-tinta-900",
   secundario:
-    "bg-mar-900 text-white hover:bg-mar-800 focus-visible:outline-mar-900",
-  contorno:
-    "border border-white/40 text-white hover:bg-white/10 focus-visible:outline-white",
-  claro: "border border-mar-900/20 bg-white text-mar-900 hover:bg-areia-100",
+    "border border-tinta-300 bg-white text-tinta-950 hover:border-tinta-950",
+  contorno: "border border-white/30 text-white hover:border-white",
+  claro: "border border-tinta-300 bg-white text-tinta-950 hover:border-tinta-950",
 } as const;
 
 type Variante = keyof typeof estilos;
 
 const classesBotao = (variante: Variante, extra: string) =>
-  `inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 font-cond text-sm font-medium tracking-[0.12em] uppercase transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${estilos[variante]} ${extra}`;
+  `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-[0.9375rem] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${estilos[variante]} ${extra}`;
 
 export function ButtonLink({
   href,
@@ -142,7 +132,35 @@ export function Button({
   );
 }
 
-/** Caixa de aviso usada para notas de conteúdo a preencher e alertas. */
+/** Ligação de texto com seta, para navegação secundária. */
+export function Seta({
+  href,
+  children,
+  claro,
+}: {
+  href: string;
+  children: ReactNode;
+  claro?: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`group inline-flex items-center gap-1.5 text-[0.9375rem] font-medium transition-colors ${
+        claro ? "text-tinta-300 hover:text-white" : "text-tinta-950 hover:text-mar-600"
+      }`}
+    >
+      {children}
+      <span
+        aria-hidden="true"
+        className="transition-transform group-hover:translate-x-0.5"
+      >
+        →
+      </span>
+    </Link>
+  );
+}
+
+/** Caixa de aviso. Discreta, sem cor desnecessária. */
 export function Aviso({
   tom = "info",
   titulo,
@@ -153,14 +171,39 @@ export function Aviso({
   children: ReactNode;
 }) {
   const tons = {
-    info: "border-mar-200 bg-mar-50 text-mar-900",
+    info: "border-tinta-200 bg-tinta-50 text-tinta-700",
     atencao: "border-alerta-300 bg-alerta-50 text-alerta-700",
   } as const;
 
   return (
-    <div className={`rounded-lg border p-4 text-sm leading-relaxed ${tons[tom]}`}>
-      {titulo && <p className="font-semibold">{titulo}</p>}
+    <div
+      className={`rounded-lg border px-4 py-3.5 text-sm leading-relaxed ${tons[tom]}`}
+    >
+      {titulo && (
+        <p className="font-medium text-current">{titulo}</p>
+      )}
       <div className={titulo ? "mt-1" : undefined}>{children}</div>
     </div>
+  );
+}
+
+/** Lista de pares rótulo/valor separados por filetes. */
+export function Lista({
+  itens,
+}: {
+  itens: readonly { rotulo: string; valor: ReactNode }[];
+}) {
+  return (
+    <dl className="divide-y divide-tinta-200 border-y border-tinta-200">
+      {itens.map((i) => (
+        <div
+          key={i.rotulo}
+          className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3.5"
+        >
+          <dt className="rotulo">{i.rotulo}</dt>
+          <dd className="text-[0.9375rem] text-tinta-900">{i.valor}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

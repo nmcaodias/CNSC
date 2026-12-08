@@ -1,29 +1,20 @@
 import type { Metadata } from "next";
-import { Barlow, Oswald, Playfair_Display } from "next/font/google";
+import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { clube, SITE_URL } from "@/content/clube";
 
-const barlow = Barlow({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-barlow",
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
-const oswald = Oswald({
+const mono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-oswald",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -63,12 +54,12 @@ export default function RootLayout({
   return (
     <html
       lang="pt-PT"
-      className={`${barlow.variable} ${oswald.variable} ${playfair.variable}`}
+      className={`${interTight.variable} ${mono.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
         <a
           href="#conteudo"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-mar-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[100] focus:bg-tinta-950 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
         >
           Saltar para o conteúdo
         </a>

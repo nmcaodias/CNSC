@@ -1,37 +1,34 @@
 import Link from "next/link";
 import { clube, navegacao } from "@/content/clube";
-import { Logo } from "@/components/logo";
+
+const socios = [
+  { href: "/socios/adesao", label: "Pedido de adesão" },
+  { href: "/socios/quotas", label: "Pagar quotas" },
+  { href: "/socios#beneficios", label: "Benefícios" },
+  { href: "/privacidade", label: "Privacidade" },
+];
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-4 border-ouro-500 bg-mar-950 text-mar-100">
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="border-t border-tinta-200 bg-tinta-50">
+      <div className="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         <div className="sm:col-span-2 lg:col-span-1">
-          <div className="flex items-center gap-3">
-            <Logo className="h-12 w-12" />
-            <span className="font-cond text-lg font-semibold text-white">
-              {clube.nomeCurto}
-            </span>
-          </div>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-mar-200">
-            {clube.nome}. {clube.localidade}, {clube.concelho}, ilha do{" "}
-            {clube.ilha}.
+          <p className="max-w-xs text-[0.9375rem] leading-relaxed text-tinta-700">
+            {clube.nome}. Fundado em {clube.anoFundacao}, guardião de quatro
+            botes baleeiros classificados como Património Regional dos Açores.
           </p>
         </div>
 
         <nav aria-labelledby="rodape-navegacao">
-          <h2
-            id="rodape-navegacao"
-            className="font-cond text-sm font-semibold tracking-wide text-white uppercase"
-          >
+          <h2 id="rodape-navegacao" className="rotulo">
             Navegação
           </h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="mt-5 space-y-2.5">
             {navegacao.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-mar-200 underline-offset-4 hover:text-white hover:underline"
+                  className="text-[0.9375rem] text-tinta-700 transition-colors hover:text-tinta-950"
                 >
                   {item.label}
                 </Link>
@@ -41,54 +38,27 @@ export function SiteFooter() {
         </nav>
 
         <nav aria-labelledby="rodape-socios">
-          <h2
-            id="rodape-socios"
-            className="font-cond text-sm font-semibold tracking-wide text-white uppercase"
-          >
+          <h2 id="rodape-socios" className="rotulo">
             Sócios
           </h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            <li>
-              <Link
-                href="/socios/adesao"
-                className="text-mar-200 underline-offset-4 hover:text-white hover:underline"
-              >
-                Pedido de adesão
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/socios/quotas"
-                className="text-mar-200 underline-offset-4 hover:text-white hover:underline"
-              >
-                Pagar quotas
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/socios#direitos"
-                className="text-mar-200 underline-offset-4 hover:text-white hover:underline"
-              >
-                Direitos e deveres
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/privacidade"
-                className="text-mar-200 underline-offset-4 hover:text-white hover:underline"
-              >
-                Privacidade
-              </Link>
-            </li>
+          <ul className="mt-5 space-y-2.5">
+            {socios.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="text-[0.9375rem] text-tinta-700 transition-colors hover:text-tinta-950"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
         <div>
-          <h2 className="font-cond text-sm font-semibold tracking-wide text-white uppercase">
-            Contactos
-          </h2>
-          <address className="mt-4 space-y-2.5 text-sm not-italic text-mar-200">
-            <p>
+          <h2 className="rotulo">Contactos</h2>
+          <address className="mt-5 space-y-2.5 text-[0.9375rem] text-tinta-700 not-italic">
+            <p className="leading-relaxed">
               {clube.morada.linha1}
               <br />
               {clube.morada.codigoPostal} {clube.morada.localidade}
@@ -96,32 +66,32 @@ export function SiteFooter() {
             <p>
               <a
                 href={`mailto:${clube.contactos.email}`}
-                className="break-all underline-offset-4 hover:text-white hover:underline"
+                className="break-all transition-colors hover:text-tinta-950"
               >
                 {clube.contactos.email}
               </a>
             </p>
             <p>
               <a
-                href={`mailto:${clube.contactos.emailSocios}`}
-                className="break-all underline-offset-4 hover:text-white hover:underline"
+                href={clube.redes.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-tinta-950"
               >
-                {clube.contactos.emailSocios}
+                Instagram
+                <span className="sr-only"> (abre noutro separador)</span>
               </a>
             </p>
           </address>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-2 py-6 text-xs text-mar-300 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {clube.nome}. Todos os direitos
-            reservados.
+      <div className="border-t border-tinta-200">
+        <div className="container-page flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="rotulo">
+            © {new Date().getFullYear()} {clube.nomeCurto}
           </p>
-          <p>
-            NIF {clube.identificacao.nif} · Associação sem fins lucrativos
-          </p>
+          <p className="rotulo">Associação sem fins lucrativos</p>
         </div>
       </div>
     </footer>

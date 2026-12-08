@@ -9,7 +9,6 @@ export type Atividade = {
   resumo: string;
   descricao: string;
   detalhes?: string;
-  icone: "formacao" | "vela" | "remo" | "bote" | "pesca" | "eventos";
 };
 
 export const resumoAtividades =
@@ -25,7 +24,6 @@ export const atividades: readonly Atividade[] = [
       "Os quatro botes do clube estão classificados como Património Regional dos Açores. Não são peças de museu: são armados, mantidos e levados ao mar pelos sócios, que asseguram a carpintaria, a pintura e o aparelho. É em torno deles que se organiza quase tudo o que o clube faz.",
     detalhes:
       "A manutenção da frota é trabalho voluntário dos sócios e depende das quotas e dos apoios que o clube consegue.",
-    icone: "bote",
   },
   {
     slug: "vela",
@@ -34,7 +32,6 @@ export const atividades: readonly Atividade[] = [
       "Os botes do Clube à vela na Rota dos Baleeiros, com companhas que aprendem com quem tem muita experiência no bote.",
     descricao:
       "A vela latina dos botes baleeiros exige leitura do vento, manobra coordenada e confiança entre toda a companha. O clube participa na Rota dos Baleeiros, o circuito regional que percorre as ilhas, e as companhas formam-se ao lado de quem já tem muitos anos de bote.",
-    icone: "vela",
   },
   {
     slug: "remo",
@@ -43,7 +40,6 @@ export const atividades: readonly Atividade[] = [
       "Companhas masculinas e femininas, campeãs da Rota dos Baleeiros 2026 no remo masculino e no remo feminino.",
     descricao:
       "O clube tem companhas masculina e feminina, ambas campeãs da Rota dos Baleeiros 2026 nas respetivas provas de remo. É a modalidade mais exigente em cadência e sincronia, e a porta de entrada mais comum para quem quer chegar depois à vela.",
-    icone: "remo",
   },
   {
     slug: "formacao",
@@ -53,7 +49,6 @@ export const atividades: readonly Atividade[] = [
     descricao:
       "O projeto CAFRE deu ao clube uma embarcação à escala de quem começa, construída nas Ribeiras pelos sócios em parceria com o Município. Serve o primeiro contacto das crianças com o mar e com o bote baleeiro, num formato seguro e adaptado ao tamanho delas.",
     detalhes: "Escola náutica aberta a todos, com condições especiais para sócios.",
-    icone: "formacao",
   },
   {
     slug: "pesca-desportiva",
@@ -62,7 +57,6 @@ export const atividades: readonly Atividade[] = [
       "Equipa federada no campeonato da Associação de Pesca Desportiva da Ilha do Pico. Uma modalidade aberta a todas as idades.",
     descricao:
       "O clube tem equipa federada e compete no campeonato da Associação de Pesca Desportiva da Ilha do Pico. É das atividades mais abertas do clube: participa quem quiser, de qualquer idade, com ou sem experiência de competição.",
-    icone: "pesca",
   },
   {
     slug: "eventos",
@@ -71,7 +65,6 @@ export const atividades: readonly Atividade[] = [
       "O festival Santa Cruz, Terra do Mar, a Open Regatta e os encontros Porto Aberto: o Clube aberto à comunidade.",
     descricao:
       "Ao longo do ano o clube abre-se à freguesia e a quem a visita: o festival Santa Cruz, Terra do Mar, a Open Regatta e os encontros Porto Aberto. São os dias em que quem nunca entrou num bote tem oportunidade de o fazer.",
-    icone: "eventos",
   },
 ] as const;
 

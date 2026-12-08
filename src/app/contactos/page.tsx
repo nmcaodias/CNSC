@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { clube } from "@/content/clube";
 import { FormularioContacto } from "@/components/formulario-contacto";
-import { Aviso, Card, PageHeader, Section, SectionTitle } from "@/components/ui";
+import { Aviso, PageHeader, Section, SectionTitle } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Contactos",
@@ -17,6 +17,12 @@ export default function Contactos() {
   const largura = (altura * 1.6) / Math.cos((lat * Math.PI) / 180);
   const mapa = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - largura}%2C${lat - altura}%2C${lng + largura}%2C${lat + altura}&layer=mapnik&marker=${lat}%2C${lng}`;
 
+  const emails = [
+    { rotulo: "Geral", valor: clube.contactos.email },
+    { rotulo: "Sócios e quotas", valor: clube.contactos.emailSocios },
+    { rotulo: "Presidência", valor: clube.contactos.emailPresidente },
+  ];
+
   return (
     <>
       <PageHeader
@@ -25,108 +31,122 @@ export default function Contactos() {
         descricao="A secretaria responde por email e recebe presencialmente na sede. Para assuntos específicos, use o endereço do departamento."
       />
 
-      {/* Contactos + formulário, sobre fundo escuro, como no site anterior */}
-      <div className="bg-mar-900">
-        <div className="container-page grid gap-14 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <p className="rotulo text-ouro-300">Sede</p>
-            <address className="mt-3 text-lg leading-relaxed text-white not-italic">
-              {clube.morada.linha1} · {clube.morada.linha2}
-              <br />
-              {clube.morada.codigoPostal} {clube.morada.localidade}
-              <br />
-              Ilha do {clube.ilha} · {clube.regiao}
-            </address>
+      <Section>
+        <div className="grid gap-16 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+          {/* Coordenadas */}
+          <div className="space-y-12">
+            <div>
+              <p className="rotulo">Sede</p>
+              <address className="mt-4 text-lg leading-relaxed text-tinta-900 not-italic">
+                {clube.morada.linha1}
+                <br />
+                {clube.morada.codigoPostal} {clube.morada.localidade}
+                <br />
+                <span className="text-tinta-500">
+                  Ilha do {clube.ilha} · {clube.regiao}
+                </span>
+              </address>
+            </div>
 
-            <p className="rotulo mt-9 text-ouro-300">Contactos</p>
-            <ul className="mt-3 space-y-1.5 text-lg">
-              {[
-                clube.contactos.email,
-                clube.contactos.emailPresidente,
-                clube.contactos.emailSocios,
-              ].map((email) => (
-                <li key={email}>
-                  <a
-                    href={`mailto:${email}`}
-                    className="break-all text-mar-100 underline-offset-4 hover:text-white hover:underline"
+            <div>
+              <p className="rotulo">Email</p>
+              <dl className="mt-4 divide-y divide-tinta-200 border-y border-tinta-200">
+                {emails.map((e) => (
+                  <div
+                    key={e.valor}
+                    className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3.5"
                   >
-                    {email}
-                  </a>
-                </li>
-              ))}
-            </ul>
+                    <dt className="text-[0.9375rem] text-tinta-500">
+                      {e.rotulo}
+                    </dt>
+                    <dd>
+                      <a
+                        href={`mailto:${e.valor}`}
+                        className="text-[0.9375rem] break-all text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
+                      >
+                        {e.valor}
+                      </a>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
-            <p className="rotulo mt-9 text-ouro-300">Departamentos</p>
-            <ul className="mt-3 space-y-1.5">
-              {clube.departamentos.map((d) => (
-                <li key={d.nome} className="text-mar-100">
-                  <span className="text-white">{d.nome}</span> ·{" "}
-                  <a
-                    href={`mailto:${d.email}`}
-                    className="break-all underline-offset-4 hover:text-white hover:underline"
+            <div>
+              <p className="rotulo">Departamentos</p>
+              <dl className="mt-4 divide-y divide-tinta-200 border-y border-tinta-200">
+                {clube.departamentos.map((d) => (
+                  <div
+                    key={d.nome}
+                    className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3.5"
                   >
-                    {d.email}
-                  </a>
-                </li>
-              ))}
-            </ul>
+                    <dt className="text-[0.9375rem] text-tinta-500">
+                      {d.nome}
+                    </dt>
+                    <dd>
+                      <a
+                        href={`mailto:${d.email}`}
+                        className="text-[0.9375rem] break-all text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
+                      >
+                        {d.email}
+                      </a>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
-            <p className="rotulo mt-9 text-ouro-300">Redes sociais</p>
-            <div className="mt-3 flex flex-wrap gap-3">
-              <a
-                href={clube.redes.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center border border-white/35 px-5 font-cond text-sm tracking-[0.12em] text-white uppercase hover:bg-white/10"
-              >
-                Instagram
-                <span className="sr-only">(abre noutro separador)</span>
-              </a>
-              {clube.redes.facebook && (
+            <div>
+              <p className="rotulo">Redes</p>
+              <div className="mt-4 flex flex-wrap gap-3">
                 <a
-                  href={clube.redes.facebook}
+                  href={clube.redes.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center border border-white/35 px-5 font-cond text-sm tracking-[0.12em] text-white uppercase hover:bg-white/10"
+                  className="inline-flex min-h-11 items-center rounded-full border border-tinta-300 px-5 text-[0.9375rem] font-medium text-tinta-950 transition-colors hover:border-tinta-950"
                 >
-                  Facebook
+                  Instagram
                   <span className="sr-only">(abre noutro separador)</span>
                 </a>
-              )}
+                {clube.redes.facebook && (
+                  <a
+                    href={clube.redes.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center rounded-full border border-tinta-300 px-5 text-[0.9375rem] font-medium text-tinta-950 transition-colors hover:border-tinta-950"
+                  >
+                    Facebook
+                    <span className="sr-only">(abre noutro separador)</span>
+                  </a>
+                )}
+              </div>
             </div>
 
-            <div className="mt-10 border-l-2 border-ouro-400 bg-white/5 p-5">
-              <h2 className="font-cond text-lg font-medium text-white">
-                Venha visitar-nos
-              </h2>
-              <p className="mt-1.5 leading-relaxed text-mar-100">
-                O clube tem as portas abertas à comunidade. Passe pela sede ou
-                contacte-nos por email.
-              </p>
-            </div>
+            <Aviso tom="atencao" titulo="Dados por confirmar">
+              Falta o número de telefone, o NIF e o IBAN do clube, e o ponto
+              exato da sede no mapa. Preencha-os em{" "}
+              <code className="font-mono text-xs">src/content/clube.ts</code>.
+            </Aviso>
           </div>
 
+          {/* Formulário */}
           <FormularioContacto />
         </div>
-      </div>
+      </Section>
 
       {/* Mapa */}
-      <Section>
-        <SectionTitle rotulo="Onde estamos">
-          {clube.localidade}, ilha do {clube.ilha}
-        </SectionTitle>
-
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+      <Section className="border-t border-tinta-200 !pt-16">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
-            <div className="overflow-hidden border border-mar-900/10">
-              <iframe
-                src={mapa}
-                title={`Mapa com a localização aproximada do clube em ${clube.localidade}`}
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-96 w-full border-0 lg:h-[26rem]"
-              />
-            </div>
-            <p className="mt-3 text-sm text-basalto-600">
+            <SectionTitle rotulo="Onde estamos">
+              {clube.localidade}, ilha do {clube.ilha}
+            </SectionTitle>
+            <p className="mt-6 leading-relaxed text-tinta-700">
+              Santa Cruz das Ribeiras fica na costa sul da ilha do Pico, na
+              freguesia das Ribeiras, concelho das Lajes do Pico. A sede é no{" "}
+              {clube.morada.linha1}.
+            </p>
+            <p className="mt-6 text-sm text-tinta-500">
               Mapa © colaboradores do{" "}
               <a
                 href="https://www.openstreetmap.org/copyright"
@@ -140,24 +160,13 @@ export default function Contactos() {
             </p>
           </div>
 
-          <div className="space-y-6">
-            <Card className="bg-areia-50">
-              <h3 className="text-lg font-medium text-mar-900">Como chegar</h3>
-              <p className="mt-2 text-sm leading-relaxed text-basalto-700">
-                Santa Cruz das Ribeiras fica na costa sul da ilha do Pico, na
-                freguesia das Ribeiras, concelho das Lajes do Pico. A sede é no{" "}
-                {clube.morada.linha1}.
-              </p>
-            </Card>
-
-            <Aviso tom="atencao" titulo="Dados por confirmar">
-              Falta o número de telefone, o NIF e o IBAN do clube, e o ponto
-              exato da sede no mapa. Preencha-os em{" "}
-              <code className="bg-white/60 px-1 py-0.5 text-xs">
-                src/content/clube.ts
-              </code>
-              .
-            </Aviso>
+          <div className="overflow-hidden rounded-xl border border-tinta-200">
+            <iframe
+              src={mapa}
+              title={`Mapa com a localização aproximada do clube em ${clube.localidade}`}
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-80 w-full border-0 lg:h-[24rem]"
+            />
           </div>
         </div>
       </Section>

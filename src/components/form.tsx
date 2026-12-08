@@ -4,10 +4,10 @@ import type { ComponentProps, ReactNode } from "react";
 import { useId } from "react";
 
 const baseCampo =
-  "block w-full rounded-lg border bg-white px-3.5 py-2.5 text-base text-basalto-900 shadow-xs transition-colors placeholder:text-basalto-400 focus:border-mar-500 focus:ring-2 focus:ring-mar-200 focus:outline-none disabled:bg-areia-100";
+  "block w-full rounded-lg border bg-white px-4 py-3 text-base text-tinta-900 transition-colors placeholder:text-tinta-400 focus:border-tinta-950 focus:ring-1 focus:ring-tinta-950 focus:outline-none disabled:bg-tinta-50";
 
 const comErro = (erro?: string) =>
-  erro ? "border-alerta-600" : "border-basalto-200";
+  erro ? "border-alerta-600" : "border-tinta-300";
 
 export function Campo({
   etiqueta,
@@ -38,7 +38,7 @@ export function Campo({
     <div>
       <label
         htmlFor={campoId}
-        className="block text-sm font-medium text-basalto-900"
+        className="block text-[0.9375rem] font-medium text-tinta-900"
       >
         {etiqueta}
         {obrigatorio && (
@@ -50,7 +50,7 @@ export function Campo({
       </label>
 
       {ajuda && (
-        <p id={idAjuda} className="mt-1 text-xs text-basalto-600">
+        <p id={idAjuda} className="mt-1 text-xs text-tinta-500">
           {ajuda}
         </p>
       )}
@@ -135,10 +135,10 @@ export function Checkbox({
           type="checkbox"
           aria-invalid={erro ? true : undefined}
           aria-describedby={idErro}
-          className={`mt-0.5 h-5 w-5 shrink-0 rounded border-basalto-400 text-mar-600 focus:ring-2 focus:ring-mar-300 ${className}`}
+          className={`mt-0.5 h-5 w-5 shrink-0 rounded border-tinta-300 text-tinta-950 focus:ring-2 focus:ring-tinta-300 ${className}`}
           {...props}
         />
-        <label htmlFor={id} className="text-sm leading-relaxed text-basalto-800">
+        <label htmlFor={id} className="text-sm leading-relaxed text-tinta-700">
           {etiqueta}
         </label>
       </div>
@@ -161,12 +161,12 @@ export function Fieldset({
   children: ReactNode;
 }) {
   return (
-    <fieldset className="border-t border-mar-900/10 pt-8">
-      <legend className="-mt-px pr-4 font-cond text-xl font-semibold text-mar-900">
+    <fieldset className="border-t border-tinta-200 pt-10">
+      <legend className="-mt-px pr-4 text-2xl font-medium tracking-tight text-tinta-950">
         {legenda}
       </legend>
       {descricao && (
-        <p className="mt-1.5 text-sm leading-relaxed text-basalto-600">
+        <p className="mt-1.5 text-sm leading-relaxed text-tinta-500">
           {descricao}
         </p>
       )}
@@ -186,7 +186,7 @@ export function ResumoErros({ erros }: { erros: Record<string, string> }) {
       tabIndex={-1}
       className="rounded-lg border border-alerta-300 bg-alerta-50 p-4"
     >
-      <p className="font-semibold text-alerta-700">
+      <p className="font-medium text-alerta-700">
         {lista.length === 1
           ? "Há um campo por corrigir:"
           : `Há ${lista.length} campos por corrigir:`}

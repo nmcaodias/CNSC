@@ -53,9 +53,11 @@ export function FormularioContacto() {
 
   if (enviada) {
     return (
-      <div className="border border-white/20 bg-white/5 p-8">
-        <h3 className="text-2xl font-medium text-white">Mensagem enviada</h3>
-        <p className="mt-3 leading-relaxed text-mar-100">
+      <div className="rounded-xl border border-tinta-200 bg-tinta-50 p-8">
+        <h3 className="text-2xl font-medium tracking-tight text-tinta-950">
+          Mensagem enviada
+        </h3>
+        <p className="mt-3 leading-relaxed text-tinta-700">
           Obrigado pelo contacto. A secretaria responde assim que possível,
           para o email que indicou.
         </p>
@@ -65,7 +67,9 @@ export function FormularioContacto() {
 
   return (
     <form onSubmit={submeter} noValidate className="space-y-6">
-      <h3 className="text-2xl font-medium text-white">Envie-nos uma mensagem</h3>
+      <h3 className="text-2xl font-medium tracking-tight text-tinta-950">
+        Envie-nos uma mensagem
+      </h3>
 
       <ResumoErros erros={erros} />
 
@@ -75,7 +79,7 @@ export function FormularioContacto() {
         </Aviso>
       )}
 
-      <div className="[&_label]:text-mar-100">
+      <div>
         <Campo etiqueta="Nome" obrigatorio erro={erros.nome}>
           {(p) => (
             <Input {...p} name="nome" autoComplete="name" erro={erros.nome} required />
@@ -83,7 +87,7 @@ export function FormularioContacto() {
         </Campo>
       </div>
 
-      <div className="[&_label]:text-mar-100">
+      <div>
         <Campo etiqueta="Email" obrigatorio erro={erros.email}>
           {(p) => (
             <Input
@@ -98,7 +102,7 @@ export function FormularioContacto() {
         </Campo>
       </div>
 
-      <div className="[&_label]:text-mar-100 [&_p]:text-mar-200">
+      <div>
         <Campo
           etiqueta="Assunto"
           ajuda="Opcional. Ajuda-nos a encaminhar a mensagem."
@@ -118,7 +122,7 @@ export function FormularioContacto() {
         </Campo>
       </div>
 
-      <div className="[&_label]:text-mar-100">
+      <div>
         <Campo etiqueta="Mensagem" obrigatorio erro={erros.mensagem}>
           {(p) => (
             <Textarea {...p} name="mensagem" rows={6} erro={erros.mensagem} required />
@@ -132,7 +136,7 @@ export function FormularioContacto() {
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <Button type="submit" variante="contorno" disabled={aEnviar}>
+      <Button type="submit" disabled={aEnviar}>
         {aEnviar ? "A enviar…" : "Enviar mensagem"}
       </Button>
     </form>

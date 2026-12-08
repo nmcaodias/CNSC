@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   beneficios,
   categoriaPadrao,
@@ -9,7 +8,7 @@ import {
 } from "@/content/quotas";
 import { clube } from "@/content/clube";
 import { formatarEuros } from "@/lib/format";
-import { ButtonLink, Card, PageHeader, Section, SectionTitle } from "@/components/ui";
+import { ButtonLink, PageHeader, Section, SectionTitle, Seta } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Sócios",
@@ -45,6 +44,11 @@ const perguntas = [
 ];
 
 export default function Socios() {
+  // A grelha de benefícios tem filetes de 1px: sem estas células o fundo
+  // cinzento fica à vista no fim da última linha.
+  const faltamSm = (2 - (beneficios.length % 2)) % 2;
+  const faltamLg = (3 - (beneficios.length % 3)) % 3;
+
   return (
     <>
       <PageHeader
@@ -53,147 +57,148 @@ export default function Socios() {
         descricao={introSocios}
       />
 
-      {/* Quota em destaque */}
-      <div className="bg-mar-900">
-        <div className="container-page py-12 text-center sm:py-16">
-          <p className="mx-auto max-w-3xl text-lg leading-relaxed text-mar-100">
-            Por apenas{" "}
-            <strong className="font-semibold text-ouro-300">
-              {formatarEuros(categoriaPadrao.quotaAnualCentimos)} por ano
-            </strong>
-            , contribui para a preservação de um património único e tem acesso
-            preferencial a todas as atividades e benefícios do clube.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <ButtonLink href="/socios/adesao" variante="primario">
-              Tornar-me sócio
-            </ButtonLink>
-            <ButtonLink href="/socios/quotas" variante="contorno">
-              Já sou sócio: pagar quota
-            </ButtonLink>
-          </div>
-        </div>
-      </div>
-
-      {/* Benefícios + como aderir */}
+      {/* Quota */}
       <Section>
-        <div className="grid gap-14 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-start gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <div>
-            <SectionTitle rotulo="Benefícios de sócio">
-              Porquê fazer parte?
-            </SectionTitle>
-            <ul className="mt-10 space-y-5">
-              {beneficios.map((b) => (
-                <li key={b.titulo} className="flex gap-4">
-                  <svg
-                    viewBox="0 0 20 20"
-                    className="mt-1 h-5 w-5 shrink-0 text-ouro-600"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M8.2 14.4 4.4 10.6l1.3-1.3 2.5 2.5 6-6 1.3 1.3-7.3 7.3Z" />
-                  </svg>
-                  <span className="leading-relaxed text-basalto-800">
-                    <strong className="font-cond text-lg font-medium text-mar-900">
-                      {b.titulo}
-                    </strong>
-                    <span className="block">{b.texto}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <p className="rotulo">Quota anual</p>
+            <p className="mt-5 text-6xl leading-none font-medium tracking-tight text-tinta-950 tabular-nums sm:text-7xl">
+              {formatarEuros(categoriaPadrao.quotaAnualCentimos)}
+            </p>
+            <p className="mt-5 text-tinta-500">
+              Por ano civil, sem joia de inscrição.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <ButtonLink href="/socios/adesao">Tornar-me sócio</ButtonLink>
+              <ButtonLink href="/socios/quotas" variante="secundario">
+                Pagar quota
+              </ButtonLink>
+            </div>
           </div>
 
-          <div>
-            <SectionTitle rotulo="Como aderir">O processo é simples</SectionTitle>
-            <ol className="mt-10 space-y-6">
-              {passosAdesao.map((p, i) => (
-                <li key={p.titulo} className="flex gap-4">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-mar-900 font-cond text-base font-medium text-ouro-300">
-                    {i + 1}
-                  </span>
-                  <span>
-                    <strong className="font-cond text-lg font-medium text-mar-900">
-                      {p.titulo}
-                    </strong>
-                    <span className="mt-0.5 block leading-relaxed text-basalto-700">
-                      {p.texto}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-
-            <Card className="mt-10 bg-areia-50">
-              <h3 className="text-lg font-medium text-mar-900">
-                Dúvidas? Fale connosco
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-basalto-700">
-                Envie-nos uma mensagem para{" "}
-                <a
-                  href={`mailto:${clube.contactos.emailSocios}`}
-                  className="font-medium text-ouro-700 underline underline-offset-4"
-                >
-                  {clube.contactos.emailSocios}
-                </a>{" "}
-                ou passe pela sede. Temos muito gosto em recebê-lo.
-              </p>
-            </Card>
+          <div className="lg:pt-10">
+            <p className="text-xl leading-relaxed text-tinta-700">
+              É pouco, e é o que mantém quatro botes baleeiros no mar. A quota
+              paga tinta, madeira, cabo e pano — e o trabalho de quem os leva
+              às regatas.
+            </p>
+            <p className="mt-6 leading-relaxed text-tinta-500">
+              Pode pagar online por MB WAY, Multibanco ou cartão, ou na sede.
+              Qualquer dúvida:{" "}
+              <a
+                href={`mailto:${clube.contactos.emailSocios}`}
+                className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
+              >
+                {clube.contactos.emailSocios}
+              </a>
+              .
+            </p>
           </div>
         </div>
       </Section>
 
-      {/* Deveres */}
-      <div className="bg-areia-100">
-        <Section>
-          <SectionTitle rotulo="Compromisso">E o que se espera de si</SectionTitle>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-            {deveresSocio.map((d) => (
-              <li key={d} className="flex gap-3">
-                <span
-                  aria-hidden="true"
-                  className="mt-2 h-1.5 w-1.5 shrink-0 bg-ouro-500"
-                />
-                <span className="leading-relaxed text-basalto-800">{d}</span>
+      {/* Benefícios */}
+      <Section className="border-t border-tinta-200 !pt-16">
+        <SectionTitle rotulo="Benefícios">Porquê fazer parte</SectionTitle>
+        <dl className="mt-12 grid gap-px bg-tinta-200 sm:grid-cols-2 lg:grid-cols-3">
+          {beneficios.map((b, i) => (
+            <div key={b.titulo} className="bg-white p-7">
+              <span className="numeral">{String(i + 1).padStart(2, "0")}</span>
+              <dt className="mt-5 text-xl font-medium tracking-tight text-tinta-950">
+                {b.titulo}
+              </dt>
+              <dd className="mt-2 leading-relaxed text-tinta-500">{b.texto}</dd>
+            </div>
+          ))}
+          {/* Células vazias: fecham a grelha sem deixar buracos cinzentos. */}
+          {Array.from({ length: Math.max(faltamSm, faltamLg) }).map((_, i) => (
+            <div
+              key={`vazio-${i}`}
+              aria-hidden="true"
+              className={`hidden bg-white ${i < faltamSm ? "sm:block" : "sm:hidden"} ${i < faltamLg ? "lg:block" : "lg:hidden"}`}
+            />
+          ))}
+        </dl>
+      </Section>
+
+      {/* Como aderir */}
+      <Section className="border-t border-tinta-200 !pt-16">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <SectionTitle rotulo="Como aderir">
+            Três passos, cinco minutos
+          </SectionTitle>
+
+          <ol className="divide-y divide-tinta-200 border-y border-tinta-200">
+            {passosAdesao.map((p, i) => (
+              <li
+                key={p.titulo}
+                className="grid gap-2 py-7 sm:grid-cols-[4rem_1fr] sm:gap-6"
+              >
+                <span className="numeral pt-1.5">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="text-xl">{p.titulo}</h3>
+                  <p className="mt-2 leading-relaxed text-tinta-700">
+                    {p.texto}
+                  </p>
+                </div>
               </li>
             ))}
-          </ul>
-        </Section>
-      </div>
+          </ol>
+        </div>
+      </Section>
+
+      {/* Deveres */}
+      <section className="bg-tinta-50">
+        <div className="container-page py-16 sm:py-24">
+          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+            <SectionTitle rotulo="Compromisso">
+              O que se espera de si
+            </SectionTitle>
+            <ul className="divide-y divide-tinta-200 border-y border-tinta-200">
+              {deveresSocio.map((d) => (
+                <li key={d} className="py-4 leading-relaxed text-tinta-700">
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       {/* Perguntas frequentes */}
       <Section>
-        <SectionTitle rotulo="Dúvidas">Perguntas frequentes</SectionTitle>
-        <div className="mt-10 max-w-3xl divide-y divide-mar-900/10 border-y border-mar-900/10">
-          {perguntas.map((p) => (
-            <details key={p.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-cond text-lg font-medium text-mar-900">
-                {p.q}
-                <svg
-                  viewBox="0 0 20 20"
-                  className="h-5 w-5 shrink-0 text-ouro-600 transition-transform group-open:rotate-45"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M9 4h2v12H9z" />
-                  <path d="M4 9h12v2H4z" />
-                </svg>
-              </summary>
-              <p className="mt-3 leading-relaxed text-basalto-700">{p.r}</p>
-            </details>
-          ))}
-        </div>
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <div>
+            <SectionTitle rotulo="Dúvidas">Perguntas frequentes</SectionTitle>
+            <p className="mt-6 text-tinta-500">
+              Não encontra a resposta?
+            </p>
+            <div className="mt-3">
+              <Seta href="/contactos">Fale connosco</Seta>
+            </div>
+          </div>
 
-        <p className="mt-8 text-basalto-700">
-          Não encontrou a resposta?{" "}
-          <Link
-            href="/contactos"
-            className="font-semibold text-ouro-700 underline-offset-4 hover:underline"
-          >
-            Fale connosco
-          </Link>
-          .
-        </p>
+          <div className="divide-y divide-tinta-200 border-y border-tinta-200">
+            {perguntas.map((p) => (
+              <details key={p.q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-medium tracking-tight text-tinta-950">
+                  {p.q}
+                  <span
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-tinta-400 transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 max-w-2xl leading-relaxed text-tinta-700">
+                  {p.r}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
       </Section>
     </>
   );

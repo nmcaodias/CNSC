@@ -97,22 +97,22 @@ export function FormularioAdesao() {
   if (referencia) {
     return (
       <div className="rounded-xl border border-mar-200 bg-mar-50 p-8">
-        <h2 className="font-cond text-2xl font-semibold text-mar-900">
+        <h2 className="text-2xl font-medium tracking-tight text-tinta-950">
           Pedido enviado
         </h2>
-        <p className="mt-3 leading-relaxed text-basalto-800">
+        <p className="mt-3 leading-relaxed text-tinta-700">
           Recebemos o seu pedido de adesão. A direção entra em contacto por
           email para confirmar a inscrição e enviar os dados de pagamento.
         </p>
-        <p className="mt-4 text-sm text-basalto-700">
+        <p className="mt-4 text-sm text-tinta-700">
           Guarde a referência do pedido:{" "}
-          <strong className="font-mono text-mar-900">{referencia}</strong>
+          <strong className="font-mono text-tinta-950">{referencia}</strong>
         </p>
-        <p className="mt-6 text-sm text-basalto-700">
+        <p className="mt-6 text-sm text-tinta-700">
           Para qualquer questão, escreva para{" "}
           <a
             href={`mailto:${clube.contactos.emailSocios}`}
-            className="font-semibold text-ouro-700 underline underline-offset-4"
+            className="font-medium text-tinta-950 underline underline-offset-4"
           >
             {clube.contactos.emailSocios}
           </a>
@@ -289,35 +289,35 @@ export function FormularioAdesao() {
             </Campo>
           )}
 
-          <div className="rounded-lg bg-areia-50 p-5">
-            <p className="text-sm leading-relaxed text-basalto-700">
+          <div className="rounded-lg bg-tinta-50 p-5">
+            <p className="text-sm leading-relaxed text-tinta-700">
               {escolhida.descricao}
             </p>
             {escolhida.requisitos && (
-              <p className="mt-2 text-sm text-basalto-600">
+              <p className="mt-2 text-sm text-tinta-500">
                 {escolhida.requisitos}
               </p>
             )}
-            <dl className="mt-4 space-y-1.5 border-t border-mar-900/10 pt-4 text-sm">
+            <dl className="mt-4 space-y-1.5 border-t border-tinta-200 pt-4 text-sm">
               {escolhida.joiaCentimos > 0 && (
                 <div className="flex justify-between gap-4">
-                  <dt className="text-basalto-700">Joia de inscrição</dt>
-                  <dd className="font-medium text-basalto-900">
+                  <dt className="text-tinta-700">Joia de inscrição</dt>
+                  <dd className="font-medium text-tinta-900">
                     {formatarEuros(escolhida.joiaCentimos)}
                   </dd>
                 </div>
               )}
               <div className="flex justify-between gap-4">
-                <dt className="text-basalto-700">
+                <dt className="text-tinta-700">
                   Quota de {new Date().getFullYear()}
                 </dt>
-                <dd className="font-medium text-basalto-900">
+                <dd className="font-medium text-tinta-900">
                   {formatarEuros(escolhida.quotaAnualCentimos)}
                 </dd>
               </div>
-              <div className="flex justify-between gap-4 border-t border-mar-900/10 pt-2 text-base">
-                <dt className="font-semibold text-mar-900">Total a pagar</dt>
-                <dd className="font-semibold text-mar-900">
+              <div className="flex justify-between gap-4 border-t border-tinta-200 pt-2 text-base">
+                <dt className="font-medium text-tinta-950">Total a pagar</dt>
+                <dd className="font-medium text-tinta-950">
                   {formatarEuros(total)}
                 </dd>
               </div>
@@ -387,7 +387,7 @@ export function FormularioAdesao() {
                 gestão de sócios, nos termos da{" "}
                 <Link
                   href="/privacidade"
-                  className="font-medium text-ouro-700 underline underline-offset-4"
+                  className="font-medium text-mar-700 underline underline-offset-4"
                 >
                   política de privacidade
                 </Link>
@@ -406,7 +406,7 @@ export function FormularioAdesao() {
         descricao="Pode pagar já por MB WAY, Multibanco ou cartão, ou tratar disso depois na sede."
       >
         <div className="space-y-3">
-          <label className="flex cursor-pointer gap-3 rounded-lg border border-basalto-200 p-4 has-checked:border-mar-500 has-checked:bg-mar-50">
+          <label className="flex cursor-pointer gap-3 rounded-lg border border-tinta-300 p-4 has-checked:border-mar-500 has-checked:bg-mar-50">
             <input
               type="radio"
               name="quandoPagar"
@@ -415,17 +415,17 @@ export function FormularioAdesao() {
               className="mt-0.5 h-5 w-5 shrink-0 text-mar-600 focus:ring-2 focus:ring-mar-300"
             />
             <span>
-              <span className="block font-medium text-basalto-900">
+              <span className="block font-medium text-tinta-900">
                 Pagar agora {formatarEuros(total)}
               </span>
-              <span className="mt-0.5 block text-sm text-basalto-600">
+              <span className="mt-0.5 block text-sm text-tinta-500">
                 Segue para pagamento seguro. A inscrição fica concluída assim
                 que o pagamento for confirmado.
               </span>
             </span>
           </label>
 
-          <label className="flex cursor-pointer gap-3 rounded-lg border border-basalto-200 p-4 has-checked:border-mar-500 has-checked:bg-mar-50">
+          <label className="flex cursor-pointer gap-3 rounded-lg border border-tinta-300 p-4 has-checked:border-mar-500 has-checked:bg-mar-50">
             <input
               type="radio"
               name="quandoPagar"
@@ -434,10 +434,10 @@ export function FormularioAdesao() {
               className="mt-0.5 h-5 w-5 shrink-0 text-mar-600 focus:ring-2 focus:ring-mar-300"
             />
             <span>
-              <span className="block font-medium text-basalto-900">
+              <span className="block font-medium text-tinta-900">
                 Enviar o pedido e pagar depois
               </span>
-              <span className="mt-0.5 block text-sm text-basalto-600">
+              <span className="mt-0.5 block text-sm text-tinta-500">
                 A direção entra em contacto por email com os dados para
                 transferência bancária.
               </span>
@@ -446,7 +446,7 @@ export function FormularioAdesao() {
         </div>
       </Fieldset>
 
-      <div className="flex flex-wrap items-center gap-4 border-t border-mar-900/10 pt-8">
+      <div className="flex flex-wrap items-center gap-4 border-t border-tinta-200 pt-8">
         <Button type="submit" disabled={aEnviar}>
           {aEnviar
             ? "A enviar…"
@@ -454,7 +454,7 @@ export function FormularioAdesao() {
               ? `Continuar para pagamento · ${formatarEuros(total)}`
               : "Enviar pedido de adesão"}
         </Button>
-        <p className="text-sm text-basalto-600">
+        <p className="text-sm text-tinta-500">
           Dúvidas? {clube.contactos.emailSocios}
         </p>
       </div>

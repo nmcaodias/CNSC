@@ -161,14 +161,14 @@ export function FormularioQuotas() {
           )}
 
           <fieldset>
-            <legend className="text-sm font-medium text-basalto-900">
+            <legend className="text-sm font-medium text-tinta-900">
               Anos a pagar
               <span className="text-alerta-600" aria-hidden="true">
                 {" "}
                 *
               </span>
             </legend>
-            <p className="mt-1 text-xs text-basalto-600">
+            <p className="mt-1 text-xs text-tinta-500">
               Pode regularizar até três anos de uma só vez. Para anos
               anteriores, contacte o clube.
             </p>
@@ -176,19 +176,19 @@ export function FormularioQuotas() {
               {anos.map((ano) => (
                 <label
                   key={ano}
-                  className="flex cursor-pointer items-center gap-3 rounded-lg border border-basalto-200 p-4 has-checked:border-mar-500 has-checked:bg-mar-50"
+                  className="flex cursor-pointer items-center gap-3 rounded-lg border border-tinta-300 p-4 has-checked:border-mar-500 has-checked:bg-mar-50"
                 >
                   <input
                     type="checkbox"
                     checked={selecionados.includes(ano)}
                     onChange={() => alternarAno(ano)}
-                    className="h-5 w-5 shrink-0 rounded border-basalto-400 text-mar-600 focus:ring-2 focus:ring-mar-300"
+                    className="h-5 w-5 shrink-0 rounded border-tinta-300 text-mar-600 focus:ring-2 focus:ring-mar-300"
                   />
                   <span>
-                    <span className="block font-medium text-basalto-900">
+                    <span className="block font-medium text-tinta-900">
                       {ano}
                     </span>
-                    <span className="block text-sm text-basalto-600">
+                    <span className="block text-sm text-tinta-500">
                       {ano === anoCorrente ? "Ano corrente" : "Em atraso"}
                     </span>
                   </span>
@@ -224,34 +224,34 @@ export function FormularioQuotas() {
 
       {/* Resumo */}
       <div className="rounded-xl border border-mar-200 bg-mar-50 p-6">
-        <h2 className="font-cond text-lg font-semibold text-mar-900">
+        <h2 className="text-lg font-medium tracking-tight text-tinta-950">
           Resumo
         </h2>
         <dl className="mt-4 space-y-2 text-sm">
           {selecionados.length === 0 && (
-            <p className="text-basalto-600">Nenhum ano selecionado.</p>
+            <p className="text-tinta-500">Nenhum ano selecionado.</p>
           )}
           {selecionados.map((ano) => (
             <div key={ano} className="flex justify-between gap-4">
-              <dt className="text-basalto-700">
+              <dt className="text-tinta-700">
                 Quota {ano} · {escolhida.nome}
               </dt>
-              <dd className="font-medium text-basalto-900">
+              <dd className="font-medium text-tinta-900">
                 {formatarEuros(escolhida.quotaAnualCentimos)}
               </dd>
             </div>
           ))}
           {donativoCentimos > 0 && (
             <div className="flex justify-between gap-4">
-              <dt className="text-basalto-700">Donativo</dt>
-              <dd className="font-medium text-basalto-900">
+              <dt className="text-tinta-700">Donativo</dt>
+              <dd className="font-medium text-tinta-900">
                 {formatarEuros(donativoCentimos)}
               </dd>
             </div>
           )}
-          <div className="flex justify-between gap-4 border-t border-mar-900/10 pt-3 text-base">
-            <dt className="font-semibold text-mar-900">Total</dt>
-            <dd className="font-semibold text-mar-900">
+          <div className="flex justify-between gap-4 border-t border-tinta-200 pt-3 text-base">
+            <dt className="font-medium text-tinta-950">Total</dt>
+            <dd className="font-medium text-tinta-950">
               {formatarEuros(total)}
             </dd>
           </div>
@@ -264,7 +264,7 @@ export function FormularioQuotas() {
             ? "A preparar pagamento…"
             : `Pagar ${formatarEuros(total)}`}
         </Button>
-        <p className="text-sm text-basalto-600">
+        <p className="text-sm text-tinta-500">
           Dúvidas? {clube.contactos.emailSocios}
         </p>
       </div>

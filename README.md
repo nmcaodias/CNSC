@@ -135,28 +135,39 @@ correspondente na página.
 
 ## Identidade visual
 
-Retomada do site anterior do clube. Os tokens estão no bloco `@theme` de
+Minimalismo tipográfico: branco, uma tinta quase-preta e um único azul vindo
+do emblema. A hierarquia faz-se com escala, espaço e filetes de 1px — não com
+caixas, sombras nem cor. Os tokens estão no bloco `@theme` de
 `src/app/globals.css`:
 
-- **`mar`** — azuis da casa: o azul-claro `#8dc0dc` do emblema e o navy
-  `#11293c` dos fundos e cartões
-- **`ouro`** — dourado `#c9a227`, a cor de acento: rótulos, filetes, ícones
-  sobre fundo escuro e botões principais
-- **`basalto`** — cinzentos da pedra vulcânica, para texto
-- **`areia`** — o creme dos blocos claros
-- **`alerta`** — vermelho-telha, exclusivo de erros e avisos
+- **`tinta`** — a escala neutra que faz quase todo o site: `tinta-950` nos
+  títulos e nos botões principais, `tinta-700` no texto corrente, `tinta-500`
+  no texto secundário, `tinta-200` nos filetes, `tinta-50` nas faixas claras
+- **`mar`** — o azul do emblema, usado com parcimónia: estados `hover` de
+  títulos ligáveis e pequenos detalhes
+- **`alerta`** — vermelho-telha, exclusivo de erros e de avisos de conteúdo
+  por preencher
 
-Tipografia: [Playfair Display](https://fonts.google.com/specimen/Playfair+Display)
-em itálico nos títulos de secção,
-[Oswald](https://fonts.google.com/specimen/Oswald) nos subtítulos, cartões e
-botões, [Barlow](https://fonts.google.com/specimen/Barlow) no texto corrente.
+Tipografia: [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) em
+tudo, com `tracking` negativo nos títulos, e
+[JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) nos rótulos
+em maiúsculas, nas datas e nos numerais das grelhas. Ambas são servidas pelo
+próprio site através de `next/font`.
 
-O padrão dos títulos é sempre o mesmo — rótulo em maiúsculas douradas, título
-em serifa itálica e um filete dourado — e está no componente `SectionTitle`.
+Três utilitários carregam o estilo, todos definidos em `globals.css`:
 
-Nota de contraste: o dourado não passa no mínimo de 4,5:1 com texto branco,
-por isso os botões dourados levam texto navy e os links dourados sobre fundo
-claro usam `ouro-700`.
+- `container-page` — a caixa de 76rem com as margens laterais
+- `rotulo` — o rótulo pequeno em mono maiúsculo que antecede cada título
+- `numeral` — datas e números de ordem, em mono e com `tabular-nums`
+
+O padrão de secção é sempre o mesmo e está em `SectionTitle`: rótulo mono por
+cima, título grande por baixo, sem filete nem ornamento. As grelhas de cartões
+usam `gap-px` sobre `bg-tinta-200` — é o fundo que faz os filetes, por isso
+quando o número de itens não fecha a última linha é preciso acrescentar
+células vazias (ver `src/app/socios/page.tsx`).
+
+Os fundos escuros (`bg-tinta-950`) estão reservados a um bloco por página, no
+máximo: a faixa de sócios na página inicial e a dos botes em "O Clube".
 
 O logótipo (`src/components/logo.tsx`) e o favicon (`src/app/icon.svg`) são
 SVG, pelo que se mantêm nítidos em qualquer tamanho.

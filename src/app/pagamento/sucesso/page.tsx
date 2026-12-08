@@ -80,17 +80,17 @@ export default async function Sucesso({
       <Section>
         <div className="mx-auto max-w-2xl">
           <Marcador tom="pendente" />
-          <h1 className="mt-6 text-3xl font-semibold text-mar-900 sm:text-4xl">
+          <h1 className="mt-6 text-[2rem] leading-[1.1] sm:text-5xl">
             Falta pagar a referência
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-basalto-800">
+          <p className="mt-4 text-lg leading-relaxed text-tinta-700">
             Gerámos uma referência Multibanco. Use estes dados no homebanking
             ou num caixa automático. Assim que o pagamento entrar, fica tudo
             tratado — não precisa de voltar a este site.
           </p>
 
-          <Card className="mt-8 bg-areia-50">
-            <dl className="divide-y divide-mar-900/10">
+          <Card className="mt-8 bg-tinta-50">
+            <dl className="divide-y divide-tinta-200">
               <Linha rotulo="Entidade" valor={multibanco.entity ?? "—"} mono />
               <Linha
                 rotulo="Referência"
@@ -104,7 +104,7 @@ export default async function Sucesso({
             </dl>
           </Card>
 
-          <p className="mt-6 text-sm leading-relaxed text-basalto-600">
+          <p className="mt-6 text-sm leading-relaxed text-tinta-500">
             A referência tem validade limitada. Se expirar antes de pagar,
             repita o processo ou contacte o clube. Guardámos também estes dados
             no email de confirmação da Stripe.
@@ -145,9 +145,9 @@ function Linha({
 }) {
   return (
     <div className="flex items-baseline justify-between gap-4 py-3 first:pt-0 last:pb-0">
-      <dt className="text-sm text-basalto-700">{rotulo}</dt>
+      <dt className="text-sm text-tinta-700">{rotulo}</dt>
       <dd
-        className={`text-lg font-semibold text-mar-900 ${
+        className={`text-lg font-medium tracking-tight text-tinta-950 ${
           mono ? "font-mono tracking-wide" : ""
         }`}
       >
@@ -160,12 +160,12 @@ function Linha({
 function Marcador({ tom }: { tom: "sucesso" | "pendente" | "neutro" }) {
   const cfg = {
     sucesso: { cor: "bg-mar-600", rotulo: "Pago" },
-    pendente: { cor: "bg-ouro-500", rotulo: "A aguardar" },
-    neutro: { cor: "bg-basalto-600", rotulo: "Sem informação" },
+    pendente: { cor: "bg-tinta-950", rotulo: "A aguardar" },
+    neutro: { cor: "bg-tinta-400", rotulo: "Sem informação" },
   }[tom];
 
   return (
-    <span className="inline-flex items-center gap-2 rounded-full bg-areia-100 py-1.5 pr-4 pl-2 text-sm font-semibold text-basalto-800">
+    <span className="inline-flex items-center gap-2 rounded-full bg-tinta-50 py-1.5 pr-4 pl-2 text-sm font-medium text-tinta-700">
       <span
         aria-hidden="true"
         className={`h-2.5 w-2.5 rounded-full ${cfg.cor}`}
@@ -192,14 +192,14 @@ function Estado({
     <Section>
       <div className="mx-auto max-w-2xl">
         <Marcador tom={tom} />
-        <h1 className="mt-6 text-3xl font-semibold text-mar-900 sm:text-4xl">
+        <h1 className="mt-6 text-[2rem] leading-[1.1] sm:text-5xl">
           {titulo}
         </h1>
-        <p className="mt-4 text-lg leading-relaxed text-basalto-800">{texto}</p>
+        <p className="mt-4 text-lg leading-relaxed text-tinta-700">{texto}</p>
 
         {(referencia || total) && (
-          <Card className="mt-8 bg-areia-50">
-            <dl className="divide-y divide-mar-900/10">
+          <Card className="mt-8 bg-tinta-50">
+            <dl className="divide-y divide-tinta-200">
               {referencia && (
                 <Linha rotulo="Pedido" valor={referencia} mono />
               )}
@@ -210,11 +210,11 @@ function Estado({
           </Card>
         )}
 
-        <p className="mt-8 text-sm leading-relaxed text-basalto-600">
+        <p className="mt-8 text-sm leading-relaxed text-tinta-500">
           Qualquer questão, escreva para{" "}
           <a
             href={`mailto:${clube.contactos.emailSocios}`}
-            className="font-medium text-ouro-700 underline underline-offset-4"
+            className="font-medium text-mar-700 underline underline-offset-4"
           >
             {clube.contactos.emailSocios}
           </a>
@@ -227,7 +227,7 @@ function Estado({
           </ButtonLink>
           <Link
             href="/atividades"
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-ouro-700 underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center text-sm text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
           >
             Ver as próximas atividades →
           </Link>
