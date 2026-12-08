@@ -63,11 +63,29 @@ export const clube = {
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
+/**
+ * LOGÓTIPO
+ *
+ * Enquanto for `null`, o site usa o emblema desenhado em SVG
+ * (`src/components/logo.tsx`), que é um redesenho, não o original.
+ *
+ * Para usar o ficheiro verdadeiro do clube: ponha-o em `public/` (por
+ * exemplo `public/logo.png`, ou `.svg`, que é melhor) e escreva aqui o
+ * caminho, com barra à frente:
+ *
+ *   export const logoFicheiro = "/logo.png";
+ *
+ * O cabeçalho, o rodapé e o resto do site passam a mostrá-lo. O ficheiro
+ * deve ter fundo transparente e ser quadrado.
+ */
+export const logoFicheiro: string | null = null;
+
 export const navegacao = [
   { href: "/o-clube", label: "O Clube" },
   { href: "/atividades", label: "Atividades" },
   { href: "/servicos", label: "Serviços" },
   { href: "/socios", label: "Sócios" },
+  { href: "/galeria", label: "Galeria" },
   { href: "/noticias", label: "Notícias" },
   { href: "/contactos", label: "Contactos" },
 ] as const;

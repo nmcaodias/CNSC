@@ -1,3 +1,5 @@
+import { logoFicheiro } from "@/content/clube";
+
 /**
  * Logótipo do Clube Náutico de Santa Cruz das Ribeiras.
  *
@@ -9,6 +11,25 @@
  * componente por esse ficheiro — isto é um redesenho fiel, não o original.
  */
 export function Logo({ className = "" }: { className?: string }) {
+  // O ficheiro do clube ganha ao redesenho, sempre que exista.
+  if (logoFicheiro) {
+    return (
+      // Sem next/image: o ficheiro é pequeno, de tamanho fixo e aparece em
+      // todas as páginas — não há nada a otimizar e evita-se um pedido extra.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={logoFicheiro}
+        alt=""
+        aria-hidden="true"
+        className={className}
+      />
+    );
+  }
+
+  return <LogoDesenhado className={className} />;
+}
+
+function LogoDesenhado({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 100 100" aria-hidden="true" className={className} fill="none">
       <circle cx="50" cy="50" r="48" className="fill-mar-300" />

@@ -36,18 +36,6 @@ export default function Home() {
         <h1 className="mt-5 max-w-[15ch] text-[2.75rem] leading-[1.02] text-white sm:text-7xl lg:text-[5rem]">
           O mar, trabalhado todos os dias
         </h1>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <ButtonLink
-            href="/socios/adesao"
-            variante="secundario"
-            className="!border-white !bg-white !text-tinta-950 hover:!bg-tinta-100"
-          >
-            Tornar-me sócio
-          </ButtonLink>
-          <ButtonLink href="/socios/quotas" variante="contorno">
-            Pagar quota
-          </ButtonLink>
-        </div>
       </Capa>
 
       {/* Introdução */}
@@ -278,20 +266,7 @@ export default function Home() {
       <Section className="border-t border-tinta-200">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionTitle rotulo="Imagens">A casa e a costa</SectionTitle>
-          <a
-            href={clube.redes.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-tinta-950 transition-colors hover:text-mar-600"
-          >
-            Mais no Instagram
-            <span
-              aria-hidden="true"
-              className="transition-transform group-hover:translate-x-0.5"
-            >
-              →
-            </span>
-          </a>
+          <Seta href="/galeria">Ver a galeria</Seta>
         </div>
 
         <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">

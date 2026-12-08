@@ -52,6 +52,8 @@ export type Foto = {
   legenda?: string;
   /** Ausente quando a foto for do próprio clube. */
   credito?: Credito;
+  /** Ano da fotografia. Agrupa a galeria; sem ele, fica em "sem data". */
+  ano?: number;
 };
 
 const pd = (url: string): Credito => ({
@@ -69,6 +71,7 @@ const ap = (url: string, licenca = "CC BY-SA 4.0"): Credito => ({
 export const fotos = {
   vistaRibeiras: {
     src: vistaRibeiras,
+    ano: 2010,
     alt: "Santa Cruz das Ribeiras vista de cima: o porto e o quebra-mar à esquerda, as casas de telhado vermelho encostadas à costa e o mar aberto ao fundo.",
     legenda: "Santa Cruz das Ribeiras, com o porto à esquerda",
     credito: pd(
@@ -77,6 +80,7 @@ export const fotos = {
   },
   porto: {
     src: porto,
+    ano: 2010,
     alt: "O cais do porto piscatório de Santa Cruz das Ribeiras, com embarcações varadas e o guindaste ao fundo.",
     legenda: "O porto piscatório das Ribeiras",
     credito: pd(
@@ -85,18 +89,21 @@ export const fotos = {
   },
   boteAcoreana: {
     src: boteAcoreana,
+    ano: 2015,
     alt: 'A lancha baleeira "Açoreana", matrícula LP-73-B, varada em terra nas Ribeiras, com o casco pintado de vermelho e branco.',
     legenda: "A Açoreana, LP-73-B, nas Ribeiras",
     credito: ap("https://commons.wikimedia.org/wiki/File:A%C3%A7oreana_LP-73-B.JPG"),
   },
   boteRosaMaria: {
     src: boteRosaMaria,
+    ano: 2015,
     alt: 'A lancha baleeira "Rosa Maria", matrícula LP-70-B, sobre um atrelado no cais, com a ilha ao fundo.',
     legenda: "A Rosa Maria, LP-70-B",
     credito: ap("https://commons.wikimedia.org/wiki/File:Rosa_Maria_LP-70-B.JPG"),
   },
   boteSenhoraFatima: {
     src: boteSenhoraFatima,
+    ano: 2015,
     alt: 'A lancha baleeira "Senhora de Fátima", matrícula LP-74-B, em recuperação nas Lajes do Pico, com o mastro erguido contra um céu de nuvens carregadas.',
     legenda: "A Senhora de Fátima em recuperação, nas Lajes do Pico",
     credito: ap(
@@ -105,12 +112,14 @@ export const fotos = {
   },
   museuBaleeiros: {
     src: museuBaleeiros,
+    ano: 2015,
     alt: "Um bote baleeiro em exposição no Museu do Pico, com o cavername à vista e remos encostados à parede de pedra.",
     legenda: "Bote baleeiro em exposição no Museu do Pico",
     credito: ap("https://commons.wikimedia.org/wiki/File:Santa_Teresinha_LP-2-B.JPG"),
   },
   pontasNegras: {
     src: pontasNegras,
+    ano: 2010,
     alt: "A costa de lava negra das Pontas Negras, nas Lajes do Pico, com o mar a rebentar nas rochas e o céu carregado.",
     legenda: "Pontas Negras, Lajes do Pico",
     credito: pd(
@@ -119,6 +128,7 @@ export const fotos = {
   },
   miradouro: {
     src: miradouro,
+    ano: 2010,
     alt: "A costa sul do Pico vista do miradouro das Ribeiras: currais de vinha, casas dispersas e o mar sob um céu de nevoeiro baixo.",
     legenda: "A costa das Ribeiras vista do miradouro",
     credito: pd(
@@ -127,6 +137,7 @@ export const fotos = {
   },
   velaBoteAVela: {
     src: velaBoteAVela,
+    ano: 2013,
     alt: "Um bote baleeiro a navegar à vela com a tripulação debruçada a barlavento, pano branco cheio e a costa de uma ilha ao fundo.",
     legenda: "Bote baleeiro em prova, à vela",
     credito: ap(
@@ -136,12 +147,14 @@ export const fotos = {
   },
   velaCintrao: {
     src: velaCintrao,
+    ano: 2012,
     alt: "Um bote baleeiro adornado sob rajada, com as duas velas cheias e a proa a levantar água sobre o mar azul.",
     legenda: "Bote baleeiro sob rajada",
     credito: ap("https://commons.wikimedia.org/wiki/File:Cintr%C3%A3o.jpg"),
   },
   registoAntigo: {
     src: registoAntigo,
+    ano: 1913,
     alt: "Página manuscrita de 1913 do registo de um bote baleeiro na capitania, com selos colados e anotações a vermelho.",
     legenda: "Registo de um bote baleeiro, 1913",
     credito: ap("https://commons.wikimedia.org/wiki/File:Santo_Cristo_1.jpg", "CC0"),

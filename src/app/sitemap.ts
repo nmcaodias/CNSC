@@ -13,8 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/socios", priority: 0.9 },
     { url: "/socios/adesao", priority: 0.9 },
     { url: "/socios/quotas", priority: 0.8 },
+    { url: "/galeria", priority: 0.6 },
     { url: "/noticias", priority: 0.7 },
     { url: "/contactos", priority: 0.7 },
+    { url: "/relatorios-e-contas", priority: 0.5 },
     { url: "/privacidade", priority: 0.3 },
     { url: "/creditos", priority: 0.2 },
   ];

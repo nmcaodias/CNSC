@@ -4,15 +4,21 @@ import { clube, navegacao } from "@/content/clube";
 const socios = [
   { href: "/socios/adesao", label: "Pedido de adesão" },
   { href: "/socios/quotas", label: "Pagar quotas" },
-  { href: "/socios#beneficios", label: "Benefícios" },
-  { href: "/privacidade", label: "Privacidade" },
+  { href: "/socios", label: "Benefícios" },
+];
+
+const documentos = [
+  { href: "/relatorios-e-contas#estatutos", label: "Estatutos" },
+  { href: "/relatorios-e-contas#regulamento-interno", label: "Regulamento interno" },
+  { href: "/relatorios-e-contas", label: "Relatórios e contas" },
+  { href: "/privacidade", label: "Política de privacidade" },
   { href: "/creditos", label: "Créditos das imagens" },
 ];
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-tinta-200 bg-tinta-50">
-      <div className="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <div className="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.85fr_0.85fr_1.1fr_1.25fr] lg:gap-8">
         <div className="sm:col-span-2 lg:col-span-1">
           <p className="max-w-xs text-[0.9375rem] leading-relaxed text-tinta-700">
             {clube.nome}. Fundado em {clube.anoFundacao}, guardião de quatro
@@ -44,6 +50,24 @@ export function SiteFooter() {
           </h2>
           <ul className="mt-5 space-y-2.5">
             {socios.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="text-[0.9375rem] text-tinta-700 transition-colors hover:text-tinta-950"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="rodape-documentos">
+          <h2 id="rodape-documentos" className="rotulo">
+            Documentos
+          </h2>
+          <ul className="mt-5 space-y-2.5">
+            {documentos.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

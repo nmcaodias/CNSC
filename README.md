@@ -207,6 +207,38 @@ animação no sistema — nesses casos fica a fotografia. Sem vídeo, a capa faz
 uma aproximação muito lenta à fotografia, que também respeita essa
 preferência.
 
+## Documentos e galeria
+
+Os PDF do clube vivem em `public/documentos/` e são declarados em
+`src/content/documentos.ts`. A página `/relatorios-e-contas` agrupa os
+relatórios por ano sozinha, do mais recente para o mais antigo, e mostra à
+parte os documentos que valem para todos os anos (estatutos, regulamento
+interno). Uma entrada sem `ficheiro` aparece marcada como "por publicar" —
+serve para deixar o lugar feito antes de o PDF existir, que é como está
+agora.
+
+A página `/galeria` reúne todas as fotografias declaradas em
+`src/content/fotos.ts` e agrupa-as pelo campo `ano`. As que não tiverem ano
+caem numa secção "Sem data" no fim. Clicar numa abre um visor em ecrã
+grande: fecha com Esc ou com um clique fora, e as setas ← → passam de
+fotografia em fotografia.
+
+## Logótipo
+
+Por omissão o site usa um emblema desenhado em SVG (`src/components/logo.tsx`),
+que é um redesenho a partir de uma imagem — não o original.
+
+Para usar o ficheiro verdadeiro: ponha-o em `public/` (de preferência SVG,
+quadrado e com fundo transparente) e escreva o caminho em `logoFicheiro`, no
+topo de `src/content/clube.ts`:
+
+```ts
+export const logoFicheiro: string | null = "/logo.svg";
+```
+
+O cabeçalho e o rodapé passam a mostrá-lo. O favicon é à parte, em
+`src/app/icon.svg`.
+
 ## Publicar
 
 O projeto é um Next.js normal e corre em qualquer alojamento com Node 20+.
