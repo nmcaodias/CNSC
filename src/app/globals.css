@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  /* Azuis da marca — escala construída a partir do emblema do clube
+     (azul-claro #8dc0dc do disco e azul-aço #3b7ea3 das ondas). */
+  --color-mar-50: #eff7fb;
+  --color-mar-100: #dcedf7;
+  --color-mar-200: #b8daee;
+  --color-mar-300: #8dc0dc;
+  --color-mar-400: #5e9fc3;
+  --color-mar-500: #3b7ea3;
+  --color-mar-600: #2f6587;
+  --color-mar-700: #28526d;
+  --color-mar-800: #1f4257;
+  --color-mar-900: #163040;
+  --color-mar-950: #0c1e29;
+
+  /* Basalto — a pedra vulcânica do Pico */
+  --color-basalto-50: #f6f6f5;
+  --color-basalto-200: #dedfdd;
+  --color-basalto-400: #9fa3a1;
+  --color-basalto-600: #5c6160;
+  --color-basalto-800: #2c3130;
+  --color-basalto-900: #1b1f1e;
+
+  /* Coral — acento quente, sinalização e ações */
+  --color-coral-50: #fdf3ee;
+  --color-coral-100: #fbe3d6;
+  --color-coral-300: #f0a97f;
+  --color-coral-500: #de6a30;
+  --color-coral-600: #c4541f;
+  --color-coral-700: #a1431a;
+
+  /* Areia — fundos de secção */
+  --color-areia-50: #faf8f4;
+  --color-areia-100: #f3efe6;
+  --color-areia-200: #e8e1d2;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-white text-basalto-900 font-sans antialiased;
+    font-synthesis-weight: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-balance;
+  }
+
+  /* Foco visível e consistente em todo o site */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-coral-600;
+  }
+
+  /* Alvos de toque mínimos em controlos interativos */
+  button,
+  [role="button"],
+  summary {
+    touch-action: manipulation;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+}
+
+/* Textura discreta de "ondas" para cabeçalhos de secção */
+@utility wave-top {
+  mask-image: linear-gradient(to bottom, transparent, black 1.5rem);
+}

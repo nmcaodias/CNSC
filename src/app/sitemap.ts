@@ -1,0 +1,35 @@
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/content/clube";
+import { noticias } from "@/content/noticias";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const agora = new Date();
+
+  const paginas = [
+    { url: "", priority: 1 },
+    { url: "/o-clube", priority: 0.8 },
+    { url: "/atividades", priority: 0.8 },
+    { url: "/servicos", priority: 0.7 },
+    { url: "/socios", priority: 0.9 },
+    { url: "/socios/adesao", priority: 0.9 },
+    { url: "/socios/quotas", priority: 0.8 },
+    { url: "/noticias", priority: 0.7 },
+    { url: "/contactos", priority: 0.7 },
+    { url: "/privacidade", priority: 0.3 },
+  ];
+
+  return [
+    ...paginas.map((p) => ({
+      url: `${SITE_URL}${p.url}`,
+      lastModified: agora,
+      changeFrequency: "monthly" as const,
+      priority: p.priority,
+    })),
+    ...noticias.map((n) => ({
+      url: `${SITE_URL}/noticias/${n.slug}`,
+      lastModified: new Date(`${n.data}T12:00:00Z`),
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    })),
+  ];
+}
