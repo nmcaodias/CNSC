@@ -41,7 +41,7 @@ export default function Adesao() {
             <MetodosPagamento />
 
             <div className="rounded-xl border border-mar-900/10 p-6">
-              <h2 className="font-display text-lg font-semibold text-mar-900">
+              <h2 className="font-cond text-lg font-semibold text-mar-900">
                 Antes de preencher
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-basalto-700">
@@ -49,7 +49,7 @@ export default function Adesao() {
                   Consulte as{" "}
                   <Link
                     href="/socios#categorias"
-                    className="font-medium text-coral-700 underline underline-offset-4"
+                    className="font-medium text-ouro-700 underline underline-offset-4"
                   >
                     categorias e quotas
                   </Link>{" "}
@@ -63,7 +63,7 @@ export default function Adesao() {
                   Os dados servem apenas para a gestão de sócios. Veja a{" "}
                   <Link
                     href="/privacidade"
-                    className="font-medium text-coral-700 underline underline-offset-4"
+                    className="font-medium text-ouro-700 underline underline-offset-4"
                   >
                     política de privacidade
                   </Link>

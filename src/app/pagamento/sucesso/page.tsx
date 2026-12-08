@@ -160,7 +160,7 @@ function Linha({
 function Marcador({ tom }: { tom: "sucesso" | "pendente" | "neutro" }) {
   const cfg = {
     sucesso: { cor: "bg-mar-600", rotulo: "Pago" },
-    pendente: { cor: "bg-coral-600", rotulo: "A aguardar" },
+    pendente: { cor: "bg-ouro-500", rotulo: "A aguardar" },
     neutro: { cor: "bg-basalto-600", rotulo: "Sem informação" },
   }[tom];
 
@@ -214,7 +214,7 @@ function Estado({
           Qualquer questão, escreva para{" "}
           <a
             href={`mailto:${clube.contactos.emailSocios}`}
-            className="font-medium text-coral-700 underline underline-offset-4"
+            className="font-medium text-ouro-700 underline underline-offset-4"
           >
             {clube.contactos.emailSocios}
           </a>
@@ -227,7 +227,7 @@ function Estado({
           </ButtonLink>
           <Link
             href="/atividades"
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-coral-700 underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-ouro-700 underline-offset-4 hover:underline"
           >
             Ver as próximas atividades →
           </Link>

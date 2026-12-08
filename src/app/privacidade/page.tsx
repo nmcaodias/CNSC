@@ -97,7 +97,7 @@ export default function Privacidade() {
           <div className="mt-10 space-y-10">
             {seccoes.map((s) => (
               <section key={s.titulo}>
-                <h2 className="font-display text-2xl font-semibold text-mar-900">
+                <h2 className="font-cond text-2xl font-semibold text-mar-900">
                   {s.titulo}
                 </h2>
                 <div className="mt-4 space-y-4 leading-relaxed text-basalto-800">

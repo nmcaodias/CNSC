@@ -4,12 +4,12 @@ import { Logo } from "@/components/logo";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-4 border-coral-600 bg-mar-950 text-mar-100">
+    <footer className="border-t-4 border-ouro-500 bg-mar-950 text-mar-100">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
           <div className="flex items-center gap-3">
             <Logo className="h-12 w-12" />
-            <span className="font-display text-lg font-semibold text-white">
+            <span className="font-cond text-lg font-semibold text-white">
               {clube.nomeCurto}
             </span>
           </div>
@@ -22,7 +22,7 @@ export function SiteFooter() {
         <nav aria-labelledby="rodape-navegacao">
           <h2
             id="rodape-navegacao"
-            className="font-display text-sm font-semibold tracking-wide text-white uppercase"
+            className="font-cond text-sm font-semibold tracking-wide text-white uppercase"
           >
             Navegação
           </h2>
@@ -43,7 +43,7 @@ export function SiteFooter() {
         <nav aria-labelledby="rodape-socios">
           <h2
             id="rodape-socios"
-            className="font-display text-sm font-semibold tracking-wide text-white uppercase"
+            className="font-cond text-sm font-semibold tracking-wide text-white uppercase"
           >
             Sócios
           </h2>
@@ -84,7 +84,7 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <h2 className="font-display text-sm font-semibold tracking-wide text-white uppercase">
+          <h2 className="font-cond text-sm font-semibold tracking-wide text-white uppercase">
             Contactos
           </h2>
           <address className="mt-4 space-y-2.5 text-sm not-italic text-mar-200">
@@ -96,17 +96,17 @@ export function SiteFooter() {
             <p>
               <a
                 href={`mailto:${clube.contactos.email}`}
-                className="underline-offset-4 hover:text-white hover:underline"
+                className="break-all underline-offset-4 hover:text-white hover:underline"
               >
                 {clube.contactos.email}
               </a>
             </p>
             <p>
               <a
-                href={`tel:${clube.contactos.telefone.replace(/\s/g, "")}`}
-                className="underline-offset-4 hover:text-white hover:underline"
+                href={`mailto:${clube.contactos.emailSocios}`}
+                className="break-all underline-offset-4 hover:text-white hover:underline"
               >
-                {clube.contactos.telefoneFormatado}
+                {clube.contactos.emailSocios}
               </a>
             </p>
           </address>

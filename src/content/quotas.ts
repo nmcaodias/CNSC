@@ -1,23 +1,19 @@
 /**
- * Categorias de sócio e valores de quota.
+ * Quota e condições de sócio.
  *
- * ⚠️ PREENCHER: os valores abaixo são exemplos. Ajuste-os às tabelas
- * aprovadas em Assembleia Geral. Os montantes estão em cêntimos para
- * evitar erros de arredondamento no pagamento.
+ * O site anterior anunciava uma quota única de 10 € por ano. A estrutura
+ * abaixo é uma lista para que o clube possa acrescentar categorias no
+ * futuro sem mexer no código: basta juntar entradas a `categorias`, e os
+ * formulários passam a mostrar um seletor.
  */
 
-export type CategoriaId =
-  | "infantil"
-  | "juvenil"
-  | "efetivo"
-  | "familia"
-  | "benemerito";
+export type CategoriaId = string;
 
 export type Categoria = {
   id: CategoriaId;
   nome: string;
   descricao: string;
-  /** Quota anual em cêntimos de euro. */
+  /** Quota anual em cêntimos de euro, para evitar erros de arredondamento. */
   quotaAnualCentimos: number;
   /** Joia de inscrição, cobrada apenas na adesão, em cêntimos. */
   joiaCentimos: number;
@@ -27,52 +23,21 @@ export type Categoria = {
 
 export const categorias: readonly Categoria[] = [
   {
-    id: "infantil",
-    nome: "Infantil",
+    id: "socio",
+    nome: "Sócio",
     descricao:
-      "Para os mais novos que dão os primeiros passos no mar, nas escolas de vela e de remo.",
-    quotaAnualCentimos: 1200,
+      "Quota anual única, igual para todos. Dá acesso a todas as atividades, à formação e à participação na vida do clube.",
+    quotaAnualCentimos: 1000,
     joiaCentimos: 0,
-    requisitos: "Até aos 12 anos. Requer autorização do encarregado de educação.",
-  },
-  {
-    id: "juvenil",
-    nome: "Juvenil / Estudante",
-    descricao:
-      "Para jovens em formação desportiva e estudantes do ensino secundário ou superior.",
-    quotaAnualCentimos: 1800,
-    joiaCentimos: 500,
-    requisitos: "Dos 13 aos 25 anos, com comprovativo de matrícula.",
-  },
-  {
-    id: "efetivo",
-    nome: "Efetivo",
-    descricao:
-      "A categoria base para maiores de idade. Dá direito a voto em Assembleia Geral.",
-    quotaAnualCentimos: 3000,
-    joiaCentimos: 1000,
-    requisitos: "Maiores de 18 anos.",
     destaque: true,
   },
-  {
-    id: "familia",
-    nome: "Família",
-    descricao:
-      "Agrega dois adultos e os filhos menores do mesmo agregado numa única quota.",
-    quotaAnualCentimos: 6000,
-    joiaCentimos: 1000,
-    requisitos: "Mesma residência fiscal.",
-  },
-  {
-    id: "benemerito",
-    nome: "Benemérito",
-    descricao:
-      "Para quem quer apoiar o clube acima do valor da quota, sustentando a frota e a formação.",
-    quotaAnualCentimos: 15000,
-    joiaCentimos: 0,
-    requisitos: "Valor mínimo; contribuições superiores são bem-vindas.",
-  },
 ] as const;
+
+/** Verdadeiro quando há mais do que uma categoria para escolher. */
+export const temVariasCategorias = categorias.length > 1;
+
+export const categoriaPadrao =
+  categorias.find((c) => c.destaque) ?? categorias[0];
 
 export const categoriaPorId = (id: string): Categoria | undefined =>
   categorias.find((c) => c.id === id);
@@ -83,18 +48,57 @@ export function anosDisponiveis(hoje = new Date()): number[] {
   return [ano, ano - 1, ano - 2];
 }
 
-export const direitosSocio = [
-  "Participar nas atividades, estágios e saídas de mar organizadas pelo clube.",
-  "Utilizar as instalações, o varadouro e os cacifos nos horários afixados.",
-  "Condições reduzidas no aluguer de caiaques e de equipamento de mar.",
-  "Integrar as equipas de botes baleeiros e de remo em representação do clube.",
-  "Votar e ser eleito para os órgãos sociais (sócios efetivos, maiores de idade).",
-  "Receber a newsletter e a convocatória das Assembleias Gerais.",
+export const introSocios =
+  "Ser sócio do Clube Náutico de Santa Cruz das Ribeiras é mais do que pagar uma quota — é fazer parte de uma comunidade com raízes no mar e compromisso com o futuro.";
+
+export const beneficios = [
+  {
+    titulo: "Acesso preferencial a atividades",
+    texto: "Vela, remo, botes baleeiros, formação e eventos.",
+  },
+  {
+    titulo: "Participação em competições",
+    texto: "Provas, regatas e campeonatos regionais com prioridade.",
+  },
+  {
+    titulo: "Formação náutica preferencial",
+    texto: "Escola de vela e remo com condições especiais.",
+  },
+  {
+    titulo: "Comunidade e pertença",
+    texto: "Associação com história, raízes e propósito.",
+  },
+  {
+    titulo: "Direito de participação",
+    texto: "Voto em assembleias e acesso a documentação oficial.",
+  },
+] as const;
+
+export const passosAdesao = [
+  {
+    titulo: "Preencha o pedido de adesão",
+    texto:
+      "Online, nesta página, ou presencialmente na sede, com a ficha que a secretaria disponibiliza.",
+  },
+  {
+    titulo: "Regularize a quota",
+    texto:
+      "Pode pagar já por MB WAY, Multibanco ou cartão, ou optar por transferência bancária e pagamento presencial.",
+  },
+  {
+    titulo: "A secretaria confirma",
+    texto:
+      "Validamos o pedido e entramos em contacto por email com a confirmação da inscrição.",
+  },
+  {
+    titulo: "Bem-vindo ao clube",
+    texto: "Acesso imediato a todas as atividades e benefícios.",
+  },
 ] as const;
 
 export const deveresSocio = [
-  "Pagar a quota anual até 31 de março de cada ano.",
+  "Pagar a quota anual.",
   "Cumprir os estatutos, os regulamentos internos e as regras de segurança no mar.",
-  "Tratar com cuidado a frota, as instalações e o material do clube.",
+  "Tratar com cuidado os botes, as instalações e o material do clube.",
   "Comunicar ao clube qualquer alteração dos dados pessoais ou de contacto.",
 ] as const;

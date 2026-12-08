@@ -23,8 +23,8 @@ export function HeroArt({ className = "" }: { className?: string }) {
           <stop offset="100%" stopColor="#163040" />
         </linearGradient>
         <radialGradient id="brilho" cx="0.74" cy="0.42" r="0.42">
-          <stop offset="0%" stopColor="#f0a97f" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#f0a97f" stopOpacity="0" />
+          <stop offset="0%" stopColor="#e3c56a" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#e3c56a" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -65,7 +65,7 @@ export function HeroArt({ className = "" }: { className?: string }) {
       <g transform="translate(548 236)">
         <path d="M34 0 L34 110" stroke="#f3efe6" strokeWidth="3" strokeLinecap="round" />
         <path d="M32 12 L32 108 L-26 108 Z" fill="#ffffff" />
-        <path d="M37 26 L92 108 L37 108 Z" fill="#de6a30" />
+        <path d="M37 26 L92 108 L37 108 Z" fill="#c9a227" />
         <path
           d="M-40 112 h150 c-8 22 -33 34 -75 34 s-67 -12 -75 -34 z"
           fill="#15181a"

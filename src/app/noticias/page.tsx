@@ -35,20 +35,20 @@ export default function Noticias() {
         {/* Destaque */}
         <article className="mt-12 grid gap-8 border-b border-mar-900/10 pb-12 lg:grid-cols-[1fr_1fr] lg:gap-12">
           <div className="flex items-center justify-center rounded-xl bg-mar-800 p-10">
-            <p className="text-center font-display text-2xl leading-snug font-semibold text-white">
+            <p className="text-center font-cond text-2xl leading-snug font-semibold text-white">
               {destaque.categoria}
             </p>
           </div>
           <div className="flex flex-col justify-center">
             <div className="flex items-center gap-3 text-xs">
-              <span className="rounded-full bg-coral-100 px-2.5 py-1 font-semibold text-coral-700">
+              <span className="rounded-full bg-ouro-100 px-2.5 py-1 font-semibold text-ouro-700">
                 Mais recente
               </span>
               <time dateTime={destaque.data} className="text-basalto-600">
                 {formatarData(destaque.data)}
               </time>
             </div>
-            <h2 className="mt-4 font-display text-3xl font-semibold text-mar-900">
+            <h2 className="mt-4 font-cond text-3xl font-semibold text-mar-900">
               <Link
                 href={`/noticias/${destaque.slug}`}
                 className="underline-offset-4 hover:underline"
@@ -61,7 +61,7 @@ export default function Noticias() {
             </p>
             <Link
               href={`/noticias/${destaque.slug}`}
-              className="mt-6 self-start text-sm font-semibold text-coral-700 underline-offset-4 hover:underline"
+              className="mt-6 self-start text-sm font-semibold text-ouro-700 underline-offset-4 hover:underline"
             >
               Ler a notícia →
             </Link>
@@ -81,7 +81,7 @@ export default function Noticias() {
                     {formatarData(n.data)}
                   </time>
                 </div>
-                <h2 className="mt-4 font-display text-xl font-semibold text-mar-900">
+                <h2 className="mt-4 font-cond text-xl font-semibold text-mar-900">
                   <Link
                     href={`/noticias/${n.slug}`}
                     className="underline-offset-4 hover:underline"

@@ -1,16 +1,18 @@
 /**
  * Dados institucionais do clube.
  *
- * ⚠️ PREENCHER: os campos marcados com `A CONFIRMAR` são valores de exemplo.
- * Substitua-os pelos dados reais do clube antes de publicar o site.
- * Este ficheiro é a única fonte de verdade — alterar aqui reflete-se em todo o site.
+ * Os valores vêm do site anterior do clube. Os poucos que continuam por
+ * confirmar estão marcados com `A CONFIRMAR` — substitua-os antes de publicar.
+ * Este ficheiro é a única fonte de verdade: alterar aqui reflete-se em todo
+ * o site.
  */
 
 export const clube = {
   nome: "Clube Náutico de Santa Cruz das Ribeiras",
   nomeCurto: "CNSC",
-  fundacao: "A CONFIRMAR", // ex.: "1985"
-  lema: "O mar é a nossa casa desde sempre",
+  fundacao: "7 de junho de 2001",
+  anoFundacao: 2001,
+  lema: "Da herança baleeira à competição e à formação",
 
   localidade: "Santa Cruz das Ribeiras",
   freguesia: "Ribeiras",
@@ -19,19 +21,27 @@ export const clube = {
   regiao: "Açores",
 
   morada: {
-    linha1: "Casa dos Botes de Santa Cruz das Ribeiras", // A CONFIRMAR
+    linha1: "Largo do Ramal",
     linha2: "Santa Cruz das Ribeiras",
-    codigoPostal: "9930-407", // A CONFIRMAR
+    codigoPostal: "9930-309",
     localidade: "Lajes do Pico",
     pais: "Portugal",
   },
 
   contactos: {
-    email: "geral@cnsantacruz.pt", // A CONFIRMAR
-    emailSocios: "socios@cnsantacruz.pt", // A CONFIRMAR
-    telefone: "+351 292 000 000", // A CONFIRMAR
-    telefoneFormatado: "292 000 000", // A CONFIRMAR
+    email: "geral@clubenauticosantacruz.pt",
+    emailSocios: "socios@clubenauticosantacruz.pt",
+    emailPresidente: "presidente@clubenauticosantacruz.pt",
+    telefone: "A CONFIRMAR",
   },
+
+  /** Endereços por área, como no site anterior. */
+  departamentos: [
+    { nome: "Tesouraria", email: "tesouraria@clubenauticosantacruz.pt" },
+    { nome: "Eventos", email: "eventos@clubenauticosantacruz.pt" },
+    { nome: "Pesca", email: "pesca@clubenauticosantacruz.pt" },
+    { nome: "Regatas", email: "regatas@clubenauticosantacruz.pt" },
+  ],
 
   identificacao: {
     nif: "A CONFIRMAR", // NIPC da associação
@@ -39,22 +49,15 @@ export const clube = {
   },
 
   redes: {
-    facebook: "https://www.facebook.com/", // A CONFIRMAR
     instagram: "https://www.instagram.com/clubenauticodesantacruz/",
+    facebook: "", // A CONFIRMAR — deixar vazio esconde o link
   },
 
   /**
-   * Coordenadas aproximadas de Santa Cruz das Ribeiras, ilha do Pico.
-   * Valor do código postal 9930-309, coincidente com o centro da freguesia
-   * das Ribeiras. ⚠️ A CONFIRMAR: ajustar ao ponto exato da sede do clube.
+   * Coordenadas aproximadas de Santa Cruz das Ribeiras (código postal
+   * 9930-309). ⚠️ A CONFIRMAR: ajustar ao ponto exato do Largo do Ramal.
    */
-  coordenadas: { lat: 38.4060, lng: -28.1897 },
-
-  horario: [
-    { dias: "Segunda a sexta", horas: "17h00 – 20h00" },
-    { dias: "Sábado", horas: "09h00 – 13h00" },
-    { dias: "Domingo e feriados", horas: "Encerrado (salvo em dias de prova)" },
-  ],
+  coordenadas: { lat: 38.406, lng: -28.1897 },
 } as const;
 
 export const SITE_URL =

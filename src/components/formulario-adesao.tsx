@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { categorias } from "@/content/quotas";
+import { categorias, categoriaPadrao, temVariasCategorias } from "@/content/quotas";
 import { atividades } from "@/content/atividades";
 import { clube } from "@/content/clube";
 import { formatarEuros } from "@/lib/format";
@@ -23,9 +23,7 @@ type Resposta =
   | { ok: false; erros?: Record<string, string>; mensagem?: string };
 
 export function FormularioAdesao() {
-  const [categoria, setCategoria] = useState(
-    categorias.find((c) => c.destaque)?.id ?? categorias[0].id,
-  );
+  const [categoria, setCategoria] = useState(categoriaPadrao.id);
   const [pagarAgora, setPagarAgora] = useState(true);
   const [erros, setErros] = useState<Record<string, string>>({});
   const [aEnviar, setAEnviar] = useState(false);
@@ -99,7 +97,7 @@ export function FormularioAdesao() {
   if (referencia) {
     return (
       <div className="rounded-xl border border-mar-200 bg-mar-50 p-8">
-        <h2 className="font-display text-2xl font-semibold text-mar-900">
+        <h2 className="font-cond text-2xl font-semibold text-mar-900">
           Pedido enviado
         </h2>
         <p className="mt-3 leading-relaxed text-basalto-800">
@@ -114,7 +112,7 @@ export function FormularioAdesao() {
           Para qualquer questão, escreva para{" "}
           <a
             href={`mailto:${clube.contactos.emailSocios}`}
-            className="font-semibold text-coral-700 underline underline-offset-4"
+            className="font-semibold text-ouro-700 underline underline-offset-4"
           >
             {clube.contactos.emailSocios}
           </a>
@@ -263,27 +261,33 @@ export function FormularioAdesao() {
       </Fieldset>
 
       <Fieldset
-        legenda="Categoria de sócio"
-        descricao="Escolha a categoria que corresponde à sua situação. Em caso de dúvida, escolha Efetivo — podemos corrigir depois."
+        legenda="Quota"
+        descricao={
+          temVariasCategorias
+            ? "Escolha a categoria que corresponde à sua situação."
+            : "A quota é anual e igual para todos os sócios."
+        }
       >
         <div className="grid gap-5">
-          <Campo etiqueta="Categoria" obrigatorio erro={erros.categoria}>
-            {(p) => (
-              <Select
-                {...p}
-                name="categoria"
-                value={categoria}
-                onChange={(e) => setCategoria(e.target.value as typeof categoria)}
-                erro={erros.categoria}
-              >
-                {categorias.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.nome} — {formatarEuros(c.quotaAnualCentimos)}/ano
-                  </option>
-                ))}
-              </Select>
-            )}
-          </Campo>
+          {temVariasCategorias && (
+            <Campo etiqueta="Categoria" obrigatorio erro={erros.categoria}>
+              {(p) => (
+                <Select
+                  {...p}
+                  name="categoria"
+                  value={categoria}
+                  onChange={(e) => setCategoria(e.target.value)}
+                  erro={erros.categoria}
+                >
+                  {categorias.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.nome} — {formatarEuros(c.quotaAnualCentimos)}/ano
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Campo>
+          )}
 
           <div className="rounded-lg bg-areia-50 p-5">
             <p className="text-sm leading-relaxed text-basalto-700">
@@ -295,12 +299,14 @@ export function FormularioAdesao() {
               </p>
             )}
             <dl className="mt-4 space-y-1.5 border-t border-mar-900/10 pt-4 text-sm">
-              <div className="flex justify-between gap-4">
-                <dt className="text-basalto-700">Joia de inscrição</dt>
-                <dd className="font-medium text-basalto-900">
-                  {formatarEuros(escolhida.joiaCentimos)}
-                </dd>
-              </div>
+              {escolhida.joiaCentimos > 0 && (
+                <div className="flex justify-between gap-4">
+                  <dt className="text-basalto-700">Joia de inscrição</dt>
+                  <dd className="font-medium text-basalto-900">
+                    {formatarEuros(escolhida.joiaCentimos)}
+                  </dd>
+                </div>
+              )}
               <div className="flex justify-between gap-4">
                 <dt className="text-basalto-700">
                   Quota de {new Date().getFullYear()}
@@ -366,7 +372,7 @@ export function FormularioAdesao() {
               <>
                 Declaro que conheço e aceito os estatutos e o regulamento
                 interno do clube.{" "}
-                <span className="text-coral-700" aria-hidden="true">
+                <span className="text-alerta-600" aria-hidden="true">
                   *
                 </span>
               </>
@@ -381,12 +387,12 @@ export function FormularioAdesao() {
                 gestão de sócios, nos termos da{" "}
                 <Link
                   href="/privacidade"
-                  className="font-medium text-coral-700 underline underline-offset-4"
+                  className="font-medium text-ouro-700 underline underline-offset-4"
                 >
                   política de privacidade
                 </Link>
                 .{" "}
-                <span className="text-coral-700" aria-hidden="true">
+                <span className="text-alerta-600" aria-hidden="true">
                   *
                 </span>
               </>

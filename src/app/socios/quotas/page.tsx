@@ -42,7 +42,7 @@ export default function Quotas() {
             <MetodosPagamento />
 
             <div className="rounded-xl border border-mar-900/10 p-6">
-              <h2 className="font-display text-lg font-semibold text-mar-900">
+              <h2 className="font-cond text-lg font-semibold text-mar-900">
                 Ainda não é sócio?
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-basalto-700">
@@ -50,7 +50,7 @@ export default function Quotas() {
                 preencha o{" "}
                 <Link
                   href="/socios/adesao"
-                  className="font-medium text-coral-700 underline underline-offset-4"
+                  className="font-medium text-ouro-700 underline underline-offset-4"
                 >
                   pedido de adesão
                 </Link>

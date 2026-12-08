@@ -35,7 +35,7 @@ export function SiteHeader() {
         >
           <Logo className="h-11 w-11 shrink-0" />
           <span className="leading-tight">
-            <span className="block font-display text-base font-semibold text-mar-900 sm:text-lg">
+            <span className="block font-cond text-base font-semibold text-mar-900 sm:text-lg">
               Clube Náutico
             </span>
             <span className="block text-[0.72rem] font-medium tracking-wide text-basalto-600 uppercase">
@@ -67,7 +67,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Link
             href="/socios/adesao"
-            className="hidden rounded-full bg-coral-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-700 sm:inline-block"
+            className="hidden bg-ouro-500 px-5 py-2.5 font-cond text-sm font-medium tracking-[0.12em] text-mar-950 uppercase transition-colors hover:bg-ouro-400 sm:inline-block"
           >
             Tornar-me sócio
           </Link>
@@ -120,7 +120,7 @@ export function SiteHeader() {
               <Link
                 href="/socios/adesao"
                 onClick={fechar}
-                className="block rounded-full bg-coral-600 px-4 py-3 text-center text-base font-semibold text-white hover:bg-coral-700"
+                className="block bg-ouro-500 px-4 py-3 text-center font-cond text-base font-medium tracking-[0.12em] text-mar-950 uppercase hover:bg-ouro-400"
               >
                 Tornar-me sócio
               </Link>

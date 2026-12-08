@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { categorias, anosDisponiveis } from "@/content/quotas";
+import {
+  anosDisponiveis,
+  categoriaPadrao,
+  categorias,
+  temVariasCategorias,
+} from "@/content/quotas";
 import { clube } from "@/content/clube";
 import { formatarEuros } from "@/lib/format";
 import { Button, Aviso } from "@/components/ui";
@@ -15,9 +20,7 @@ export function FormularioQuotas() {
   const anos = anosDisponiveis();
   const anoCorrente = anos[0];
 
-  const [categoria, setCategoria] = useState(
-    categorias.find((c) => c.destaque)?.id ?? categorias[0].id,
-  );
+  const [categoria, setCategoria] = useState(categoriaPadrao.id);
   const [selecionados, setSelecionados] = useState<number[]>([anoCorrente]);
   const [donativo, setDonativo] = useState("0");
   const [erros, setErros] = useState<Record<string, string>>({});
@@ -137,28 +140,30 @@ export function FormularioQuotas() {
 
       <Fieldset legenda="Quota">
         <div className="grid gap-5">
-          <Campo etiqueta="Categoria" obrigatorio erro={erros.categoria}>
-            {(p) => (
-              <Select
-                {...p}
-                name="categoria"
-                value={categoria}
-                onChange={(e) => setCategoria(e.target.value as typeof categoria)}
-                erro={erros.categoria}
-              >
-                {categorias.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.nome} — {formatarEuros(c.quotaAnualCentimos)}/ano
-                  </option>
-                ))}
-              </Select>
-            )}
-          </Campo>
+          {temVariasCategorias && (
+            <Campo etiqueta="Categoria" obrigatorio erro={erros.categoria}>
+              {(p) => (
+                <Select
+                  {...p}
+                  name="categoria"
+                  value={categoria}
+                  onChange={(e) => setCategoria(e.target.value)}
+                  erro={erros.categoria}
+                >
+                  {categorias.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.nome} — {formatarEuros(c.quotaAnualCentimos)}/ano
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Campo>
+          )}
 
           <fieldset>
             <legend className="text-sm font-medium text-basalto-900">
               Anos a pagar
-              <span className="text-coral-700" aria-hidden="true">
+              <span className="text-alerta-600" aria-hidden="true">
                 {" "}
                 *
               </span>
@@ -191,7 +196,7 @@ export function FormularioQuotas() {
               ))}
             </div>
             {erros.anos && (
-              <p className="mt-2 text-sm font-medium text-coral-700">
+              <p className="mt-2 text-sm font-medium text-alerta-700">
                 {erros.anos}
               </p>
             )}
@@ -219,7 +224,7 @@ export function FormularioQuotas() {
 
       {/* Resumo */}
       <div className="rounded-xl border border-mar-200 bg-mar-50 p-6">
-        <h2 className="font-display text-lg font-semibold text-mar-900">
+        <h2 className="font-cond text-lg font-semibold text-mar-900">
           Resumo
         </h2>
         <dl className="mt-4 space-y-2 text-sm">

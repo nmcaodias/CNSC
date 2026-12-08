@@ -29,7 +29,7 @@ export async function registarPedidoAdesao(
 }
 
 /** Referência interna legível, para o clube cruzar com o extrato da Stripe. */
-export function gerarReferencia(prefixo: "AD" | "QT"): string {
+export function gerarReferencia(prefixo: "AD" | "QT" | "MS"): string {
   const agora = new Date();
   const data = agora.toISOString().slice(2, 10).replace(/-/g, "");
   const aleatorio = Math.random().toString(36).slice(2, 6).toUpperCase();

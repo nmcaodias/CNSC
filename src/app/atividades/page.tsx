@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { atividades, calendario } from "@/content/atividades";
+import { atividades, eventos, resumoAtividades } from "@/content/atividades";
 import { clube } from "@/content/clube";
-import { icones } from "@/components/icons";
-import {
-  ButtonLink,
-  Card,
-  PageHeader,
-  Section,
-  SectionTitle,
-} from "@/components/ui";
+import { iconesAtividades } from "@/components/icons";
+import { ButtonLink, Card, PageHeader, Section, SectionTitle } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Atividades",
-  description:
-    "Vela e remo de botes baleeiros, canoagem, natação em mar aberto, mergulho e Escola de Mar no Clube Náutico de Santa Cruz das Ribeiras.",
+  description: resumoAtividades,
   alternates: { canonical: "/atividades" },
 };
 
@@ -23,117 +15,110 @@ export default function Atividades() {
     <>
       <PageHeader
         sobretitulo="Atividades"
-        titulo="Seis maneiras de estar no mar"
-        descricao="Da vela latina dos botes baleeiros à iniciação ao remo para crianças. Todas as atividades têm acompanhamento e são suspensas quando as condições de mar o exigem."
+        titulo="O que fazemos no clube"
+        descricao={resumoAtividades}
       />
 
+      {/* Cartões, como no site anterior: fundo escuro, ícone, nome, resumo */}
+      <div className="bg-mar-950">
+        <div className="container-page py-14 sm:py-20">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {atividades.map((a) => {
+              const Icone = iconesAtividades[a.icone];
+              return (
+                <li key={a.slug}>
+                  <a
+                    href={`#${a.slug}`}
+                    className="flex h-full flex-col items-center rounded-lg border border-white/15 bg-white/5 p-8 text-center transition-colors hover:border-ouro-400/60 hover:bg-white/10"
+                  >
+                    <Icone className="h-9 w-9 text-ouro-300" />
+                    <h3 className="mt-5 text-xl font-medium text-white">
+                      {a.nome}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-mar-200">
+                      {a.resumo}
+                    </p>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+
+      {/* Detalhe de cada atividade */}
       <Section>
-        <ul className="space-y-6">
+        <SectionTitle rotulo="Em detalhe">Modalidade a modalidade</SectionTitle>
+
+        <ul className="mt-12 space-y-10">
           {atividades.map((a) => {
-            const Icone = icones[a.icone];
+            const Icone = iconesAtividades[a.icone];
             return (
-              <li key={a.slug}>
-                <Card
-                  id={a.slug}
-                  className="scroll-mt-24 sm:p-8"
-                >
-                  <div className="grid gap-6 lg:grid-cols-[auto_1fr_16rem] lg:gap-8">
-                    <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-mar-50 text-mar-700">
-                      <Icone className="h-7 w-7" />
-                    </span>
-
-                    <div>
-                      <h2 className="font-display text-2xl font-semibold text-mar-900">
-                        {a.nome}
-                      </h2>
-                      <p className="mt-2 font-medium text-basalto-800">
-                        {a.resumo}
-                      </p>
-                      <p className="mt-4 leading-relaxed text-basalto-700">
-                        {a.descricao}
-                      </p>
-                    </div>
-
-                    <dl className="space-y-3 rounded-lg bg-areia-50 p-5 text-sm lg:self-start">
-                      <div>
-                        <dt className="text-xs font-semibold tracking-wide text-basalto-600 uppercase">
-                          Época
-                        </dt>
-                        <dd className="mt-0.5 text-basalto-900">{a.epoca}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-xs font-semibold tracking-wide text-basalto-600 uppercase">
-                          Horário
-                        </dt>
-                        <dd className="mt-0.5 text-basalto-900">{a.horario}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-xs font-semibold tracking-wide text-basalto-600 uppercase">
-                          Idades
-                        </dt>
-                        <dd className="mt-0.5 text-basalto-900">{a.idades}</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </Card>
+              <li
+                key={a.slug}
+                id={a.slug}
+                className="scroll-mt-24 border-l-2 border-ouro-400 pl-6 sm:pl-8"
+              >
+                <div className="flex items-center gap-3">
+                  <Icone className="h-7 w-7 text-mar-600" />
+                  <h3 className="text-2xl font-medium text-mar-900">{a.nome}</h3>
+                </div>
+                <p className="mt-3 max-w-3xl text-lg leading-relaxed text-basalto-800">
+                  {a.descricao}
+                </p>
+                {a.detalhes && (
+                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-basalto-600">
+                    {a.detalhes}
+                  </p>
+                )}
               </li>
             );
           })}
         </ul>
       </Section>
 
-      {/* Calendário */}
-      <div className="bg-areia-50">
+      {/* Eventos do clube */}
+      <div className="bg-areia-100">
         <Section>
-          <SectionTitle>O ano do clube</SectionTitle>
-          <p className="mt-4 max-w-2xl leading-relaxed text-basalto-700">
-            As datas exatas de cada prova são anunciadas em{" "}
-            <Link
-              href="/noticias"
-              className="font-medium text-coral-700 underline-offset-4 hover:underline"
-            >
-              Notícias
-            </Link>{" "}
-            e nas redes sociais do clube.
+          <SectionTitle rotulo="Calendário">Provas e encontros</SectionTitle>
+          <p className="mt-6 max-w-2xl leading-relaxed text-basalto-700">
+            As datas de cada edição são anunciadas em Notícias e nas redes
+            sociais do clube.
           </p>
 
-          <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {calendario.map((c) => (
-              <li key={c.mes}>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {eventos.map((e) => (
+              <li key={e.nome}>
                 <Card className="h-full">
-                  <p className="font-display text-sm font-semibold tracking-wide text-coral-700 uppercase">
-                    {c.mes}
-                  </p>
-                  <h3 className="mt-2 font-display text-lg font-semibold text-mar-900">
-                    {c.titulo}
+                  <p className="rotulo text-ouro-600">{e.quando}</p>
+                  <h3 className="mt-2 text-lg font-medium text-mar-900">
+                    {e.nome}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-basalto-700">
-                    {c.detalhe}
+                    {e.detalhe}
                   </p>
                 </Card>
               </li>
             ))}
-          </ol>
+          </ul>
         </Section>
       </div>
 
-      {/* Segurança */}
+      {/* Participar */}
       <Section>
-        <div className="rounded-2xl border border-mar-900/10 bg-mar-50 p-8 sm:p-10">
-          <SectionTitle>Antes de vir ao mar</SectionTitle>
-          <ul className="mt-6 grid gap-4 text-basalto-800 sm:grid-cols-2">
+        <div className="border border-mar-900/10 bg-mar-50 p-8 sm:p-10">
+          <SectionTitle rotulo="Participar">Como entrar numa companha</SectionTitle>
+          <ul className="mt-8 grid gap-4 text-basalto-800 sm:grid-cols-2">
             {[
-              "Confirme sempre se a sessão se realiza: o mar manda, não o calendário.",
-              "Traga roupa de banho, toalha, água e proteção solar. O resto do material é do clube.",
+              "Não é preciso experiência prévia: quase toda a gente começa pelo remo.",
               "Menores precisam de autorização escrita do encarregado de educação.",
-              "Comunique qualquer condição de saúde relevante ao responsável da atividade.",
-              "O uso de colete de salvação é obrigatório nas saídas de caiaque.",
-              "Nas provas de natação é obrigatória a boia de arrasto fornecida pelo clube.",
+              "Comunique ao responsável qualquer condição de saúde relevante.",
+              "As sessões dependem do estado do mar e podem ser canceladas no próprio dia.",
             ].map((item) => (
               <li key={item} className="flex gap-3">
                 <svg
                   viewBox="0 0 20 20"
-                  className="mt-0.5 h-5 w-5 shrink-0 text-coral-600"
+                  className="mt-1 h-4 w-4 shrink-0 text-ouro-600"
                   aria-hidden="true"
                   fill="currentColor"
                 >
@@ -144,9 +129,9 @@ export default function Atividades() {
             ))}
           </ul>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href="/socios/adesao" variante="primario">
-              Quero inscrever-me
+              Tornar-me sócio
             </ButtonLink>
             <ButtonLink
               href={`mailto:${clube.contactos.email}?subject=Informa%C3%A7%C3%B5es%20sobre%20atividades`}

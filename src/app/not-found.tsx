@@ -4,7 +4,7 @@ export default function NaoEncontrado() {
   return (
     <Section>
       <div className="mx-auto max-w-xl py-10 text-center">
-        <p className="font-display text-sm font-semibold tracking-[0.18em] text-coral-700 uppercase">
+        <p className="font-cond text-sm font-semibold tracking-[0.18em] text-ouro-700 uppercase">
           Erro 404
         </p>
         <h1 className="mt-4 text-4xl font-semibold text-mar-900">

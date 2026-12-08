@@ -15,13 +15,15 @@ export function PageHeader({
     <div className="border-b border-mar-900/10 bg-mar-950">
       <div className="container-page py-14 sm:py-20">
         {sobretitulo && (
-          <p className="text-sm font-semibold tracking-[0.18em] text-coral-300 uppercase">
-            {sobretitulo}
-          </p>
+          <p className="rotulo text-ouro-300">{sobretitulo}</p>
         )}
-        <h1 className="mt-3 max-w-3xl text-4xl font-semibold text-white sm:text-5xl">
+        <h1 className="mt-3 max-w-3xl text-4xl font-normal text-white italic sm:text-5xl">
           {titulo}
         </h1>
+        <span
+          aria-hidden="true"
+          className="mt-6 block h-0.5 w-16 bg-ouro-400"
+        />
         {descricao && (
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mar-100">
             {descricao}
@@ -44,17 +46,36 @@ export function Section({
   );
 }
 
+/**
+ * Título de secção no estilo da casa: rótulo em maiúsculas douradas,
+ * título em serifa itálica e um filete dourado por baixo.
+ */
 export function SectionTitle({
   children,
-  as: As = "h2",
+  rotulo,
+  claro,
 }: {
   children: ReactNode;
-  as?: "h2" | "h3";
+  rotulo?: string;
+  claro?: boolean;
 }) {
   return (
-    <As className="text-3xl font-semibold text-mar-900 sm:text-4xl">
-      {children}
-    </As>
+    <div>
+      {rotulo && (
+        <p className={`rotulo ${claro ? "text-ouro-300" : ""}`}>{rotulo}</p>
+      )}
+      <h2
+        className={`mt-2 text-3xl font-normal italic sm:text-4xl ${
+          claro ? "text-white" : "text-mar-900"
+        }`}
+      >
+        {children}
+      </h2>
+      <span
+        aria-hidden="true"
+        className="mt-5 block h-0.5 w-16 bg-ouro-400"
+      />
+    </div>
   );
 }
 
@@ -74,20 +95,21 @@ export function Card({
 }
 
 const estilos = {
+  // Dourado com texto navy: o acento da casa, com contraste suficiente
+  // (texto a branco sobre dourado não passaria no mínimo de 4,5:1).
   primario:
-    "bg-coral-600 text-white hover:bg-coral-700 focus-visible:outline-coral-700",
+    "bg-ouro-500 text-mar-950 hover:bg-ouro-400 focus-visible:outline-ouro-600",
   secundario:
-    "bg-mar-800 text-white hover:bg-mar-900 focus-visible:outline-mar-900",
+    "bg-mar-900 text-white hover:bg-mar-800 focus-visible:outline-mar-900",
   contorno:
-    "border border-white/35 text-white hover:bg-white/10 focus-visible:outline-white",
-  claro:
-    "border border-mar-900/15 bg-white text-mar-900 hover:bg-areia-100",
+    "border border-white/40 text-white hover:bg-white/10 focus-visible:outline-white",
+  claro: "border border-mar-900/20 bg-white text-mar-900 hover:bg-areia-100",
 } as const;
 
 type Variante = keyof typeof estilos;
 
 const classesBotao = (variante: Variante, extra: string) =>
-  `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${estilos[variante]} ${extra}`;
+  `inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 font-cond text-sm font-medium tracking-[0.12em] uppercase transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${estilos[variante]} ${extra}`;
 
 export function ButtonLink({
   href,
@@ -132,7 +154,7 @@ export function Aviso({
 }) {
   const tons = {
     info: "border-mar-200 bg-mar-50 text-mar-900",
-    atencao: "border-coral-300 bg-coral-50 text-coral-700",
+    atencao: "border-alerta-300 bg-alerta-50 text-alerta-700",
   } as const;
 
   return (

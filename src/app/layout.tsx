@@ -1,21 +1,30 @@
 import type { Metadata } from "next";
-import { Inter, Fraunces } from "next/font/google";
+import { Barlow, Oswald, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { clube, SITE_URL } from "@/content/clube";
 
-const inter = Inter({
+const barlow = Barlow({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-barlow",
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const oswald = Oswald({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  weight: ["400", "500", "600"],
+  variable: "--font-oswald",
   display: "swap",
-  axes: ["SOFT", "WONK"],
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -52,7 +61,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-PT" className={`${inter.variable} ${fraunces.variable}`}>
+    <html
+      lang="pt-PT"
+      className={`${barlow.variable} ${oswald.variable} ${playfair.variable}`}
+    >
       <body className="flex min-h-dvh flex-col">
         <a
           href="#conteudo"

@@ -1,22 +1,18 @@
 import Link from "next/link";
 import { clube } from "@/content/clube";
-import { atividades } from "@/content/atividades";
+import { atividades, resumoAtividades } from "@/content/atividades";
 import { noticiasOrdenadas } from "@/content/noticias";
-import { categorias } from "@/content/quotas";
+import { categoriaPadrao, introSocios } from "@/content/quotas";
+import { missao } from "@/content/orgaos";
 import { formatarData, formatarEuros } from "@/lib/format";
 import { HeroArt } from "@/components/hero-art";
-import { icones } from "@/components/icons";
-import {
-  ButtonLink,
-  Card,
-  Section,
-  SectionTitle,
-} from "@/components/ui";
+import { iconesAtividades } from "@/components/icons";
+import { ButtonLink, Card, Section, SectionTitle } from "@/components/ui";
 
 const numeros = [
-  { valor: "6", rotulo: "modalidades no mar e em terra" },
-  { valor: "2", rotulo: "botes baleeiros na frota" },
-  { valor: "1", rotulo: "Casa dos Botes, no coração da freguesia" },
+  { valor: "4", rotulo: "botes baleeiros classificados como Património Regional" },
+  { valor: String(new Date().getFullYear() - clube.anoFundacao), rotulo: `anos de clube, desde ${clube.anoFundacao}` },
+  { valor: "2", rotulo: "companhas campeãs da Rota dos Baleeiros 2026" },
 ];
 
 export default function Home() {
@@ -33,16 +29,15 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-mar-950 from-10% via-mar-950/70 via-45% to-mar-950/0 to-80%" />
 
         <div className="container-page flex min-h-[32rem] flex-col justify-center py-20 sm:min-h-[36rem] sm:py-28">
-          <p className="text-sm font-semibold tracking-[0.18em] text-coral-300 uppercase">
+          <p className="rotulo text-ouro-300">
             {clube.localidade} · {clube.concelho} · Ilha do {clube.ilha}
           </p>
-          <h1 className="mt-4 max-w-2xl text-4xl font-semibold text-white sm:text-5xl lg:text-6xl">
-            O mar à nossa porta, desde sempre
+          <h1 className="mt-4 max-w-2xl text-4xl font-normal text-white italic sm:text-5xl lg:text-6xl">
+            Guardiões do mar e da tradição baleeira
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-mar-100 sm:text-xl">
-            Somos um clube de mar numa freguesia de baleeiros. Levamos os botes
-            à regata, ensinamos os mais novos a ler a ondulação e abrimos a
-            costa das Ribeiras a quem quer conhecê-la de perto.
+          <span aria-hidden="true" className="mt-6 block h-0.5 w-16 bg-ouro-400" />
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-mar-100 sm:text-xl">
+            {resumoAtividades}
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href="/socios/adesao" variante="primario">
@@ -56,16 +51,16 @@ export default function Home() {
       </section>
 
       {/* Números */}
-      <div className="border-b border-mar-900/10 bg-areia-50">
+      <div className="border-b border-mar-900/10 bg-areia-100">
         <dl className="container-page grid gap-8 py-10 sm:grid-cols-3">
           {numeros.map((n) => (
             <div key={n.rotulo}>
               <dt className="sr-only">{n.rotulo}</dt>
               <dd>
-                <span className="block font-display text-4xl font-semibold text-mar-800">
+                <span className="block font-cond text-4xl font-medium text-mar-800">
                   {n.valor}
                 </span>
-                <span className="mt-1 block text-sm text-basalto-600">
+                <span className="mt-1 block text-sm leading-snug text-basalto-600">
                   {n.rotulo}
                 </span>
               </dd>
@@ -74,26 +69,26 @@ export default function Home() {
         </dl>
       </div>
 
-      {/* Quem somos, em breve */}
+      {/* O clube */}
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
-            <SectionTitle>Um clube feito de tripulações</SectionTitle>
-            <div className="mt-6 space-y-5 text-lg leading-relaxed text-basalto-800">
+            <SectionTitle rotulo="O Clube">
+              Fundado em {clube.anoFundacao}, nas Ribeiras
+            </SectionTitle>
+            <div className="mt-8 space-y-5 text-lg leading-relaxed text-basalto-800">
               <p>
-                Em Santa Cruz das Ribeiras, o mar nunca foi paisagem: foi
-                trabalho. Os botes que hoje levamos à regata são os mesmos
-                modelos que saíam daqui atrás das baleias, e há famílias na
-                freguesia que contam essa história em primeira pessoa.
+                O Clube Náutico de Santa Cruz das Ribeiras nasceu a{" "}
+                {clube.fundacao} com uma missão clara: {missao.charAt(0).toLowerCase() + missao.slice(1)}
               </p>
               <p>
-                O clube existe para manter esse saber vivo e para o passar
-                adiante — com treinos regulares, uma frota cuidada e uma escola
-                de mar aberta às crianças do concelho. Não somos um clube de
-                espetáculo. Somos pessoas que armam o bote ao sábado de manhã.
+                Os quatro botes baleeiros que guardamos estão classificados
+                como Património Regional dos Açores. Não são peças de museu:
+                são armados e levados ao mar pelos sócios, à vela e a remo, nas
+                provas do circuito regional.
               </p>
             </div>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap gap-3">
               <ButtonLink href="/o-clube" variante="secundario">
                 Conhecer o clube
               </ButtonLink>
@@ -103,75 +98,70 @@ export default function Home() {
             </div>
           </div>
 
-          <Card className="bg-areia-50">
-            <h3 className="font-display text-xl font-semibold text-mar-900">
-              Quotas a partir de {formatarEuros(
-                Math.min(...categorias.map((c) => c.quotaAnualCentimos)),
-              )}{" "}
-              por ano
+          <Card className="border-mar-200 bg-mar-50">
+            <p className="rotulo text-ouro-600">Sócios</p>
+            <h3 className="mt-2 text-2xl font-medium text-mar-900">
+              Quota anual de {formatarEuros(categoriaPadrao.quotaAnualCentimos)}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-basalto-700">
-              Ser sócio dá acesso às atividades, ao varadouro e ao material do
-              clube — e sustenta a frota e a formação dos mais novos.
-            </p>
-            <ul className="mt-6 divide-y divide-mar-900/10 border-y border-mar-900/10">
-              {categorias.map((c) => (
-                <li
-                  key={c.id}
-                  className="flex items-baseline justify-between gap-4 py-3"
-                >
-                  <span className="text-sm font-medium text-basalto-900">
-                    {c.nome}
-                  </span>
-                  <span className="text-sm font-semibold whitespace-nowrap text-mar-800">
-                    {formatarEuros(c.quotaAnualCentimos)}
-                    <span className="font-normal text-basalto-600">/ano</span>
-                  </span>
+            <p className="mt-4 leading-relaxed text-basalto-700">{introSocios}</p>
+            <ul className="mt-6 space-y-2.5 border-t border-mar-900/10 pt-5 text-sm text-basalto-800">
+              {[
+                "Acesso preferencial a todas as atividades",
+                "Prioridade em provas, regatas e campeonatos",
+                "Escola de vela e remo com condições especiais",
+                "Voto em assembleias e acesso a documentação",
+              ].map((item) => (
+                <li key={item} className="flex gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 bg-ouro-500"
+                  />
+                  {item}
                 </li>
               ))}
             </ul>
             <Link
               href="/socios"
-              className="mt-5 inline-block text-sm font-semibold text-coral-700 underline-offset-4 hover:underline"
+              className="mt-6 inline-block font-cond text-sm tracking-[0.12em] text-ouro-700 uppercase underline-offset-4 hover:underline"
             >
-              Ver direitos, deveres e como aderir →
+              Ver benefícios e como aderir →
             </Link>
           </Card>
         </div>
       </Section>
 
       {/* Atividades */}
-      <div className="bg-areia-50">
+      <div className="bg-mar-950">
         <Section>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionTitle>O que fazemos no mar</SectionTitle>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionTitle rotulo="Atividades" claro>
+              O que fazemos no clube
+            </SectionTitle>
             <Link
               href="/atividades"
-              className="text-sm font-semibold text-coral-700 underline-offset-4 hover:underline"
+              className="font-cond text-sm tracking-[0.12em] text-ouro-300 uppercase underline-offset-4 hover:underline"
             >
-              Todas as atividades →
+              Ver todas →
             </Link>
           </div>
 
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {atividades.map((a) => {
-              const Icone = icones[a.icone];
+              const Icone = iconesAtividades[a.icone];
               return (
                 <li key={a.slug}>
-                  <Card className="h-full transition-shadow hover:shadow-md">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-mar-50 text-mar-700">
-                      <Icone className="h-6 w-6" />
-                    </span>
-                    <h3 className="mt-5 font-display text-lg font-semibold text-mar-900">
+                  <Link
+                    href={`/atividades#${a.slug}`}
+                    className="flex h-full flex-col items-center border border-white/15 bg-white/5 p-8 text-center transition-colors hover:border-ouro-400/60 hover:bg-white/10"
+                  >
+                    <Icone className="h-9 w-9 text-ouro-300" />
+                    <h3 className="mt-5 text-xl font-medium text-white">
                       {a.nome}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-basalto-700">
+                    <p className="mt-3 text-sm leading-relaxed text-mar-200">
                       {a.resumo}
                     </p>
-                    <p className="mt-4 text-xs font-medium tracking-wide text-basalto-600 uppercase">
-                      {a.epoca}
-                    </p>
-                  </Card>
+                  </Link>
                 </li>
               );
             })}
@@ -181,29 +171,29 @@ export default function Home() {
 
       {/* Notícias */}
       <Section>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionTitle>Últimas notícias</SectionTitle>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionTitle rotulo="Notícias">Últimas do clube</SectionTitle>
           <Link
             href="/noticias"
-            className="text-sm font-semibold text-coral-700 underline-offset-4 hover:underline"
+            className="font-cond text-sm tracking-[0.12em] text-ouro-700 uppercase underline-offset-4 hover:underline"
           >
             Arquivo completo →
           </Link>
         </div>
 
-        <ul className="mt-10 grid gap-8 md:grid-cols-3">
+        <ul className="mt-12 grid gap-10 md:grid-cols-3">
           {destaques.map((n) => (
             <li key={n.slug}>
               <article className="flex h-full flex-col">
                 <div className="flex items-center gap-3 text-xs">
-                  <span className="rounded-full bg-mar-50 px-2.5 py-1 font-semibold text-mar-800">
+                  <span className="bg-mar-50 px-2.5 py-1 font-cond font-medium tracking-wide text-mar-800 uppercase">
                     {n.categoria}
                   </span>
                   <time dateTime={n.data} className="text-basalto-600">
                     {formatarData(n.data)}
                   </time>
                 </div>
-                <h3 className="mt-4 font-display text-xl font-semibold text-mar-900">
+                <h3 className="mt-4 text-xl font-medium text-mar-900">
                   <Link
                     href={`/noticias/${n.slug}`}
                     className="underline-offset-4 hover:underline"
@@ -211,7 +201,7 @@ export default function Home() {
                     {n.titulo}
                   </Link>
                 </h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-basalto-700">
+                <p className="mt-3 flex-1 leading-relaxed text-basalto-700">
                   {n.resumo}
                 </p>
               </article>
@@ -223,12 +213,13 @@ export default function Home() {
       {/* Chamada final */}
       <section className="bg-mar-900">
         <div className="container-page py-16 text-center sm:py-20">
-          <h2 className="mx-auto max-w-2xl text-3xl font-semibold text-white sm:text-4xl">
-            Há sempre lugar para mais um a bordo
+          <h2 className="mx-auto max-w-2xl text-3xl font-normal text-white italic sm:text-4xl">
+            Há sempre lugar para mais um na companha
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-mar-100">
-            A adesão faz-se online em poucos minutos. Pode pagar a joia e a
-            primeira quota por MB WAY, Multibanco ou cartão.
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-mar-100">
+            A adesão faz-se online em poucos minutos. A quota anual é de{" "}
+            {formatarEuros(categoriaPadrao.quotaAnualCentimos)} e pode ser paga
+            por MB WAY, Multibanco ou cartão.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <ButtonLink href="/socios/adesao" variante="primario">

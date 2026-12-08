@@ -1,6 +1,6 @@
 /**
- * Atividades desportivas e formativas do clube.
- * ⚠️ PREENCHER: horários, treinadores e épocas são exemplos a validar.
+ * Atividades do clube, tal como no site anterior.
+ * Horários e épocas estão marcados `A CONFIRMAR` onde não havia informação.
  */
 
 export type Atividade = {
@@ -8,116 +8,102 @@ export type Atividade = {
   nome: string;
   resumo: string;
   descricao: string;
-  epoca: string;
-  horario: string;
-  idades: string;
-  icone: "bote" | "remo" | "caiaque" | "natacao" | "mergulho" | "escola";
+  detalhes?: string;
+  icone: "formacao" | "vela" | "remo" | "bote" | "pesca" | "eventos";
 };
+
+export const resumoAtividades =
+  "Da herança baleeira à competição e à formação: botes baleeiros, vela, remo e pesca desportiva, para todas as idades.";
 
 export const atividades: readonly Atividade[] = [
   {
     slug: "botes-baleeiros",
-    nome: "Vela de botes baleeiros",
+    nome: "Botes Baleeiros",
     resumo:
-      "A modalidade que nos define: botes à vela latina, herdados da época baleeira, hoje em regata.",
+      "A alma do clube. Com quatro botes históricos classificados, preservamos a tradição baleeira do Pico.",
     descricao:
-      "Os botes baleeiros deixaram a caça para trás e ganharam uma segunda vida na competição. O clube mantém e arma a sua frota, prepara as tripulações e representa Santa Cruz das Ribeiras nas regatas regionais do circuito açoriano. Treina-se a leitura do vento, a manobra de vela latina e o trabalho coordenado a bordo — não há posição dispensável num bote.",
-    epoca: "Abril a setembro, com preparação a partir de fevereiro",
-    horario: "Sábados às 09h00 e quartas às 18h00",
-    idades: "Maiores de 14 anos",
+      "Os quatro botes do clube estão classificados como Património Regional dos Açores. Não são peças de museu: são armados, mantidos e levados ao mar pelos sócios, que asseguram a carpintaria, a pintura e o aparelho. É em torno deles que se organiza quase tudo o que o clube faz.",
+    detalhes:
+      "A manutenção da frota é trabalho voluntário dos sócios e depende das quotas e dos apoios que o clube consegue.",
     icone: "bote",
   },
   {
-    slug: "remo",
-    nome: "Remo de botes",
+    slug: "vela",
+    nome: "Vela",
     resumo:
-      "Força, cadência e silêncio. O remo é a escola mais exigente e a mais honesta.",
+      "Os botes do Clube à vela na Rota dos Baleeiros, com companhas que aprendem com quem tem muita experiência no bote.",
     descricao:
-      "As provas de remo de botes baleeiros percorrem distâncias curtas a um ritmo que não perdoa falhas de sincronia. Os treinos combinam trabalho na baía, preparação física em terra e muita repetição de técnica de pá. É também a porta de entrada mais comum para quem quer chegar depois à vela.",
-    epoca: "Todo o ano, com pico de maio a agosto",
-    horario: "Terças e quintas às 18h30",
-    idades: "Maiores de 14 anos",
+      "A vela latina dos botes baleeiros exige leitura do vento, manobra coordenada e confiança entre toda a companha. O clube participa na Rota dos Baleeiros, o circuito regional que percorre as ilhas, e as companhas formam-se ao lado de quem já tem muitos anos de bote.",
+    icone: "vela",
+  },
+  {
+    slug: "remo",
+    nome: "Remo",
+    resumo:
+      "Companhas masculinas e femininas, campeãs da Rota dos Baleeiros 2026 no remo masculino e no remo feminino.",
+    descricao:
+      "O clube tem companhas masculina e feminina, ambas campeãs da Rota dos Baleeiros 2026 nas respetivas provas de remo. É a modalidade mais exigente em cadência e sincronia, e a porta de entrada mais comum para quem quer chegar depois à vela.",
     icone: "remo",
   },
   {
-    slug: "canoagem",
-    nome: "Canoagem e caiaque de mar",
+    slug: "formacao",
+    nome: "Formação",
     resumo:
-      "Da baía abrigada às falésias da costa sul, com o canal do Faial sempre à vista.",
+      "Projeto CAFRE: uma embarcação à escala de quem começa, construída nas Ribeiras pelos sócios com o Município.",
     descricao:
-      "Saídas guiadas em caiaque de mar ao longo da costa das Ribeiras, com paragens nas piscinas naturais e nas grutas acessíveis em dias de pouca ondulação. Para quem está a começar, há sessões de iniciação na zona abrigada do porto, com material e colete fornecidos pelo clube.",
-    epoca: "Maio a outubro",
-    horario: "Sábados às 10h00 e domingos às 10h00 (marcação prévia)",
-    idades: "Maiores de 10 anos, com adulto acompanhante até aos 14",
-    icone: "caiaque",
+      "O projeto CAFRE deu ao clube uma embarcação à escala de quem começa, construída nas Ribeiras pelos sócios em parceria com o Município. Serve o primeiro contacto das crianças com o mar e com o bote baleeiro, num formato seguro e adaptado ao tamanho delas.",
+    detalhes: "Escola náutica aberta a todos, com condições especiais para sócios.",
+    icone: "formacao",
   },
   {
-    slug: "natacao-mar-aberto",
-    nome: "Natação em mar aberto",
+    slug: "pesca-desportiva",
+    nome: "Pesca Desportiva",
     resumo:
-      "Travessias e treinos de águas abertas, com apoio de embarcação e boia de segurança.",
+      "Equipa federada no campeonato da Associação de Pesca Desportiva da Ilha do Pico. Uma modalidade aberta a todas as idades.",
     descricao:
-      "Grupo de treino de águas abertas com percursos balizados entre o porto e a ponta das Ribeiras. Todas as sessões têm acompanhamento de embarcação de apoio e uso obrigatório de boia de arrasto. Durante o verão, o clube organiza uma travessia aberta à comunidade.",
-    epoca: "Junho a setembro",
-    horario: "Domingos às 09h00",
-    idades: "Maiores de 16 anos, com atestado médico",
-    icone: "natacao",
+      "O clube tem equipa federada e compete no campeonato da Associação de Pesca Desportiva da Ilha do Pico. É das atividades mais abertas do clube: participa quem quiser, de qualquer idade, com ou sem experiência de competição.",
+    icone: "pesca",
   },
   {
-    slug: "mergulho",
-    nome: "Mergulho e apneia",
+    slug: "eventos",
+    nome: "Eventos e Dias Abertos",
     resumo:
-      "Fundos vulcânicos, arcos de basalto e uma visibilidade que surpreende quem chega de fora.",
+      "O festival Santa Cruz, Terra do Mar, a Open Regatta e os encontros Porto Aberto: o Clube aberto à comunidade.",
     descricao:
-      "Saídas de mergulho em apneia e sessões de observação dos fundos próximos, em parceria com operadores certificados da ilha. O clube organiza a logística, o transporte de equipamento e o briefing de segurança. Não ministramos certificação — quem quiser progredir é encaminhado para escolas credenciadas.",
-    epoca: "Junho a outubro",
-    horario: "Saídas pontuais, anunciadas com uma semana de antecedência",
-    idades: "Maiores de 16 anos",
-    icone: "mergulho",
-  },
-  {
-    slug: "escola-de-mar",
-    nome: "Escola de Mar",
-    resumo:
-      "Aprender o mar antes de o enfrentar: segurança, nós, marés e respeito pela costa.",
-    descricao:
-      "Programa de formação para crianças e jovens da freguesia e das escolas do concelho. Cobre noções de segurança aquática, nós e cabos, leitura de marés e previsões, história baleeira local e primeiros contactos com o remo. Funciona em módulos curtos, articulados com o calendário escolar.",
-    epoca: "Setembro a junho, em módulos",
-    horario: "Sábados às 10h30",
-    idades: "Dos 8 aos 14 anos",
-    icone: "escola",
+      "Ao longo do ano o clube abre-se à freguesia e a quem a visita: o festival Santa Cruz, Terra do Mar, a Open Regatta e os encontros Porto Aberto. São os dias em que quem nunca entrou num bote tem oportunidade de o fazer.",
+    icone: "eventos",
   },
 ] as const;
 
-export const calendario = [
+/** Eventos próprios do clube, com datas por confirmar a cada edição. */
+export const eventos = [
   {
-    mes: "Fevereiro",
-    titulo: "Arranque da preparação",
-    detalhe: "Revisão da frota, armação dos botes e início dos treinos em terra.",
+    nome: "Regata João Baptista Medina",
+    detalhe:
+      "Classificada como Evento de Interesse Público pelo Governo Regional dos Açores.",
+    quando: "Anual · A CONFIRMAR",
   },
   {
-    mes: "Abril",
-    titulo: "Primeira regata da época",
-    detalhe: "Prova de abertura do circuito regional de botes baleeiros.",
+    nome: "Santa Cruz, Terra do Mar",
+    detalhe:
+      "Festival do clube e da freguesia, com provas, demonstrações e programa cultural.",
+    quando: "A CONFIRMAR",
   },
   {
-    mes: "Junho",
-    titulo: "Travessia de Santa Cruz",
-    detalhe: "Prova de natação em mar aberto aberta à comunidade.",
+    nome: "Open Regatta",
+    detalhe: "Regata aberta a tripulações de fora do clube.",
+    quando: "A CONFIRMAR",
   },
   {
-    mes: "Agosto",
-    titulo: "Festas de Santa Cruz das Ribeiras",
-    detalhe: "Regata de honra, demonstrações e dia aberto na Casa dos Botes.",
+    nome: "Porto Aberto",
+    detalhe:
+      "Encontros em que o clube abre as portas à comunidade, com saídas de mar e visita aos botes.",
+    quando: "Ao longo do ano",
   },
   {
-    mes: "Setembro",
-    titulo: "Encerramento da época",
-    detalhe: "Última prova do circuito e entrega de prémios aos atletas.",
-  },
-  {
-    mes: "Novembro",
-    titulo: "Assembleia Geral",
-    detalhe: "Aprovação do plano de atividades e do orçamento do ano seguinte.",
+    nome: "Rota dos Baleeiros",
+    detalhe:
+      "Circuito regional de vela e remo de botes baleeiros, em que o clube participa com as suas companhas.",
+    quando: "Época de regatas",
   },
 ] as const;

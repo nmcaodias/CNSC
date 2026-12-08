@@ -7,7 +7,7 @@ const baseCampo =
   "block w-full rounded-lg border bg-white px-3.5 py-2.5 text-base text-basalto-900 shadow-xs transition-colors placeholder:text-basalto-400 focus:border-mar-500 focus:ring-2 focus:ring-mar-200 focus:outline-none disabled:bg-areia-100";
 
 const comErro = (erro?: string) =>
-  erro ? "border-coral-600" : "border-basalto-200";
+  erro ? "border-alerta-600" : "border-basalto-200";
 
 export function Campo({
   etiqueta,
@@ -42,7 +42,7 @@ export function Campo({
       >
         {etiqueta}
         {obrigatorio && (
-          <span className="text-coral-700" aria-hidden="true">
+          <span className="text-alerta-600" aria-hidden="true">
             {" "}
             *
           </span>
@@ -66,7 +66,7 @@ export function Campo({
       {erro && (
         <p
           id={idErro}
-          className="mt-1.5 text-sm font-medium text-coral-700"
+          className="mt-1.5 text-sm font-medium text-alerta-700"
         >
           {erro}
         </p>
@@ -143,7 +143,7 @@ export function Checkbox({
         </label>
       </div>
       {erro && (
-        <p id={idErro} className="mt-1.5 text-sm font-medium text-coral-700">
+        <p id={idErro} className="mt-1.5 text-sm font-medium text-alerta-700">
           {erro}
         </p>
       )}
@@ -162,7 +162,7 @@ export function Fieldset({
 }) {
   return (
     <fieldset className="border-t border-mar-900/10 pt-8">
-      <legend className="-mt-px pr-4 font-display text-xl font-semibold text-mar-900">
+      <legend className="-mt-px pr-4 font-cond text-xl font-semibold text-mar-900">
         {legenda}
       </legend>
       {descricao && (
@@ -184,14 +184,14 @@ export function ResumoErros({ erros }: { erros: Record<string, string> }) {
     <div
       role="alert"
       tabIndex={-1}
-      className="rounded-lg border border-coral-300 bg-coral-50 p-4"
+      className="rounded-lg border border-alerta-300 bg-alerta-50 p-4"
     >
-      <p className="font-semibold text-coral-700">
+      <p className="font-semibold text-alerta-700">
         {lista.length === 1
           ? "Há um campo por corrigir:"
           : `Há ${lista.length} campos por corrigir:`}
       </p>
-      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-coral-700">
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-alerta-700">
         {lista.map(([campo, msg]) => (
           <li key={campo}>{msg}</li>
         ))}

@@ -5,7 +5,7 @@ import { Card } from "@/components/ui";
 export function MetodosPagamento() {
   return (
     <Card className="bg-areia-50">
-      <h2 className="font-display text-lg font-semibold text-mar-900">
+      <h2 className="font-cond text-lg font-semibold text-mar-900">
         Como pode pagar
       </h2>
       <ul className="mt-4 space-y-3 text-sm text-basalto-800">
@@ -39,7 +39,7 @@ export function MetodosPagamento() {
           envie o comprovativo para{" "}
           <a
             href={`mailto:${clube.contactos.emailSocios}`}
-            className="font-medium text-coral-700 underline underline-offset-4"
+            className="font-medium text-ouro-700 underline underline-offset-4"
           >
             {clube.contactos.emailSocios}
           </a>

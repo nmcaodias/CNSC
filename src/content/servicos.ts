@@ -1,67 +1,64 @@
 /**
- * Serviços prestados pelo clube a sócios, visitantes e grupos.
- * ⚠️ PREENCHER: preços e disponibilidade a validar pela direção.
+ * Serviços do clube, tal como no site anterior.
  */
 
 export type Servico = {
   slug: string;
   nome: string;
   descricao: string;
-  precoSocio: string;
-  precoPublico: string;
-  nota?: string;
+  detalhe?: string;
+  icone: "socios" | "quotas" | "calendario" | "embarcacoes" | "pesca" | "contacto";
 };
+
+export const resumoServicos =
+  "O clube disponibiliza um conjunto de serviços práticos e de apoio aos seus sócios e à comunidade náutica das Ribeiras.";
 
 export const servicos: readonly Servico[] = [
   {
-    slug: "varadouro",
-    nome: "Varadouro e rampa de acesso ao mar",
-    descricao:
-      "Acesso à rampa, apoio na alagem e varagem de embarcações ligeiras e lugar de parqueamento em terra, por época ou por dia.",
-    precoSocio: "Incluído na quota (lugar sujeito a disponibilidade)",
-    precoPublico: "10 € / dia",
-    nota: "Pedidos de lugar para a época devem ser feitos até 31 de março.",
+    slug: "apoio-socios",
+    nome: "Apoio a Sócios",
+    descricao: "Informação, esclarecimentos e apoio na relação com o clube.",
+    detalhe:
+      "A secretaria responde a dúvidas sobre inscrição, quotas, participação nas atividades e documentação do clube.",
+    icone: "socios",
   },
   {
-    slug: "aluguer-caiaques",
-    nome: "Aluguer de caiaques e SUP",
+    slug: "quotas-adesao",
+    nome: "Quotas e Adesão",
     descricao:
-      "Caiaques individuais e duplos, pranchas de SUP, pagaias e coletes de salvação. Inclui briefing de segurança e indicação dos percursos recomendados para as condições do dia.",
-    precoSocio: "5 € / hora",
-    precoPublico: "12 € / hora",
-    nota: "Sujeito a condições de mar. O clube pode suspender o aluguer sem aviso prévio.",
+      "Processo de adesão simples e transparente. Quota anual para acesso a tudo.",
+    detalhe:
+      "A adesão e o pagamento da quota podem ser feitos online, nesta página, ou presencialmente na sede.",
+    icone: "quotas",
   },
   {
-    slug: "cacifos",
-    nome: "Cacifos e arrumação de equipamento",
+    slug: "calendario",
+    nome: "Calendarização de Atividades",
     descricao:
-      "Cacifos individuais para fatos, barbatanas e material de mergulho, com duches e vestiários no edifício do clube.",
-    precoSocio: "15 € / época",
-    precoPublico: "Não disponível",
+      "Programa anual de treinos, provas, eventos e formação disponível para consulta.",
+    icone: "calendario",
   },
   {
-    slug: "grupos-escolas",
-    nome: "Visitas de escolas e grupos",
+    slug: "embarcacoes",
+    nome: "Utilização de Embarcações",
     descricao:
-      "Programas de meio dia ou dia completo com iniciação ao remo, visita guiada à Casa dos Botes e sessão sobre a história baleeira da freguesia.",
-    precoSocio: "—",
-    precoPublico: "Orçamento sob consulta",
-    nota: "Marcação com, no mínimo, três semanas de antecedência.",
+      "Informação sobre disponibilidade e condições de acesso para sócios qualificados.",
+    detalhe:
+      "O acesso às embarcações depende de qualificação prévia e das condições de mar do dia.",
+    icone: "embarcacoes",
   },
   {
-    slug: "casa-dos-botes",
-    nome: "Casa dos Botes — visita e cedência",
+    slug: "pesca-ludica",
+    nome: "Pesca Lúdica",
     descricao:
-      "Visita ao abrigo histórico dos botes e cedência do espaço para sessões, apresentações e pequenos eventos culturais ligados ao mar.",
-    precoSocio: "Visita gratuita",
-    precoPublico: "Visita gratuita · Cedência sob consulta",
+      "Apoio e informação sobre licenciamento de pesca lúdica nos Açores.",
+    icone: "pesca",
   },
   {
-    slug: "apoio-regatas",
-    nome: "Apoio logístico a provas",
+    slug: "contacto",
+    nome: "Contacto e Esclarecimentos",
     descricao:
-      "Embarcação de apoio, balizagem de percursos, cronometragem e secretariado para provas organizadas por terceiros na costa das Ribeiras.",
-    precoSocio: "—",
-    precoPublico: "Orçamento sob consulta",
+      "A secretaria está disponível por email e presencialmente na sede.",
+    icone: "contacto",
   },
 ] as const;

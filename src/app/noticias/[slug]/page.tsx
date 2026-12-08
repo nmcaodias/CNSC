@@ -51,7 +51,7 @@ export default async function NoticiaPagina({ params }: Props) {
             </Link>
           </nav>
           <div className="mt-6 flex items-center gap-3 text-xs">
-            <span className="rounded-full bg-white/10 px-2.5 py-1 font-semibold text-coral-200">
+            <span className="rounded-full bg-white/10 px-2.5 py-1 font-semibold text-ouro-200">
               {noticia.categoria}
             </span>
             <time dateTime={noticia.data} className="text-mar-200">
@@ -96,7 +96,7 @@ export default async function NoticiaPagina({ params }: Props) {
                     >
                       {formatarData(n.data)}
                     </time>
-                    <h3 className="mt-2 font-display text-lg font-semibold text-mar-900">
+                    <h3 className="mt-2 font-cond text-lg font-semibold text-mar-900">
                       <Link
                         href={`/noticias/${n.slug}`}
                         className="underline-offset-4 hover:underline"

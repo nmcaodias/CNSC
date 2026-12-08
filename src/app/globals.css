@@ -1,43 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  /* Azuis da marca — escala construída a partir do emblema do clube
-     (azul-claro #8dc0dc do disco e azul-aço #3b7ea3 das ondas). */
-  --color-mar-50: #eff7fb;
-  --color-mar-100: #dcedf7;
-  --color-mar-200: #b8daee;
+  /* Azuis da casa: o azul-claro do emblema e o azul-petróleo/navy que o
+     site anterior já usava nos fundos e nos cartões. */
+  --color-mar-50: #f0f6f9;
+  --color-mar-100: #d9e9f0;
+  --color-mar-200: #b3d2de;
   --color-mar-300: #8dc0dc;
-  --color-mar-400: #5e9fc3;
-  --color-mar-500: #3b7ea3;
-  --color-mar-600: #2f6587;
-  --color-mar-700: #28526d;
-  --color-mar-800: #1f4257;
-  --color-mar-900: #163040;
-  --color-mar-950: #0c1e29;
+  --color-mar-400: #5496ad;
+  --color-mar-500: #2d7b94;
+  --color-mar-600: #1f6480;
+  --color-mar-700: #1a4f66;
+  --color-mar-800: #143d52;
+  --color-mar-900: #11293c;
+  --color-mar-950: #0b1c2a;
 
-  /* Basalto — a pedra vulcânica do Pico */
+  /* Dourado: a cor de acento do site anterior — rótulos, filetes e realces. */
+  --color-ouro-50: #fdf9ec;
+  --color-ouro-100: #f7edcf;
+  --color-ouro-200: #efdca2;
+  --color-ouro-300: #e3c56a;
+  --color-ouro-400: #d9b13c;
+  --color-ouro-500: #c9a227;
+  --color-ouro-600: #ab8718;
+  --color-ouro-700: #8a6b12;
+
+  /* Alerta: vermelho-telha, só para erros e avisos. */
+  --color-alerta-50: #fdf3f0;
+  --color-alerta-100: #fbe4de;
+  --color-alerta-300: #e5a08c;
+  --color-alerta-600: #b4442a;
+  --color-alerta-700: #8f331d;
+
+  /* Basalto: cinzentos da pedra vulcânica, para texto sobre fundo claro. */
   --color-basalto-50: #f6f6f5;
-  --color-basalto-200: #dedfdd;
-  --color-basalto-400: #9fa3a1;
-  --color-basalto-600: #5c6160;
-  --color-basalto-800: #2c3130;
-  --color-basalto-900: #1b1f1e;
+  --color-basalto-200: #dcdcd8;
+  --color-basalto-400: #9b9d98;
+  --color-basalto-600: #5b5f5b;
+  --color-basalto-800: #2d312e;
+  --color-basalto-900: #1b1f1d;
 
-  /* Coral — acento quente, sinalização e ações */
-  --color-coral-50: #fdf3ee;
-  --color-coral-100: #fbe3d6;
-  --color-coral-300: #f0a97f;
-  --color-coral-500: #de6a30;
-  --color-coral-600: #c4541f;
-  --color-coral-700: #a1431a;
+  /* Areia: o creme dos blocos claros. */
+  --color-areia-50: #faf7ef;
+  --color-areia-100: #f5f0e4;
+  --color-areia-200: #e9e1cd;
 
-  /* Areia — fundos de secção */
-  --color-areia-50: #faf8f4;
-  --color-areia-100: #f3efe6;
-  --color-areia-200: #e8e1d2;
-
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-cond: var(--font-oswald), var(--font-barlow), ui-sans-serif, sans-serif;
 }
 
 @layer base {
@@ -68,19 +78,21 @@
     font-synthesis-weight: none;
   }
 
+  /* Títulos de secção em serifa itálica; subtítulos e cartões em condensada. */
   h1,
-  h2,
-  h3,
-  h4 {
+  h2 {
     @apply font-display tracking-tight text-balance;
   }
 
-  /* Foco visível e consistente em todo o site */
-  :focus-visible {
-    @apply outline-2 outline-offset-2 outline-coral-600;
+  h3,
+  h4 {
+    @apply font-cond tracking-tight text-balance;
   }
 
-  /* Alvos de toque mínimos em controlos interativos */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ouro-500;
+  }
+
   button,
   [role="button"],
   summary {
@@ -92,7 +104,7 @@
   @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
 }
 
-/* Textura discreta de "ondas" para cabeçalhos de secção */
-@utility wave-top {
-  mask-image: linear-gradient(to bottom, transparent, black 1.5rem);
+/** Rótulo pequeno em maiúsculas que antecede os títulos de secção. */
+@utility rotulo {
+  @apply font-cond text-sm font-medium tracking-[0.18em] text-ouro-500 uppercase;
 }

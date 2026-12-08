@@ -114,3 +114,23 @@ export function errosPorCampo(error: z.ZodError): Record<string, string> {
   }
   return out;
 }
+
+export const contactoSchema = z.object({
+  nome: texto("Indique o seu nome.").trim().min(2, "Indique o seu nome.").max(120),
+  email: texto("Indique um email válido.")
+    .trim()
+    .toLowerCase()
+    .pipe(z.email("Indique um email válido.")),
+  assunto: z.string().trim().max(80).optional().or(z.literal("")),
+  mensagem: texto("Escreva a sua mensagem.")
+    .trim()
+    .min(10, "A mensagem é demasiado curta.")
+    .max(3000, "A mensagem é demasiado longa."),
+  /**
+   * Campo-armadilha: só os robôs o preenchem. Aceita qualquer valor para
+   * que a rota possa responder "ok" sem revelar que a armadilha existe.
+   */
+  website: z.string().max(200).optional().or(z.literal("")),
+});
+
+export type ContactoInput = z.infer<typeof contactoSchema>;
