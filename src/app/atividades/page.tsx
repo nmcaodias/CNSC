@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { atividades, eventos, resumoAtividades } from "@/content/atividades";
 import { clube } from "@/content/clube";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
+import { Foto, LegendaFoto } from "@/components/foto";
+import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
   title: "Atividades",
@@ -56,6 +58,16 @@ export default function Atividades() {
                   <h2 className="mt-4 text-3xl sm:text-[2.5rem] sm:leading-[1.1]">
                     {a.nome}
                   </h2>
+                  {a.foto && (
+                    <div className="mt-8">
+                      <Foto
+                        foto={fotos[a.foto]}
+                        proporcao="paisagem"
+                        sizes="(min-width: 1024px) 26rem, 100vw"
+                      />
+                      <LegendaFoto foto={fotos[a.foto]} />
+                    </div>
+                  )}
                 </div>
 
                 <div>

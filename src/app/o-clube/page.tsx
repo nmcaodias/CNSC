@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { clube } from "@/content/clube";
 import { cronologia, missao, orgaosSociais, valores } from "@/content/orgaos";
+import Image from "next/image";
 import { Aviso, ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
+import { Foto, LegendaFoto } from "@/components/foto";
+import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
   title: "O Clube",
@@ -47,6 +50,19 @@ export default function OClube() {
             </p>
           </div>
         </div>
+
+        <div className="mt-16 grid gap-6 sm:grid-cols-3 sm:gap-8">
+          {[fotos.oficina, fotos.proa, fotos.museuBaleeiros].map((f) => (
+            <div key={f.src.src}>
+              <Foto
+                foto={f}
+                proporcao="cartao"
+                sizes="(min-width: 640px) 24rem, 100vw"
+              />
+              <LegendaFoto foto={f} />
+            </div>
+          ))}
+        </div>
       </Section>
 
       {/* Valores */}
@@ -72,6 +88,7 @@ export default function OClube() {
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <SectionTitle rotulo="Cronologia">A nossa história</SectionTitle>
 
+          <div>
           <ol className="divide-y divide-tinta-200 border-y border-tinta-200">
             {cronologia.map((m) => (
               <li key={m.titulo} className="grid gap-2 py-7 sm:grid-cols-[9rem_1fr] sm:gap-8">
@@ -85,11 +102,40 @@ export default function OClube() {
               </li>
             ))}
           </ol>
+
+          <figure className="mt-10 grid gap-5 sm:grid-cols-[12rem_1fr] sm:items-center sm:gap-8">
+            <Foto
+              foto={fotos.registoAntigo}
+              proporcao="retrato"
+              sizes="12rem"
+            />
+            <figcaption className="text-[0.9375rem] leading-relaxed text-tinta-500">
+              O registo de um bote baleeiro na capitania, em 1913. Os botes
+              que hoje correm regatas vêm desta mesma matrícula de trabalho.
+              <span className="mt-2 block text-xs">
+                Foto de {fotos.registoAntigo.credito?.autor} (
+                {fotos.registoAntigo.credito?.licenca})
+              </span>
+            </figcaption>
+          </figure>
+          </div>
         </div>
       </Section>
 
       {/* Os botes */}
-      <section className="bg-tinta-950 text-white">
+      <section className="relative isolate overflow-hidden bg-tinta-950 text-white">
+        <Image
+          src={fotos.velaCintrao.src}
+          alt=""
+          fill
+          sizes="100vw"
+          placeholder="blur"
+          className="absolute inset-0 -z-20 object-cover object-[60%_30%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-tinta-950/95 via-tinta-950/85 to-tinta-950/65"
+        />
         <div className="container-page py-20 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <SectionTitle rotulo="Património" claro>

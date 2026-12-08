@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { clube } from "@/content/clube";
 import { FormularioContacto } from "@/components/formulario-contacto";
 import { Aviso, PageHeader, Section, SectionTitle } from "@/components/ui";
+import { Foto, LegendaFoto } from "@/components/foto";
+import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
   title: "Contactos",
@@ -160,13 +162,23 @@ export default function Contactos() {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-tinta-200">
-            <iframe
+          <div>
+            <div className="mb-8">
+              <Foto
+                foto={fotos.miradouro}
+                proporcao="paisagem"
+                sizes="(min-width: 1024px) 40rem, 100vw"
+              />
+              <LegendaFoto foto={fotos.miradouro} />
+            </div>
+            <div className="overflow-hidden rounded-xl border border-tinta-200">
+              <iframe
               src={mapa}
               title={`Mapa com a localização aproximada do clube em ${clube.localidade}`}
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-80 w-full border-0 lg:h-[24rem]"
-            />
+                className="h-80 w-full border-0 lg:h-[24rem]"
+              />
+            </div>
           </div>
         </div>
       </Section>

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { noticiasOrdenadas } from "@/content/noticias";
 import { formatarData } from "@/lib/format";
 import { Aviso, PageHeader, Section } from "@/components/ui";
+import { Foto } from "@/components/foto";
+import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
   title: "Notícias",
@@ -48,6 +50,20 @@ export default function Noticias() {
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-tinta-700">
             {destaque.resumo}
           </p>
+          {destaque.imagem && (
+            <Link
+              href={`/noticias/${destaque.slug}`}
+              className="mt-8 block"
+              tabIndex={-1}
+              aria-hidden="true"
+            >
+              <Foto
+                foto={fotos[destaque.imagem]}
+                proporcao="larga"
+                sizes="(min-width: 1280px) 76rem, 100vw"
+              />
+            </Link>
+          )}
         </article>
 
         {/* Arquivo */}
@@ -56,7 +72,7 @@ export default function Noticias() {
             <li key={n.slug}>
               <Link
                 href={`/noticias/${n.slug}`}
-                className="group grid gap-3 py-8 sm:grid-cols-[11rem_1fr] sm:gap-10"
+                className="group grid gap-3 py-8 sm:grid-cols-[11rem_1fr_11rem] sm:gap-10"
               >
                 <div className="flex flex-col gap-1">
                   <time dateTime={n.data} className="numeral">
@@ -72,6 +88,16 @@ export default function Noticias() {
                     {n.resumo}
                   </p>
                 </div>
+                {n.imagem ? (
+                  <Foto
+                    foto={fotos[n.imagem]}
+                    proporcao="cartao"
+                    sizes="11rem"
+                    className="hidden sm:block"
+                  />
+                ) : (
+                  <span aria-hidden="true" className="hidden sm:block" />
+                )}
               </Link>
             </li>
           ))}

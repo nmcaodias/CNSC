@@ -8,6 +8,8 @@
  * a esta lista cria a página e a entrada no sitemap automaticamente.
  */
 
+import type { NomeFoto } from "./fotos";
+
 export type Noticia = {
   slug: string;
   titulo: string;
@@ -16,11 +18,14 @@ export type Noticia = {
   resumo: string;
   corpo: readonly string[];
   autor?: string;
+  /** Imagem de abertura, de `src/content/fotos.ts`. Opcional. */
+  imagem?: NomeFoto;
 };
 
 export const noticias: readonly Noticia[] = [
   {
     slug: "exemplo-duplo-titulo-rota-dos-baleeiros",
+    imagem: "regata",
     titulo: "Duplo título na Rota dos Baleeiros 2026",
     data: "2026-09-20",
     categoria: "Competição",
@@ -35,6 +40,7 @@ export const noticias: readonly Noticia[] = [
   },
   {
     slug: "exemplo-projeto-cafre",
+    imagem: "planoConstrucao",
     titulo: "Projeto CAFRE leva as crianças ao bote pela primeira vez",
     data: "2026-06-14",
     categoria: "Formação",
@@ -49,6 +55,7 @@ export const noticias: readonly Noticia[] = [
   },
   {
     slug: "exemplo-regata-joao-baptista-medina",
+    imagem: "velaCintrao",
     titulo: "Regata João Baptista Medina reuniu botes de toda a ilha",
     data: "2026-08-09",
     categoria: "Comunidade",
@@ -63,6 +70,7 @@ export const noticias: readonly Noticia[] = [
   },
   {
     slug: "exemplo-porto-aberto",
+    imagem: "porto",
     titulo: "Porto Aberto: o clube de portas abertas à comunidade",
     data: "2026-05-17",
     categoria: "Comunidade",

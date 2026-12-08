@@ -3,12 +3,16 @@
  * Horários e épocas estão marcados `A CONFIRMAR` onde não havia informação.
  */
 
+import type { NomeFoto } from "./fotos";
+
 export type Atividade = {
   slug: string;
   nome: string;
   resumo: string;
   descricao: string;
   detalhes?: string;
+  /** Fotografia de abertura da secção, de `src/content/fotos.ts`. */
+  foto?: NomeFoto;
 };
 
 export const resumoAtividades =
@@ -17,6 +21,7 @@ export const resumoAtividades =
 export const atividades: readonly Atividade[] = [
   {
     slug: "botes-baleeiros",
+    foto: "boteNoCais",
     nome: "Botes Baleeiros",
     resumo:
       "A alma do clube. Com quatro botes históricos classificados, preservamos a tradição baleeira do Pico.",
@@ -27,6 +32,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "vela",
+    foto: "velaBoteAVela",
     nome: "Vela",
     resumo:
       "Os botes do Clube à vela na Rota dos Baleeiros, com companhas que aprendem com quem tem muita experiência no bote.",
@@ -35,6 +41,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "remo",
+    foto: "proa",
     nome: "Remo",
     resumo:
       "Companhas masculinas e femininas, campeãs da Rota dos Baleeiros 2026 no remo masculino e no remo feminino.",
@@ -43,6 +50,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "formacao",
+    foto: "planoConstrucao",
     nome: "Formação",
     resumo:
       "Projeto CAFRE: uma embarcação à escala de quem começa, construída nas Ribeiras pelos sócios com o Município.",
@@ -52,6 +60,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "pesca-desportiva",
+    foto: "lanchaNoMar",
     nome: "Pesca Desportiva",
     resumo:
       "Equipa federada no campeonato da Associação de Pesca Desportiva da Ilha do Pico. Uma modalidade aberta a todas as idades.",
@@ -60,6 +69,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "eventos",
+    foto: "regata",
     nome: "Eventos e Dias Abertos",
     resumo:
       "O festival Santa Cruz, Terra do Mar, a Open Regatta e os encontros Porto Aberto: o Clube aberto à comunidade.",

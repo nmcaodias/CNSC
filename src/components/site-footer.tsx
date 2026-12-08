@@ -6,6 +6,7 @@ const socios = [
   { href: "/socios/quotas", label: "Pagar quotas" },
   { href: "/socios#beneficios", label: "Benefícios" },
   { href: "/privacidade", label: "Privacidade" },
+  { href: "/creditos", label: "Créditos das imagens" },
 ];
 
 export function SiteFooter() {

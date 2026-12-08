@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/noticias", priority: 0.7 },
     { url: "/contactos", priority: 0.7 },
     { url: "/privacidade", priority: 0.3 },
+    { url: "/creditos", priority: 0.2 },
   ];
 
   return [

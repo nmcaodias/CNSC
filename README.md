@@ -172,6 +172,41 @@ máximo: a faixa de sócios na página inicial e a dos botes em "O Clube".
 O logótipo (`src/components/logo.tsx`) e o favicon (`src/app/icon.svg`) são
 SVG, pelo que se mantêm nítidos em qualquer tamanho.
 
+## Imagens
+
+As fotografias vivem em `src/fotos/` e são declaradas uma a uma em
+`src/content/fotos.ts`, com texto alternativo, legenda e crédito. Nada no
+site aponta diretamente para um ficheiro: as páginas pedem `fotos.porto`,
+`fotos.regata`, e assim por diante. Trocar uma fotografia é substituir o
+ficheiro e reescrever o `alt`.
+
+**São provisórias.** Nenhuma é do clube. São imagens das Ribeiras, da costa
+das Lajes do Pico e de botes baleeiros açorianos publicadas no Wikimedia
+Commons, em domínio público ou com licença livre. A página `/creditos` lista
+autor, licença e origem de cada uma — é o que as licenças CC BY-SA exigem.
+Quando o clube tiver fotografias próprias, substitua os ficheiros, reescreva
+os `alt` e apague o `credito` das que passarem a ser suas; a página de
+créditos deixa de as listar sozinha.
+
+São servidas por `next/image` a partir de `import` estáticos, o que dá
+dimensões, formatos modernos e desfoque de carregamento sem configuração. O
+componente `Foto` (`src/components/foto.tsx`) recorta numa proporção fixa e
+obriga a declarar `sizes` — sem ele o Next serve sempre a imagem maior.
+
+Há três sítios onde uma fotografia ocupa a largura toda, sempre com um véu
+escuro por cima para o texto branco continuar legível: a capa da página
+inicial, a faixa de sócios e a faixa do património em "O Clube". Se trocar
+alguma dessas imagens por uma mais clara, verifique o contraste.
+
+### Vídeo na capa
+
+A capa aceita um vídeo em vez da fotografia. Ponha um MP4 curto (5–15 s, sem
+som, menos de 5 MB) em `public/video/` e edite `videoCapa` no fim de
+`src/content/fotos.ts`. O vídeo não arranca para quem tiver pedido menos
+animação no sistema — nesses casos fica a fotografia. Sem vídeo, a capa faz
+uma aproximação muito lenta à fotografia, que também respeita essa
+preferência.
+
 ## Publicar
 
 O projeto é um Next.js normal e corre em qualquer alojamento com Node 20+.

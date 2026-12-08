@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { resumoServicos, servicos } from "@/content/servicos";
 import { clube } from "@/content/clube";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
+import { Foto, LegendaFoto } from "@/components/foto";
+import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
   title: "Serviços",
@@ -17,6 +19,15 @@ export default function Servicos() {
         titulo="Como podemos ajudar"
         descricao={resumoServicos}
       />
+
+      <Section className="!pb-0">
+        <Foto
+          foto={fotos.porto}
+          proporcao="larga"
+          sizes="(min-width: 1280px) 76rem, 100vw"
+        />
+        <LegendaFoto foto={fotos.porto} />
+      </Section>
 
       <Section>
         <ul className="grid gap-px bg-tinta-200 sm:grid-cols-2 lg:grid-cols-3">

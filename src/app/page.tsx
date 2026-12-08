@@ -1,9 +1,14 @@
+import Image from "next/image";
+import Link from "next/link";
 import { clube } from "@/content/clube";
 import { atividades } from "@/content/atividades";
 import { noticiasOrdenadas } from "@/content/noticias";
 import { categoriaPadrao } from "@/content/quotas";
 import { formatarData, formatarEuros } from "@/lib/format";
 import { ButtonLink, Section, SectionTitle, Seta } from "@/components/ui";
+import { Capa } from "@/components/capa";
+import { Foto, LegendaFoto } from "@/components/foto";
+import { fotos } from "@/content/fotos";
 
 const numeros = [
   { valor: "04", rotulo: "botes baleeiros classificados" },
@@ -11,39 +16,64 @@ const numeros = [
   { valor: "02", rotulo: "títulos na Rota dos Baleeiros 2026" },
 ];
 
+const galeria = [
+  fotos.miradouro,
+  fotos.boteRosaMaria,
+  fotos.pontasNegras,
+  fotos.museuBaleeiros,
+];
+
 export default function Home() {
   const destaques = noticiasOrdenadas.slice(0, 3);
 
   return (
     <>
-      {/* Herói */}
-      <section className="border-b border-tinta-200">
-        <div className="container-page pt-20 pb-16 sm:pt-32 sm:pb-24">
-          <p className="rotulo">
-            {clube.localidade} · Ilha do {clube.ilha} · Açores
-          </p>
-          <h1 className="mt-6 max-w-[16ch] text-[2.75rem] leading-[1.02] sm:text-7xl lg:text-[5.25rem]">
-            O mar, trabalhado todos os dias
-          </h1>
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-            <p className="max-w-xl text-lg leading-relaxed text-tinta-700 sm:text-xl">
-              Clube náutico fundado em {clube.anoFundacao}, guardião de quatro
-              botes baleeiros classificados como Património Regional dos
-              Açores. Vela, remo, formação e pesca desportiva, para todas as
-              idades.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <ButtonLink href="/socios/adesao">Tornar-me sócio</ButtonLink>
-              <ButtonLink href="/socios/quotas" variante="secundario">
-                Pagar quota
-              </ButtonLink>
-            </div>
-          </div>
+      {/* Capa */}
+      <Capa>
+        <p className="rotulo !text-white/70">
+          {clube.localidade} · Ilha do {clube.ilha} · Açores
+        </p>
+        <h1 className="mt-5 max-w-[15ch] text-[2.75rem] leading-[1.02] text-white sm:text-7xl lg:text-[5rem]">
+          O mar, trabalhado todos os dias
+        </h1>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <ButtonLink
+            href="/socios/adesao"
+            variante="secundario"
+            className="!border-white !bg-white !text-tinta-950 hover:!bg-tinta-100"
+          >
+            Tornar-me sócio
+          </ButtonLink>
+          <ButtonLink href="/socios/quotas" variante="contorno">
+            Pagar quota
+          </ButtonLink>
         </div>
-      </section>
+      </Capa>
+
+      {/* Introdução */}
+      <Section className="!pb-12">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+          <p className="max-w-2xl text-xl leading-relaxed text-tinta-900 sm:text-2xl sm:leading-[1.45]">
+            Clube náutico fundado em {clube.anoFundacao}, guardião de quatro
+            botes baleeiros classificados como Património Regional dos Açores.
+            Vela, remo, formação e pesca desportiva, para todas as idades.
+          </p>
+          <p className="text-[0.9375rem] leading-relaxed text-tinta-500 lg:pt-2">
+            Na capa: {fotos.vistaRibeiras.legenda?.toLowerCase()}. Fotografia
+            de {fotos.vistaRibeiras.credito?.autor}.{" "}
+            <Link
+              href="/creditos"
+              className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
+            >
+              Créditos
+            </Link>
+            .
+          </p>
+        </div>
+      </Section>
 
       {/* Números */}
-      <div className="border-b border-tinta-200">
+      <div className="border-y border-tinta-200">
         <dl className="container-page grid divide-y divide-tinta-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {numeros.map((n, i) => (
             <div
@@ -91,7 +121,44 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        <div className="mt-16 grid gap-6 sm:grid-cols-[1.4fr_1fr] sm:gap-8">
+          <div>
+            <Foto
+              foto={fotos.porto}
+              proporcao="paisagem"
+              sizes="(min-width: 1024px) 44rem, (min-width: 640px) 60vw, 100vw"
+            />
+            <LegendaFoto foto={fotos.porto} />
+          </div>
+          <div>
+            <Foto
+              foto={fotos.boteAcoreana}
+              proporcao="paisagem"
+              sizes="(min-width: 1024px) 30rem, (min-width: 640px) 40vw, 100vw"
+            />
+            <LegendaFoto foto={fotos.boteAcoreana} />
+          </div>
+        </div>
       </Section>
+
+      {/* Faixa: regata */}
+      <figure className="relative isolate">
+        <div className="relative aspect-[16/7] w-full sm:aspect-[32/9]">
+          <Image
+            src={fotos.regata.src}
+            alt={fotos.regata.alt}
+            fill
+            sizes="100vw"
+            placeholder="blur"
+            className="object-cover"
+          />
+        </div>
+        <figcaption className="container-page py-3 text-xs text-tinta-500">
+          {fotos.regata.legenda} · Foto de {fotos.regata.credito?.autor} (
+          {fotos.regata.credito?.licenca})
+        </figcaption>
+      </figure>
 
       {/* Atividades */}
       <Section className="border-t border-tinta-200">
@@ -121,7 +188,19 @@ export default function Home() {
       </Section>
 
       {/* Sócios — o único bloco escuro da página */}
-      <section className="bg-tinta-950 text-white">
+      <section className="relative isolate overflow-hidden bg-tinta-950 text-white">
+        <Image
+          src={fotos.boteSenhoraFatima.src}
+          alt=""
+          fill
+          sizes="100vw"
+          placeholder="blur"
+          className="absolute inset-0 -z-20 object-cover object-[70%_center]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-tinta-950/95 via-tinta-950/85 to-tinta-950/70"
+        />
         <div className="container-page py-20 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
             <div>
@@ -190,6 +269,39 @@ export default function Home() {
                   </p>
                 </div>
               </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* Galeria */}
+      <Section className="border-t border-tinta-200">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionTitle rotulo="Imagens">A casa e a costa</SectionTitle>
+          <a
+            href={clube.redes.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-tinta-950 transition-colors hover:text-mar-600"
+          >
+            Mais no Instagram
+            <span
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-0.5"
+            >
+              →
+            </span>
+          </a>
+        </div>
+
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {galeria.map((f) => (
+            <li key={f.src.src}>
+              <Foto
+                foto={f}
+                proporcao="quadrada"
+                sizes="(min-width: 1024px) 18rem, 45vw"
+              />
             </li>
           ))}
         </ul>
