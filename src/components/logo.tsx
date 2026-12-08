@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { logoFicheiro } from "@/content/clube";
 
 /**
@@ -11,8 +14,12 @@ import { logoFicheiro } from "@/content/clube";
  * componente por esse ficheiro — isto é um redesenho fiel, não o original.
  */
 export function Logo({ className = "" }: { className?: string }) {
+  // Se o ficheiro indicado não existir, volta-se ao desenho em vez de
+  // mostrar uma imagem partida.
+  const [falhou, setFalhou] = useState(false);
+
   // O ficheiro do clube ganha ao redesenho, sempre que exista.
-  if (logoFicheiro) {
+  if (logoFicheiro && !falhou) {
     return (
       // Sem next/image: o ficheiro é pequeno, de tamanho fixo e aparece em
       // todas as páginas — não há nada a otimizar e evita-se um pedido extra.
@@ -21,6 +28,7 @@ export function Logo({ className = "" }: { className?: string }) {
         src={logoFicheiro}
         alt=""
         aria-hidden="true"
+        onError={() => setFalhou(true)}
         className={className}
       />
     );

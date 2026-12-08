@@ -225,19 +225,17 @@ fotografia em fotografia.
 
 ## Logótipo
 
-Por omissão o site usa um emblema desenhado em SVG (`src/components/logo.tsx`),
-que é um redesenho a partir de uma imagem — não o original.
+O emblema do clube está em `public/logo.png` (512 px, fundo transparente) e
+é apontado por `logoFicheiro`, no início de `src/content/clube.ts`. Daí vem
+o que se vê no cabeçalho e no rodapé.
 
-Para usar o ficheiro verdadeiro: ponha-o em `public/` (de preferência SVG,
-quadrado e com fundo transparente) e escreva o caminho em `logoFicheiro`, no
-topo de `src/content/clube.ts`:
+Para o trocar, substitua o ficheiro ou escreva outro caminho nessa linha. Se
+o ficheiro faltar, o site recua para um emblema desenhado em SVG
+(`src/components/logo.tsx`), que é um redesenho e não o original — serve de
+rede, não de substituto.
 
-```ts
-export const logoFicheiro: string | null = "/logo.svg";
-```
-
-O cabeçalho e o rodapé passam a mostrá-lo. O favicon é à parte, em
-`src/app/icon.svg`.
+O ícone do separador do browser é à parte, em `src/app/icon.png`: se mudar o
+logótipo, gere-o outra vez a partir do novo ficheiro.
 
 ## Publicar
 

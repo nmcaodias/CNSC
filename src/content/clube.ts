@@ -66,19 +66,17 @@ export const SITE_URL =
 /**
  * LOGÓTIPO
  *
- * Enquanto for `null`, o site usa o emblema desenhado em SVG
- * (`src/components/logo.tsx`), que é um redesenho, não o original.
+ * O emblema do clube, em `public/logo.png`. É ele que aparece no cabeçalho
+ * e no rodapé.
  *
- * Para usar o ficheiro verdadeiro do clube: ponha-o em `public/` (por
- * exemplo `public/logo.png`, ou `.svg`, que é melhor) e escreva aqui o
- * caminho, com barra à frente:
+ * Para o trocar, ponha o novo ficheiro em `public/` e escreva aqui o
+ * caminho, com barra à frente. Se puser `null`, o site passa a usar o
+ * emblema desenhado em SVG (`src/components/logo.tsx`), que é um redesenho
+ * e não o original. É também esse o recurso se o ficheiro faltar.
  *
- *   export const logoFicheiro = "/logo.png";
- *
- * O cabeçalho, o rodapé e o resto do site passam a mostrá-lo. O ficheiro
- * deve ter fundo transparente e ser quadrado.
+ * O ícone do separador do browser é à parte: `src/app/icon.png`.
  */
-export const logoFicheiro: string | null = null;
+export const logoFicheiro: string | null = "/logo.png";
 
 export const navegacao = [
   { href: "/o-clube", label: "O Clube" },
