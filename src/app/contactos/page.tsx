@@ -165,11 +165,11 @@ export default function Contactos() {
           <div>
             <div className="mb-8">
               <Foto
-                foto={fotos.miradouro}
+                foto={fotos.aldeia}
                 proporcao="paisagem"
                 sizes="(min-width: 1024px) 40rem, 100vw"
               />
-              <LegendaFoto foto={fotos.miradouro} />
+              <LegendaFoto foto={fotos.aldeia} />
             </div>
             <div className="overflow-hidden rounded-xl border border-tinta-200">
               <iframe

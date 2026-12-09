@@ -22,11 +22,11 @@ export default function Servicos() {
 
       <Section className="!pb-0">
         <Foto
-          foto={fotos.porto}
+          foto={fotos.molhe}
           proporcao="larga"
           sizes="(min-width: 1280px) 76rem, 100vw"
         />
-        <LegendaFoto foto={fotos.porto} />
+        <LegendaFoto foto={fotos.molhe} />
       </Section>
 
       <Section>

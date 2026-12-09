@@ -21,7 +21,7 @@ export const resumoAtividades =
 export const atividades: readonly Atividade[] = [
   {
     slug: "botes-baleeiros",
-    foto: "boteNoCais",
+    foto: "botesNoCais",
     nome: "Botes Baleeiros",
     resumo:
       "A alma do clube. Com quatro botes históricos classificados, preservamos a tradição baleeira do Pico.",
@@ -32,7 +32,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "vela",
-    foto: "velaBoteAVela",
+    foto: "velaAncora",
     nome: "Vela",
     resumo:
       "Os botes do Clube à vela na Rota dos Baleeiros, com companhas que aprendem com quem tem muita experiência no bote.",
@@ -41,7 +41,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "remo",
-    foto: "proa",
+    foto: "remo",
     nome: "Remo",
     resumo:
       "Companhas masculinas e femininas, campeãs da Rota dos Baleeiros 2026 no remo masculino e no remo feminino.",
@@ -50,7 +50,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "formacao",
-    foto: "planoConstrucao",
+    foto: "tripulacao",
     nome: "Formação",
     resumo:
       "Projeto CAFRE: uma embarcação à escala de quem começa, construída nas Ribeiras pelos sócios com o Município.",
@@ -60,7 +60,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "pesca-desportiva",
-    foto: "lanchaNoMar",
+    foto: "molhe",
     nome: "Pesca Desportiva",
     resumo:
       "Equipa federada no campeonato da Associação de Pesca Desportiva da Ilha do Pico. Uma modalidade aberta a todas as idades.",

@@ -40,7 +40,7 @@ export const noticias: readonly Noticia[] = [
   },
   {
     slug: "exemplo-projeto-cafre",
-    imagem: "planoConstrucao",
+    imagem: "sedeDoClube",
     titulo: "Projeto CAFRE leva as crianças ao bote pela primeira vez",
     data: "2026-06-14",
     categoria: "Formação",
@@ -55,7 +55,7 @@ export const noticias: readonly Noticia[] = [
   },
   {
     slug: "exemplo-regata-joao-baptista-medina",
-    imagem: "velaCintrao",
+    imagem: "remo",
     titulo: "Regata João Baptista Medina reuniu botes de toda a ilha",
     data: "2026-08-09",
     categoria: "Comunidade",

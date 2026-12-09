@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { clube } from "@/content/clube";
 import { atividades } from "@/content/atividades";
 import { noticiasOrdenadas } from "@/content/noticias";
@@ -17,10 +16,10 @@ const numeros = [
 ];
 
 const galeria = [
-  fotos.miradouro,
-  fotos.boteRosaMaria,
-  fotos.pontasNegras,
-  fotos.museuBaleeiros,
+  fotos.costa,
+  fotos.boteRosa,
+  fotos.piscina,
+  fotos.frota,
 ];
 
 export default function Home() {
@@ -47,15 +46,8 @@ export default function Home() {
             Vela, remo, formação e pesca desportiva, para todas as idades.
           </p>
           <p className="text-[0.9375rem] leading-relaxed text-tinta-500 lg:pt-2">
-            Na capa: {fotos.vistaRibeiras.legenda?.toLowerCase()}. Fotografia
-            de {fotos.vistaRibeiras.credito?.autor}.{" "}
-            <Link
-              href="/creditos"
-              className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
-            >
-              Créditos
-            </Link>
-            .
+            Na capa: {fotos.boteAVela.legenda}. Todas as fotografias deste
+            site são do clube e dos seus sócios.
           </p>
         </div>
       </Section>
@@ -113,19 +105,19 @@ export default function Home() {
         <div className="mt-16 grid gap-6 sm:grid-cols-[1.4fr_1fr] sm:gap-8">
           <div>
             <Foto
-              foto={fotos.porto}
+              foto={fotos.vistaRibeiras}
               proporcao="paisagem"
               sizes="(min-width: 1024px) 44rem, (min-width: 640px) 60vw, 100vw"
             />
-            <LegendaFoto foto={fotos.porto} />
+            <LegendaFoto foto={fotos.vistaRibeiras} />
           </div>
           <div>
             <Foto
-              foto={fotos.boteAcoreana}
+              foto={fotos.sedeDoClube}
               proporcao="paisagem"
               sizes="(min-width: 1024px) 30rem, (min-width: 640px) 40vw, 100vw"
             />
-            <LegendaFoto foto={fotos.boteAcoreana} />
+            <LegendaFoto foto={fotos.sedeDoClube} />
           </div>
         </div>
       </Section>
@@ -143,8 +135,7 @@ export default function Home() {
           />
         </div>
         <figcaption className="container-page py-3 text-xs text-tinta-500">
-          {fotos.regata.legenda} · Foto de {fotos.regata.credito?.autor} (
-          {fotos.regata.credito?.licenca})
+          {fotos.regata.legenda}
         </figcaption>
       </figure>
 
@@ -178,7 +169,7 @@ export default function Home() {
       {/* Sócios — o único bloco escuro da página */}
       <section className="relative isolate overflow-hidden bg-tinta-950 text-white">
         <Image
-          src={fotos.boteSenhoraFatima.src}
+          src={fotos.botesNoCais.src}
           alt=""
           fill
           sizes="100vw"

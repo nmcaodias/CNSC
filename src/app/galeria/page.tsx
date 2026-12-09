@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { fotos, type Foto } from "@/content/fotos";
-import { Aviso, PageHeader, Section } from "@/components/ui";
+import { PageHeader, Section } from "@/components/ui";
 import { Galeria } from "@/components/galeria";
 
 export const metadata: Metadata = {
@@ -25,32 +25,17 @@ export default function GaleriaPagina() {
       <PageHeader
         sobretitulo="Galeria"
         titulo="O arquivo do clube"
-        descricao="Todas as fotografias do site, reunidas e organizadas por ano. Clique numa para a ver em grande."
+        descricao="As fotografias do clube, reunidas e organizadas por ano. Clique numa para a ver em grande."
       />
 
-      <Section>
-        <div className="max-w-2xl">
-          <Aviso tom="atencao" titulo="Arquivo por construir">
-            As fotografias abaixo são provisórias e nenhuma é do clube — veja
-            a página de{" "}
-            <a
-              href="/creditos"
-              className="underline decoration-current underline-offset-4"
-            >
-              créditos
-            </a>
-            . Para acrescentar as do clube, ponha os ficheiros em{" "}
-            <code className="font-mono text-xs">src/fotos/</code> e declare-os
-            em <code className="font-mono text-xs">src/content/fotos.ts</code>,
-            cada um com o seu <code className="font-mono text-xs">ano</code>.
-          </Aviso>
-        </div>
-      </Section>
 
-      {anos.map((ano) => {
+      {anos.map((ano, i) => {
         const doAno = todas.filter((f) => f.ano === ano);
         return (
-          <Section key={ano} className="border-t border-tinta-200 !py-14">
+          <Section
+            key={ano}
+            className={`!py-14 ${i === 0 ? "" : "border-t border-tinta-200"}`}
+          >
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <h2 className="text-4xl font-medium tracking-tight tabular-nums text-tinta-950 sm:text-5xl">
                 {ano}

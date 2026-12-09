@@ -52,7 +52,7 @@ export default function OClube() {
         </div>
 
         <div className="mt-16 grid gap-6 sm:grid-cols-3 sm:gap-8">
-          {[fotos.oficina, fotos.proa, fotos.museuBaleeiros].map((f) => (
+          {[fotos.sedeDoClube, fotos.botesNoCais, fotos.aBordo].map((f) => (
             <div key={f.src.src}>
               <Foto
                 foto={f}
@@ -103,19 +103,16 @@ export default function OClube() {
             ))}
           </ol>
 
-          <figure className="mt-10 grid gap-5 sm:grid-cols-[12rem_1fr] sm:items-center sm:gap-8">
+          <figure className="mt-10 grid gap-5 sm:grid-cols-[18rem_1fr] sm:items-center sm:gap-8">
             <Foto
-              foto={fotos.registoAntigo}
-              proporcao="retrato"
-              sizes="12rem"
+              foto={fotos.remoPico}
+              proporcao="paisagem"
+              sizes="(min-width: 640px) 18rem, 100vw"
             />
             <figcaption className="text-[0.9375rem] leading-relaxed text-tinta-500">
-              O registo de um bote baleeiro na capitania, em 1913. Os botes
-              que hoje correm regatas vêm desta mesma matrícula de trabalho.
-              <span className="mt-2 block text-xs">
-                Foto de {fotos.registoAntigo.credito?.autor} (
-                {fotos.registoAntigo.credito?.licenca})
-              </span>
+              Os mesmos botes que saíam à baleia saem hoje a remos e à vela,
+              com companhas do clube. Mudou o motivo; o barco e o gesto são os
+              mesmos.
             </figcaption>
           </figure>
           </div>
@@ -125,12 +122,12 @@ export default function OClube() {
       {/* Os botes */}
       <section className="relative isolate overflow-hidden bg-tinta-950 text-white">
         <Image
-          src={fotos.velaCintrao.src}
+          src={fotos.velaAncora.src}
           alt=""
           fill
           sizes="100vw"
           placeholder="blur"
-          className="absolute inset-0 -z-20 object-cover object-[60%_30%]"
+          className="absolute inset-0 -z-20 object-cover object-[55%_40%]"
         />
         <div
           aria-hidden="true"
