@@ -46,7 +46,7 @@ export default function Home() {
             Vela, remo, formação e pesca desportiva, para todas as idades.
           </p>
           <p className="text-[0.9375rem] leading-relaxed text-tinta-500 lg:pt-2">
-            Na capa: {fotos.boteAVela.legenda}. Todas as fotografias deste
+            Na capa: {fotos.capaRegata.legenda}. Todas as fotografias deste
             site são do clube e dos seus sócios.
           </p>
         </div>

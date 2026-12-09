@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 
+import capaRegata from "@/fotos/capa-regata.jpg";
 import boteAVela from "@/fotos/bote-a-vela.jpg";
 import velaAncora from "@/fotos/vela-ancora.jpg";
 import regata from "@/fotos/regata.jpg";
@@ -53,6 +54,12 @@ export type Foto = {
 };
 
 export const fotos = {
+  capaRegata: {
+    src: capaRegata,
+    ano: 2025,
+    alt: "Dois botes baleeiros a navegar lado a lado à vista de Santa Cruz das Ribeiras, com a cruz de Cristo encarnada pintada na vela do primeiro e a encosta de vinha e casas atrás.",
+    legenda: "Dois botes à vela, à vista das Ribeiras",
+  },
   boteAVela: {
     src: boteAVela,
     ano: 2021,

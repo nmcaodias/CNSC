@@ -10,7 +10,7 @@ import { fotos, videoCapa } from "@/content/fotos";
  * fotografia por uma mais clara, verifique que o título continua legível.
  */
 export function Capa({ children }: { children: ReactNode }) {
-  const foto = videoCapa?.poster ?? fotos.boteAVela;
+  const foto = videoCapa?.poster ?? fotos.capaRegata;
 
   return (
     <section className="relative isolate flex min-h-[32rem] items-end overflow-hidden bg-tinta-950 sm:min-h-[80vh] sm:max-h-[48rem]">
@@ -36,13 +36,13 @@ export function Capa({ children }: { children: ReactNode }) {
         priority
         sizes="100vw"
         placeholder="blur"
-        className={`absolute inset-0 -z-20 object-cover object-[50%_55%] ${videoCapa ? "" : "aproximacao-lenta"}`}
+        className={`absolute inset-0 -z-20 object-cover object-[50%_62%] ${videoCapa ? "" : "aproximacao-lenta"}`}
       />
 
       {/* Véu: escuro em baixo, onde está o texto; quase limpo em cima. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-tinta-950/95 from-5% via-tinta-950/55 via-55% to-tinta-950/20"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-tinta-950/95 from-5% via-tinta-950/45 via-55% to-tinta-950/10"
       />
 
       <div className="container-page w-full pt-28 pb-14 sm:pb-20">{children}</div>
