@@ -1,7 +1,6 @@
 /**
  * Missão, valores, cronologia e órgãos sociais.
- * Conteúdo retomado do site anterior; os nomes dos órgãos sociais
- * continuam por preencher.
+ * Conteúdo retomado do site anterior.
  */
 
 export const missao =
@@ -51,16 +50,39 @@ export type Orgao = {
   membros: readonly { cargo: string; nome: string }[];
 };
 
-/** ⚠️ PREENCHER com o resultado do último ato eleitoral. */
+/**
+ * Órgãos sociais. A Direção está preenchida; a Mesa da Assembleia Geral
+ * e o Conselho Fiscal continuam por confirmar — enquanto um nome for
+ * "A CONFIRMAR", a página mostra o aviso e esconde esse órgão.
+ */
 export const orgaosSociais: readonly Orgao[] = [
   {
     nome: "Direção",
     membros: [
-      { cargo: "Presidente", nome: "A CONFIRMAR" },
-      { cargo: "Vice-presidente", nome: "A CONFIRMAR" },
-      { cargo: "Secretário", nome: "A CONFIRMAR" },
-      { cargo: "Tesoureiro", nome: "A CONFIRMAR" },
-      { cargo: "Vogal", nome: "A CONFIRMAR" },
+      { cargo: "Presidente", nome: "Rodrigo Quadros" },
+      { cargo: "Vice-presidente", nome: "Rafael Francisco Fontes Costa" },
+      { cargo: "Vice-presidente", nome: "Daniel Silva Goulart" },
+      { cargo: "Tesoureiro", nome: "Gustavo Fontes Xavier Jorge" },
+      { cargo: "Vogal", nome: "Carlos Filipe Rodrigues Costa" },
+      { cargo: "Vogal", nome: "Nuno Miguel de Castro de Amorim Oliveira Dias" },
+      { cargo: "Vogal", nome: "Leila Gonçalves" },
+      { cargo: "Vogal", nome: "Délcio Arménio da Silva" },
+      { cargo: "Vogal", nome: "Gustavo Silveira Pinheiro Machado" },
+      { cargo: "Vogal", nome: "Gaspar Ávila Batista" },
+      { cargo: "Vogal", nome: "Eduardo Jorge Silva dos Santos" },
+      { cargo: "Vogal", nome: "Alexandra Sofia Fontes Costa" },
+      { cargo: "Vogal", nome: "Erica Alemão Quadros" },
+      { cargo: "Vogal", nome: "Diana Isabel Oliveira da Silva" },
+      { cargo: "Vogal", nome: "Dina Rosa Silveira da Silva" },
+      { cargo: "Vogal", nome: "Arlindo da Silva Gonçalves" },
+      { cargo: "Vogal", nome: "Fernando Salvador Pacheco Viveiros" },
+      { cargo: "Vogal", nome: "Pedro Henrique Graciliano Reis" },
+      { cargo: "Vogal", nome: "Tomás Goulart" },
+      { cargo: "Vogal", nome: "João Oliveira" },
+      { cargo: "Vogal", nome: "Danilo Macedo Bettencourt" },
+      { cargo: "Vogal", nome: "Daniel Ribeiro Ferro" },
+      { cargo: "Vogal", nome: "Marco Aurélio Simas Fagundes" },
+      { cargo: "Vogal", nome: "Silvio Manuel Soares Gonçalves" },
     ],
   },
   {

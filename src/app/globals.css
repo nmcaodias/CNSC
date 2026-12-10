@@ -61,7 +61,7 @@
  * para não brilhar.
  */
 @media (prefers-color-scheme: dark) {
-  @theme {
+  :root {
     --color-papel: #0e0e0d;
 
     --color-tinta-50: #151514;
