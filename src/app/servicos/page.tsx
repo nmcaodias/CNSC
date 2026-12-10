@@ -4,6 +4,7 @@ import Link from "next/link";
 import { resumoServicos, servicos } from "@/content/servicos";
 import { clube } from "@/content/clube";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
+import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
@@ -22,38 +23,49 @@ export default function Servicos() {
         foto="portoCheioDeBotes"
       />
 
-      {/* Lista editorial, não grelha de cartões: com textos de alturas
-          tão diferentes, a grelha abria buracos enormes nas células. */}
+      {/* Duas colunas: a fotografia fica fixa à esquerda enquanto a
+          lista corre, para a página não ser só texto a flutuar. */}
       <Section>
-        <ul className="divide-y divide-tinta-200 border-y border-tinta-200">
-          {servicos.map((s) => (
-            <li
-              key={s.slug}
-              id={s.slug}
-              className="grid scroll-mt-24 gap-4 py-10 sm:py-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
-            >
-              <h2 className="text-2xl tracking-tight sm:text-3xl">{s.nome}</h2>
-              <div>
-                <p className="text-lg leading-relaxed text-tinta-900">
+        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <Foto
+              foto={fotos.aMeterOsBotesNaAgua}
+              proporcao="retrato"
+              sizes="(min-width: 1024px) 26rem, 100vw"
+              posicao="58% 50%"
+            />
+            <p className="mt-4 text-[0.9375rem] leading-relaxed text-tinta-500">
+              O clube atende na sede e no porto, e responde por email ao que não
+              se resolve lá.
+            </p>
+          </div>
+
+          <ul className="divide-y divide-tinta-200 border-y border-tinta-200">
+            {servicos.map((s) => (
+              <li
+                key={s.slug}
+                id={s.slug}
+                className="scroll-mt-28 py-8 first:pt-0 last:pb-0 sm:py-9"
+              >
+                <h2 className="text-xl tracking-tight sm:text-2xl">{s.nome}</h2>
+                <p className="mt-3 leading-relaxed text-tinta-700">
                   {s.descricao}
+                  {s.detalhe && (
+                    <span className="text-tinta-500"> {s.detalhe}</span>
+                  )}
                 </p>
-                {s.detalhe && (
-                  <p className="mt-3 leading-relaxed text-tinta-600">
-                    {s.detalhe}
-                  </p>
-                )}
                 {s.acao && (
                   <Link
                     href={s.acao.href}
-                    className="mt-5 inline-block text-[0.9375rem] text-tinta-950 underline decoration-tinta-300 underline-offset-4 transition-colors hover:decoration-tinta-950"
+                    className="mt-4 inline-block text-[0.9375rem] text-tinta-950 underline decoration-tinta-300 underline-offset-4 transition-colors hover:decoration-tinta-950"
                   >
                     {s.acao.texto}
                   </Link>
                 )}
-              </div>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       {/* Pedidos — faixa escura sobre a vila: a secretaria recebe na
