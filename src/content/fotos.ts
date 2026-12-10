@@ -8,7 +8,7 @@ import tripulacao from "@/fotos/tripulacao.jpg";
 import aBordo from "@/fotos/a-bordo.jpg";
 import boteAmarelo from "@/fotos/bote-amarelo.jpg";
 import boteRosa from "@/fotos/bote-rosa.jpg";
-import sedeDoClube from "@/fotos/sede-do-clube.jpg";
+import casaDosBotes from "@/fotos/sede-do-clube.jpg";
 import botesNoCais from "@/fotos/botes-no-cais.jpg";
 import vistaRibeiras from "@/fotos/vista-ribeiras.jpg";
 import porto from "@/fotos/porto.jpg";
@@ -287,11 +287,11 @@ export const fotos = {
     alt: "Bote baleeiro de borda rosa e azul a navegar junto à costa, com a vela grande cheia e a encosta verde do Pico ao fundo.",
     legenda: "Junto à costa, com a encosta do Pico ao fundo",
   },
-  sedeDoClube: {
-    src: sedeDoClube,
+  casaDosBotes: {
+    src: casaDosBotes,
     ano: 2021,
-    alt: 'Sócios a mover um bote junto à sede do clube, um edifício branco com portões azuis e as letras "Clube Náutico de Santa Cruz" na fachada.',
-    legenda: "A sede do clube, em dia de regata",
+    alt: 'Sócios a tirar um bote da casa dos botes, um edifício branco com portões azuis e as letras "Clube Náutico de Santa Cruz" na fachada.',
+    legenda: "A casa dos botes, em dia de regata",
   },
   botesNoCais: {
     src: botesNoCais,

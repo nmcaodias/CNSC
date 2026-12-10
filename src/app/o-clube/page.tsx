@@ -116,10 +116,11 @@ export default function OClube() {
         </dl>
       </Section>
 
-      {/* Cronologia — faixa escura, sobre a casa dos botes */}
+      {/* Cronologia — faixa escura, sobre a casa dos botes (não é a sede:
+          a sede é no Largo do Ramal) */}
       <section className="relative isolate overflow-hidden bg-noite-950 text-white">
         <Image
-          src={fotos.sedeDoClube.src}
+          src={fotos.casaDosBotes.src}
           alt=""
           fill
           sizes="100vw"
