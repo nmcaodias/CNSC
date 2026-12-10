@@ -22,29 +22,30 @@ export default function Servicos() {
         foto="portoCheioDeBotes"
       />
 
+      {/* Lista editorial, não grelha de cartões: com textos de alturas
+          tão diferentes, a grelha abria buracos enormes nas células. */}
       <Section>
-        <ul className="grid gap-px bg-tinta-200 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="divide-y divide-tinta-200 border-y border-tinta-200">
           {servicos.map((s) => (
-            <li key={s.slug} className="bg-papel">
-              <div
-                id={s.slug}
-                className="flex h-full scroll-mt-24 flex-col p-8"
-              >
-                <h2 className="text-2xl tracking-tight">{s.nome}</h2>
-                <p className="mt-4 leading-relaxed text-tinta-700">
+            <li
+              key={s.slug}
+              id={s.slug}
+              className="grid scroll-mt-24 gap-4 py-10 sm:py-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
+            >
+              <h2 className="text-2xl tracking-tight sm:text-3xl">{s.nome}</h2>
+              <div>
+                <p className="text-lg leading-relaxed text-tinta-900">
                   {s.descricao}
                 </p>
                 {s.detalhe && (
-                  <p className="mt-5 border-t border-tinta-200 pt-5 text-[0.9375rem] leading-relaxed text-tinta-500">
+                  <p className="mt-3 leading-relaxed text-tinta-600">
                     {s.detalhe}
                   </p>
                 )}
-                {/* A ligação fica no fundo do cartão, alinhada com as
-                    outras, mesmo quando os textos têm alturas diferentes. */}
                 {s.acao && (
                   <Link
                     href={s.acao.href}
-                    className="mt-auto pt-8 text-[0.9375rem] text-tinta-950 underline decoration-tinta-300 underline-offset-4 transition-colors hover:decoration-tinta-950"
+                    className="mt-5 inline-block text-[0.9375rem] text-tinta-950 underline decoration-tinta-300 underline-offset-4 transition-colors hover:decoration-tinta-950"
                   >
                     {s.acao.texto}
                   </Link>
