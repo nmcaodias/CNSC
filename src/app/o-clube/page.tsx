@@ -292,7 +292,7 @@ export default function OClube() {
 
           {lanchasConhecidas.map((e) => (
             <div key={e.nome} className="mt-16 border-t border-tinta-200 pt-10">
-              <p className="rotulo">E ainda, que não é bote</p>
+              <p className="rotulo">A lancha</p>
               <div className="mt-6 grid gap-8 sm:grid-cols-2">
                 <div>
                   {e.foto && (
