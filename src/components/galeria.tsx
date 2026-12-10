@@ -93,7 +93,7 @@ export function Galeria({ fotos }: { fotos: readonly Foto[] }) {
                 <Botao rotulo="Anterior" onClick={() => andar(-1)}>
                   ←
                 </Botao>
-                <span className="numeral !text-tinta-400">
+                <span className="numeral !text-white/60">
                   {(aberta ?? 0) + 1} / {fotos.length}
                 </span>
                 <Botao rotulo="Seguinte" onClick={() => andar(1)}>

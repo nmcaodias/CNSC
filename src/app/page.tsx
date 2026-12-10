@@ -186,16 +186,16 @@ export default function Home() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-noite-950/95 via-noite-950/85 to-noite-950/70"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-noite-950/95 via-noite-950/88 to-noite-950/82"
         />
         <div className="container-page py-20 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
             <div>
-              <p className="rotulo text-tinta-400">Sócios</p>
+              <p className="rotulo !text-white/55">Sócios</p>
               <p className="mt-6 text-6xl font-medium tracking-tight tabular-nums sm:text-7xl">
                 {formatarEuros(categoriaPadrao.quotaAnualCentimos)}
               </p>
-              <p className="mt-3 text-[0.9375rem] text-tinta-400">
+              <p className="mt-3 text-[0.9375rem] text-white/60">
                 por ano, sem joia de inscrição
               </p>
             </div>
@@ -204,7 +204,7 @@ export default function Home() {
               <h2 className="text-3xl leading-[1.15] text-white sm:text-4xl">
                 O clube vive dos seus sócios
               </h2>
-              <p className="mt-6 text-lg leading-relaxed text-tinta-300">
+              <p className="mt-6 text-lg leading-relaxed text-white/80">
                 Ser sócio é mais do que pagar uma quota — é fazer parte de uma
                 comunidade com raízes no mar. A quota sustenta a frota e a
                 formação dos mais novos, e dá acesso preferencial a todas as

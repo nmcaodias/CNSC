@@ -59,7 +59,7 @@ export function SectionTitle({
   return (
     <div>
       {rotulo && (
-        <p className={`rotulo ${claro ? "text-tinta-400" : ""}`}>{rotulo}</p>
+        <p className={`rotulo ${claro ? "!text-white/55" : ""}`}>{rotulo}</p>
       )}
       <h2
         className={`mt-4 max-w-2xl text-3xl leading-[1.1] sm:text-[2.75rem] ${
@@ -146,7 +146,7 @@ export function Seta({
     <Link
       href={href}
       className={`group inline-flex items-center gap-1.5 text-[0.9375rem] font-medium transition-colors ${
-        claro ? "text-tinta-300 hover:text-white" : "text-tinta-950 hover:text-mar-600"
+        claro ? "text-white/75 hover:text-white" : "text-tinta-950 hover:text-mar-600"
       }`}
     >
       {children}

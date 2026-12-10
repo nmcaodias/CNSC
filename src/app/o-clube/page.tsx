@@ -192,7 +192,7 @@ export default function OClube() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-noite-950/95 via-noite-950/85 to-noite-950/65"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-noite-950/95 via-noite-950/88 to-noite-950/80"
         />
         <div className="container-page py-20 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
@@ -205,7 +205,7 @@ export default function OClube() {
                 Preservar os botes é a razão pela qual o clube existe — e a
                 razão pela qual a quota anual importa.
               </p>
-              <p className="mt-6 text-lg leading-relaxed text-tinta-300">
+              <p className="mt-6 text-lg leading-relaxed text-white/80">
                 Saíram da época em que a baleação era trabalho e hoje
                 continuam a sair ao mar, à vela e a remo, nas provas do
                 circuito regional. A manutenção é contínua e depende das
