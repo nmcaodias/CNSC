@@ -1,19 +1,63 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ComponentProps, ReactNode } from "react";
+import { fotos, type NomeFoto } from "@/content/fotos";
 
 /**
  * Cabeçalho de página: rótulo pequeno, título grande e um subtítulo curto,
- * separados do conteúdo por um filete fino. Sem fundo nem caixa.
+ * separados do conteúdo por um filete fino.
+ *
+ * Com `foto`, ganha uma fotografia de fundo e o texto passa a branco. É
+ * mais baixo do que a capa da página inicial de propósito: a capa é a
+ * entrada do site e deve continuar a ser a única imagem a toda a altura.
+ * O véu escuro é o que garante o contraste; ao trocar a fotografia por
+ * uma mais clara, confirme que o título continua legível.
  */
 export function PageHeader({
   sobretitulo,
   titulo,
   descricao,
+  foto,
 }: {
   sobretitulo?: string;
   titulo: string;
   descricao?: string;
+  foto?: NomeFoto;
 }) {
+  if (foto) {
+    const f = fotos[foto];
+    return (
+      <header className="relative isolate flex min-h-[22rem] items-end overflow-hidden bg-noite-950 text-white sm:min-h-[30rem]">
+        <Image
+          src={f.src}
+          alt=""
+          fill
+          sizes="100vw"
+          priority
+          placeholder="blur"
+          className="absolute inset-0 -z-20 object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-noite-950/92 via-noite-950/70 to-noite-950/45"
+        />
+        <div className="container-page pt-28 pb-14 sm:pt-36 sm:pb-20">
+          {sobretitulo && (
+            <p className="rotulo !text-white/70">{sobretitulo}</p>
+          )}
+          <h1 className="mt-5 max-w-4xl text-[2.5rem] leading-[1.05] text-white sm:text-6xl">
+            {titulo}
+          </h1>
+          {descricao && (
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl">
+              {descricao}
+            </p>
+          )}
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header className="border-b border-tinta-200">
       <div className="container-page pt-16 pb-14 sm:pt-24 sm:pb-20">
@@ -93,7 +137,8 @@ const estilos = {
   secundario:
     "border border-tinta-300 bg-papel text-tinta-950 hover:border-tinta-950",
   contorno: "border border-white/30 text-white hover:border-white",
-  claro: "border border-tinta-300 bg-papel text-tinta-950 hover:border-tinta-950",
+  claro:
+    "border border-tinta-300 bg-papel text-tinta-950 hover:border-tinta-950",
 } as const;
 
 type Variante = keyof typeof estilos;
@@ -146,7 +191,9 @@ export function Seta({
     <Link
       href={href}
       className={`group inline-flex items-center gap-1.5 text-[0.9375rem] font-medium transition-colors ${
-        claro ? "text-white/75 hover:text-white" : "text-tinta-950 hover:text-mar-600"
+        claro
+          ? "text-white/75 hover:text-white"
+          : "text-tinta-950 hover:text-mar-600"
       }`}
     >
       {children}
@@ -179,9 +226,7 @@ export function Aviso({
     <div
       className={`rounded-lg border px-4 py-3.5 text-sm leading-relaxed ${tons[tom]}`}
     >
-      {titulo && (
-        <p className="font-medium text-current">{titulo}</p>
-      )}
+      {titulo && <p className="font-medium text-current">{titulo}</p>}
       <div className={titulo ? "mt-1" : undefined}>{children}</div>
     </div>
   );

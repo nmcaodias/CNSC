@@ -7,13 +7,7 @@ import {
   lanchasConhecidas,
 } from "@/content/botes";
 import Image from "next/image";
-import {
-  Aviso,
-  ButtonLink,
-  PageHeader,
-  Section,
-  SectionTitle,
-} from "@/components/ui";
+import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
@@ -47,13 +41,6 @@ function agrupar(membros: readonly { cargo: string; nome: string }[]) {
 const preenchidos = orgaosSociais.filter((o) =>
   o.membros.every((m) => m.nome !== "A CONFIRMAR"),
 );
-const porConfirmar = orgaosSociais
-  .filter((o) => o.membros.some((m) => m.nome === "A CONFIRMAR"))
-  .map((o) =>
-    o.nome === "Conselho Fiscal"
-      ? "o Conselho Fiscal"
-      : "a Mesa da Assembleia Geral",
-  );
 
 export default function OClube() {
   return (
@@ -62,6 +49,7 @@ export default function OClube() {
         sobretitulo="O Clube"
         titulo="Fundado em 2001, nas Ribeiras"
         descricao={missao}
+        foto="frotaDianteDaVila"
       />
 
       {/* Quem somos */}
@@ -368,15 +356,6 @@ export default function OClube() {
           </div>
 
           <div>
-            {porConfirmar.length > 0 && (
-              <div className="mb-8">
-                <Aviso tom="atencao" titulo="A preencher">
-                  Faltam os nomes d{porConfirmar.join(" e d")}. Enquanto não
-                  chegarem, esses órgãos não aparecem aqui.
-                </Aviso>
-              </div>
-            )}
-
             <div className="space-y-10">
               {preenchidos.map((orgao) => (
                 <div key={orgao.nome}>
