@@ -13,7 +13,10 @@ import { fotos } from "@/content/fotos";
 const numeros = [
   { valor: "04", rotulo: "botes baleeiros classificados" },
   {
-    valor: String(new Date().getFullYear() - clube.anoFundacao).padStart(2, "0"),
+    valor: String(new Date().getFullYear() - clube.anoFundacao).padStart(
+      2,
+      "0",
+    ),
     rotulo: `anos de clube, desde ${clube.anoFundacao}`,
   },
 ];
@@ -23,7 +26,7 @@ const galeria = [
   fotos.boteRosa,
   fotos.piscina,
   fotos.proaDoBoteEaMontanha,
-  fotos.remoDoClube,
+  fotos.remosAoAlto,
   fotos.muralDoCais,
   fotos.acoreanaCompleta,
   fotos.ondasNaVila,
@@ -53,8 +56,8 @@ export default function Home() {
             Vela, remo, formação e pesca desportiva, para todas as idades.
           </p>
           <p className="text-[0.9375rem] leading-relaxed text-tinta-500 lg:pt-2">
-            Na capa: {fotos.capaRegata.legenda}. Todas as fotografias deste
-            site são do clube e dos seus sócios.
+            Na capa: {fotos.capaRegata.legenda}. Todas as fotografias deste site
+            são do clube e dos seus sócios.
           </p>
         </div>
       </Section>
@@ -92,15 +95,15 @@ export default function Home() {
             <div className="space-y-6 text-lg leading-relaxed text-tinta-700">
               <p>
                 O Clube Náutico de Santa Cruz das Ribeiras nasceu a{" "}
-                {clube.fundacao}, para preservar o património baleeiro e
-                náutico da ilha do Pico, promover a formação náutica e abrir o
-                mar à participação comunitária.
+                {clube.fundacao}, para preservar o património baleeiro e náutico
+                da ilha do Pico, promover a formação náutica e abrir o mar à
+                participação comunitária.
               </p>
               <p>
-                Os quatro botes estão classificados como Património Regional
-                dos Açores — e continuam a sair ao mar, à vela e a remo, nas
-                provas do circuito regional. A manutenção é feita pelos
-                sócios: carpintaria, pintura, cabos e aparelho.
+                Os quatro botes estão classificados como Património Regional dos
+                Açores — e continuam a sair ao mar, à vela e a remo, nas provas
+                do circuito regional. A manutenção é feita pelos sócios:
+                carpintaria, pintura, cabos e aparelho.
               </p>
             </div>
             <div className="mt-9">
@@ -119,7 +122,7 @@ export default function Home() {
           </div>
           <div>
             <Foto
-              foto={fotos.sedeDoClube}
+              foto={fotos.pontaDaVila}
               proporcao="paisagem"
               sizes="(min-width: 1024px) 30rem, (min-width: 640px) 40vw, 100vw"
             />
@@ -177,7 +180,7 @@ export default function Home() {
       {/* Sócios — o único bloco escuro da página */}
       <section className="relative isolate overflow-hidden bg-noite-950 text-white">
         <Image
-          src={fotos.botesNoCais.src}
+          src={fotos.caisCheioDeBotes.src}
           alt=""
           fill
           sizes="100vw"
@@ -235,9 +238,9 @@ export default function Home() {
         </div>
 
         <p className="mt-8 border-l-2 border-tinta-300 pl-4 text-[0.9375rem] leading-relaxed text-tinta-500">
-          Conteúdo de demonstração: os textos abaixo são exemplos, para
-          mostrar o aspeto da página. Vão ser substituídos pelas notícias
-          verdadeiras do clube.
+          Conteúdo de demonstração: os textos abaixo são exemplos, para mostrar
+          o aspeto da página. Vão ser substituídos pelas notícias verdadeiras do
+          clube.
         </p>
 
         <ul className="mt-14 divide-y divide-tinta-200 border-t border-tinta-200">
@@ -270,7 +273,9 @@ export default function Home() {
       {/* Galeria */}
       <Section className="border-t border-tinta-200">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionTitle rotulo="Imagens">A casa, a costa e a companha</SectionTitle>
+          <SectionTitle rotulo="Imagens">
+            A casa, a costa e a companha
+          </SectionTitle>
           <Seta href="/galeria">Ver a galeria</Seta>
         </div>
 

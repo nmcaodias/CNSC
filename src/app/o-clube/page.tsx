@@ -97,8 +97,8 @@ export default function OClube() {
         <div className="mt-16 grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
           {[
             fotos.sedeDoClube,
-            fotos.botesNoCais,
-            fotos.boteAVela2026,
+            fotos.igrejaEOsBotes,
+            fotos.velaDaAve,
             fotos.companhaAoRemoNoPorto,
           ].map((f) => (
             <div key={f.src.src}>
@@ -167,37 +167,10 @@ export default function OClube() {
         </div>
       </Section>
 
-      {/* Mosaico: a casa e o porto */}
-      <Section className="border-t border-tinta-200 !pt-16">
-        <SectionTitle rotulo="Imagens">
-          A casa, o porto e a companha
-        </SectionTitle>
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {[
-            fotos.aMeterNaAgua,
-            fotos.aArrumarOsRemos,
-            fotos.guindasteDoCais,
-            fotos.telhadosDaVila,
-            fotos.boteJuntoARocha,
-            fotos.vilaEIgreja,
-            fotos.marGrossoNoMolhe,
-            fotos.portoVistoDeCima,
-          ].map((f) => (
-            <li key={f.src.src}>
-              <Foto
-                foto={f}
-                proporcao="quadrada"
-                sizes="(min-width: 1024px) 18rem, 45vw"
-              />
-            </li>
-          ))}
-        </ul>
-      </Section>
-
       {/* Os botes */}
       <section className="relative isolate overflow-hidden bg-noite-950 text-white">
         <Image
-          src={fotos.velaAncora.src}
+          src={fotos.boteEmVelocidade.src}
           alt=""
           fill
           sizes="100vw"
@@ -331,19 +304,20 @@ export default function OClube() {
 
           {lanchasConhecidas.map((e) => (
             <div key={e.nome} className="mt-16 border-t border-tinta-200 pt-10">
-              <p className="rotulo">A lancha</p>
-              <div className="mt-6 grid gap-8 sm:grid-cols-2">
+              <p className="rotulo text-center">A lancha</p>
+              {/* A lancha é uma só: fica centrada, não encostada a um lado. */}
+              <div className="mx-auto mt-6 max-w-xl text-center">
                 <div>
                   {e.foto && (
                     <Foto
                       foto={fotos[e.foto]}
                       proporcao="paisagem"
-                      sizes="(min-width: 640px) 32rem, 100vw"
+                      sizes="(min-width: 640px) 36rem, 100vw"
                     />
                   )}
                   <div className={e.foto ? "mt-6" : ""}>
                     <h3 className="text-2xl tracking-tight">{e.nome}</h3>
-                    <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-[0.9375rem] text-tinta-500">
+                    <dl className="mt-3 flex flex-wrap justify-center gap-x-8 gap-y-1 text-[0.9375rem] text-tinta-500">
                       {e.registo !== "A CONFIRMAR" && (
                         <div className="flex gap-2">
                           <dt>Registo</dt>

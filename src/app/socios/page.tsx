@@ -8,7 +8,13 @@ import {
 } from "@/content/quotas";
 import { clube } from "@/content/clube";
 import { formatarEuros } from "@/lib/format";
-import { ButtonLink, PageHeader, Section, SectionTitle, Seta } from "@/components/ui";
+import {
+  ButtonLink,
+  PageHeader,
+  Section,
+  SectionTitle,
+  Seta,
+} from "@/components/ui";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
@@ -81,8 +87,8 @@ export default function Socios() {
           <div className="lg:pt-10">
             <p className="text-xl leading-relaxed text-tinta-700">
               É pouco, e é o que mantém quatro botes baleeiros no mar. A quota
-              paga tinta, madeira, cabo e pano — e o trabalho de quem os leva
-              às regatas.
+              paga tinta, madeira, cabo e pano — e o trabalho de quem os leva às
+              regatas.
             </p>
             <p className="mt-6 leading-relaxed text-tinta-500">
               Pode pagar online por MB WAY, Multibanco ou cartão, ou na sede.
@@ -156,10 +162,10 @@ export default function Socios() {
         <SectionTitle rotulo="Imagens">O que a quota sustenta</SectionTitle>
         <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {[
-            fotos.aMeterNaAgua,
-            fotos.remosNaAgua,
-            fotos.escolaDeVelaAoLargo,
-            fotos.boteDoClubeAVela,
+            fotos.aLevarOBote,
+            fotos.remoEquipa,
+            fotos.companhaDeColete,
+            fotos.botesEmTerra,
           ].map((f) => (
             <li key={f.src.src}>
               <Foto
@@ -194,9 +200,7 @@ export default function Socios() {
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
             <SectionTitle rotulo="Dúvidas">Perguntas frequentes</SectionTitle>
-            <p className="mt-6 text-tinta-500">
-              Não encontra a resposta?
-            </p>
+            <p className="mt-6 text-tinta-500">Não encontra a resposta?</p>
             <div className="mt-3">
               <Seta href="/contactos">Fale connosco</Seta>
             </div>

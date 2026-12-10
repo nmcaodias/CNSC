@@ -103,9 +103,9 @@ export default function Atividades() {
             fotos.remoDoClube,
             fotos.aArmarOMastro,
             fotos.escolaDeVelaAoLargo,
-            fotos.boteDePasseio,
-            fotos.remosNaAgua,
-            fotos.acoreanaCompleta,
+            fotos.boteCostaDeLava,
+            fotos.remadoresNaAgua,
+            fotos.lanchaAcoreanaAoLargo,
             fotos.barDoClube,
             fotos.molheDeCima,
           ].map((f) => (
@@ -119,7 +119,14 @@ export default function Atividades() {
           ))}
         </ul>
         <p className="mt-6 text-[0.9375rem] text-tinta-500">
-          Mais fotografias na <a className="underline decoration-tinta-300 underline-offset-4 transition-colors hover:text-tinta-950" href="/galeria">galeria</a>.
+          Mais fotografias na{" "}
+          <a
+            className="underline decoration-tinta-300 underline-offset-4 transition-colors hover:text-tinta-950"
+            href="/galeria"
+          >
+            galeria
+          </a>
+          .
         </p>
       </Section>
 
@@ -127,8 +134,8 @@ export default function Atividades() {
       <Section className="!pt-0">
         <SectionTitle rotulo="Calendário">Provas e encontros</SectionTitle>
         <p className="mt-6 max-w-xl leading-relaxed text-tinta-700">
-          As datas de cada edição são anunciadas em Notícias e nas redes
-          sociais do clube.
+          As datas de cada edição são anunciadas em Notícias e nas redes sociais
+          do clube.
         </p>
 
         <dl className="mt-12 divide-y divide-tinta-200 border-y border-tinta-200">

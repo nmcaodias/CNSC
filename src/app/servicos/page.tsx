@@ -32,7 +32,10 @@ export default function Servicos() {
         <ul className="grid gap-px bg-tinta-200 sm:grid-cols-2 lg:grid-cols-3">
           {servicos.map((s, i) => (
             <li key={s.slug} className="bg-papel">
-              <div id={s.slug} className="flex h-full scroll-mt-24 flex-col p-8">
+              <div
+                id={s.slug}
+                className="flex h-full scroll-mt-24 flex-col p-8"
+              >
                 <span className="numeral">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -54,8 +57,8 @@ export default function Servicos() {
       <Section className="!pt-0">
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {[
-            fotos.acoreanaAtracada,
-            fotos.boteDePasseio,
+            fotos.passeioDeLancha,
+            fotos.passeioDeBote,
             fotos.entradaDoPorto,
             fotos.aBordoDoPasseio,
           ].map((f) => (
