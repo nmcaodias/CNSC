@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { clube } from "@/content/clube";
 import { cronologia, missao, orgaosSociais, valores } from "@/content/orgaos";
+import { frota, frotaConhecida } from "@/content/botes";
 import Image from "next/image";
 import { Aviso, ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
@@ -224,6 +225,65 @@ export default function OClube() {
           </div>
         </div>
       </section>
+
+      {/* A frota, uma ficha por embarcação */}
+      {frotaConhecida.length > 0 && (
+        <Section className="border-t border-tinta-200 !pt-16">
+          <SectionTitle rotulo="A frota">Um a um</SectionTitle>
+          {frotaConhecida.length < frota.length && (
+            <p className="mt-6 max-w-2xl leading-relaxed text-tinta-500">
+              Faltam aqui{" "}
+              {frota.length - frotaConhecida.length === 1
+                ? "uma embarcação"
+                : `${frota.length - frotaConhecida.length} embarcações`}
+              , a aguardar os dados.
+            </p>
+          )}
+
+          <ul className="mt-12 grid gap-10 sm:grid-cols-2 sm:gap-12">
+            {frotaConhecida.map((e) => (
+              <li key={e.registo}>
+                {e.foto && (
+                  <Foto
+                    foto={fotos[e.foto]}
+                    proporcao="paisagem"
+                    sizes="(min-width: 640px) 32rem, 100vw"
+                  />
+                )}
+                <div className={e.foto ? "mt-6" : ""}>
+                  <p className="rotulo">
+                    {e.classificado
+                      ? "Bote baleeiro · Património Regional"
+                      : "Lancha baleeira"}
+                  </p>
+                  <h3 className="mt-3 text-2xl tracking-tight">{e.nome}</h3>
+                  <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-1 text-[0.9375rem] text-tinta-500">
+                    <div className="flex gap-2">
+                      <dt>Registo</dt>
+                      <dd className="font-mono text-tinta-900">{e.registo}</dd>
+                    </div>
+                    {e.ano !== "A CONFIRMAR" && (
+                      <div className="flex gap-2">
+                        <dt>Construído</dt>
+                        <dd className="text-tinta-900">{e.ano}</dd>
+                      </div>
+                    )}
+                    {e.construtor && (
+                      <div className="flex gap-2">
+                        <dt>Mestre</dt>
+                        <dd className="text-tinta-900">{e.construtor}</dd>
+                      </div>
+                    )}
+                  </dl>
+                  <p className="mt-4 leading-relaxed text-tinta-700">
+                    {e.nota}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       {/* Órgãos sociais */}
       <Section>
