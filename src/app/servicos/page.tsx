@@ -51,6 +51,25 @@ export default function Servicos() {
         </ul>
       </Section>
 
+      <Section className="!pt-0">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {[
+            fotos.acoreanaAtracada,
+            fotos.boteDePasseio,
+            fotos.entradaDoPorto,
+            fotos.aBordoDoPasseio,
+          ].map((f) => (
+            <li key={f.src.src}>
+              <Foto
+                foto={f}
+                proporcao="quadrada"
+                sizes="(min-width: 1024px) 18rem, 45vw"
+              />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <section className="border-t border-tinta-200">
         <div className="container-page py-16 sm:py-24">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">

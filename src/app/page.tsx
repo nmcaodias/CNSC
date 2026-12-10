@@ -19,7 +19,11 @@ const galeria = [
   fotos.costa,
   fotos.boteRosa,
   fotos.piscina,
-  fotos.mergulhoNoCais,
+  fotos.proaDoBoteEaMontanha,
+  fotos.remoDoClube,
+  fotos.muralDoCais,
+  fotos.acoreanaCompleta,
+  fotos.ondasNaVila,
 ];
 
 export default function Home() {
@@ -117,6 +121,19 @@ export default function Home() {
               sizes="(min-width: 1024px) 30rem, (min-width: 640px) 40vw, 100vw"
             />
           </div>
+        </div>
+
+        <div className="mt-6 grid gap-6 sm:mt-8 sm:grid-cols-3 sm:gap-8">
+          {[fotos.aMeterNaAgua, fotos.aArmarOMastro, fotos.companhaAoLeme].map(
+            (f) => (
+              <Foto
+                key={f.src.src}
+                foto={f}
+                proporcao="paisagem"
+                sizes="(min-width: 640px) 24rem, 100vw"
+              />
+            ),
+          )}
         </div>
       </Section>
 
@@ -251,7 +268,7 @@ export default function Home() {
       {/* Galeria */}
       <Section className="border-t border-tinta-200">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionTitle rotulo="Imagens">A casa e a costa</SectionTitle>
+          <SectionTitle rotulo="Imagens">A casa, a costa e a companha</SectionTitle>
           <Seta href="/galeria">Ver a galeria</Seta>
         </div>
 

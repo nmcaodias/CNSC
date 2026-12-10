@@ -88,6 +88,34 @@ export default function Atividades() {
         </ul>
       </Section>
 
+      {/* Mosaico */}
+      <Section className="!pt-0">
+        <SectionTitle rotulo="Imagens">No mar e em terra</SectionTitle>
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {[
+            fotos.remoDoClube,
+            fotos.aArmarOMastro,
+            fotos.escolaDeVelaAoLargo,
+            fotos.boteDePasseio,
+            fotos.remosNaAgua,
+            fotos.acoreanaCompleta,
+            fotos.barDoClube,
+            fotos.molheDeCima,
+          ].map((f) => (
+            <li key={f.src.src}>
+              <Foto
+                foto={f}
+                proporcao="quadrada"
+                sizes="(min-width: 1024px) 18rem, 45vw"
+              />
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-[0.9375rem] text-tinta-500">
+          Mais fotografias na <a className="underline decoration-tinta-300 underline-offset-4 transition-colors hover:text-tinta-950" href="/galeria">galeria</a>.
+        </p>
+      </Section>
+
       {/* Provas e encontros */}
       <Section className="!pt-0">
         <SectionTitle rotulo="Calendário">Provas e encontros</SectionTitle>

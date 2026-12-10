@@ -25,7 +25,7 @@ export default function GaleriaPagina() {
       <PageHeader
         sobretitulo="Galeria"
         titulo="O arquivo do clube"
-        descricao="As fotografias do clube, reunidas e organizadas por ano. Clique numa para a ver em grande."
+        descricao="O arquivo fotográfico do clube, reunido e organizado por ano: os botes, as companhas, o porto, as provas e a costa das Ribeiras. Clique numa fotografia para a ver em grande."
       />
 
 
@@ -65,9 +65,8 @@ export default function GaleriaPagina() {
             </span>
           </div>
           <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-tinta-500">
-            Fotografias cujo ano ainda não está registado. Acrescente{" "}
-            <code className="font-mono text-xs">ano</code> à entrada de cada
-            uma e passam para a secção do ano respetivo.
+            Fotografias do arquivo do clube cuja data ainda não conseguimos
+            fixar. Se souber de que ano é alguma delas, diga-nos.
           </p>
 
           <div className="mt-10">

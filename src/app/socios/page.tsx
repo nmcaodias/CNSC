@@ -9,6 +9,8 @@ import {
 import { clube } from "@/content/clube";
 import { formatarEuros } from "@/lib/format";
 import { ButtonLink, PageHeader, Section, SectionTitle, Seta } from "@/components/ui";
+import { Foto } from "@/components/foto";
+import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
   title: "Sócios",
@@ -150,6 +152,26 @@ export default function Socios() {
       </Section>
 
       {/* Deveres */}
+      <Section className="border-t border-tinta-200 !pt-16">
+        <SectionTitle rotulo="Imagens">O que a quota sustenta</SectionTitle>
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {[
+            fotos.aMeterNaAgua,
+            fotos.remosNaAgua,
+            fotos.escolaDeVelaAoLargo,
+            fotos.boteDoClubeAVela,
+          ].map((f) => (
+            <li key={f.src.src}>
+              <Foto
+                foto={f}
+                proporcao="quadrada"
+                sizes="(min-width: 1024px) 18rem, 45vw"
+              />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <section className="bg-tinta-50">
         <div className="container-page py-16 sm:py-24">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">

@@ -51,8 +51,13 @@ export default function OClube() {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-3 sm:gap-8">
-          {[fotos.sedeDoClube, fotos.botesNoCais, fotos.boteAVela2026].map((f) => (
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
+          {[
+            fotos.sedeDoClube,
+            fotos.botesNoCais,
+            fotos.boteAVela2026,
+            fotos.companhaAoRemoNoPorto,
+          ].map((f) => (
             <div key={f.src.src}>
               <Foto
                 foto={f}
@@ -116,6 +121,31 @@ export default function OClube() {
           </figure>
           </div>
         </div>
+      </Section>
+
+      {/* Mosaico: a casa e o porto */}
+      <Section className="border-t border-tinta-200 !pt-16">
+        <SectionTitle rotulo="Imagens">A casa, o porto e a companha</SectionTitle>
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {[
+            fotos.aMeterNaAgua,
+            fotos.aArrumarOsRemos,
+            fotos.guindasteDoCais,
+            fotos.telhadosDaVila,
+            fotos.boteJuntoARocha,
+            fotos.vilaEIgreja,
+            fotos.marGrossoNoMolhe,
+            fotos.portoVistoDeCima,
+          ].map((f) => (
+            <li key={f.src.src}>
+              <Foto
+                foto={f}
+                proporcao="quadrada"
+                sizes="(min-width: 1024px) 18rem, 45vw"
+              />
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* Os botes */}

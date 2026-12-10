@@ -163,12 +163,24 @@ export default function Contactos() {
           </div>
 
           <div>
-            <div className="mb-8">
+            <div className="mb-8 space-y-4">
               <Foto
                 foto={fotos.aldeia}
                 proporcao="paisagem"
                 sizes="(min-width: 1024px) 40rem, 100vw"
               />
+              <div className="grid grid-cols-2 gap-4">
+                <Foto
+                  foto={fotos.vilaEOPorto}
+                  proporcao="paisagem"
+                  sizes="(min-width: 1024px) 20rem, 45vw"
+                />
+                <Foto
+                  foto={fotos.ruaDaVila}
+                  proporcao="paisagem"
+                  sizes="(min-width: 1024px) 20rem, 45vw"
+                />
+              </div>
             </div>
             <div className="overflow-hidden rounded-xl border border-tinta-200">
               <iframe

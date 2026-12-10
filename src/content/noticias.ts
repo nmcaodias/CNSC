@@ -55,7 +55,7 @@ export const noticias: readonly Noticia[] = [
   },
   {
     slug: "exemplo-regata-joao-baptista-medina",
-    imagem: "doisRemadores",
+    imagem: "remosNaAgua",
     titulo: "Regata João Baptista Medina reuniu botes de toda a ilha",
     data: "2026-08-09",
     categoria: "Comunidade",
