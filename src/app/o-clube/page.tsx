@@ -284,11 +284,6 @@ export default function OClube() {
                       </div>
                     )}
                   </dl>
-                  {e.nota !== "A CONFIRMAR" && (
-                    <p className="mt-4 leading-relaxed text-tinta-700">
-                      {e.nota}
-                    </p>
-                  )}
                 </div>
               </li>
             ))}
@@ -330,11 +325,6 @@ export default function OClube() {
                         </div>
                       )}
                     </dl>
-                    {e.nota !== "A CONFIRMAR" && (
-                      <p className="mt-4 leading-relaxed text-tinta-700">
-                        {e.nota}
-                      </p>
-                    )}
                   </div>
                 </div>
               </div>

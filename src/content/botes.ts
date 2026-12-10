@@ -24,8 +24,6 @@ export type Embarcacao = {
   ano: string;
   /** Mestre carpinteiro ou estaleiro, se se souber. */
   construtor?: string;
-  /** Duas ou três linhas: o que distingue esta embarcação das outras. */
-  nota: string;
   /** `true` nos quatro botes classificados como Património Regional. */
   classificado: boolean;
   foto: NomeFoto | null;
@@ -36,7 +34,6 @@ export const frota: readonly Embarcacao[] = [
     nome: "São João",
     registo: "LP-39-B",
     ano: "A CONFIRMAR",
-    nota: "Da frota histórica da freguesia. O clube mantém-no com intervenções periódicas de conservação.",
     classificado: true,
     foto: null,
   },
@@ -44,7 +41,6 @@ export const frota: readonly Embarcacao[] = [
     nome: "São Miguel",
     registo: "LP-51-B",
     ano: "A CONFIRMAR",
-    nota: "Sai ao mar nas provas de remo e de vela do clube.",
     classificado: true,
     foto: null,
   },
@@ -52,7 +48,6 @@ export const frota: readonly Embarcacao[] = [
     nome: "Maria da Boa Viagem",
     registo: "LP-53-B",
     ano: "A CONFIRMAR",
-    nota: "Mantida pelo clube, com apoios regionais destinados à conservação.",
     classificado: true,
     foto: null,
   },
@@ -60,7 +55,6 @@ export const frota: readonly Embarcacao[] = [
     nome: "Boavista",
     registo: "LP-59-B",
     ano: "A CONFIRMAR",
-    nota: "Presença habitual nas competições regionais, como a Regata Terra Baleeira.",
     classificado: true,
     foto: "boteDoClubeAVela",
   },
@@ -68,7 +62,6 @@ export const frota: readonly Embarcacao[] = [
     nome: "Açoreana",
     registo: "LP-73-B",
     ano: "A CONFIRMAR",
-    nota: "A CONFIRMAR",
     classificado: false,
     foto: null,
   },
