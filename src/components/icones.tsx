@@ -17,34 +17,39 @@ type Props = {
 };
 
 const desenhos: Record<string, React.ReactNode> = {
-  /* Bote baleeiro de perfil: casco afilado nas duas pontas, três bancadas
-     e o mar por baixo. */
+  /* Bote baleeiro de perfil: casco afilado nas duas pontas, as bancadas,
+     e à popa o leme com a cana. Sem pano e sem remos. */
   "botes-baleeiros": (
     <>
-      <path d="M5 29q19-5 38 0" />
-      <path d="M5 29q19 9 38 0" />
-      <path d="M14 27.8v4.6M24 27v6.6M34 27.8v4.6" />
-      <path d="M6 41q4-2.5 8 0t8 0 8 0 8 0" />
+      <path d="M7 22c7 4.5 27 4.5 34 0" />
+      <path d="M7 22c2 5.6 3.6 8.2 5.6 9.4 7.5 2 16.3 2 22.8 0 2-1.2 3.6-3.8 5.6-9.4" />
+      <path d="M16 25.6v4.8M24 26v5M32 25.6v4.8" />
+      <path d="m40.6 23.8 2.8 1.8-.7 7.2-2.9-3.2Z" />
+      <path d="M40.4 23.4 31.5 25" />
+      <path d="M6 40q4.5-2.5 9 0t9 0 9 0" />
     </>
   ),
 
-  /* Vela latina: o mastro, a verga em diagonal e o pano aberto. */
+  /* O aparelho do bote: a vela de espicha, com a verga a atravessar o pano
+     na diagonal, e a bujarrona à proa. */
   vela: (
     <>
-      <path d="M9 34q15 6 30 0" />
-      <path d="M9 34q15-4 30 0" />
-      <path d="M18 34V8" />
-      <path d="M20 11 36 31H20Z" />
+      <path d="M9 30c6 4 22 4 28 0" />
+      <path d="M9 30c1.8 4.8 3 7 5 8.2 6.4 1.8 13.6 1.8 19 0 2-1.2 3.2-3.4 4-8.2" />
+      <path d="M21 32 22 6.5" />
+      <path d="M22 12.5 37 9l-1.5 20H22Z" />
+      <path d="M22 29 37 9" />
+      <path d="M21.6 8.5 11 28.5l9.4-.8Z" />
     </>
   ),
 
-  /* Dois remos cruzados: o pau comprido e a pá de madeira na ponta. */
+  /* O bote visto de cima, com os seis remos fora, três de cada bordo. */
   remo: (
     <>
-      <path d="M12 41 33.5 13" />
-      <path d="M33.5 13c1.5-5.5 4.5-7.5 7.5-7.5 0 3-3 6.5-6.5 9" />
-      <path d="M36 41 14.5 13" />
-      <path d="M14.5 13C13 7.5 10 5.5 7 5.5c0 3 3 6.5 6.5 9" />
+      <path d="M24 4.5c5.2 11 5.2 28 0 39.5-5.2-11.5-5.2-28.5 0-39.5Z" />
+      <path d="M20.5 14h7M20 22h8M20.5 30h7" />
+      <path d="m27.2 12 13 5.5M27.8 20l12.4 5.5M27.2 28l13 5.5" />
+      <path d="M20.8 16 7.8 21.5M20.2 24 7.6 29.5M20.8 32 7.8 37.5" />
     </>
   ),
 
@@ -60,9 +65,9 @@ const desenhos: Record<string, React.ReactNode> = {
   /* Anzol com linha, e a água por baixo. */
   "pesca-desportiva": (
     <>
-      <path d="M24 6v16" />
-      <path d="M24 22c0 10-9 12-9 5 0-3.5 3.5-4.5 4.5-1.5" />
-      <path d="m19.5 25.5 1.5-4.5" />
+      <path d="M26 6.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z" />
+      <path d="M26 10.9v15.6c0 7.4-9 8.4-9 1.3 0-3.6 3.2-4.9 4.7-2.1" />
+      <path d="m17.4 27.6 2.3-6.8" />
       <path d="M7 38q4.5-2.5 9 0t9 0 9 0" />
     </>
   ),
