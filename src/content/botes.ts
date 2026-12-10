@@ -35,21 +35,21 @@ export const frota: readonly Embarcacao[] = [
     registo: "LP-39-B",
     ano: "A CONFIRMAR",
     classificado: true,
-    foto: null,
+    foto: "boteAVela2026",
   },
   {
     nome: "São Miguel",
     registo: "LP-51-B",
     ano: "A CONFIRMAR",
     classificado: true,
-    foto: null,
+    foto: "boteDaAncoraAVela",
   },
   {
     nome: "Maria da Boa Viagem",
     registo: "LP-53-B",
     ano: "A CONFIRMAR",
     classificado: true,
-    foto: null,
+    foto: "boteDePasseio",
   },
   {
     nome: "Boavista",
@@ -63,7 +63,7 @@ export const frota: readonly Embarcacao[] = [
     registo: "LP-73-B",
     ano: "A CONFIRMAR",
     classificado: false,
-    foto: null,
+    foto: "acoreanaAtracada",
   },
 ];
 
