@@ -6,13 +6,42 @@
 export const missao =
   "Preservar o património baleeiro e náutico da ilha do Pico, promover a formação náutica e abrir o mar à participação comunitária.";
 
+/**
+ * Uma frase por valor, não um rótulo: cada uma diz o que o clube faz, não
+ * o que gostaria de ser. Se mudar alguma, mantenha-a verificável — é a
+ * diferença entre um valor e um slogan.
+ */
 export const valores = [
-  { titulo: "Transparência", texto: "Gestão aberta e prestação de contas." },
-  { titulo: "Tradição", texto: "Guardiões do património baleeiro." },
-  { titulo: "Formação", texto: "Escola náutica aberta a todos." },
-  { titulo: "Comunidade", texto: "Clube enraizado nas Ribeiras." },
-  { titulo: "Disciplina", texto: "Seriedade em tudo o que fazemos." },
-  { titulo: "Continuidade", texto: "Futuro das tradições marítimas." },
+  {
+    titulo: "Transparência",
+    texto:
+      "As contas são aprovadas em Assembleia Geral. Os relatórios, os estatutos e o regulamento interno podem ser consultados na sede ou pedidos por email.",
+  },
+  {
+    titulo: "Tradição",
+    texto:
+      "Os quatro botes estão classificados como Património Regional dos Açores. Não são peças de museu: são armados, mantidos e levados ao mar pelos sócios.",
+  },
+  {
+    titulo: "Formação",
+    texto:
+      "A escola náutica recebe quem nunca pôs o pé num bote. Aprende-se ao lado de quem tem anos de mar, e começa-se em segurança.",
+  },
+  {
+    titulo: "Comunidade",
+    texto:
+      "O clube é das Ribeiras. As provas, as festas e os passeios fazem-se com a freguesia, e a sede está aberta a quem lá quiser estar.",
+  },
+  {
+    titulo: "Disciplina",
+    texto:
+      "No mar há regras que não se discutem: colete vestido, cada um no seu lugar, e a palavra do patrão. É isso que permite levar toda a gente.",
+  },
+  {
+    titulo: "Continuidade",
+    texto:
+      "Cada companha nova é mais um ano garantido. O que se perde na passagem de uma geração para a outra não se recupera depois.",
+  },
 ] as const;
 
 export const cronologia = [

@@ -116,59 +116,49 @@ export default function OClube() {
         </dl>
       </Section>
 
-      {/* Cronologia */}
-      <Section className="border-t border-tinta-200 !pt-16">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <SectionTitle rotulo="Cronologia">A nossa história</SectionTitle>
+      {/* Cronologia — faixa escura, sobre a antiga fábrica da baleia */}
+      <section className="relative isolate overflow-hidden bg-noite-950 text-white">
+        <Image
+          src={fotos.fabricaDaBaleia.src}
+          alt=""
+          fill
+          sizes="100vw"
+          placeholder="blur"
+          className="absolute inset-0 -z-20 object-cover object-[50%_60%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-noite-950/96 via-noite-950/93 to-noite-950/88"
+        />
+        <div className="container-page py-20 sm:py-28">
+          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+            <SectionTitle rotulo="Cronologia" claro>
+              A nossa história
+            </SectionTitle>
 
-          <div>
-            <ol className="divide-y divide-tinta-200 border-y border-tinta-200">
+            <ol className="divide-y divide-white/15 border-y border-white/15">
               {cronologia.map((m) => (
                 <li
                   key={m.titulo}
                   className="grid gap-2 py-7 sm:grid-cols-[9rem_1fr] sm:gap-8"
                 >
-                  <span className="rotulo pt-1.5">{m.ano}</span>
+                  <span className="rotulo pt-1.5 !text-white/55">{m.ano}</span>
                   <div>
-                    <h3 className="text-xl">{m.titulo}</h3>
-                    <p className="mt-2 leading-relaxed text-tinta-700">
+                    <h3 className="text-xl text-white">{m.titulo}</h3>
+                    <p className="mt-2 leading-relaxed text-white/75">
                       {m.texto}
                     </p>
                   </div>
                 </li>
               ))}
             </ol>
-
-            <figure className="mt-10 grid gap-5 sm:grid-cols-[18rem_1fr] sm:items-center sm:gap-8">
-              <Foto
-                foto={fotos.remoPico}
-                proporcao="paisagem"
-                sizes="(min-width: 640px) 18rem, 100vw"
-              />
-              <figcaption className="text-[0.9375rem] leading-relaxed text-tinta-500">
-                Os mesmos botes que saíam à baleia saem hoje a remos e à vela,
-                com companhas do clube. Mudou o motivo; o barco e o gesto são os
-                mesmos.
-              </figcaption>
-            </figure>
           </div>
         </div>
-      </Section>
+      </section>
 
-      {/* Os botes */}
-      <section className="relative isolate overflow-hidden bg-noite-950 text-white">
-        <Image
-          src={fotos.boteEmVelocidade.src}
-          alt=""
-          fill
-          sizes="100vw"
-          placeholder="blur"
-          className="absolute inset-0 -z-20 object-cover object-[55%_40%]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-noite-950/95 via-noite-950/88 to-noite-950/80"
-        />
+      {/* Os botes — escuro e liso: a fotografia de fundo fica para a
+          cronologia, que vem logo acima. Duas seguidas eram demais. */}
+      <section className="bg-noite-950 text-white">
         <div className="container-page py-20 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <SectionTitle rotulo="Património" claro>
