@@ -93,33 +93,11 @@ export default function Atividades() {
             </li>
           ))}
         </ul>
-      </Section>
 
-      {/* Mosaico */}
-      <Section className="!pt-0">
-        <SectionTitle rotulo="Imagens">No mar e em terra</SectionTitle>
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {[
-            fotos.remoDoClube,
-            fotos.aArmarOMastro,
-            fotos.escolaDeVelaAoLargo,
-            fotos.boteCostaDeLava,
-            fotos.remadoresNaAgua,
-            fotos.lanchaAcoreanaAoLargo,
-            fotos.barDoClube,
-            fotos.molheDeCima,
-          ].map((f) => (
-            <li key={f.src.src}>
-              <Foto
-                foto={f}
-                proporcao="quadrada"
-                sizes="(min-width: 1024px) 18rem, 45vw"
-              />
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 text-[0.9375rem] text-tinta-500">
-          Mais fotografias na{" "}
+        {/* No lugar do mosaico que aqui estava: cada atividade já tem a
+            sua fotografia, e quem quiser mais vai à galeria. */}
+        <p className="mt-8 text-[0.9375rem] text-tinta-500">
+          Mais fotografias das atividades na{" "}
           <a
             className="underline decoration-tinta-300 underline-offset-4 transition-colors hover:text-tinta-950"
             href="/galeria"

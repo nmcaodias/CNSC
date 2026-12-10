@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: `%s · ${clube.nomeCurto}`,
   },
   description:
-    "Clube Náutico de Santa Cruz das Ribeiras: vela e remo de botes baleeiros, canoagem, natação em mar aberto e formação náutica nas Lajes do Pico, Açores. Torne-se sócio e pague as quotas online.",
+    "Clube Náutico de Santa Cruz das Ribeiras: vela e remo de botes baleeiros, formação náutica e pesca desportiva nas Lajes do Pico, Açores. Torne-se sócio e pague as quotas online.",
   keywords: [
     "clube náutico",
     "Santa Cruz das Ribeiras",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     "Açores",
     "vela latina",
     "remo",
-    "canoagem",
+    "pesca desportiva",
   ],
   openGraph: {
     type: "website",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     siteName: clube.nome,
     title: `${clube.nome} — ${clube.localidade}`,
     description:
-      "Vela e remo de botes baleeiros, canoagem e formação náutica na ilha do Pico. Torne-se sócio online.",
+      "Vela e remo de botes baleeiros, formação náutica e pesca desportiva na ilha do Pico. Torne-se sócio online.",
     url: SITE_URL,
   },
   alternates: { canonical: "/" },
@@ -52,10 +52,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="pt-PT"
-      className={`${interTight.variable} ${mono.variable}`}
-    >
+    <html lang="pt-PT" className={`${interTight.variable} ${mono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#conteudo"
