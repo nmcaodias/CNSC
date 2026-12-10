@@ -11,7 +11,7 @@
  */
 
 type Props = {
-  /** O `slug` da atividade. */
+  /** O `slug` da atividade ou do serviço. */
   slug: string;
   className?: string;
 };
@@ -84,10 +84,77 @@ const desenhos: Record<string, React.ReactNode> = {
   ),
 };
 
-export function IconeAtividade({ slug, className }: Props) {
-  const desenho = desenhos[slug];
-  if (!desenho) return null;
+/**
+ * Ícones dos serviços, no mesmo traço dos das atividades. Aqui os motivos
+ * não são do mar: são as coisas de que cada serviço trata — o cartão, a
+ * quota, o calendário, a chave, o peixe, a carta.
+ */
+const desenhosServicos: Record<string, React.ReactNode> = {
+  /* Cartão de sócio. */
+  "apoio-socios": (
+    <>
+      <rect x="4" y="10" width="40" height="28" rx="3" />
+      <path d="M4 18h40" />
+      <circle cx="16" cy="27.5" r="5.5" />
+      <path d="M27 24.5h12M27 30.5h8" />
+    </>
+  ),
 
+  /* Pilha de moedas: a quota anual. */
+  "quotas-adesao": (
+    <>
+      <ellipse cx="24" cy="14" rx="17" ry="6" />
+      <path d="M7 14v12c0 3.3 7.6 6 17 6s17-2.7 17-6V14" />
+      <path d="M7 22c0 3.3 7.6 6 17 6s17-2.7 17-6" />
+    </>
+  ),
+
+  /* Folha de calendário. */
+  calendario: (
+    <>
+      <rect x="5" y="10" width="38" height="33" rx="3" />
+      <path d="M5 19.5h38" />
+      <path d="M15 5v9M33 5v9" />
+      <path d="M12.5 26h5M21.5 26h5M30.5 26h5M12.5 34.5h5M21.5 34.5h5" />
+    </>
+  ),
+
+  /* Chave: o acesso às embarcações depende de qualificação. */
+  embarcacoes: (
+    <>
+      <circle cx="14" cy="24" r="9.5" />
+      <circle cx="14" cy="24" r="3" />
+      <path d="M23.5 24H44" />
+      <path d="M36 24v6M44 24v7.5" />
+    </>
+  ),
+
+  /* Peixe: a pesca lúdica. */
+  "pesca-ludica": (
+    <>
+      <path d="M4 24c8.5-10.5 24-10.5 32.5 0C28 34.5 12.5 34.5 4 24Z" />
+      <path d="m36.5 24 7.5-7v14Z" />
+      <path d="M24 15.2c-2.4 5.4-2.4 12.2 0 17.6" />
+      <circle cx="12.5" cy="21.5" r="1.2" />
+    </>
+  ),
+
+  /* Envelope: a secretaria responde por email. */
+  contacto: (
+    <>
+      <rect x="4" y="11" width="40" height="26" rx="3" />
+      <path d="m5 13 19 13.6L43 13" />
+    </>
+  ),
+};
+
+function Icone({
+  desenho,
+  className,
+}: {
+  desenho: React.ReactNode;
+  className?: string;
+}) {
   return (
     <svg
       viewBox="0 0 48 48"
@@ -102,4 +169,16 @@ export function IconeAtividade({ slug, className }: Props) {
       {desenho}
     </svg>
   );
+}
+
+export function IconeAtividade({ slug, className }: Props) {
+  const desenho = desenhos[slug];
+  if (!desenho) return null;
+  return <Icone desenho={desenho} className={className} />;
+}
+
+export function IconeServico({ slug, className }: Props) {
+  const desenho = desenhosServicos[slug];
+  if (!desenho) return null;
+  return <Icone desenho={desenho} className={className} />;
 }

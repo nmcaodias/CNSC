@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IconeServico } from "@/components/icones";
 import Image from "next/image";
 import Link from "next/link";
 import { resumoServicos, servicos } from "@/content/servicos";
@@ -45,23 +46,33 @@ export default function Servicos() {
               <li
                 key={s.slug}
                 id={s.slug}
-                className="scroll-mt-28 py-8 first:pt-0 last:pb-0 sm:py-9"
+                className="grid scroll-mt-28 gap-x-6 gap-y-3 py-8 first:pt-0 last:pb-0 sm:grid-cols-[3rem_1fr] sm:py-9"
               >
-                <h2 className="text-xl tracking-tight sm:text-2xl">{s.nome}</h2>
-                <p className="mt-3 leading-relaxed text-tinta-700">
-                  {s.descricao}
-                  {s.detalhe && (
-                    <span className="text-tinta-500"> {s.detalhe}</span>
+                {/* O ícone em coluna própria: assim alinham todos, em vez
+                    de cada um nascer onde o título acaba. */}
+                <IconeServico
+                  slug={s.slug}
+                  className="w-11 text-tinta-400 sm:mt-0.5 sm:w-full"
+                />
+                <div>
+                  <h2 className="text-xl tracking-tight sm:text-2xl">
+                    {s.nome}
+                  </h2>
+                  <p className="mt-3 leading-relaxed text-tinta-700">
+                    {s.descricao}
+                    {s.detalhe && (
+                      <span className="text-tinta-500"> {s.detalhe}</span>
+                    )}
+                  </p>
+                  {s.acao && (
+                    <Link
+                      href={s.acao.href}
+                      className="mt-4 inline-block text-[0.9375rem] text-tinta-950 underline decoration-tinta-300 underline-offset-4 transition-colors hover:decoration-tinta-950"
+                    >
+                      {s.acao.texto}
+                    </Link>
                   )}
-                </p>
-                {s.acao && (
-                  <Link
-                    href={s.acao.href}
-                    className="mt-4 inline-block text-[0.9375rem] text-tinta-950 underline decoration-tinta-300 underline-offset-4 transition-colors hover:decoration-tinta-950"
-                  >
-                    {s.acao.texto}
-                  </Link>
-                )}
+                </div>
               </li>
             ))}
           </ul>
