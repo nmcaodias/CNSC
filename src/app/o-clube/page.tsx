@@ -247,47 +247,87 @@ export default function OClube() {
             Todos classificados como Património Regional dos Açores.
           </p>
 
-          <ul className="mt-12 grid border-t border-l border-tinta-200 sm:grid-cols-2">
-            {botesConhecidos.map((e) => (
-              <li
-                key={e.nome}
-                className="border-r border-b border-tinta-200 p-7"
-              >
-                {botesTodosComFoto && e.foto && (
+          {/* Com fotografia de todos, o nome vai por cima da imagem; sem
+              elas, ficam os cartões de texto. */}
+          {botesTodosComFoto ? (
+            <ul className="mt-12 grid gap-6 sm:grid-cols-2 sm:gap-8">
+              {botesConhecidos.map((e) => (
+                <li key={e.nome} className="relative isolate">
                   <Foto
-                    foto={fotos[e.foto]}
-                    proporcao="paisagem"
+                    foto={fotos[e.foto!]}
+                    proporcao="cartao"
                     sizes="(min-width: 640px) 32rem, 100vw"
                   />
-                )}
-                <div className={botesTodosComFoto && e.foto ? "mt-6" : ""}>
-                  <h3 className="text-2xl tracking-tight">{e.nome}</h3>
-                  <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-[0.9375rem] text-tinta-500">
-                    {e.registo !== "A CONFIRMAR" && (
-                      <div className="flex gap-2">
-                        <dt>Registo</dt>
-                        <dd className="font-mono text-tinta-900">
-                          {e.registo}
-                        </dd>
-                      </div>
-                    )}
-                    {e.ano !== "A CONFIRMAR" && (
-                      <div className="flex gap-2">
-                        <dt>Construído</dt>
-                        <dd className="text-tinta-900">{e.ano}</dd>
-                      </div>
-                    )}
-                    {e.construtor && (
-                      <div className="flex gap-2">
-                        <dt>Mestre</dt>
-                        <dd className="text-tinta-900">{e.construtor}</dd>
-                      </div>
-                    )}
-                  </dl>
-                </div>
-              </li>
-            ))}
-          </ul>
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-noite-950/90 via-noite-950/35 via-45% to-noite-950/5"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+                    <h3 className="text-2xl tracking-tight text-white sm:text-[1.75rem]">
+                      {e.nome}
+                    </h3>
+                    <dl className="mt-1.5 flex flex-wrap gap-x-6 gap-y-0.5 text-[0.875rem] text-white/60">
+                      {e.registo !== "A CONFIRMAR" && (
+                        <div className="flex gap-2">
+                          <dt className="sr-only">Registo</dt>
+                          <dd className="font-mono text-white/85">
+                            {e.registo}
+                          </dd>
+                        </div>
+                      )}
+                      {e.ano !== "A CONFIRMAR" && (
+                        <div className="flex gap-2">
+                          <dt>Construído</dt>
+                          <dd className="text-white/85">{e.ano}</dd>
+                        </div>
+                      )}
+                      {e.construtor && (
+                        <div className="flex gap-2">
+                          <dt>Mestre</dt>
+                          <dd className="text-white/85">{e.construtor}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className="mt-12 grid border-t border-l border-tinta-200 sm:grid-cols-2">
+              {botesConhecidos.map((e) => (
+                <li
+                  key={e.nome}
+                  className="border-r border-b border-tinta-200 p-7"
+                >
+                  <div>
+                    <h3 className="text-2xl tracking-tight">{e.nome}</h3>
+                    <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-[0.9375rem] text-tinta-500">
+                      {e.registo !== "A CONFIRMAR" && (
+                        <div className="flex gap-2">
+                          <dt>Registo</dt>
+                          <dd className="font-mono text-tinta-900">
+                            {e.registo}
+                          </dd>
+                        </div>
+                      )}
+                      {e.ano !== "A CONFIRMAR" && (
+                        <div className="flex gap-2">
+                          <dt>Construído</dt>
+                          <dd className="text-tinta-900">{e.ano}</dd>
+                        </div>
+                      )}
+                      {e.construtor && (
+                        <div className="flex gap-2">
+                          <dt>Mestre</dt>
+                          <dd className="text-tinta-900">{e.construtor}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {lanchasConhecidas.map((e) => (
             <div key={e.nome} className="mt-16 border-t border-tinta-200 pt-10">
