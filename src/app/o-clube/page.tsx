@@ -157,34 +157,29 @@ export default function OClube() {
         </div>
       </section>
 
-      {/* Os botes — escuro e liso: a fotografia de fundo fica para a
-          cronologia, que vem logo acima. Duas seguidas eram demais. */}
-      <section className="bg-noite-950 text-white">
+      {/* Os botes — faixa destacada, sem fotografia: a de fundo fica para
+          a cronologia, que vem logo acima. O tom acompanha o tema, em vez
+          de ser um retângulo preto no meio de uma página clara. */}
+      <section className="border-y border-tinta-200 bg-tinta-100">
         <div className="container-page py-20 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            <SectionTitle rotulo="Património" claro>
+            <SectionTitle rotulo="Património">
               Quatro botes baleeiros
             </SectionTitle>
 
             <div>
-              <p className="text-xl leading-relaxed text-white">
+              <p className="text-xl leading-relaxed text-tinta-950">
                 Preservar os botes é a razão pela qual o clube existe — e a
                 razão pela qual a quota anual importa.
               </p>
-              <p className="mt-6 text-lg leading-relaxed text-white/80">
+              <p className="mt-6 text-lg leading-relaxed text-tinta-700">
                 Saíram da época em que a baleação era trabalho e hoje continuam
                 a sair ao mar, à vela e a remo, nas provas do circuito regional.
                 A manutenção é contínua e depende das quotas e dos apoios que o
                 clube consegue angariar.
               </p>
               <div className="mt-10">
-                <ButtonLink
-                  href="/socios/adesao"
-                  variante="secundario"
-                  className="!border-white !bg-white !text-noite-950 hover:!bg-white/85"
-                >
-                  Apoiar o clube
-                </ButtonLink>
+                <ButtonLink href="/socios/adesao">Apoiar o clube</ButtonLink>
               </div>
             </div>
           </div>
