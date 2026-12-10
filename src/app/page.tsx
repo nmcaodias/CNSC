@@ -17,9 +17,9 @@ const numeros = [
 
 const galeria = [
   fotos.costa,
-  fotos.boteRosa,
+  fotos.remoFeminino,
   fotos.piscina,
-  fotos.frota,
+  fotos.mergulhoNoCais,
 ];
 
 export default function Home() {
@@ -124,8 +124,8 @@ export default function Home() {
       <div className="relative isolate">
         <div className="relative aspect-[16/7] w-full sm:aspect-[32/9]">
           <Image
-            src={fotos.regata.src}
-            alt={fotos.regata.alt}
+            src={fotos.frotaEmLinha.src}
+            alt={fotos.frotaEmLinha.alt}
             fill
             sizes="100vw"
             placeholder="blur"

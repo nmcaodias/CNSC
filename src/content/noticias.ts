@@ -25,7 +25,7 @@ export type Noticia = {
 export const noticias: readonly Noticia[] = [
   {
     slug: "exemplo-duplo-titulo-rota-dos-baleeiros",
-    imagem: "regata",
+    imagem: "partidaDaFrota",
     titulo: "Duplo título na Rota dos Baleeiros 2026",
     data: "2026-09-20",
     categoria: "Competição",
@@ -40,7 +40,7 @@ export const noticias: readonly Noticia[] = [
   },
   {
     slug: "exemplo-projeto-cafre",
-    imagem: "sedeDoClube",
+    imagem: "escolaDeVelaIgreja",
     titulo: "Projeto CAFRE leva as crianças ao bote pela primeira vez",
     data: "2026-06-14",
     categoria: "Formação",
@@ -55,7 +55,7 @@ export const noticias: readonly Noticia[] = [
   },
   {
     slug: "exemplo-regata-joao-baptista-medina",
-    imagem: "remo",
+    imagem: "companhaFeminina",
     titulo: "Regata João Baptista Medina reuniu botes de toda a ilha",
     data: "2026-08-09",
     categoria: "Comunidade",

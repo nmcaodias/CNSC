@@ -22,7 +22,7 @@ export default function Servicos() {
 
       <Section className="!pb-0">
         <Foto
-          foto={fotos.molhe}
+          foto={fotos.passeioDeLancha}
           proporcao="larga"
           sizes="(min-width: 1280px) 76rem, 100vw"
         />

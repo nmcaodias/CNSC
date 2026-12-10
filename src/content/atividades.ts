@@ -41,7 +41,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "remo",
-    foto: "remo",
+    foto: "remoEquipa",
     nome: "Remo",
     resumo:
       "Companhas masculinas e femininas, campeãs da Rota dos Baleeiros 2026 no remo masculino e no remo feminino.",
@@ -50,7 +50,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "formacao",
-    foto: "tripulacao",
+    foto: "escolaDeVela",
     nome: "Formação",
     resumo:
       "Projeto CAFRE: uma embarcação à escala de quem começa, construída nas Ribeiras pelos sócios com o Município.",
@@ -69,7 +69,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "eventos",
-    foto: "regata",
+    foto: "publicoNoMolhe",
     nome: "Eventos e Dias Abertos",
     resumo:
       "O festival Santa Cruz, Terra do Mar, a Open Regatta e os encontros Porto Aberto: o Clube aberto à comunidade.",

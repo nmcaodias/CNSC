@@ -19,6 +19,22 @@ import molhe from "@/fotos/molhe.jpg";
 import frota from "@/fotos/frota.jpg";
 import remo from "@/fotos/remo.jpg";
 import remoPico from "@/fotos/remo-pico.jpg";
+import frotaEmLinha from "@/fotos/frota-em-linha.jpg";
+import partidaDaFrota from "@/fotos/partida-da-frota.jpg";
+import remoEquipa from "@/fotos/remo-equipa.jpg";
+import remoEsforco from "@/fotos/remo-esforco.jpg";
+import boteCauda from "@/fotos/bote-cauda-de-baleia.jpg";
+import velaPintada from "@/fotos/vela-pintada.jpg";
+import lanchaAcoreana from "@/fotos/lancha-acoreana.jpg";
+import mergulhoNoCais from "@/fotos/mergulho-no-cais.jpg";
+import companhaFeminina from "@/fotos/companha-feminina.jpg";
+import botesNaRampa from "@/fotos/botes-na-rampa.jpg";
+import publicoNoMolhe from "@/fotos/publico-no-molhe.jpg";
+import escolaDeVela from "@/fotos/escola-de-vela.jpg";
+import escolaDeVelaIgreja from "@/fotos/escola-de-vela-igreja.jpg";
+import remoFeminino from "@/fotos/remo-feminino.jpg";
+import passeioDeBote from "@/fotos/passeio-de-bote.jpg";
+import passeioDeLancha from "@/fotos/passeio-de-lancha.jpg";
 
 /**
  * FOTOGRAFIAS DO CLUBE
@@ -56,7 +72,6 @@ export type Foto = {
 export const fotos = {
   capaRegata: {
     src: capaRegata,
-    ano: 2025,
     alt: "Dois botes baleeiros a navegar lado a lado à vista de Santa Cruz das Ribeiras, com a cruz de Cristo encarnada pintada na vela do primeiro e a encosta de vinha e casas atrás.",
     legenda: "Dois botes à vela, à vista das Ribeiras",
   },
@@ -167,6 +182,86 @@ export const fotos = {
     ano: 2016,
     alt: "Um bote baleeiro a remos junto à costa de lava, com a montanha do Pico a erguer-se atrás.",
     legenda: "A remos, junto à costa",
+  },
+  frotaEmLinha: {
+    src: frotaEmLinha,
+    ano: 2026,
+    alt: "Vários botes baleeiros alinhados à vela junto à costa de rocha escura, com as velas brancas abertas na partida da regata.",
+  },
+  partidaDaFrota: {
+    src: partidaDaFrota,
+    ano: 2026,
+    alt: "A frota de botes baleeiros agrupada antes da partida, com as velas sobrepostas contra a encosta.",
+  },
+  remoEquipa: {
+    src: remoEquipa,
+    ano: 2026,
+    alt: "Companha a remar um bote baleeiro de borda azul, os remos a sair da água em conjunto.",
+  },
+  remoEsforco: {
+    src: remoEsforco,
+    ano: 2026,
+    alt: "Remadores de camisola azul a puxar os remos a bordo de um bote baleeiro, vistos de perto.",
+  },
+  boteCauda: {
+    src: boteCauda,
+    ano: 2026,
+    alt: "Bote baleeiro com uma cauda de baleia pintada no casco, a navegar à vela com a tripulação de coletes a bordo.",
+  },
+  velaPintada: {
+    src: velaPintada,
+    ano: 2026,
+    alt: "Pormenor de uma vela de bote baleeiro com uma ave pintada a encarnado, e o mastro de madeira ao lado.",
+  },
+  lanchaAcoreana: {
+    src: lanchaAcoreana,
+    ano: 2026,
+    alt: 'A lancha baleeira "Açoreana", LP-73-B, com pessoas a bordo junto à costa de lava.',
+  },
+  mergulhoNoCais: {
+    src: mergulhoNoCais,
+    ano: 2026,
+    alt: "Um rapaz a mergulhar do cais para a água, com a igreja e as casas das Ribeiras ao fundo.",
+  },
+  companhaFeminina: {
+    src: companhaFeminina,
+    ano: 2023,
+    alt: "A companha feminina do clube a bordo de um bote de borda encarnada, com os remos preparados.",
+  },
+  botesNaRampa: {
+    src: botesNaRampa,
+    ano: 2023,
+    alt: "Botes baleeiros a serem metidos à água na rampa do porto, com outros alinhados no cais.",
+  },
+  publicoNoMolhe: {
+    src: publicoNoMolhe,
+    ano: 2023,
+    alt: "Lancha baleeira cheia de gente a assistir à regata, junto ao molhe onde se juntou mais público.",
+  },
+  escolaDeVela: {
+    src: escolaDeVela,
+    ano: 2019,
+    alt: "Pequenos barcos à vela da escola náutica dentro do porto, com jovens ao leme.",
+  },
+  escolaDeVelaIgreja: {
+    src: escolaDeVelaIgreja,
+    ano: 2019,
+    alt: "Dois barcos à vela de iniciação dentro do porto das Ribeiras, com a igreja e a vila atrás.",
+  },
+  remoFeminino: {
+    src: remoFeminino,
+    ano: 2019,
+    alt: "Três remadoras a remar num bote baleeiro, vistas de perto, com os remos em pleno movimento.",
+  },
+  passeioDeBote: {
+    src: passeioDeBote,
+    ano: 2019,
+    alt: "Passageiros de colete salva-vidas sentados num bote baleeiro durante um passeio, com a costa do Pico atrás.",
+  },
+  passeioDeLancha: {
+    src: passeioDeLancha,
+    ano: 2019,
+    alt: "Lancha baleeira em navegação com passageiros a bordo e a esteira branca atrás.",
   },
 } as const satisfies Record<string, Foto>;
 
