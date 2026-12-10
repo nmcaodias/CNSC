@@ -5,7 +5,8 @@
  * Açores, e a lancha baleeira Açoreana, que é do clube mas não é um bote.
  *
  * Enquanto o `nome` de uma embarcação for "A CONFIRMAR", ela não aparece
- * na página: mais vale não dizer nada do que dizer que falta a informação.
+ * na página. Os outros campos aparecem um a um, à medida que se souberem:
+ * mais vale mostrar menos do que anunciar o que falta.
  *
  * `foto` é o nome de uma fotografia em `src/content/fotos.ts`, ou `null`
  * enquanto não houver uma fotografia daquela embarcação em concreto.
@@ -31,7 +32,7 @@ export type Embarcacao = {
 
 export const frota: readonly Embarcacao[] = [
   {
-    nome: "A CONFIRMAR",
+    nome: "São Miguel",
     registo: "A CONFIRMAR",
     ano: "A CONFIRMAR",
     nota: "A CONFIRMAR",
@@ -39,15 +40,7 @@ export const frota: readonly Embarcacao[] = [
     foto: null,
   },
   {
-    nome: "A CONFIRMAR",
-    registo: "LP-59-B",
-    ano: "A CONFIRMAR",
-    nota: "A CONFIRMAR",
-    classificado: true,
-    foto: "boteDoClubeAVela",
-  },
-  {
-    nome: "A CONFIRMAR",
+    nome: "Boavista",
     registo: "A CONFIRMAR",
     ano: "A CONFIRMAR",
     nota: "A CONFIRMAR",
@@ -55,7 +48,15 @@ export const frota: readonly Embarcacao[] = [
     foto: null,
   },
   {
-    nome: "A CONFIRMAR",
+    nome: "São João",
+    registo: "A CONFIRMAR",
+    ano: "A CONFIRMAR",
+    nota: "A CONFIRMAR",
+    classificado: true,
+    foto: null,
+  },
+  {
+    nome: "Maria da Boa Viagem",
     registo: "A CONFIRMAR",
     ano: "A CONFIRMAR",
     nota: "A CONFIRMAR",
@@ -68,11 +69,13 @@ export const frota: readonly Embarcacao[] = [
     ano: "A CONFIRMAR",
     nota: "A CONFIRMAR",
     classificado: false,
-    foto: "acoreanaCompleta",
+    foto: null,
   },
 ];
 
-/** As embarcações com os dados preenchidos, as únicas que a página mostra. */
-export const frotaConhecida = frota.filter(
-  (e) => e.nome !== "A CONFIRMAR" && e.nota !== "A CONFIRMAR",
-);
+/**
+ * As embarcações que já têm nome: as únicas que a página mostra. Os
+ * restantes campos aparecem só quando deixam de estar "A CONFIRMAR", por
+ * isso uma embarcação pode entrar com o nome e ganhar o resto depois.
+ */
+export const frotaConhecida = frota.filter((e) => e.nome !== "A CONFIRMAR");

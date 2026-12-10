@@ -240,9 +240,12 @@ export default function OClube() {
             </p>
           )}
 
-          <ul className="mt-12 grid gap-10 sm:grid-cols-2 sm:gap-12">
+          <ul className="mt-12 grid border-t border-l border-tinta-200 sm:grid-cols-2 lg:grid-cols-3">
             {frotaConhecida.map((e) => (
-              <li key={e.registo}>
+              <li
+                key={e.nome}
+                className="border-r border-b border-tinta-200 p-7"
+              >
                 {e.foto && (
                   <Foto
                     foto={fotos[e.foto]}
@@ -258,10 +261,14 @@ export default function OClube() {
                   </p>
                   <h3 className="mt-3 text-2xl tracking-tight">{e.nome}</h3>
                   <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-1 text-[0.9375rem] text-tinta-500">
-                    <div className="flex gap-2">
-                      <dt>Registo</dt>
-                      <dd className="font-mono text-tinta-900">{e.registo}</dd>
-                    </div>
+                    {e.registo !== "A CONFIRMAR" && (
+                      <div className="flex gap-2">
+                        <dt>Registo</dt>
+                        <dd className="font-mono text-tinta-900">
+                          {e.registo}
+                        </dd>
+                      </div>
+                    )}
                     {e.ano !== "A CONFIRMAR" && (
                       <div className="flex gap-2">
                         <dt>Construído</dt>
@@ -275,9 +282,11 @@ export default function OClube() {
                       </div>
                     )}
                   </dl>
-                  <p className="mt-4 leading-relaxed text-tinta-700">
-                    {e.nota}
-                  </p>
+                  {e.nota !== "A CONFIRMAR" && (
+                    <p className="mt-4 leading-relaxed text-tinta-700">
+                      {e.nota}
+                    </p>
+                  )}
                 </div>
               </li>
             ))}
