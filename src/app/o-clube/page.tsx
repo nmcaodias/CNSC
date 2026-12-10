@@ -157,34 +157,31 @@ export default function OClube() {
         </div>
       </section>
 
-      {/* Os botes — faixa destacada, sem fotografia: a de fundo fica para
-          a cronologia, que vem logo acima. O tom acompanha o tema, em vez
-          de ser um retângulo preto no meio de uma página clara. */}
-      <section className="border-y border-tinta-200 bg-tinta-100">
-        <div className="container-page py-20 sm:py-28">
-          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            <SectionTitle rotulo="Património">
-              Quatro botes baleeiros
-            </SectionTitle>
+      {/* Os botes — secção normal, como as outras da página: a faixa de
+          fundo fica para a cronologia, que vem logo acima. */}
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <SectionTitle rotulo="Património">
+            Quatro botes baleeiros
+          </SectionTitle>
 
-            <div>
-              <p className="text-xl leading-relaxed text-tinta-950">
-                Preservar os botes é a razão pela qual o clube existe — e a
-                razão pela qual a quota anual importa.
-              </p>
-              <p className="mt-6 text-lg leading-relaxed text-tinta-700">
-                Saíram da época em que a baleação era trabalho e hoje continuam
-                a sair ao mar, à vela e a remo, nas provas do circuito regional.
-                A manutenção é contínua e depende das quotas e dos apoios que o
-                clube consegue angariar.
-              </p>
-              <div className="mt-10">
-                <ButtonLink href="/socios/adesao">Apoiar o clube</ButtonLink>
-              </div>
+          <div>
+            <p className="text-xl leading-relaxed text-tinta-950">
+              Preservar os botes é a razão pela qual o clube existe — e a razão
+              pela qual a quota anual importa.
+            </p>
+            <p className="mt-6 text-lg leading-relaxed text-tinta-700">
+              Saíram da época em que a baleação era trabalho e hoje continuam a
+              sair ao mar, à vela e a remo, nas provas do circuito regional. A
+              manutenção é contínua e depende das quotas e dos apoios que o
+              clube consegue angariar.
+            </p>
+            <div className="mt-10">
+              <ButtonLink href="/socios/adesao">Apoiar o clube</ButtonLink>
             </div>
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* A frota: os botes num bloco, a lancha noutro */}
       {botesConhecidos.length > 0 && (
