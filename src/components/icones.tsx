@@ -30,16 +30,16 @@ const desenhos: Record<string, React.ReactNode> = {
     </>
   ),
 
-  /* O aparelho do bote: a vela de espicha, com a verga a atravessar o pano
-     na diagonal, e a bujarrona à proa. */
+  /* O aparelho do bote: mastro inclinado para ré, pano triangular com a
+     retranca a passar para lá da popa, e a bujarrona à proa. */
   vela: (
     <>
-      <path d="M9 30c6 4 22 4 28 0" />
-      <path d="M9 30c1.8 4.8 3 7 5 8.2 6.4 1.8 13.6 1.8 19 0 2-1.2 3.2-3.4 4-8.2" />
-      <path d="M21 32 22 6.5" />
-      <path d="M22 12.5 37 9l-1.5 20H22Z" />
-      <path d="M22 29 37 9" />
-      <path d="M21.6 8.5 11 28.5l9.4-.8Z" />
+      <path d="M8 30c6.5 4 23 4 30 0" />
+      <path d="M8 30c1.8 4.8 3 7 5 8.2 6.8 1.8 14.6 1.8 20 0 2-1.2 3.2-3.4 4-8.2" />
+      <path d="m18.8 29.5 4-24.5" />
+      <path d="M23 6.5 38.5 26.5 19.2 28Z" />
+      <path d="M19 28.4h20.6" />
+      <path d="M22.4 8.5 8.5 27.3l9.6.9Z" />
     </>
   ),
 

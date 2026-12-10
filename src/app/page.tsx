@@ -125,19 +125,6 @@ export default function Home() {
             />
           </div>
         </div>
-
-        <div className="mt-6 grid gap-6 sm:mt-8 sm:grid-cols-3 sm:gap-8">
-          {[fotos.aMeterNaAgua, fotos.aArmarOMastro, fotos.companhaAoLeme].map(
-            (f) => (
-              <Foto
-                key={f.src.src}
-                foto={f}
-                proporcao="paisagem"
-                sizes="(min-width: 640px) 24rem, 100vw"
-              />
-            ),
-          )}
-        </div>
       </Section>
 
       {/* Faixa: regata */}
