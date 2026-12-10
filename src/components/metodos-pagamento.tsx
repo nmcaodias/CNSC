@@ -57,7 +57,7 @@ export function MetodosPagamento() {
 
 function Marca({ children }: { children: string }) {
   return (
-    <span className="rotulo inline-flex h-6 shrink-0 items-center rounded-full border border-tinta-300 bg-white px-2.5 !text-tinta-900">
+    <span className="rotulo inline-flex h-6 shrink-0 items-center rounded-full border border-tinta-300 bg-papel px-2.5 !text-tinta-900">
       {children}
     </span>
   );

@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { useId } from "react";
 
 const baseCampo =
-  "block w-full rounded-lg border bg-white px-4 py-3 text-base text-tinta-900 transition-colors placeholder:text-tinta-400 focus:border-tinta-950 focus:ring-1 focus:ring-tinta-950 focus:outline-none disabled:bg-tinta-50";
+  "block w-full rounded-lg border bg-papel px-4 py-3 text-base text-tinta-900 transition-colors placeholder:text-tinta-400 focus:border-tinta-950 focus:ring-1 focus:ring-tinta-950 focus:outline-none disabled:bg-tinta-50";
 
 const comErro = (erro?: string) =>
   erro ? "border-alerta-600" : "border-tinta-300";

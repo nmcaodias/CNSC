@@ -31,7 +31,7 @@ export default function Servicos() {
       <Section>
         <ul className="grid gap-px bg-tinta-200 sm:grid-cols-2 lg:grid-cols-3">
           {servicos.map((s, i) => (
-            <li key={s.slug} className="bg-white">
+            <li key={s.slug} className="bg-papel">
               <div id={s.slug} className="flex h-full scroll-mt-24 flex-col p-8">
                 <span className="numeral">
                   {String(i + 1).padStart(2, "0")}

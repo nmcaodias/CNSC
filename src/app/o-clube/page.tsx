@@ -74,7 +74,7 @@ export default function OClube() {
         <SectionTitle rotulo="Valores">O que nos orienta</SectionTitle>
         <dl className="mt-12 grid gap-px bg-tinta-200 sm:grid-cols-2 lg:grid-cols-3">
           {valores.map((v, i) => (
-            <div key={v.titulo} className="bg-white p-7">
+            <div key={v.titulo} className="bg-papel p-7">
               <span className="numeral">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -149,7 +149,7 @@ export default function OClube() {
       </Section>
 
       {/* Os botes */}
-      <section className="relative isolate overflow-hidden bg-tinta-950 text-white">
+      <section className="relative isolate overflow-hidden bg-noite-950 text-white">
         <Image
           src={fotos.velaAncora.src}
           alt=""
@@ -160,7 +160,7 @@ export default function OClube() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-tinta-950/95 via-tinta-950/85 to-tinta-950/65"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-noite-950/95 via-noite-950/85 to-noite-950/65"
         />
         <div className="container-page py-20 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
@@ -183,7 +183,7 @@ export default function OClube() {
                 <ButtonLink
                   href="/socios/adesao"
                   variante="secundario"
-                  className="!border-white !bg-white !text-tinta-950 hover:!bg-tinta-100"
+                  className="!border-white !bg-white !text-noite-950 hover:!bg-white/85"
                 >
                   Apoiar o clube
                 </ButtonLink>

@@ -104,7 +104,7 @@ export default function Socios() {
         <SectionTitle rotulo="Benefícios">Porquê fazer parte</SectionTitle>
         <dl className="mt-12 grid gap-px bg-tinta-200 sm:grid-cols-2 lg:grid-cols-3">
           {beneficios.map((b, i) => (
-            <div key={b.titulo} className="bg-white p-7">
+            <div key={b.titulo} className="bg-papel p-7">
               <span className="numeral">{String(i + 1).padStart(2, "0")}</span>
               <dt className="mt-5 text-xl font-medium tracking-tight text-tinta-950">
                 {b.titulo}
@@ -117,7 +117,7 @@ export default function Socios() {
             <div
               key={`vazio-${i}`}
               aria-hidden="true"
-              className={`hidden bg-white ${i < faltamSm ? "sm:block" : "sm:hidden"} ${i < faltamLg ? "lg:block" : "lg:hidden"}`}
+              className={`hidden bg-papel ${i < faltamSm ? "sm:block" : "sm:hidden"} ${i < faltamLg ? "lg:block" : "lg:hidden"}`}
             />
           ))}
         </dl>

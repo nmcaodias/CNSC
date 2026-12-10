@@ -112,7 +112,7 @@ export default async function NoticiaPagina({ params }: Props) {
           </div>
           <ul className="mt-8 grid gap-px bg-tinta-200 sm:grid-cols-3">
             {outras.map((n) => (
-              <li key={n.slug} className="bg-white">
+              <li key={n.slug} className="bg-papel">
                 <Link href={`/noticias/${n.slug}`} className="group block p-7">
                   <time dateTime={n.data} className="numeral">
                     {formatarData(n.data)}

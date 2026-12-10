@@ -13,7 +13,7 @@ export function Capa({ children }: { children: ReactNode }) {
   const foto = videoCapa?.poster ?? fotos.capaRegata;
 
   return (
-    <section className="relative isolate flex min-h-[32rem] items-end overflow-hidden bg-tinta-950 sm:min-h-[80vh] sm:max-h-[48rem]">
+    <section className="relative isolate flex min-h-[32rem] items-end overflow-hidden bg-noite-950 sm:min-h-[80vh] sm:max-h-[48rem]">
       {videoCapa ? (
         <video
           // O vídeo é decoração: a informação está no texto por cima.
@@ -42,7 +42,7 @@ export function Capa({ children }: { children: ReactNode }) {
       {/* Véu: escuro em baixo, onde está o texto; quase limpo em cima. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-tinta-950/95 from-5% via-tinta-950/45 via-55% to-tinta-950/10"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-noite-950/95 from-5% via-noite-950/45 via-55% to-noite-950/10"
       />
 
       <div className="container-page w-full pt-28 pb-14 sm:pb-20">{children}</div>

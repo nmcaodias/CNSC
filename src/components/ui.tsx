@@ -80,7 +80,7 @@ export function Card({
 }: ComponentProps<"div">) {
   return (
     <div
-      className={`rounded-xl border border-tinta-200 bg-white p-7 ${className}`}
+      className={`rounded-xl border border-tinta-200 bg-papel p-7 ${className}`}
       {...props}
     >
       {children}
@@ -89,11 +89,11 @@ export function Card({
 }
 
 const estilos = {
-  primario: "bg-tinta-950 text-white hover:bg-tinta-900",
+  primario: "bg-tinta-950 text-papel hover:bg-tinta-900",
   secundario:
-    "border border-tinta-300 bg-white text-tinta-950 hover:border-tinta-950",
+    "border border-tinta-300 bg-papel text-tinta-950 hover:border-tinta-950",
   contorno: "border border-white/30 text-white hover:border-white",
-  claro: "border border-tinta-300 bg-white text-tinta-950 hover:border-tinta-950",
+  claro: "border border-tinta-300 bg-papel text-tinta-950 hover:border-tinta-950",
 } as const;
 
 type Variante = keyof typeof estilos;

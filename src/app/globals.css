@@ -1,6 +1,24 @@
 @import "tailwindcss";
 
 @theme {
+  /*
+   * A escala `tinta` é relativa, não absoluta: 50 é "quase o fundo da
+   * página" e 950 é "a tinta mais forte". No tema escuro os valores são
+   * trocados (ver o bloco `prefers-color-scheme: dark` mais abaixo), e por
+   * isso todo o site acompanha o tema sem se reescrever uma classe.
+   *
+   * Para o que tem de ficar escuro nos dois temas — as faixas com
+   * fotografia por baixo e o visor da galeria — há a escala `noite`, que
+   * nunca muda.
+   */
+
+  /* Papel: o fundo da página e dos cartões. */
+  --color-papel: #ffffff;
+
+  /* Noite: escuro fixo, igual nos dois temas. */
+  --color-noite-900: #171716;
+  --color-noite-950: #0b0b0a;
+
   /* Tinta: a escala neutra que suporta quase tudo. */
   --color-tinta-50: #fafafa;
   --color-tinta-100: #f4f4f3;
@@ -31,9 +49,55 @@
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/*
+ * TEMA ESCURO
+ *
+ * Segue o que a pessoa tem definido no sistema ou no browser. Não há
+ * botão: `prefers-color-scheme` é a preferência que ela já exprimiu.
+ *
+ * A escala `tinta` inverte-se, e com ela o site inteiro. Os valores não
+ * são a inversão aritmética da escala clara — os filetes precisam de
+ * subir um pouco para continuarem a ver-se, e o texto corrido de descer,
+ * para não brilhar.
+ */
+@media (prefers-color-scheme: dark) {
+  @theme {
+    --color-papel: #0e0e0d;
+
+    --color-tinta-50: #151514;
+    --color-tinta-100: #1b1b19;
+    --color-tinta-200: #2b2b28;
+    --color-tinta-300: #3d3d39;
+    --color-tinta-400: #6e6e69;
+    --color-tinta-500: #9a9a94;
+    --color-tinta-700: #c4c4bf;
+    --color-tinta-900: #ebebe8;
+    --color-tinta-950: #f7f7f5;
+
+    --color-mar-50: #0d2028;
+    --color-mar-100: #113240;
+    --color-mar-200: #1d5064;
+    --color-mar-300: #3e92b2;
+    --color-mar-500: #56afcd;
+    --color-mar-600: #7cc6e0;
+    --color-mar-700: #9bd6ec;
+
+    --color-alerta-50: #2a1411;
+    --color-alerta-300: #8c4b38;
+    --color-alerta-600: #e8947d;
+    --color-alerta-700: #f2b09b;
+  }
+}
+
 @layer base {
   :root {
     color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+    }
   }
 
   html {
@@ -55,7 +119,7 @@
   }
 
   body {
-    @apply bg-white font-sans text-tinta-900 antialiased;
+    @apply bg-papel font-sans text-tinta-900 antialiased;
     font-synthesis-weight: none;
   }
 

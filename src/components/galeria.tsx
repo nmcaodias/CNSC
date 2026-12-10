@@ -76,7 +76,7 @@ export function Galeria({ fotos }: { fotos: readonly Foto[] }) {
         }}
         // O painel é o próprio <dialog>, a ocupar o ecrã todo: assim o fundo
         // escuro não depende do suporte a ::backdrop.
-        className="h-full max-h-none w-full max-w-none bg-tinta-950/97 text-white backdrop:bg-tinta-950/80"
+        className="h-full max-h-none w-full max-w-none bg-noite-950/97 text-white backdrop:bg-noite-950/80"
       >
         {foto && (
           <figure className="mx-auto flex h-full w-[min(92vw,72rem)] flex-col justify-center py-8">

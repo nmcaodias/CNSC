@@ -24,7 +24,7 @@ export function SiteHeader() {
     pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-tinta-200 bg-white/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-tinta-200 bg-papel/85 backdrop-blur-md">
       <div className="container-page flex h-16 items-center justify-between gap-6 sm:h-20">
         <Link
           href="/"
@@ -63,7 +63,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-1">
           <Link
             href="/socios/adesao"
-            className="hidden min-h-10 items-center rounded-full bg-tinta-950 px-5 text-[0.9375rem] font-medium text-white transition-colors hover:bg-tinta-900 sm:inline-flex"
+            className="hidden min-h-10 items-center rounded-full bg-tinta-950 px-5 text-[0.9375rem] font-medium text-papel transition-colors hover:bg-tinta-900 sm:inline-flex"
           >
             Ser sócio
           </Link>
@@ -93,7 +93,7 @@ export function SiteHeader() {
         <nav
           id="menu-movel"
           aria-label="Navegação principal"
-          className="border-t border-tinta-200 bg-white lg:hidden"
+          className="border-t border-tinta-200 bg-papel lg:hidden"
         >
           <ul className="container-page flex flex-col py-3">
             {navegacao.map((item) => (
@@ -114,7 +114,7 @@ export function SiteHeader() {
               <Link
                 href="/socios/adesao"
                 onClick={fechar}
-                className="flex min-h-12 items-center justify-center rounded-full bg-tinta-950 px-5 text-base font-medium text-white"
+                className="flex min-h-12 items-center justify-center rounded-full bg-tinta-950 px-5 text-base font-medium text-papel"
               >
                 Ser sócio
               </Link>
