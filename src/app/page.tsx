@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { clube } from "@/content/clube";
 import { atividades } from "@/content/atividades";
+import { IconeAtividade } from "@/components/icones";
 import { noticiasOrdenadas } from "@/content/noticias";
 import { categoriaPadrao } from "@/content/quotas";
 import { formatarData, formatarEuros } from "@/lib/format";
@@ -167,9 +168,15 @@ export default function Home() {
                 href={`/atividades#${a.slug}`}
                 className="group flex h-full flex-col p-7 transition-colors hover:bg-tinta-50"
               >
-                <span className="numeral">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="numeral">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <IconeAtividade
+                    slug={a.slug}
+                    className="w-12 text-tinta-400 transition-colors group-hover:text-mar-500"
+                  />
+                </div>
                 <h3 className="mt-5 text-xl">{a.nome}</h3>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-tinta-500">
                   {a.resumo}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IconeAtividade } from "@/components/icones";
 import { atividades, eventos, resumoAtividades } from "@/content/atividades";
 import { clube } from "@/content/clube";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
@@ -52,9 +53,15 @@ export default function Atividades() {
             >
               <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
                 <div>
-                  <span className="numeral">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                  <div className="flex items-center gap-5">
+                    <span className="numeral">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <IconeAtividade
+                      slug={a.slug}
+                      className="w-14 text-tinta-400"
+                    />
+                  </div>
                   <h2 className="mt-4 text-3xl sm:text-[2.5rem] sm:leading-[1.1]">
                     {a.nome}
                   </h2>
