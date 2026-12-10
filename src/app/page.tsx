@@ -11,8 +11,10 @@ import { fotos } from "@/content/fotos";
 
 const numeros = [
   { valor: "04", rotulo: "botes baleeiros classificados" },
-  { valor: String(new Date().getFullYear() - clube.anoFundacao).padStart(2, "0"), rotulo: `anos de clube, desde ${clube.anoFundacao}` },
-  { valor: "02", rotulo: "títulos na Rota dos Baleeiros 2026" },
+  {
+    valor: String(new Date().getFullYear() - clube.anoFundacao).padStart(2, "0"),
+    rotulo: `anos de clube, desde ${clube.anoFundacao}`,
+  },
 ];
 
 const galeria = [
@@ -36,8 +38,8 @@ export default function Home() {
         <p className="rotulo !text-white/70">
           {clube.localidade} · Ilha do {clube.ilha} · Açores
         </p>
-        <h1 className="mt-5 max-w-[15ch] text-[2.75rem] leading-[1.02] text-white sm:text-7xl lg:text-[5rem]">
-          O mar, trabalhado todos os dias
+        <h1 className="mt-5 max-w-[20ch] text-[2.5rem] leading-[1.05] text-white sm:text-6xl lg:text-[4.25rem]">
+          {clube.lema}
         </h1>
       </Capa>
 
@@ -58,11 +60,11 @@ export default function Home() {
 
       {/* Números */}
       <div className="border-y border-tinta-200">
-        <dl className="container-page grid divide-y divide-tinta-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <dl className="container-page grid divide-y divide-tinta-200 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
           {numeros.map((n, i) => (
             <div
               key={n.rotulo}
-              className={`py-8 ${i > 0 ? "sm:pl-8" : ""} ${i < 2 ? "sm:pr-8" : ""}`}
+              className={`py-8 ${i > 0 ? "sm:pl-8" : "sm:pr-8"}`}
             >
               <dt className="sr-only">{n.rotulo}</dt>
               <dd>
@@ -237,6 +239,12 @@ export default function Home() {
           <SectionTitle rotulo="Notícias">Últimas do clube</SectionTitle>
           <Seta href="/noticias">Arquivo completo</Seta>
         </div>
+
+        <p className="mt-8 border-l-2 border-tinta-300 pl-4 text-[0.9375rem] leading-relaxed text-tinta-500">
+          Conteúdo de demonstração: os textos abaixo são exemplos, para
+          mostrar o aspeto da página. Vão ser substituídos pelas notícias
+          verdadeiras do clube.
+        </p>
 
         <ul className="mt-14 divide-y divide-tinta-200 border-t border-tinta-200">
           {destaques.map((n) => (

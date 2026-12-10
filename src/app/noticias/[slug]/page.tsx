@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { noticias, noticiaPorSlug, noticiasOrdenadas } from "@/content/noticias";
 import { formatarData } from "@/lib/format";
-import { Section, Seta } from "@/components/ui";
+import { Aviso, Section, Seta } from "@/components/ui";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
@@ -84,6 +84,14 @@ export default async function NoticiaPagina({ params }: Props) {
       )}
 
       <Section>
+        <div className="mb-10 max-w-[40rem]">
+          <Aviso tom="atencao" titulo="Conteúdo de demonstração">
+            Este texto é um exemplo, escrito à volta de factos reais do clube,
+            para mostrar o aspeto de uma notícia. Vai ser substituído pela
+            notícia verdadeira.
+          </Aviso>
+        </div>
+
         <article className="max-w-[40rem]">
           <p className="text-xl leading-relaxed text-tinta-950">
             {noticia.resumo}
