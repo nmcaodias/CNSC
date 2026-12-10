@@ -3,6 +3,7 @@ import { IconeAtividade } from "@/components/icones";
 import { atividades, eventos, resumoAtividades } from "@/content/atividades";
 import { clube } from "@/content/clube";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
+import Image from "next/image";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
@@ -19,21 +20,19 @@ export default function Atividades() {
         sobretitulo="Atividades"
         titulo="O que fazemos no clube"
         descricao={resumoAtividades}
+        foto="picoEVelas"
       />
 
       {/* Índice rápido */}
       <div className="border-b border-tinta-200">
         <nav aria-label="Atividades" className="container-page py-6">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {atividades.map((a, i) => (
+            {atividades.map((a) => (
               <li key={a.slug}>
                 <a
                   href={`#${a.slug}`}
-                  className="group inline-flex items-baseline gap-2 text-[0.9375rem] text-tinta-500 transition-colors hover:text-tinta-950"
+                  className="text-[0.9375rem] text-tinta-500 transition-colors hover:text-tinta-950"
                 >
-                  <span className="numeral">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   {a.nome}
                 </a>
               </li>
@@ -51,33 +50,29 @@ export default function Atividades() {
               id={a.slug}
               className="scroll-mt-24 py-12 first:pt-0 sm:py-16"
             >
-              <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-                <div>
-                  <div className="flex items-center gap-5">
-                    <span className="numeral">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <IconeAtividade
-                      slug={a.slug}
-                      className="w-14 text-tinta-400"
-                    />
-                  </div>
-                  <h2 className="mt-4 text-3xl sm:text-[2.5rem] sm:leading-[1.1]">
-                    {a.nome}
-                  </h2>
-                  {a.foto && (
-                    <div className="mt-8">
-                      <Foto
-                        foto={fotos[a.foto]}
-                        proporcao="paisagem"
-                        sizes="(min-width: 1024px) 26rem, 100vw"
-                      />
-                    </div>
-                  )}
-                </div>
+              {/* Duas colunas cheias, a alternar de lado: a fotografia já
+                  não fica debaixo do título a deixar meia página vazia. */}
+              <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+                {a.foto && (
+                  <Foto
+                    foto={fotos[a.foto]}
+                    proporcao="paisagem"
+                    sizes="(min-width: 1024px) 34rem, 100vw"
+                    className={i % 2 === 1 ? "lg:order-2" : undefined}
+                  />
+                )}
 
                 <div>
-                  <p className="text-xl leading-relaxed text-tinta-900">
+                  <div className="flex items-center gap-5">
+                    <h2 className="text-3xl sm:text-[2.5rem] sm:leading-[1.1]">
+                      {a.nome}
+                    </h2>
+                    <IconeAtividade
+                      slug={a.slug}
+                      className="w-12 shrink-0 text-tinta-400"
+                    />
+                  </div>
+                  <p className="mt-6 text-xl leading-relaxed text-tinta-900">
                     {a.resumo}
                   </p>
                   <p className="mt-5 leading-relaxed text-tinta-700">
@@ -93,19 +88,6 @@ export default function Atividades() {
             </li>
           ))}
         </ul>
-
-        {/* No lugar do mosaico que aqui estava: cada atividade já tem a
-            sua fotografia, e quem quiser mais vai à galeria. */}
-        <p className="mt-8 text-[0.9375rem] text-tinta-500">
-          Mais fotografias das atividades na{" "}
-          <a
-            className="underline decoration-tinta-300 underline-offset-4 transition-colors hover:text-tinta-950"
-            href="/galeria"
-          >
-            galeria
-          </a>
-          .
-        </p>
       </Section>
 
       {/* Provas e encontros */}
@@ -134,11 +116,24 @@ export default function Atividades() {
         </dl>
       </Section>
 
-      {/* Participar */}
-      <section className="border-t border-tinta-200">
-        <div className="container-page py-16 sm:py-24">
+      {/* Participar — faixa escura sobre a companha do São Miguel: é
+          literalmente o que a secção explica, entrar numa companha. */}
+      <section className="relative isolate overflow-hidden bg-noite-950 text-white">
+        <Image
+          src={fotos.boteCheioDeGente.src}
+          alt=""
+          fill
+          sizes="100vw"
+          placeholder="blur"
+          className="absolute inset-0 -z-20 object-cover object-[60%_45%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-noite-950/72 via-noite-950/88 to-noite-950/94"
+        />
+        <div className="container-page py-20 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            <SectionTitle rotulo="Participar">
+            <SectionTitle rotulo="Participar" claro>
               Como entrar numa companha
             </SectionTitle>
 
@@ -152,9 +147,9 @@ export default function Atividades() {
                 ].map((item) => (
                   <li
                     key={item}
-                    className="flex gap-4 border-b border-tinta-200 pb-4 leading-relaxed text-tinta-700 last:border-0"
+                    className="flex gap-4 border-b border-white/15 pb-4 leading-relaxed text-white/80 last:border-0"
                   >
-                    <span aria-hidden="true" className="text-tinta-300">
+                    <span aria-hidden="true" className="text-white/35">
                       —
                     </span>
                     {item}
@@ -163,10 +158,12 @@ export default function Atividades() {
               </ul>
 
               <div className="mt-10 flex flex-wrap gap-3">
-                <ButtonLink href="/socios/adesao">Tornar-me sócio</ButtonLink>
+                <ButtonLink href="/socios/adesao" variante="claro">
+                  Tornar-me sócio
+                </ButtonLink>
                 <ButtonLink
                   href={`mailto:${clube.contactos.email}?subject=Informa%C3%A7%C3%B5es%20sobre%20atividades`}
-                  variante="secundario"
+                  variante="contorno"
                 >
                   Pedir informações
                 </ButtonLink>
