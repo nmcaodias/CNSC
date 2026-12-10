@@ -215,6 +215,9 @@ import corridaDeSacos from "@/fotos/corrida-de-sacos.jpg";
  * REGRA: fora da galeria, só entram fotografias dos botes do clube — casco
  * branco com faixa azul-escura e filete vermelho, interior rosa. Os botes de
  * outros clubes, que aparecem nas regatas, ficam só na página /galeria.
+ *
+ * A lancha baleeira Açoreana (LP-73-B) é do clube e pode aparecer em
+ * qualquer página.
  */
 
 export type Credito = {
