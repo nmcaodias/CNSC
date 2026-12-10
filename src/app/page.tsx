@@ -6,7 +6,7 @@ import { categoriaPadrao } from "@/content/quotas";
 import { formatarData, formatarEuros } from "@/lib/format";
 import { ButtonLink, Section, SectionTitle, Seta } from "@/components/ui";
 import { Capa } from "@/components/capa";
-import { Foto, LegendaFoto } from "@/components/foto";
+import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
 const numeros = [
@@ -109,7 +109,6 @@ export default function Home() {
               proporcao="paisagem"
               sizes="(min-width: 1024px) 44rem, (min-width: 640px) 60vw, 100vw"
             />
-            <LegendaFoto foto={fotos.vistaRibeiras} />
           </div>
           <div>
             <Foto
@@ -117,13 +116,12 @@ export default function Home() {
               proporcao="paisagem"
               sizes="(min-width: 1024px) 30rem, (min-width: 640px) 40vw, 100vw"
             />
-            <LegendaFoto foto={fotos.sedeDoClube} />
           </div>
         </div>
       </Section>
 
       {/* Faixa: regata */}
-      <figure className="relative isolate">
+      <div className="relative isolate">
         <div className="relative aspect-[16/7] w-full sm:aspect-[32/9]">
           <Image
             src={fotos.regata.src}
@@ -134,10 +132,7 @@ export default function Home() {
             className="object-cover"
           />
         </div>
-        <figcaption className="container-page py-3 text-xs text-tinta-500">
-          {fotos.regata.legenda}
-        </figcaption>
-      </figure>
+      </div>
 
       {/* Atividades */}
       <Section className="border-t border-tinta-200">

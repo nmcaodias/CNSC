@@ -3,7 +3,7 @@ import { clube } from "@/content/clube";
 import { cronologia, missao, orgaosSociais, valores } from "@/content/orgaos";
 import Image from "next/image";
 import { Aviso, ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
-import { Foto, LegendaFoto } from "@/components/foto";
+import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
@@ -59,7 +59,6 @@ export default function OClube() {
                 proporcao="cartao"
                 sizes="(min-width: 640px) 24rem, 100vw"
               />
-              <LegendaFoto foto={f} />
             </div>
           ))}
         </div>

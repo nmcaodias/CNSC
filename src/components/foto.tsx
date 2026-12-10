@@ -48,28 +48,3 @@ export function Foto({
     </div>
   );
 }
-
-/** Legenda discreta por baixo de uma fotografia. */
-export function LegendaFoto({
-  foto,
-  claro,
-}: {
-  foto: TipoFoto;
-  claro?: boolean;
-}) {
-  if (!foto.legenda && !foto.credito) return null;
-
-  return (
-    <p
-      className={`mt-3 text-xs leading-relaxed ${claro ? "text-tinta-400" : "text-tinta-500"}`}
-    >
-      {foto.legenda}
-      {foto.legenda && foto.credito && " · "}
-      {foto.credito && (
-        <>
-          Foto de {foto.credito.autor} ({foto.credito.licenca})
-        </>
-      )}
-    </p>
-  );
-}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { resumoServicos, servicos } from "@/content/servicos";
 import { clube } from "@/content/clube";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
-import { Foto, LegendaFoto } from "@/components/foto";
+import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
@@ -26,7 +26,6 @@ export default function Servicos() {
           proporcao="larga"
           sizes="(min-width: 1280px) 76rem, 100vw"
         />
-        <LegendaFoto foto={fotos.molhe} />
       </Section>
 
       <Section>

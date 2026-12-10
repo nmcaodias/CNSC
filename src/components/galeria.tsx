@@ -62,11 +62,6 @@ export function Galeria({ fotos }: { fotos: readonly Foto[] }) {
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </span>
-              {f.legenda && (
-                <span className="mt-2 block text-xs leading-relaxed text-tinta-500 group-hover:text-tinta-950">
-                  {f.legenda}
-                </span>
-              )}
             </button>
           </li>
         ))}
@@ -93,16 +88,7 @@ export function Galeria({ fotos }: { fotos: readonly Foto[] }) {
               className="max-h-[74vh] w-full object-contain"
             />
 
-            <figcaption className="mt-6 flex flex-wrap items-start justify-between gap-x-8 gap-y-4 text-white">
-              <span className="max-w-xl text-[0.9375rem] leading-relaxed">
-                {foto.legenda ?? foto.alt}
-                {foto.credito && (
-                  <span className="mt-1 block text-xs text-tinta-400">
-                    Foto de {foto.credito.autor} ({foto.credito.licenca})
-                  </span>
-                )}
-              </span>
-
+            <figcaption className="mt-6 flex justify-end text-white">
               <span className="flex shrink-0 items-center gap-2">
                 <Botao rotulo="Anterior" onClick={() => andar(-1)}>
                   ←

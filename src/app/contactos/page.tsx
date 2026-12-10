@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { clube } from "@/content/clube";
 import { FormularioContacto } from "@/components/formulario-contacto";
 import { Aviso, PageHeader, Section, SectionTitle } from "@/components/ui";
-import { Foto, LegendaFoto } from "@/components/foto";
+import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
@@ -169,7 +169,6 @@ export default function Contactos() {
                 proporcao="paisagem"
                 sizes="(min-width: 1024px) 40rem, 100vw"
               />
-              <LegendaFoto foto={fotos.aldeia} />
             </div>
             <div className="overflow-hidden rounded-xl border border-tinta-200">
               <iframe

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { atividades, eventos, resumoAtividades } from "@/content/atividades";
 import { clube } from "@/content/clube";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
-import { Foto, LegendaFoto } from "@/components/foto";
+import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
@@ -65,7 +65,6 @@ export default function Atividades() {
                         proporcao="paisagem"
                         sizes="(min-width: 1024px) 26rem, 100vw"
                       />
-                      <LegendaFoto foto={fotos[a.foto]} />
                     </div>
                   )}
                 </div>

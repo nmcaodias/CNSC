@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { noticias, noticiaPorSlug, noticiasOrdenadas } from "@/content/noticias";
 import { formatarData } from "@/lib/format";
 import { Section, Seta } from "@/components/ui";
-import { Foto, LegendaFoto } from "@/components/foto";
+import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -80,7 +80,6 @@ export default async function NoticiaPagina({ params }: Props) {
             sizes="(min-width: 1280px) 76rem, 100vw"
             priority
           />
-          <LegendaFoto foto={fotos[noticia.imagem]} />
         </div>
       )}
 
