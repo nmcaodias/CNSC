@@ -84,7 +84,7 @@ export default function OClube() {
 
         <div className="mt-16 grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
           {[
-            fotos.sedeDoClube,
+            fotos.botesNaRampa,
             fotos.igrejaEOsBotes,
             fotos.velaDaAve,
             fotos.companhaAoRemoNoPorto,
@@ -116,19 +116,19 @@ export default function OClube() {
         </dl>
       </Section>
 
-      {/* Cronologia — faixa escura, sobre a antiga fábrica da baleia */}
+      {/* Cronologia — faixa escura, sobre a casa dos botes */}
       <section className="relative isolate overflow-hidden bg-noite-950 text-white">
         <Image
-          src={fotos.fabricaDaBaleia.src}
+          src={fotos.sedeDoClube.src}
           alt=""
           fill
           sizes="100vw"
           placeholder="blur"
-          className="absolute inset-0 -z-20 object-cover object-[50%_60%]"
+          className="absolute inset-0 -z-20 object-cover object-[40%_38%]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-noite-950/96 via-noite-950/93 to-noite-950/88"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-noite-950/62 via-noite-950/86 to-noite-950/93"
         />
         <div className="container-page py-20 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
