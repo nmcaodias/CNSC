@@ -25,7 +25,7 @@ export type Noticia = {
 export const noticias: readonly Noticia[] = [
   {
     slug: "exemplo-duplo-titulo-rota-dos-baleeiros",
-    imagem: "partidaDaFrota",
+    imagem: "boteAVela2026",
     titulo: "Duplo título na Rota dos Baleeiros 2026",
     data: "2026-09-20",
     categoria: "Competição",
@@ -55,7 +55,7 @@ export const noticias: readonly Noticia[] = [
   },
   {
     slug: "exemplo-regata-joao-baptista-medina",
-    imagem: "companhaFeminina",
+    imagem: "doisRemadores",
     titulo: "Regata João Baptista Medina reuniu botes de toda a ilha",
     data: "2026-08-09",
     categoria: "Comunidade",

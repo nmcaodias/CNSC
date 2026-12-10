@@ -35,6 +35,11 @@ import escolaDeVelaIgreja from "@/fotos/escola-de-vela-igreja.jpg";
 import remoFeminino from "@/fotos/remo-feminino.jpg";
 import passeioDeBote from "@/fotos/passeio-de-bote.jpg";
 import passeioDeLancha from "@/fotos/passeio-de-lancha.jpg";
+import remoCompanhaFeminina from "@/fotos/remo-companha-feminina.jpg";
+import remoCompanha from "@/fotos/remo-companha.jpg";
+import boteAVela2026 from "@/fotos/bote-a-vela-2026.jpg";
+import doisRemadores from "@/fotos/dois-remadores.jpg";
+import embarque from "@/fotos/embarque.jpg";
 
 /**
  * FOTOGRAFIAS DO CLUBE
@@ -48,6 +53,10 @@ import passeioDeLancha from "@/fotos/passeio-de-lancha.jpg";
  *  3. Acerte o `ano`, que é o que agrupa a galeria.
  *
  * Nenhuma página usa caminhos de ficheiro: todas pedem `fotos.<nome>`.
+ *
+ * REGRA: fora da galeria, só entram fotografias dos botes do clube — casco
+ * branco com faixa azul-escura e filete vermelho, interior rosa. Os botes de
+ * outros clubes, que aparecem nas regatas, ficam só na página /galeria.
  */
 
 export type Credito = {
@@ -262,6 +271,31 @@ export const fotos = {
     src: passeioDeLancha,
     ano: 2019,
     alt: "Lancha baleeira em navegação com passageiros a bordo e a esteira branca atrás.",
+  },
+  remoCompanhaFeminina: {
+    src: remoCompanhaFeminina,
+    ano: 2023,
+    alt: "A companha feminina do clube a remar o bote LP-59-B, de faixa azul-escura e interior rosa, dentro do porto.",
+  },
+  remoCompanha: {
+    src: remoCompanha,
+    ano: 2023,
+    alt: "Companha do clube a remar um bote de faixa azul-escura junto à costa de lava, com a lancha de apoio atrás.",
+  },
+  boteAVela2026: {
+    src: boteAVela2026,
+    ano: 2026,
+    alt: "Bote do clube, de faixa azul-escura, a navegar à vela junto à costa com a tripulação a bordo.",
+  },
+  doisRemadores: {
+    src: doisRemadores,
+    ano: 2026,
+    alt: "Dois tripulantes a bordo de um bote do clube, vistos de perto, com a faixa azul-escura e o interior rosa à vista.",
+  },
+  embarque: {
+    src: embarque,
+    ano: 2026,
+    alt: "Tripulação a entrar num bote do clube junto à costa, com os remos já preparados.",
   },
 } as const satisfies Record<string, Foto>;
 

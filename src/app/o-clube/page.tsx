@@ -52,7 +52,7 @@ export default function OClube() {
         </div>
 
         <div className="mt-16 grid gap-6 sm:grid-cols-3 sm:gap-8">
-          {[fotos.sedeDoClube, fotos.botesNaRampa, fotos.velaPintada].map((f) => (
+          {[fotos.sedeDoClube, fotos.botesNoCais, fotos.boteAVela2026].map((f) => (
             <div key={f.src.src}>
               <Foto
                 foto={f}

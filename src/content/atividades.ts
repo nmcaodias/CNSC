@@ -41,7 +41,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "remo",
-    foto: "remoEquipa",
+    foto: "remoCompanhaFeminina",
     nome: "Remo",
     resumo:
       "Companhas masculinas e femininas, campeãs da Rota dos Baleeiros 2026 no remo masculino e no remo feminino.",
@@ -69,7 +69,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "eventos",
-    foto: "publicoNoMolhe",
+    foto: "mergulhoNoCais",
     nome: "Eventos e Dias Abertos",
     resumo:
       "O festival Santa Cruz, Terra do Mar, a Open Regatta e os encontros Porto Aberto: o Clube aberto à comunidade.",
