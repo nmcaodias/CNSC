@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { clube } from "@/content/clube";
 import { cronologia, missao, orgaosSociais, valores } from "@/content/orgaos";
-import { botesConhecidos, lanchasConhecidas } from "@/content/botes";
+import {
+  botesConhecidos,
+  botesTodosComFoto,
+  lanchasConhecidas,
+} from "@/content/botes";
 import Image from "next/image";
 import {
   Aviso,
@@ -249,14 +253,14 @@ export default function OClube() {
                 key={e.nome}
                 className="border-r border-b border-tinta-200 p-7"
               >
-                {e.foto && (
+                {botesTodosComFoto && e.foto && (
                   <Foto
                     foto={fotos[e.foto]}
                     proporcao="paisagem"
                     sizes="(min-width: 640px) 32rem, 100vw"
                   />
                 )}
-                <div className={e.foto ? "mt-6" : ""}>
+                <div className={botesTodosComFoto && e.foto ? "mt-6" : ""}>
                   <h3 className="text-2xl tracking-tight">{e.nome}</h3>
                   <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-[0.9375rem] text-tinta-500">
                     {e.registo !== "A CONFIRMAR" && (

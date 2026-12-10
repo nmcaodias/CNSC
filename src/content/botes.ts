@@ -2,7 +2,8 @@
  * A FROTA DO CLUBE
  *
  * Os quatro botes baleeiros classificados como Património Regional dos
- * Açores, e a lancha baleeira Açoreana, que é do clube mas não é um bote.
+ * Açores, por ordem de matrícula, e a lancha baleeira Açoreana, que é do
+ * clube mas não é um bote.
  *
  * Enquanto o `nome` de uma embarcação for "A CONFIRMAR", ela não aparece
  * na página. Os outros campos aparecem um a um, à medida que se souberem:
@@ -32,36 +33,36 @@ export type Embarcacao = {
 
 export const frota: readonly Embarcacao[] = [
   {
-    nome: "São Miguel",
-    registo: "A CONFIRMAR",
-    ano: "A CONFIRMAR",
-    nota: "A CONFIRMAR",
-    classificado: true,
-    foto: null,
-  },
-  {
-    nome: "Boavista",
-    registo: "A CONFIRMAR",
-    ano: "A CONFIRMAR",
-    nota: "A CONFIRMAR",
-    classificado: true,
-    foto: null,
-  },
-  {
     nome: "São João",
-    registo: "A CONFIRMAR",
+    registo: "LP-39-B",
     ano: "A CONFIRMAR",
-    nota: "A CONFIRMAR",
+    nota: "Da frota histórica da freguesia. O clube mantém-no com intervenções periódicas de conservação.",
+    classificado: true,
+    foto: null,
+  },
+  {
+    nome: "São Miguel",
+    registo: "LP-51-B",
+    ano: "A CONFIRMAR",
+    nota: "Sai ao mar nas provas de remo e de vela do clube.",
     classificado: true,
     foto: null,
   },
   {
     nome: "Maria da Boa Viagem",
-    registo: "A CONFIRMAR",
+    registo: "LP-53-B",
     ano: "A CONFIRMAR",
-    nota: "A CONFIRMAR",
+    nota: "Mantida pelo clube, com apoios regionais destinados à conservação.",
     classificado: true,
     foto: null,
+  },
+  {
+    nome: "Boavista",
+    registo: "LP-59-B",
+    ano: "A CONFIRMAR",
+    nota: "Presença habitual nas competições regionais, como a Regata Terra Baleeira.",
+    classificado: true,
+    foto: "boteDoClubeAVela",
   },
   {
     nome: "Açoreana",
@@ -73,11 +74,6 @@ export const frota: readonly Embarcacao[] = [
   },
 ];
 
-/**
- * As embarcações que já têm nome: as únicas que a página mostra. Os
- * restantes campos aparecem só quando deixam de estar "A CONFIRMAR", por
- * isso uma embarcação pode entrar com o nome e ganhar o resto depois.
- */
 const comNome = frota.filter((e) => e.nome !== "A CONFIRMAR");
 
 /** Os botes baleeiros classificados, o bloco principal da secção. */
@@ -85,3 +81,12 @@ export const botesConhecidos = comNome.filter((e) => e.classificado);
 
 /** O que é do clube mas não é bote: a lancha, num bloco à parte. */
 export const lanchasConhecidas = comNome.filter((e) => !e.classificado);
+
+/**
+ * As fotografias dos botes só entram na grelha quando os quatro tiverem
+ * uma: com três cartões de texto e um com fotografia, a linha de baixo
+ * cresce e deixa um buraco ao lado. Assim que faltar só preencher o
+ * último `foto`, a grelha ganha-as sozinha.
+ */
+export const botesTodosComFoto =
+  botesConhecidos.length > 0 && botesConhecidos.every((e) => e.foto !== null);
