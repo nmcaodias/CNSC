@@ -20,7 +20,7 @@ export default function Atividades() {
         sobretitulo="Atividades"
         titulo="O que fazemos no clube"
         descricao={resumoAtividades}
-        foto="picoEVelas"
+        foto="boteEmVelocidade"
       />
 
       {/* Índice rápido */}
