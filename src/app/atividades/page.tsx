@@ -26,9 +26,14 @@ export default function Atividades() {
       {/* Índice rápido */}
       <div className="border-b border-tinta-200">
         <nav aria-label="Atividades" className="container-page py-6">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {/* Separados por um filete: sem os numerais, os nomes corriam
+              uns para os outros. */}
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1 lg:gap-x-0">
             {atividades.map((a) => (
-              <li key={a.slug}>
+              <li
+                key={a.slug}
+                className="flex lg:border-l lg:border-tinta-200 lg:px-5 lg:first:border-0 lg:first:pl-0"
+              >
                 <a
                   href={`#${a.slug}`}
                   className="text-[0.9375rem] text-tinta-500 transition-colors hover:text-tinta-950"
