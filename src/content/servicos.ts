@@ -7,6 +7,8 @@ export type Servico = {
   nome: string;
   descricao: string;
   detalhe?: string;
+  /** Ligação para o sítio do site onde o serviço se resolve, quando existe. */
+  acao?: { texto: string; href: string };
 };
 
 export const resumoServicos =
@@ -19,6 +21,7 @@ export const servicos: readonly Servico[] = [
     descricao: "Informação, esclarecimentos e apoio na relação com o clube.",
     detalhe:
       "A secretaria responde a dúvidas sobre inscrição, quotas, participação nas atividades e documentação do clube.",
+    acao: { texto: "Falar com a secretaria", href: "/contactos" },
   },
   {
     slug: "quotas-adesao",
@@ -27,12 +30,14 @@ export const servicos: readonly Servico[] = [
       "Processo de adesão simples e transparente. Quota anual para acesso a tudo.",
     detalhe:
       "A adesão e o pagamento da quota podem ser feitos online, nesta página, ou presencialmente na sede.",
+    acao: { texto: "Pedido de adesão", href: "/socios/adesao" },
   },
   {
     slug: "calendario",
     nome: "Calendarização de Atividades",
     descricao:
       "Programa anual de treinos, provas, eventos e formação disponível para consulta.",
+    acao: { texto: "Ver provas e encontros", href: "/atividades" },
   },
   {
     slug: "embarcacoes",
@@ -53,5 +58,6 @@ export const servicos: readonly Servico[] = [
     nome: "Contacto e Esclarecimentos",
     descricao:
       "A secretaria está disponível por email e presencialmente na sede.",
+    acao: { texto: "Ver contactos", href: "/contactos" },
   },
 ] as const;
