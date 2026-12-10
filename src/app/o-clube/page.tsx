@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import { clube } from "@/content/clube";
 import { cronologia, missao, orgaosSociais, valores } from "@/content/orgaos";
-import { frota, frotaConhecida } from "@/content/botes";
+import { botesConhecidos, lanchasConhecidas } from "@/content/botes";
 import Image from "next/image";
-import { Aviso, ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
+import {
+  Aviso,
+  ButtonLink,
+  PageHeader,
+  Section,
+  SectionTitle,
+} from "@/components/ui";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
@@ -70,16 +76,16 @@ export default function OClube() {
               , com sede no {clube.morada.linha1}, em {clube.localidade}.
             </p>
             <p>
-              É guardião de quatro botes baleeiros classificados como
-              Património Regional dos Açores. Não são peças de museu: são
-              armados, mantidos e levados ao mar pelos sócios, que asseguram a
-              carpintaria, a pintura e o aparelho.
+              É guardião de quatro botes baleeiros classificados como Património
+              Regional dos Açores. Não são peças de museu: são armados, mantidos
+              e levados ao mar pelos sócios, que asseguram a carpintaria, a
+              pintura e o aparelho.
             </p>
             <p>
               A atividade divide-se entre a competição, a formação e o apoio a
-              quem quer usar a costa das Ribeiras. Tudo é feito por
-              voluntários, com uma direção eleita em Assembleia Geral e sujeita
-              a prestação de contas.
+              quem quer usar a costa das Ribeiras. Tudo é feito por voluntários,
+              com uma direção eleita em Assembleia Geral e sujeita a prestação
+              de contas.
             </p>
           </div>
         </div>
@@ -108,9 +114,7 @@ export default function OClube() {
         <dl className="mt-12 grid gap-px bg-tinta-200 sm:grid-cols-2 lg:grid-cols-3">
           {valores.map((v, i) => (
             <div key={v.titulo} className="bg-papel p-7">
-              <span className="numeral">
-                {String(i + 1).padStart(2, "0")}
-              </span>
+              <span className="numeral">{String(i + 1).padStart(2, "0")}</span>
               <dt className="mt-5 text-xl font-medium tracking-tight text-tinta-950">
                 {v.titulo}
               </dt>
@@ -126,39 +130,44 @@ export default function OClube() {
           <SectionTitle rotulo="Cronologia">A nossa história</SectionTitle>
 
           <div>
-          <ol className="divide-y divide-tinta-200 border-y border-tinta-200">
-            {cronologia.map((m) => (
-              <li key={m.titulo} className="grid gap-2 py-7 sm:grid-cols-[9rem_1fr] sm:gap-8">
-                <span className="rotulo pt-1.5">{m.ano}</span>
-                <div>
-                  <h3 className="text-xl">{m.titulo}</h3>
-                  <p className="mt-2 leading-relaxed text-tinta-700">
-                    {m.texto}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+            <ol className="divide-y divide-tinta-200 border-y border-tinta-200">
+              {cronologia.map((m) => (
+                <li
+                  key={m.titulo}
+                  className="grid gap-2 py-7 sm:grid-cols-[9rem_1fr] sm:gap-8"
+                >
+                  <span className="rotulo pt-1.5">{m.ano}</span>
+                  <div>
+                    <h3 className="text-xl">{m.titulo}</h3>
+                    <p className="mt-2 leading-relaxed text-tinta-700">
+                      {m.texto}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
 
-          <figure className="mt-10 grid gap-5 sm:grid-cols-[18rem_1fr] sm:items-center sm:gap-8">
-            <Foto
-              foto={fotos.remoPico}
-              proporcao="paisagem"
-              sizes="(min-width: 640px) 18rem, 100vw"
-            />
-            <figcaption className="text-[0.9375rem] leading-relaxed text-tinta-500">
-              Os mesmos botes que saíam à baleia saem hoje a remos e à vela,
-              com companhas do clube. Mudou o motivo; o barco e o gesto são os
-              mesmos.
-            </figcaption>
-          </figure>
+            <figure className="mt-10 grid gap-5 sm:grid-cols-[18rem_1fr] sm:items-center sm:gap-8">
+              <Foto
+                foto={fotos.remoPico}
+                proporcao="paisagem"
+                sizes="(min-width: 640px) 18rem, 100vw"
+              />
+              <figcaption className="text-[0.9375rem] leading-relaxed text-tinta-500">
+                Os mesmos botes que saíam à baleia saem hoje a remos e à vela,
+                com companhas do clube. Mudou o motivo; o barco e o gesto são os
+                mesmos.
+              </figcaption>
+            </figure>
           </div>
         </div>
       </Section>
 
       {/* Mosaico: a casa e o porto */}
       <Section className="border-t border-tinta-200 !pt-16">
-        <SectionTitle rotulo="Imagens">A casa, o porto e a companha</SectionTitle>
+        <SectionTitle rotulo="Imagens">
+          A casa, o porto e a companha
+        </SectionTitle>
         <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {[
             fotos.aMeterNaAgua,
@@ -207,10 +216,10 @@ export default function OClube() {
                 razão pela qual a quota anual importa.
               </p>
               <p className="mt-6 text-lg leading-relaxed text-white/80">
-                Saíram da época em que a baleação era trabalho e hoje
-                continuam a sair ao mar, à vela e a remo, nas provas do
-                circuito regional. A manutenção é contínua e depende das
-                quotas e dos apoios que o clube consegue angariar.
+                Saíram da época em que a baleação era trabalho e hoje continuam
+                a sair ao mar, à vela e a remo, nas provas do circuito regional.
+                A manutenção é contínua e depende das quotas e dos apoios que o
+                clube consegue angariar.
               </p>
               <div className="mt-10">
                 <ButtonLink
@@ -226,22 +235,16 @@ export default function OClube() {
         </div>
       </section>
 
-      {/* A frota, uma ficha por embarcação */}
-      {frotaConhecida.length > 0 && (
+      {/* A frota: os botes num bloco, a lancha noutro */}
+      {botesConhecidos.length > 0 && (
         <Section className="border-t border-tinta-200 !pt-16">
-          <SectionTitle rotulo="A frota">Um a um</SectionTitle>
-          {frotaConhecida.length < frota.length && (
-            <p className="mt-6 max-w-2xl leading-relaxed text-tinta-500">
-              Faltam aqui{" "}
-              {frota.length - frotaConhecida.length === 1
-                ? "uma embarcação"
-                : `${frota.length - frotaConhecida.length} embarcações`}
-              , a aguardar os dados.
-            </p>
-          )}
+          <SectionTitle rotulo="A frota">Os quatro botes</SectionTitle>
+          <p className="mt-6 max-w-2xl leading-relaxed text-tinta-700">
+            Todos classificados como Património Regional dos Açores.
+          </p>
 
-          <ul className="mt-12 grid border-t border-l border-tinta-200 sm:grid-cols-2 lg:grid-cols-3">
-            {frotaConhecida.map((e) => (
+          <ul className="mt-12 grid border-t border-l border-tinta-200 sm:grid-cols-2">
+            {botesConhecidos.map((e) => (
               <li
                 key={e.nome}
                 className="border-r border-b border-tinta-200 p-7"
@@ -254,13 +257,8 @@ export default function OClube() {
                   />
                 )}
                 <div className={e.foto ? "mt-6" : ""}>
-                  <p className="rotulo">
-                    {e.classificado
-                      ? "Bote baleeiro · Património Regional"
-                      : "Lancha baleeira"}
-                  </p>
-                  <h3 className="mt-3 text-2xl tracking-tight">{e.nome}</h3>
-                  <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-1 text-[0.9375rem] text-tinta-500">
+                  <h3 className="text-2xl tracking-tight">{e.nome}</h3>
+                  <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-[0.9375rem] text-tinta-500">
                     {e.registo !== "A CONFIRMAR" && (
                       <div className="flex gap-2">
                         <dt>Registo</dt>
@@ -291,6 +289,53 @@ export default function OClube() {
               </li>
             ))}
           </ul>
+
+          {lanchasConhecidas.map((e) => (
+            <div key={e.nome} className="mt-16 border-t border-tinta-200 pt-10">
+              <p className="rotulo">E ainda, que não é bote</p>
+              <div className="mt-6 grid gap-8 sm:grid-cols-2">
+                <div>
+                  {e.foto && (
+                    <Foto
+                      foto={fotos[e.foto]}
+                      proporcao="paisagem"
+                      sizes="(min-width: 640px) 32rem, 100vw"
+                    />
+                  )}
+                  <div className={e.foto ? "mt-6" : ""}>
+                    <h3 className="text-2xl tracking-tight">{e.nome}</h3>
+                    <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-[0.9375rem] text-tinta-500">
+                      {e.registo !== "A CONFIRMAR" && (
+                        <div className="flex gap-2">
+                          <dt>Registo</dt>
+                          <dd className="font-mono text-tinta-900">
+                            {e.registo}
+                          </dd>
+                        </div>
+                      )}
+                      {e.ano !== "A CONFIRMAR" && (
+                        <div className="flex gap-2">
+                          <dt>Construído</dt>
+                          <dd className="text-tinta-900">{e.ano}</dd>
+                        </div>
+                      )}
+                      {e.construtor && (
+                        <div className="flex gap-2">
+                          <dt>Mestre</dt>
+                          <dd className="text-tinta-900">{e.construtor}</dd>
+                        </div>
+                      )}
+                    </dl>
+                    {e.nota !== "A CONFIRMAR" && (
+                      <p className="mt-4 leading-relaxed text-tinta-700">
+                        {e.nota}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
         </Section>
       )}
 
@@ -300,8 +345,8 @@ export default function OClube() {
           <div>
             <SectionTitle rotulo="Governação">Órgãos sociais</SectionTitle>
             <p className="mt-6 leading-relaxed text-tinta-700">
-              Eleitos em Assembleia Geral. Os estatutos, o regulamento interno
-              e os relatórios de atividades podem ser consultados na sede ou
+              Eleitos em Assembleia Geral. Os estatutos, o regulamento interno e
+              os relatórios de atividades podem ser consultados na sede ou
               pedidos por email.
             </p>
             <div className="mt-8">

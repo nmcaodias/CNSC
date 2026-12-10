@@ -78,4 +78,10 @@ export const frota: readonly Embarcacao[] = [
  * restantes campos aparecem só quando deixam de estar "A CONFIRMAR", por
  * isso uma embarcação pode entrar com o nome e ganhar o resto depois.
  */
-export const frotaConhecida = frota.filter((e) => e.nome !== "A CONFIRMAR");
+const comNome = frota.filter((e) => e.nome !== "A CONFIRMAR");
+
+/** Os botes baleeiros classificados, o bloco principal da secção. */
+export const botesConhecidos = comNome.filter((e) => e.classificado);
+
+/** O que é do clube mas não é bote: a lancha, num bloco à parte. */
+export const lanchasConhecidas = comNome.filter((e) => !e.classificado);
