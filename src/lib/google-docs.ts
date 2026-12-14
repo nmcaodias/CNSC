@@ -66,7 +66,13 @@ function medida(estilo: string | undefined, nome: "width" | "height") {
 
 function lerImagem(img: HTMLElement): ImagemRemota | undefined {
   const src = img.getAttribute("src");
-  if (!src || !/^https:\/\//.test(src)) return undefined;
+  // O Drive tanto exporta as imagens como endereços do Google como
+  // embutidas no próprio HTML (data:image/…;base64,…).
+  if (
+    !src ||
+    !/^(https:\/\/|data:image\/(jpeg|png|gif|webp);base64,)/.test(src)
+  )
+    return undefined;
   const pai = img.parentNode as HTMLElement | null;
   const largura =
     medida(img.getAttribute("style"), "width") ??
@@ -294,3 +300,9 @@ export function lerData(texto: string | undefined): string | undefined {
   if (m < 1 || m > 12 || d < 1 || d > 31) return undefined;
   return `${a}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 }
+
+/** As imagens do documento, pela ordem em que aparecem. */
+export const imagensDe = (blocos: readonly Bloco[]) =>
+  blocos.flatMap((b) =>
+    typeof b !== "string" && b.tipo === "imagem" ? [b.imagem] : [],
+  );

@@ -69,7 +69,28 @@ function paraNoticia(
   html: string,
 ): Omit<Noticia, "slug"> | null {
   const titulo = f.name.trim();
-  const { meta, subtitulo, blocos } = lerDocumentoGoogle(html, titulo);
+  const lido = lerDocumentoGoogle(html, titulo);
+  const { meta, subtitulo } = lido;
+
+  // As imagens embutidas no HTML não vão para a página (cada uma pesaria
+  // centenas de KB no HTML): passam a ser pedidas a /api/drive/imagem, que
+  // as tira do documento. A versão no endereço muda quando o documento muda,
+  // para nenhuma cache servir a fotografia antiga.
+  const versao = Date.parse(f.modifiedTime).toString(36);
+  let n = 0;
+  const blocos: Bloco[] = lido.blocos.map((b) => {
+    if (typeof b === "string" || b.tipo !== "imagem") return b;
+    const i = n++;
+    return b.imagem.src.startsWith("data:")
+      ? {
+          ...b,
+          imagem: {
+            ...b.imagem,
+            src: `/api/drive/imagem/${f.id}/${versao}/${i}`,
+          },
+        }
+      : b;
+  });
   const corpo: Bloco[] = [...blocos];
 
   // Imagem antes de qualquer texto → capa.

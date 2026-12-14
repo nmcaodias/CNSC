@@ -163,5 +163,10 @@ pena criar lá uma chave nova e trocar `GOOGLE_API_KEY`.
 - Se o Drive falhar durante o `npm run build`, a construção não pára: as
   páginas saem vazias e corrigem-se sozinhas na leitura seguinte. Com o site
   no ar, uma falha mantém a última versão boa da página.
-- As imagens das notícias são servidas pelo Google (`*.googleusercontent.com`,
-  autorizado em `next.config.ts`) e otimizadas pelo Next.
+- O Drive exporta as imagens das notícias embutidas no HTML (base64). Não
+  vão assim para a página: a notícia aponta para
+  `/api/drive/imagem/<documento>/<versão>/<n.º>`, que tira a imagem do
+  documento (só de documentos da pasta das notícias) e a serve com cache
+  longa; a versão muda quando o documento é editado. O Next otimiza-as como
+  as outras. Se o Drive exportar endereços `*.googleusercontent.com` em vez
+  disso, também funcionam (autorizados em `next.config.ts`).
