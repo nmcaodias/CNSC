@@ -23,6 +23,9 @@ import "server-only";
 /** Segundos entre leituras do Drive. As páginas exportam o mesmo número. */
 export const REVALIDAR = 600;
 
+/** Etiqueta de cache de todas as leituras do Drive. */
+export const ETIQUETA = "drive";
+
 // DRIVE_API_URL só serve para testar contra um servidor falso.
 const API = process.env.DRIVE_API_URL ?? "https://www.googleapis.com/drive/v3";
 
@@ -49,7 +52,8 @@ async function pedir(url: string): Promise<Response> {
     // A chave vai no cabeçalho e não no endereço, para não aparecer em
     // registos nem em chaves de cache.
     headers: { "X-Goog-Api-Key": process.env.GOOGLE_API_KEY ?? "" },
-    next: { revalidate: REVALIDAR },
+    // A etiqueta deixa /api/drive/atualizar deitar fora estas leituras.
+    next: { revalidate: REVALIDAR, tags: [ETIQUETA] },
   });
   if (!resposta.ok) {
     const corpo = await resposta.text().catch(() => "");

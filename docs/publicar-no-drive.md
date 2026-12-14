@@ -8,6 +8,11 @@ novo.
   Google Drive só para ver.
 - **Notícias** — cada Documento Google é uma notícia.
 
+Com pressa? Depois de publicar, abra **`<endereço do site>/api/drive/atualizar`**
+(por exemplo `https://clubenauticosantacruz.pt/api/drive/atualizar`). O site
+volta a ler o Drive logo, e a alteração aparece na visita seguinte. Vale a
+pena guardar esse endereço nos favoritos.
+
 ---
 
 ## Para quem publica
