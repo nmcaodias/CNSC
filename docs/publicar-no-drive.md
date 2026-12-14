@@ -1,0 +1,150 @@
+# Publicar relatórios e notícias pelo Google Drive
+
+O site lê duas pastas do Google Drive do clube. O que se põe nelas aparece
+no site **sozinho, em até 10 minutos**, sem ser preciso publicar o site de
+novo.
+
+- **Relatórios e contas** — PDFs, arrumados por ano. No site, abrem no
+  Google Drive só para ver.
+- **Notícias** — cada Documento Google é uma notícia.
+
+---
+
+## Para quem publica
+
+### Publicar um relatório
+
+1. Abra a pasta **Relatórios e contas** no Drive do clube.
+2. Entre na pasta do ano (`2025`, `2026`…). Se ainda não existir, crie-a:
+   o nome tem de ser só o ano, com 4 algarismos.
+3. Arraste o PDF para lá.
+
+Pronto. O **nome do ficheiro** é o título que aparece no site (sem o
+`.pdf`), por isso dê-lhe um nome legível: `Relatório de atividades 2025.pdf`,
+não `rel_ativ_v3_final.pdf`.
+
+- **Uma linha de explicação por baixo do título** (por exemplo "Aprovado em
+  Assembleia Geral de 28 de março de 2026"): no Drive, botão direito no
+  ficheiro → *Informações do ficheiro* → *Detalhes* → *Descrição*.
+- **Ordem dentro do ano:** é a dos nomes. Para mandar noutra, comece os
+  nomes por `1 `, `2 `… — o número não aparece no site.
+- **Estatutos e Regulamento interno** vão na raiz da pasta, fora dos anos,
+  com esses nomes exatos (`Estatutos.pdf`, `Regulamento interno.pdf`). Outro
+  documento que ponha na raiz aparece ao lado deles, em "As regras do
+  clube".
+- **Tirar do site:** apague o ficheiro ou mova-o para fora da pasta.
+
+### Publicar uma notícia
+
+1. Abra a pasta **Notícias** no Drive do clube.
+2. *Novo* → *Documentos Google*.
+3. Escreva:
+   - **Nome do documento** (em cima, à esquerda) → é o título da notícia.
+   - **Uma fotografia no topo**, antes do texto → é a fotografia de capa.
+     (*Inserir* → *Imagem*.) Opcional.
+   - **Primeiro parágrafo** → é o resumo que aparece nas listas e na página
+     inicial. Uma ou duas frases.
+   - **O resto** → o texto da notícia. Pode usar negrito, itálico,
+     ligações, listas, títulos (*Título 2*) e mais fotografias pelo meio.
+
+Opcionalmente, nas primeiras linhas do documento (não aparecem no site):
+
+```
+Data: 20/09/2026
+Categoria: Competição
+Autor: Direção do CNSC
+```
+
+- Sem `Data:`, conta o dia em que o documento foi criado.
+- Sem `Categoria:`, fica "Clube". As habituais são Competição, Clube,
+  Formação e Comunidade.
+- `Por:` serve tanto como `Autor:`.
+
+**Rascunhos.** Um documento cujo nome comece por `Rascunho` não aparece no
+site. Também pode escrever numa subpasta (por exemplo `Rascunhos`, dentro de
+`Notícias`): o site só lê os documentos que estão diretamente na pasta.
+Para publicar, tire o `Rascunho` do nome ou mova o documento para fora da
+subpasta.
+
+**Corrigir:** basta editar o documento. **Tirar do site:** apague-o, ou
+mova-o para a subpasta de rascunhos.
+
+> O endereço da notícia no site vem do título. Se mudar o título depois de
+> publicada, o endereço muda e as ligações antigas deixam de funcionar.
+
+Tudo o que é aspeto (tipo de letra, cores, tamanhos) é ignorado: a notícia
+fica sempre com o aspeto do site, escreva-se o documento como se escrever.
+
+---
+
+## Preparar, uma vez só
+
+Faz-se com a **conta Google do clube**, para as pastas não dependerem de
+uma pessoa.
+
+### 1. As pastas
+
+1. No Drive do clube, crie as pastas **Relatórios e contas** e **Notícias**.
+2. Em cada uma: *Partilhar* → *Acesso geral* → **Qualquer pessoa com o
+   link** → **Leitor**.
+   Os ficheiros lá dentro herdam esta partilha. É o que permite ao site
+   lê-los e a quem visita abrir os PDFs — só para ver, sem editar.
+3. Para quem escreve as notícias: partilhe a pasta **Notícias** com essas
+   pessoas como **Editor**.
+4. Copie o **id** de cada pasta: é a parte final do endereço quando a abre,
+   `https://drive.google.com/drive/folders/`**`1AbC…xyz`**.
+
+Se não quiser que os PDFs se possam descarregar ou imprimir: em cada
+ficheiro, *Partilhar* → ⚙️ → desmarcar "Os leitores e comentadores podem ver
+a opção para transferir, imprimir e copiar".
+
+### 2. A chave da Google (gratuita)
+
+1. Em <https://console.cloud.google.com>, com a conta do clube, crie um
+   projeto (por exemplo "Site CNSC").
+2. *APIs e serviços* → *Biblioteca* → **Google Drive API** → *Ativar*.
+3. *APIs e serviços* → *Credenciais* → *Criar credenciais* → **Chave de
+   API**.
+4. Na chave: *Restrições da API* → **Restringir chave** → só **Google Drive
+   API**. Em *Restrições de aplicações*, deixe **Nenhuma** (é o servidor do
+   site que a usa, não o navegador).
+
+A chave só consegue ler o que já é público por link. Mesmo assim, não a
+ponha no repositório nem a mande por email: vai só para as variáveis do
+alojamento.
+
+### 3. As variáveis no alojamento
+
+No painel do alojamento (Vercel: *Settings* → *Environment Variables*;
+Hostinger: nas definições da aplicação Node.js), acrescente:
+
+| Variável | Valor |
+| --- | --- |
+| `GOOGLE_API_KEY` | a chave do passo 2 |
+| `DRIVE_PASTA_RELATORIOS` | id da pasta Relatórios e contas |
+| `DRIVE_PASTA_NOTICIAS` | id da pasta Notícias |
+
+E publique o site uma última vez. A partir daí, relatórios e notícias vão
+só pelo Drive.
+
+Enquanto estas variáveis não existirem, o site mostra as notícias de
+exemplo (marcadas como "Conteúdo de demonstração") e a página de relatórios
+vazia — é o que acontece em desenvolvimento.
+
+---
+
+## Para quem mantém o site
+
+- O código está em `src/lib/drive.ts` (leitura do Drive),
+  `src/lib/relatorios.ts`, `src/lib/noticias.ts` e `src/lib/google-docs.ts`
+  (conversão do Documento Google em blocos).
+- As páginas que usam o Drive exportam `revalidate = 600`: são servidas da
+  cache e refeitas em segundo plano, no máximo de 10 em 10 minutos. Precisam
+  de um alojamento que corra Next.js no servidor (Vercel, ou na Hostinger os
+  planos com aplicações Node.js — Business ou Cloud). Alojamento só de
+  ficheiros estáticos não serve.
+- Se o Drive falhar durante o `npm run build`, a construção não pára: as
+  páginas saem vazias e corrigem-se sozinhas na leitura seguinte. Com o site
+  no ar, uma falha mantém a última versão boa da página.
+- As imagens das notícias são servidas pelo Google (`*.googleusercontent.com`,
+  autorizado em `next.config.ts`) e otimizadas pelo Next.

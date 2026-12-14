@@ -103,7 +103,7 @@ simples. Não é preciso mexer nas páginas.
 | `quotas.ts` | Quota, benefícios de sócio, passos da adesão e deveres |
 | `atividades.ts` | As seis modalidades e os eventos do clube |
 | `servicos.ts` | Os seis serviços |
-| `noticias.ts` | Notícias (acrescentar um objeto à lista cria a página e entra no sitemap) |
+| `noticias.ts` | Notícias de exemplo, mostradas só enquanto o site não estiver ligado ao Drive |
 | `orgaos.ts` | Missão, valores, cronologia e órgãos sociais |
 
 ### Acrescentar categorias de sócio
@@ -207,15 +207,12 @@ animação no sistema — nesses casos fica a fotografia. Sem vídeo, a capa faz
 uma aproximação muito lenta à fotografia, que também respeita essa
 preferência.
 
-## Documentos e galeria
+## Relatórios, notícias e galeria
 
-Os PDF do clube vivem em `public/documentos/` e são declarados em
-`src/content/documentos.ts`. A página `/relatorios-e-contas` agrupa os
-relatórios por ano sozinha, do mais recente para o mais antigo, e mostra à
-parte os documentos que valem para todos os anos (estatutos, regulamento
-interno). Uma entrada sem `ficheiro` aparece marcada como "por publicar" —
-serve para deixar o lugar feito antes de o PDF existir, que é como está
-agora.
+Os **relatórios e contas** e as **notícias** publicam-se no Google Drive do
+clube, não no código: o site lê duas pastas e atualiza-se sozinho em até 10
+minutos. O guia completo — como publicar e como preparar as pastas e a
+chave — está em [`docs/publicar-no-drive.md`](docs/publicar-no-drive.md).
 
 A página `/galeria` reúne todas as fotografias declaradas em
 `src/content/fotos.ts` e agrupa-as pelo campo `ano`. As que não tiverem ano
@@ -240,8 +237,11 @@ logótipo, gere-o outra vez a partir do novo ficheiro.
 ## Publicar
 
 O projeto é um Next.js normal e corre em qualquer alojamento com Node 20+.
-Na [Vercel](https://vercel.com), basta ligar o repositório e definir as três
-variáveis de ambiente do `.env.example`.
+Na [Vercel](https://vercel.com), basta ligar o repositório e definir as
+variáveis de ambiente do `.env.example`. Na Hostinger, só os planos com
+aplicações Node.js (Business ou Cloud) servem: os relatórios e as notícias
+vêm do Drive e precisam de um servidor Next.js a correr, não de ficheiros
+estáticos.
 
 Depois do primeiro deploy, acertar `NEXT_PUBLIC_SITE_URL` para o domínio real:
 é essa variável que define os endereços de retorno do pagamento e o conteúdo

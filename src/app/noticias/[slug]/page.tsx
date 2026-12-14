@@ -1,21 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { noticias, noticiaPorSlug, noticiasOrdenadas } from "@/content/noticias";
+import { obterNoticia, obterNoticias } from "@/lib/noticias";
 import { formatarData } from "@/lib/format";
 import { Aviso, Section, Seta } from "@/components/ui";
-import { Foto } from "@/components/foto";
-import { fotos } from "@/content/fotos";
+import { CapaNoticia, CorpoNoticia, temCapa } from "@/components/noticia";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
+// Tantas colunas quantas notícias houver, para não sobrar cinzento.
+const colunas: Record<number, string> = {
+  1: "sm:grid-cols-1",
+  2: "sm:grid-cols-2",
+};
+
+// Notícias novas no Drive ganham página no primeiro pedido; as que já
+// existem voltam a ser lidas de 10 em 10 minutos.
+export const revalidate = 600;
+
+export async function generateStaticParams() {
+  const { noticias } = await obterNoticias();
   return noticias.map((n) => ({ slug: n.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const noticia = noticiaPorSlug(slug);
+  const { noticia } = await obterNoticia(slug);
   if (!noticia) return { title: "Notícia não encontrada" };
 
   return {
@@ -33,12 +43,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function NoticiaPagina({ params }: Props) {
   const { slug } = await params;
-  const noticia = noticiaPorSlug(slug);
+  const { noticia, noticias, demonstracao } = await obterNoticia(slug);
   if (!noticia) notFound();
 
-  const outras = noticiasOrdenadas
-    .filter((n) => n.slug !== noticia.slug)
-    .slice(0, 3);
+  const outras = noticias.filter((n) => n.slug !== noticia.slug).slice(0, 3);
 
   return (
     <>
@@ -72,10 +80,10 @@ export default async function NoticiaPagina({ params }: Props) {
         </div>
       </header>
 
-      {noticia.imagem && (
+      {temCapa(noticia) && (
         <div className="container-page pt-12">
-          <Foto
-            foto={fotos[noticia.imagem]}
+          <CapaNoticia
+            noticia={noticia}
             proporcao="larga"
             sizes="(min-width: 1280px) 76rem, 100vw"
             priority
@@ -84,23 +92,23 @@ export default async function NoticiaPagina({ params }: Props) {
       )}
 
       <Section>
-        <div className="mb-10 max-w-[40rem]">
-          <Aviso tom="atencao" titulo="Conteúdo de demonstração">
-            Este texto é um exemplo, escrito à volta de factos reais do clube,
-            para mostrar o aspeto de uma notícia. Vai ser substituído pela
-            notícia verdadeira.
-          </Aviso>
-        </div>
+        {demonstracao && (
+          <div className="mb-10 max-w-[40rem]">
+            <Aviso tom="atencao" titulo="Conteúdo de demonstração">
+              Este texto é um exemplo, escrito à volta de factos reais do clube,
+              para mostrar o aspeto de uma notícia. Vai ser substituído pela
+              notícia verdadeira.
+            </Aviso>
+          </div>
+        )}
 
         <article className="max-w-[40rem]">
-          <p className="text-xl leading-relaxed text-tinta-950">
-            {noticia.resumo}
-          </p>
-          <div className="mt-8 space-y-6 text-lg leading-relaxed text-tinta-700">
-            {noticia.corpo.map((paragrafo, i) => (
-              <p key={i}>{paragrafo}</p>
-            ))}
-          </div>
+          {noticia.resumo && (
+            <p className="mb-8 text-xl leading-relaxed text-tinta-950">
+              {noticia.resumo}
+            </p>
+          )}
+          <CorpoNoticia corpo={noticia.corpo} />
         </article>
       </Section>
 
@@ -110,7 +118,9 @@ export default async function NoticiaPagina({ params }: Props) {
             <h2 className="rotulo">Outras notícias</h2>
             <Seta href="/noticias">Ver todas</Seta>
           </div>
-          <ul className="mt-8 grid gap-px bg-tinta-200 sm:grid-cols-3">
+          <ul
+            className={`mt-8 grid gap-px bg-tinta-200 ${colunas[outras.length] ?? "sm:grid-cols-3"}`}
+          >
             {outras.map((n) => (
               <li key={n.slug} className="bg-papel">
                 <Link href={`/noticias/${n.slug}`} className="group block p-7">

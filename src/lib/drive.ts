@@ -1,0 +1,121 @@
+/**
+ * Leitura de pastas públicas do Google Drive.
+ *
+ * O site não guarda os relatórios nem as notícias: lê-os de pastas do Drive
+ * do clube, partilhadas como "Qualquer pessoa com o link pode ver". Cada
+ * página volta a ler o Drive no máximo de 10 em 10 minutos (ver
+ * `REVALIDAR`), por isso o que se põe na pasta aparece no site sozinho, sem
+ * publicar o site de novo.
+ *
+ * Variáveis de ambiente (ver `.env.example`):
+ *   GOOGLE_API_KEY             chave da Google Cloud com a Drive API ativa
+ *   DRIVE_PASTA_RELATORIOS     id da pasta "Relatórios e contas"
+ *   DRIVE_PASTA_NOTICIAS       id da pasta "Notícias"
+ *
+ * Sem estas variáveis o site continua a funcionar com o conteúdo de
+ * `src/content/` — é o que acontece em desenvolvimento.
+ *
+ * Só corre no servidor: a chave nunca chega ao navegador.
+ */
+
+import "server-only";
+
+/** Segundos entre leituras do Drive. As páginas exportam o mesmo número. */
+export const REVALIDAR = 600;
+
+// DRIVE_API_URL só serve para testar contra um servidor falso.
+const API = process.env.DRIVE_API_URL ?? "https://www.googleapis.com/drive/v3";
+
+export const PASTA = "application/vnd.google-apps.folder";
+export const DOCUMENTO_GOOGLE = "application/vnd.google-apps.document";
+
+export type FicheiroDrive = {
+  id: string;
+  name: string;
+  mimeType: string;
+  createdTime: string;
+  modifiedTime: string;
+  description?: string;
+  webViewLink?: string;
+};
+
+/** Diz se há chave e pasta para ler. Sem isso usa-se o conteúdo local. */
+export function driveConfigurado(pasta: string | undefined): pasta is string {
+  return Boolean(process.env.GOOGLE_API_KEY && pasta);
+}
+
+async function pedir(url: string): Promise<Response> {
+  const resposta = await fetch(url, {
+    // A chave vai no cabeçalho e não no endereço, para não aparecer em
+    // registos nem em chaves de cache.
+    headers: { "X-Goog-Api-Key": process.env.GOOGLE_API_KEY ?? "" },
+    next: { revalidate: REVALIDAR },
+  });
+  if (!resposta.ok) {
+    const corpo = await resposta.text().catch(() => "");
+    throw new Error(
+      `Google Drive respondeu ${resposta.status} a ${url.split("?")[0]}: ${corpo.slice(0, 300)}`,
+    );
+  }
+  return resposta;
+}
+
+/** Ficheiros e pastas diretamente dentro de uma pasta (sem descer). */
+export async function listarPasta(pasta: string): Promise<FicheiroDrive[]> {
+  const ficheiros: FicheiroDrive[] = [];
+  let pagina: string | undefined;
+
+  do {
+    const params = new URLSearchParams({
+      q: `'${pasta.replace(/'/g, "\\'")}' in parents and trashed = false`,
+      fields:
+        "nextPageToken,files(id,name,mimeType,createdTime,modifiedTime,description,webViewLink)",
+      orderBy: "name",
+      pageSize: "1000",
+      supportsAllDrives: "true",
+      includeItemsFromAllDrives: "true",
+    });
+    if (pagina) params.set("pageToken", pagina);
+
+    const dados = (await (await pedir(`${API}/files?${params}`)).json()) as {
+      files?: FicheiroDrive[];
+      nextPageToken?: string;
+    };
+    ficheiros.push(...(dados.files ?? []));
+    pagina = dados.nextPageToken;
+  } while (pagina);
+
+  return ficheiros;
+}
+
+/** Um Documento Google exportado como HTML. */
+export async function exportarHtml(id: string): Promise<string> {
+  const params = new URLSearchParams({ mimeType: "text/html" });
+  return (await pedir(`${API}/files/${id}/export?${params}`)).text();
+}
+
+/** Endereço para ver um ficheiro no Drive (só leitura para quem não é dono). */
+export function enderecoParaVer(f: FicheiroDrive): string {
+  return f.webViewLink ?? `https://drive.google.com/file/d/${f.id}/view`;
+}
+
+/**
+ * Corre uma leitura do Drive. Durante o `next build` uma falha não parte a
+ * construção: devolve `recurso` e avisa. Depois, com o site no ar, a falha
+ * propaga-se — e o Next continua a servir a última versão boa da página em
+ * vez de a trocar por uma vazia.
+ */
+export async function lerDoDrive<T>(
+  ler: () => Promise<T>,
+  recurso: T,
+): Promise<T> {
+  try {
+    return await ler();
+  } catch (erro) {
+    if (process.env.NEXT_PHASE === "phase-production-build") {
+      console.warn("[drive] leitura falhou durante a construção:", erro);
+      return recurso;
+    }
+    throw erro;
+  }
+}

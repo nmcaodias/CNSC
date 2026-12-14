@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/content/clube";
-import { noticias } from "@/content/noticias";
+import { obterNoticias } from "@/lib/noticias";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const agora = new Date();
+  const { noticias } = await obterNoticias();
 
   const paginas = [
     { url: "", priority: 1 },

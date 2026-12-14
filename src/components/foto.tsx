@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Foto as TipoFoto } from "@/content/fotos";
 
-const proporcoes = {
+export const proporcoes = {
   larga: "aspect-[16/7]",
   paisagem: "aspect-[3/2]",
   quadrada: "aspect-square",

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { noticiasOrdenadas } from "@/content/noticias";
+import { obterNoticias } from "@/lib/noticias";
 import { formatarData } from "@/lib/format";
 import { Aviso, PageHeader, Section } from "@/components/ui";
-import { Foto } from "@/components/foto";
-import { fotos } from "@/content/fotos";
+import { CapaNoticia, temCapa } from "@/components/noticia";
+
+// As notícias vêm do Drive: a página volta a lê-lo de 10 em 10 minutos.
+export const revalidate = 600;
 
 export const metadata: Metadata = {
   title: "Notícias",
@@ -13,8 +15,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/noticias" },
 };
 
-export default function Noticias() {
-  const [destaque, ...restantes] = noticiasOrdenadas;
+export default async function Noticias() {
+  const { noticias, demonstracao } = await obterNoticias();
+  const [destaque, ...restantes] = noticias;
 
   return (
     <>
@@ -25,46 +28,57 @@ export default function Noticias() {
       />
 
       <Section>
-        <Aviso tom="atencao" titulo="Conteúdo de demonstração">
-          As notícias abaixo são exemplos para mostrar o aspeto da página.
-          Substitua-as pelas notícias reais em{" "}
-          <code className="font-mono text-xs">src/content/noticias.ts</code>.
-        </Aviso>
+        {demonstracao && (
+          <div className="mb-14">
+            <Aviso tom="atencao" titulo="Conteúdo de demonstração">
+              As notícias abaixo são exemplos para mostrar o aspeto da página.
+              Vão ser substituídas pelas notícias reais do clube.
+            </Aviso>
+          </div>
+        )}
+
+        {!destaque && (
+          <p className="max-w-2xl text-lg leading-relaxed text-tinta-500">
+            Ainda não há notícias publicadas. Volte em breve.
+          </p>
+        )}
 
         {/* Destaque */}
-        <article className="mt-14 border-b border-tinta-200 pb-14">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span className="rotulo">{destaque.categoria}</span>
-            <time dateTime={destaque.data} className="numeral">
-              {formatarData(destaque.data)}
-            </time>
-          </div>
-          <h2 className="mt-6 max-w-4xl text-3xl leading-[1.1] sm:text-5xl">
-            <Link
-              href={`/noticias/${destaque.slug}`}
-              className="transition-colors hover:text-mar-600"
-            >
-              {destaque.titulo}
-            </Link>
-          </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-tinta-700">
-            {destaque.resumo}
-          </p>
-          {destaque.imagem && (
-            <Link
-              href={`/noticias/${destaque.slug}`}
-              className="mt-8 block"
-              tabIndex={-1}
-              aria-hidden="true"
-            >
-              <Foto
-                foto={fotos[destaque.imagem]}
-                proporcao="larga"
-                sizes="(min-width: 1280px) 76rem, 100vw"
-              />
-            </Link>
-          )}
-        </article>
+        {destaque && (
+          <article className="border-b border-tinta-200 pb-14">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="rotulo">{destaque.categoria}</span>
+              <time dateTime={destaque.data} className="numeral">
+                {formatarData(destaque.data)}
+              </time>
+            </div>
+            <h2 className="mt-6 max-w-4xl text-3xl leading-[1.1] sm:text-5xl">
+              <Link
+                href={`/noticias/${destaque.slug}`}
+                className="transition-colors hover:text-mar-600"
+              >
+                {destaque.titulo}
+              </Link>
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-tinta-700">
+              {destaque.resumo}
+            </p>
+            {temCapa(destaque) && (
+              <Link
+                href={`/noticias/${destaque.slug}`}
+                className="mt-8 block"
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <CapaNoticia
+                  noticia={destaque}
+                  proporcao="larga"
+                  sizes="(min-width: 1280px) 76rem, 100vw"
+                />
+              </Link>
+            )}
+          </article>
+        )}
 
         {/* Arquivo */}
         <ul className="divide-y divide-tinta-200">
@@ -88,9 +102,9 @@ export default function Noticias() {
                     {n.resumo}
                   </p>
                 </div>
-                {n.imagem ? (
-                  <Foto
-                    foto={fotos[n.imagem]}
+                {temCapa(n) ? (
+                  <CapaNoticia
+                    noticia={n}
                     proporcao="cartao"
                     sizes="11rem"
                     className="hidden sm:block"

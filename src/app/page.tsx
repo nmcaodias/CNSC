@@ -2,7 +2,7 @@ import Image from "next/image";
 import { clube } from "@/content/clube";
 import { atividades } from "@/content/atividades";
 import { IconeAtividade } from "@/components/icones";
-import { noticiasOrdenadas } from "@/content/noticias";
+import { obterNoticias } from "@/lib/noticias";
 import { categoriaPadrao } from "@/content/quotas";
 import { formatarData, formatarEuros } from "@/lib/format";
 import { ButtonLink, Section, SectionTitle, Seta } from "@/components/ui";
@@ -32,8 +32,12 @@ const galeria = [
   fotos.ondasNaVila,
 ];
 
-export default function Home() {
-  const destaques = noticiasOrdenadas.slice(0, 3);
+// As últimas notícias vêm do Drive: a página volta a lê-lo de 10 em 10 minutos.
+export const revalidate = 600;
+
+export default async function Home() {
+  const { noticias, demonstracao } = await obterNoticias();
+  const destaques = noticias.slice(0, 3);
 
   return (
     <>
@@ -230,45 +234,49 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Notícias */}
-      <Section>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionTitle rotulo="Notícias">Últimas do clube</SectionTitle>
-          <Seta href="/noticias">Arquivo completo</Seta>
-        </div>
+      {/* Notícias — sem nenhuma publicada, a secção não aparece. */}
+      {destaques.length > 0 && (
+        <Section>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionTitle rotulo="Notícias">Últimas do clube</SectionTitle>
+            <Seta href="/noticias">Arquivo completo</Seta>
+          </div>
 
-        <p className="mt-8 border-l-2 border-tinta-300 pl-4 text-[0.9375rem] leading-relaxed text-tinta-500">
-          Conteúdo de demonstração: os textos abaixo são exemplos, para mostrar
-          o aspeto da página. Vão ser substituídos pelas notícias verdadeiras do
-          clube.
-        </p>
+          {demonstracao && (
+            <p className="mt-8 border-l-2 border-tinta-300 pl-4 text-[0.9375rem] leading-relaxed text-tinta-500">
+              Conteúdo de demonstração: os textos abaixo são exemplos, para
+              mostrar o aspeto da página. Vão ser substituídos pelas notícias
+              verdadeiras do clube.
+            </p>
+          )}
 
-        <ul className="mt-14 divide-y divide-tinta-200 border-t border-tinta-200">
-          {destaques.map((n) => (
-            <li key={n.slug}>
-              <a
-                href={`/noticias/${n.slug}`}
-                className="group grid gap-3 py-7 transition-colors hover:bg-tinta-50 sm:grid-cols-[10rem_1fr] sm:gap-8"
-              >
-                <div className="flex items-baseline gap-3 sm:flex-col sm:gap-1.5">
-                  <time dateTime={n.data} className="rotulo">
-                    {formatarData(n.data)}
-                  </time>
-                  <span className="rotulo text-tinta-400">{n.categoria}</span>
-                </div>
-                <div>
-                  <h3 className="text-xl group-hover:text-mar-700 sm:text-2xl">
-                    {n.titulo}
-                  </h3>
-                  <p className="mt-2 max-w-2xl leading-relaxed text-tinta-500">
-                    {n.resumo}
-                  </p>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Section>
+          <ul className="mt-14 divide-y divide-tinta-200 border-t border-tinta-200">
+            {destaques.map((n) => (
+              <li key={n.slug}>
+                <a
+                  href={`/noticias/${n.slug}`}
+                  className="group grid gap-3 py-7 transition-colors hover:bg-tinta-50 sm:grid-cols-[10rem_1fr] sm:gap-8"
+                >
+                  <div className="flex items-baseline gap-3 sm:flex-col sm:gap-1.5">
+                    <time dateTime={n.data} className="rotulo">
+                      {formatarData(n.data)}
+                    </time>
+                    <span className="rotulo text-tinta-400">{n.categoria}</span>
+                  </div>
+                  <div>
+                    <h3 className="text-xl group-hover:text-mar-700 sm:text-2xl">
+                      {n.titulo}
+                    </h3>
+                    <p className="mt-2 max-w-2xl leading-relaxed text-tinta-500">
+                      {n.resumo}
+                    </p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       {/* Galeria */}
       <Section className="border-t border-tinta-200">

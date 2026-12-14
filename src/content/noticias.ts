@@ -4,25 +4,55 @@
  * ⚠️ CONTEÚDO DE EXEMPLO: os textos abaixo são fictícios, ainda que
  * construídos à volta de factos reais do clube (Rota dos Baleeiros, projeto
  * CAFRE, Regata João Baptista Medina). Servem para demonstrar a página.
- * Substitua-os por notícias reais antes de publicar: acrescentar um objeto
- * a esta lista cria a página e a entrada no sitemap automaticamente.
+ * Só aparecem enquanto o site não estiver ligado à pasta de notícias do
+ * Drive (ver `src/lib/noticias.ts`): a partir daí as notícias são os
+ * Documentos Google dessa pasta, e estes exemplos deixam de se ver.
  */
 
 import type { NomeFoto } from "./fotos";
+
+/** Um pedaço de texto com a formatação que trouxe do Documento Google. */
+export type Trecho = {
+  texto: string;
+  negrito?: boolean;
+  italico?: boolean;
+  href?: string;
+};
+
+/** Imagem vinda de fora (das notícias escritas no Drive). */
+export type ImagemRemota = {
+  src: string;
+  alt: string;
+  largura: number;
+  altura: number;
+};
+
+/**
+ * Um bloco do corpo da notícia. Um texto simples é um parágrafo; as outras
+ * formas só aparecem nas notícias que vêm do Drive.
+ */
+export type Bloco =
+  | string
+  | { tipo: "paragrafo"; trechos: readonly Trecho[] }
+  | { tipo: "titulo"; texto: string }
+  | { tipo: "lista"; ordenada: boolean; itens: readonly (readonly Trecho[])[] }
+  | { tipo: "imagem"; imagem: ImagemRemota };
 
 export type Noticia = {
   slug: string;
   titulo: string;
   data: string; // ISO (AAAA-MM-DD)
-  categoria: "Competição" | "Clube" | "Formação" | "Comunidade";
+  categoria: string;
   resumo: string;
-  corpo: readonly string[];
+  corpo: readonly Bloco[];
   autor?: string;
   /** Imagem de abertura, de `src/content/fotos.ts`. Opcional. */
   imagem?: NomeFoto;
+  /** Imagem de abertura vinda do Drive. */
+  capa?: ImagemRemota;
 };
 
-export const noticias: readonly Noticia[] = [
+export const noticiasDeExemplo: readonly Noticia[] = [
   {
     slug: "exemplo-duplo-titulo-rota-dos-baleeiros",
     imagem: "doisBotesEmProva",
@@ -97,11 +127,4 @@ export const noticias: readonly Noticia[] = [
     ],
     autor: "Mesa da Assembleia Geral",
   },
-] as const;
-
-export const noticiasOrdenadas = [...noticias].sort((a, b) =>
-  b.data.localeCompare(a.data),
-);
-
-export const noticiaPorSlug = (slug: string): Noticia | undefined =>
-  noticias.find((n) => n.slug === slug);
+];

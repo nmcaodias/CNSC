@@ -1,18 +1,17 @@
 /**
  * DOCUMENTOS DO CLUBE
  *
- * Como publicar um documento:
- *  1. Ponha o PDF em `public/documentos/` — nos relatórios, dentro da pasta
- *     do ano (`public/documentos/2026/relatorio-janeiro.pdf`). Use nomes sem
- *     espaços nem acentos.
- *  2. Acrescente uma entrada às listas abaixo. O caminho em `ficheiro` é o
- *     que vem depois de `public`, começado por barra.
- *  3. Mais nada: a página /relatorios-e-contas agrupa tudo por ano sozinha,
- *     da mais recente para a mais antiga.
+ * Os relatórios e os documentos do clube publicam-se na pasta "Relatórios e
+ * contas" do Google Drive do clube — ver `src/lib/relatorios.ts` para a
+ * organização da pasta. O site lê-a sozinho; não é preciso mexer aqui.
  *
- * Uma entrada sem `ficheiro` aparece na página marcada como ainda não
- * publicada. Serve para anunciar um documento que está a caminho — ou para
- * deixar o lugar feito, como está agora.
+ * Este ficheiro guarda só:
+ *  - a descrição dos documentos do clube (Estatutos, Regulamento interno),
+ *    que o site mostra mesmo antes de o PDF existir, marcado como "por
+ *    publicar". Quando aparece no Drive um ficheiro com o mesmo nome, a
+ *    ligação junta-se sozinha;
+ *  - uma lista de relatórios de recurso, usada apenas enquanto o site não
+ *    estiver ligado ao Drive.
  */
 
 export type Documento = {
@@ -66,13 +65,3 @@ export const documentosInstitucionais: readonly DocumentoInstitucional[] = [
       "As regras do dia a dia: utilização dos botes e do material, segurança no mar, treinos e participação nas provas.",
   },
 ];
-
-/** Anos com documentos, do mais recente para o mais antigo. */
-export const anosComRelatorios = [...new Set(relatorios.map((d) => d.ano))].sort(
-  (a, b) => b - a,
-);
-
-export const relatoriosDoAno = (ano: number) =>
-  relatorios
-    .filter((d) => d.ano === ano)
-    .sort((a, b) => (b.data ?? "").localeCompare(a.data ?? ""));

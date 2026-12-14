@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { clube } from "@/content/clube";
-import {
-  anosComRelatorios,
-  documentosInstitucionais,
-  relatorios,
-  relatoriosDoAno,
-} from "@/content/documentos";
+import { anosDe, obterRelatorios } from "@/lib/relatorios";
 import { formatarData } from "@/lib/format";
-import { Aviso, ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
+import {
+  Aviso,
+  ButtonLink,
+  PageHeader,
+  Section,
+  SectionTitle,
+} from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Relatórios e contas",
@@ -16,8 +17,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/relatorios-e-contas" },
 };
 
-export default function RelatoriosEContas() {
+// Os documentos vêm do Drive: a página volta a lê-lo de 10 em 10 minutos.
+export const revalidate = 600;
+
+export default async function RelatoriosEContas() {
+  const { relatorios, institucionais, doDrive } = await obterRelatorios();
   const haRelatorios = relatorios.length > 0;
+  const doAno = (ano: number) => relatorios.filter((d) => d.ano === ano);
+  const algumPorPublicar = institucionais.some((d) => !d.ficheiro);
 
   return (
     <>
@@ -37,8 +44,8 @@ export default function RelatoriosEContas() {
             <p>
               O clube vive de quotas, de apoios públicos e do trabalho dos
               sócios. Quem contribui tem direito a saber onde foi parar cada
-              euro — e a conferir se o que foi prometido em Assembleia Geral
-              foi feito.
+              euro — e a conferir se o que foi prometido em Assembleia Geral foi
+              feito.
             </p>
             <p>Os documentos desta página mostram, de cada época:</p>
             <ul className="space-y-3 text-base">
@@ -47,7 +54,10 @@ export default function RelatoriosEContas() {
                 "a participação em competições e as atividades de formação",
                 "a gestão dos recursos financeiros e os investimentos feitos",
               ].map((item) => (
-                <li key={item} className="flex gap-4 border-b border-tinta-200 pb-3">
+                <li
+                  key={item}
+                  className="flex gap-4 border-b border-tinta-200 pb-3"
+                >
                   <span aria-hidden="true" className="text-tinta-300">
                     —
                   </span>
@@ -61,11 +71,13 @@ export default function RelatoriosEContas() {
 
       {/* Relatórios por ano */}
       <Section className="border-t border-tinta-200 !pt-16">
-        <SectionTitle rotulo="Por ano">Relatórios de atividades e contas</SectionTitle>
+        <SectionTitle rotulo="Por ano">
+          Relatórios de atividades e contas
+        </SectionTitle>
 
         {haRelatorios ? (
           <div className="mt-12 divide-y divide-tinta-200 border-y border-tinta-200">
-            {anosComRelatorios.map((ano, i) => (
+            {anosDe(relatorios).map((ano, i) => (
               <details key={ano} open={i === 0} className="group py-6">
                 <summary className="flex cursor-pointer list-none items-baseline gap-4">
                   <span
@@ -78,15 +90,13 @@ export default function RelatoriosEContas() {
                     {ano}
                   </span>
                   <span className="numeral">
-                    {relatoriosDoAno(ano).length}{" "}
-                    {relatoriosDoAno(ano).length === 1
-                      ? "documento"
-                      : "documentos"}
+                    {doAno(ano).length}{" "}
+                    {doAno(ano).length === 1 ? "documento" : "documentos"}
                   </span>
                 </summary>
 
                 <ul className="mt-5 ml-8 divide-y divide-tinta-200 border-t border-tinta-200">
-                  {relatoriosDoAno(ano).map((d) => (
+                  {doAno(ano).map((d) => (
                     <li
                       key={d.titulo}
                       className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-4"
@@ -100,7 +110,10 @@ export default function RelatoriosEContas() {
                             className="text-lg font-medium tracking-tight text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
                           >
                             {d.titulo}
-                            <span className="sr-only"> (PDF, abre noutro separador)</span>
+                            <span className="sr-only">
+                              {" "}
+                              ({d.tipo ?? "PDF"}, abre noutro separador)
+                            </span>
                           </a>
                         ) : (
                           <span className="text-lg font-medium tracking-tight text-tinta-500">
@@ -116,9 +129,7 @@ export default function RelatoriosEContas() {
 
                       <span className="numeral shrink-0">
                         {d.ficheiro
-                          ? d.data
-                            ? formatarData(d.data)
-                            : "PDF"
+                          ? (d.tipo ?? (d.data ? formatarData(d.data) : "PDF"))
                           : "por publicar"}
                       </span>
                     </li>
@@ -129,14 +140,18 @@ export default function RelatoriosEContas() {
           </div>
         ) : (
           <div className="mt-10 max-w-2xl">
-            <Aviso tom="atencao" titulo="Ainda não há documentos publicados">
-              Esta página está pronta a receber os relatórios. Para publicar o
-              primeiro, ponha o PDF em{" "}
-              <code className="font-mono text-xs">public/documentos/</code> e
-              acrescente uma entrada em{" "}
-              <code className="font-mono text-xs">src/content/documentos.ts</code>
-              . A página passa a organizá-los por ano sozinha.
-            </Aviso>
+            {doDrive ? (
+              <p className="text-lg leading-relaxed text-tinta-500">
+                Ainda não há relatórios publicados. Enquanto não estiverem aqui,
+                podem ser consultados na sede ou pedidos por email à secretaria.
+              </p>
+            ) : (
+              <Aviso tom="atencao" titulo="Ainda não há documentos publicados">
+                Esta página está pronta a receber os relatórios: assim que
+                estiver ligada à pasta do Google Drive do clube, cada PDF que lá
+                se puser aparece aqui, arrumado por ano.
+              </Aviso>
+            )}
           </div>
         )}
       </Section>
@@ -146,7 +161,7 @@ export default function RelatoriosEContas() {
         <SectionTitle rotulo="Documentos">As regras do clube</SectionTitle>
 
         <dl className="mt-12 divide-y divide-tinta-200 border-y border-tinta-200">
-          {documentosInstitucionais.map((d) => (
+          {institucionais.map((d) => (
             <div
               key={d.slug}
               id={d.slug}
@@ -161,7 +176,10 @@ export default function RelatoriosEContas() {
                     className="text-lg font-medium tracking-tight text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
                   >
                     {d.titulo}
-                    <span className="sr-only"> (PDF, abre noutro separador)</span>
+                    <span className="sr-only">
+                      {" "}
+                      ({d.tipo ?? "PDF"}, abre noutro separador)
+                    </span>
                   </a>
                 ) : (
                   <span className="text-lg font-medium tracking-tight text-tinta-500">
@@ -179,8 +197,9 @@ export default function RelatoriosEContas() {
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <p className="text-tinta-700">
-            Enquanto não estiverem aqui, estes documentos podem ser consultados
-            na sede ou pedidos por email à secretaria.
+            {algumPorPublicar
+              ? "Enquanto não estiverem aqui, estes documentos podem ser consultados na sede ou pedidos por email à secretaria."
+              : "Os documentos abrem no Google Drive, só para consulta. Para outro documento do clube, peça-o à secretaria."}
           </p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink
