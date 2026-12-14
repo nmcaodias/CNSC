@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
 import { clube } from "@/content/clube";
-import { FormularioContacto } from "@/components/formulario-contacto";
-import { Aviso, PageHeader, Section, SectionTitle } from "@/components/ui";
+import { PageHeader, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
   title: "Contactos",
-  description: `Morada, emails por departamento e formulário de contacto do Clube Náutico de Santa Cruz das Ribeiras, ${clube.morada.linha1}, ${clube.concelho}.`,
+  description: `Emails por área e morada do Clube Náutico de Santa Cruz das Ribeiras, ${clube.morada.linha1}, ${clube.concelho}.`,
   alternates: { canonical: "/contactos" },
 };
+
+const ligacao =
+  "break-all text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950";
+
+const botaoRede =
+  "inline-flex min-h-11 items-center rounded-full border border-tinta-300 px-5 text-[0.9375rem] font-medium text-tinta-950 transition-colors hover:border-tinta-950";
 
 export default function Contactos() {
   const { lat, lng } = clube.coordenadas;
@@ -19,28 +24,66 @@ export default function Contactos() {
   const largura = (altura * 1.6) / Math.cos((lat * Math.PI) / 180);
   const mapa = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - largura}%2C${lat - altura}%2C${lng + largura}%2C${lat + altura}&layer=mapnik&marker=${lat}%2C${lng}`;
 
-  const emails = [
-    { rotulo: "Geral", valor: clube.contactos.email },
-    { rotulo: "Sócios e quotas", valor: clube.contactos.emailSocios },
-    { rotulo: "Presidência", valor: clube.contactos.emailPresidente },
+  const enderecos = [
+    {
+      nome: "Sócios e quotas",
+      email: clube.contactos.emailSocios,
+      para: "Inscrição, quotas e comprovativos de pagamento",
+    },
+    ...clube.departamentos,
+    {
+      nome: "Presidência",
+      email: clube.contactos.emailPresidente,
+      para: "Assuntos institucionais e parcerias",
+    },
   ];
+
+  // Enquanto o número estiver por confirmar, a linha do telefone não aparece.
+  const numero: string = clube.contactos.telefone;
+  const telefone = numero === "A CONFIRMAR" ? "" : numero;
 
   return (
     <>
       <PageHeader
         sobretitulo="Contactos"
         titulo="Fale connosco"
-        descricao="A secretaria responde por email e recebe presencialmente na sede. Para assuntos específicos, use o endereço do departamento."
+        descricao="O clube responde por email. Escreva para o endereço geral ou, se o assunto for de uma área, diretamente para quem trata dele."
       />
 
       <Section>
-        <div className="grid gap-16 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          {/* Coordenadas */}
+        <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          {/* Endereço geral, morada e redes */}
           <div className="space-y-12">
+            <div>
+              <p className="rotulo">Escreva-nos</p>
+              <a
+                href={`mailto:${clube.contactos.email}`}
+                className={`mt-4 inline-block text-2xl font-medium tracking-tight sm:text-[1.75rem] ${ligacao}`}
+              >
+                {clube.contactos.email}
+              </a>
+              <p className="mt-3 leading-relaxed text-tinta-700">
+                Para dúvidas, pedidos e tudo o que não saiba a quem enviar.
+              </p>
+              {telefone && (
+                <p className="mt-6 text-lg text-tinta-900">
+                  <span className="text-tinta-500">Telefone </span>
+                  <a
+                    href={`tel:${telefone.replace(/\s/g, "")}`}
+                    className={ligacao}
+                  >
+                    {telefone}
+                  </a>
+                </p>
+              )}
+            </div>
+
             <div>
               <p className="rotulo">Sede</p>
               <address className="mt-4 text-lg leading-relaxed text-tinta-900 not-italic">
-                {clube.morada.linha1}
+                {clube.nome}
+                <br />
+                {clube.morada.linha1}, {clube.morada.linha2}
                 <br />
                 {clube.morada.codigoPostal} {clube.morada.localidade}
                 <br />
@@ -51,61 +94,13 @@ export default function Contactos() {
             </div>
 
             <div>
-              <p className="rotulo">Email</p>
-              <dl className="mt-4 divide-y divide-tinta-200 border-y border-tinta-200">
-                {emails.map((e) => (
-                  <div
-                    key={e.valor}
-                    className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3.5"
-                  >
-                    <dt className="text-[0.9375rem] text-tinta-500">
-                      {e.rotulo}
-                    </dt>
-                    <dd>
-                      <a
-                        href={`mailto:${e.valor}`}
-                        className="text-[0.9375rem] break-all text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
-                      >
-                        {e.valor}
-                      </a>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            <div>
-              <p className="rotulo">Departamentos</p>
-              <dl className="mt-4 divide-y divide-tinta-200 border-y border-tinta-200">
-                {clube.departamentos.map((d) => (
-                  <div
-                    key={d.nome}
-                    className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3.5"
-                  >
-                    <dt className="text-[0.9375rem] text-tinta-500">
-                      {d.nome}
-                    </dt>
-                    <dd>
-                      <a
-                        href={`mailto:${d.email}`}
-                        className="text-[0.9375rem] break-all text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
-                      >
-                        {d.email}
-                      </a>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            <div>
               <p className="rotulo">Redes</p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <a
                   href={clube.redes.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-full border border-tinta-300 px-5 text-[0.9375rem] font-medium text-tinta-950 transition-colors hover:border-tinta-950"
+                  className={botaoRede}
                 >
                   Instagram
                   <span className="sr-only">(abre noutro separador)</span>
@@ -115,7 +110,7 @@ export default function Contactos() {
                     href={clube.redes.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center rounded-full border border-tinta-300 px-5 text-[0.9375rem] font-medium text-tinta-950 transition-colors hover:border-tinta-950"
+                    className={botaoRede}
                   >
                     Facebook
                     <span className="sr-only">(abre noutro separador)</span>
@@ -123,16 +118,40 @@ export default function Contactos() {
                 )}
               </div>
             </div>
-
-            <Aviso tom="atencao" titulo="Dados por confirmar">
-              Falta o número de telefone, o NIF e o IBAN do clube, e o ponto
-              exato da sede no mapa. Preencha-os em{" "}
-              <code className="font-mono text-xs">src/content/clube.ts</code>.
-            </Aviso>
           </div>
 
-          {/* Formulário */}
-          <FormularioContacto />
+          {/* Endereços por área */}
+          <div>
+            <h2 className="text-2xl font-medium tracking-tight text-tinta-950">
+              Para quem escrever
+            </h2>
+            <p className="mt-3 leading-relaxed text-tinta-700">
+              Cada área tem o seu endereço. Escrever diretamente poupa um
+              reencaminhamento.
+            </p>
+            <dl className="mt-8 divide-y divide-tinta-200 border-y border-tinta-200">
+              {enderecos.map((e) => (
+                <div
+                  key={e.email}
+                  className="grid gap-x-8 gap-y-1.5 py-5 sm:grid-cols-[1fr_auto] sm:items-baseline"
+                >
+                  <dt>
+                    <span className="block font-medium text-tinta-950">
+                      {e.nome}
+                    </span>
+                    <span className="mt-0.5 block text-[0.9375rem] text-tinta-500">
+                      {e.para}
+                    </span>
+                  </dt>
+                  <dd className="text-[0.9375rem]">
+                    <a href={`mailto:${e.email}`} className={ligacao}>
+                      {e.email}
+                    </a>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </Section>
 
@@ -184,9 +203,9 @@ export default function Contactos() {
             </div>
             <div className="overflow-hidden rounded-xl border border-tinta-200">
               <iframe
-              src={mapa}
-              title={`Mapa com a localização aproximada do clube em ${clube.localidade}`}
-              referrerPolicy="no-referrer-when-downgrade"
+                src={mapa}
+                title={`Mapa com a localização aproximada do clube em ${clube.localidade}`}
+                referrerPolicy="no-referrer-when-downgrade"
                 className="h-80 w-full border-0 lg:h-[24rem]"
               />
             </div>

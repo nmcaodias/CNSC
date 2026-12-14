@@ -35,12 +35,29 @@ export const clube = {
     telefone: "A CONFIRMAR",
   },
 
-  /** Endereços por área, como no site anterior. */
+  /** Endereços por área, como no site anterior. `para` diz, na página de
+   *  contactos, que assuntos vão para cada endereço. */
   departamentos: [
-    { nome: "Tesouraria", email: "tesouraria@clubenauticosantacruz.pt" },
-    { nome: "Eventos", email: "eventos@clubenauticosantacruz.pt" },
-    { nome: "Pesca", email: "pesca@clubenauticosantacruz.pt" },
-    { nome: "Regatas", email: "regatas@clubenauticosantacruz.pt" },
+    {
+      nome: "Tesouraria",
+      email: "tesouraria@clubenauticosantacruz.pt",
+      para: "Faturas, recibos e pagamentos",
+    },
+    {
+      nome: "Eventos",
+      email: "eventos@clubenauticosantacruz.pt",
+      para: "Festival, festas e outros eventos do clube",
+    },
+    {
+      nome: "Pesca",
+      email: "pesca@clubenauticosantacruz.pt",
+      para: "Secção de Pesca e provas de pesca desportiva",
+    },
+    {
+      nome: "Regatas",
+      email: "regatas@clubenauticosantacruz.pt",
+      para: "Regatas de botes baleeiros e companhas",
+    },
   ],
 
   identificacao: {

@@ -8,7 +8,7 @@ como Património Regional dos Açores.
 
 Páginas: **O Clube** (com os botes e a lancha), **Atividades**,
 **Competição** (Regatas e Pesca), **Serviços**, **Sócios**, **Notícias**, **Portal da transparência** e
-**Contactos**, com pedido de adesão online e formulário de contacto. A quota
+**Contactos**, com os emails por área. Há pedido de adesão online e a quota
 paga-se por transferência bancária para o IBAN do clube.
 
 ## Stack
@@ -53,12 +53,13 @@ o sócio envia o comprovativo por email e a Tesouraria confere com o extrato.
 ### O que falta ligar
 
 O código está pronto mas deliberadamente não escolhe por si onde guardar os
-dados. Há dois sítios marcados com `POR LIGAR`:
+dados. Há um sítio marcado com `POR LIGAR`:
 
 - `src/lib/pedidos.ts` — o que fazer com um pedido de adesão (hoje só escreve
   no log). Ligar a envio de email, base de dados ou folha de cálculo.
-- `src/app/api/contacto/route.ts` — para onde enviar as mensagens do
-  formulário de contacto.
+
+A página de contactos não tem formulário: mostra os endereços de email, que
+abrem o programa de email de quem visita.
 
 ## Editar conteúdos
 

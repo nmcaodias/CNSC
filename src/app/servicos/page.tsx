@@ -101,8 +101,7 @@ export default function Servicos() {
             </SectionTitle>
             <div>
               <p className="text-lg leading-relaxed text-white/80">
-                A secretaria responde por email e recebe presencialmente na
-                sede, no {clube.morada.linha1}. Para assuntos de tesouraria,
+                A secretaria responde por email. Para assuntos de tesouraria,
                 eventos, pesca ou regatas há endereços próprios, na página de
                 contactos.
               </p>
