@@ -4,7 +4,10 @@
  * Cada Documento Google na pasta (DRIVE_PASTA_NOTICIAS) é uma notícia:
  *
  *  - o NOME do documento é o título;
- *  - uma IMAGEM no topo, antes do primeiro parágrafo, é a fotografia de capa;
+ *  - a FOTOGRAFIA DE CAPA é uma imagem (JPG ou PNG) posta na mesma pasta com
+ *    o mesmo nome do documento ("Regata JBM.jpg" para o documento "Regata
+ *    JBM"); a descrição dessa imagem no Drive é o texto alternativo. Sem
+ *    ela, serve uma imagem no topo do documento, antes do primeiro parágrafo;
  *  - o PRIMEIRO PARÁGRAFO é o resumo que aparece nas listas (ou o texto em
  *    estilo "Subtítulo", se o documento o tiver);
  *  - o resto é o corpo, com títulos, listas, negrito, itálico, ligações e
@@ -60,9 +63,30 @@ const diaNosAcores = (iso: string) =>
 
 const capitalizar = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+const IMAGEM = /^image\/(jpeg|png|webp)$/;
+
+/** A imagem da pasta que é a capa de uma notícia: tem o mesmo nome. */
+function capaDaPasta(f: FicheiroDrive, titulo: string): Noticia["capa"] {
+  const meta = f.imageMediaMetadata ?? {};
+  let largura = meta.width || 1600;
+  let altura = meta.height || 1067;
+  if (meta.rotation === 1 || meta.rotation === 3) {
+    [largura, altura] = [altura, largura];
+  }
+  return {
+    src: `/api/drive/foto/${f.id}/${Date.parse(f.modifiedTime).toString(36)}`,
+    alt: f.description?.trim() || titulo,
+    largura,
+    altura,
+  };
+}
+
+const semExtensao = (nome: string) => nome.replace(/\.[a-z0-9]{2,5}$/i, "");
+
 function paraNoticia(
   f: FicheiroDrive,
   html: string,
+  imagemDaPasta?: FicheiroDrive,
 ): Omit<Noticia, "slug"> | null {
   const titulo = f.name.trim();
   const lido = lerDocumentoGoogle(html, titulo);
@@ -89,10 +113,11 @@ function paraNoticia(
   });
   const corpo: Bloco[] = [...blocos];
 
-  // Imagem antes de qualquer texto → capa.
-  let capa: Noticia["capa"];
+  // A imagem com o mesmo nome na pasta é a capa; sem ela, a imagem antes
+  // de qualquer texto.
+  let capa = imagemDaPasta && capaDaPasta(imagemDaPasta, titulo);
   const topo = corpo[0];
-  if (topo && typeof topo !== "string" && topo.tipo === "imagem") {
+  if (!capa && topo && typeof topo !== "string" && topo.tipo === "imagem") {
     capa = topo.imagem;
     corpo.shift();
   }
@@ -121,14 +146,29 @@ function paraNoticia(
   };
 }
 
+/** As imagens soltas na pasta das notícias: são as capas. */
+export async function imagensDaPasta(pasta: string) {
+  return (await listarPasta(pasta)).filter((f) => IMAGEM.test(f.mimeType));
+}
+
 async function lerPasta(pasta: string): Promise<Noticias> {
-  const documentos = (await listarPasta(pasta)).filter(
+  const ficheiros = await listarPasta(pasta);
+  const documentos = ficheiros.filter(
     (f) => f.mimeType === DOCUMENTO_GOOGLE && !/^\s*\[?rascunho/i.test(f.name),
+  );
+  const capas = new Map(
+    ficheiros
+      .filter((f) => IMAGEM.test(f.mimeType))
+      .map((f) => [criarSlug(semExtensao(f.name)), f]),
   );
 
   const lidas = await Promise.all(
     documentos.map(async (f) => {
-      const noticia = paraNoticia(f, await exportarHtml(f.id));
+      const noticia = paraNoticia(
+        f,
+        await exportarHtml(f.id),
+        capas.get(criarSlug(f.name)),
+      );
       return noticia && { ...noticia, criado: f.createdTime };
     }),
   );

@@ -1,24 +1,32 @@
 /**
- * Serve as fotografias da pasta "Galeria" do Drive.
+ * Serve as fotografias da pasta "Galeria" do Drive e as fotografias de capa
+ * da pasta "Notícias".
  *
  * A galeria aponta para /api/drive/foto/<id>/<versão>, e o otimizador de
  * imagens do Next pede a fotografia aqui para a reduzir ao tamanho certo.
- * Só serve ficheiros que estejam na pasta da galeria — não é um proxy para
- * qualquer ficheiro do Drive.
+ * Só serve imagens que estejam nessas pastas — não é um proxy para qualquer
+ * ficheiro do Drive.
  */
 
-import { lerConteudo } from "@/lib/drive";
+import { driveConfigurado, lerConteudo } from "@/lib/drive";
 import { fotosDoDrive } from "@/lib/galeria";
+import { imagensDaPasta } from "@/lib/noticias";
+
+async function serveEsta(id: string) {
+  if ((await fotosDoDrive()).some((f) => f.id === id)) return true;
+  const noticias = process.env.DRIVE_PASTA_NOTICIAS;
+  return (
+    driveConfigurado(noticias) &&
+    (await imagensDaPasta(noticias)).some((f) => f.id === id)
+  );
+}
 
 export async function GET(
   _pedido: Request,
   { params }: { params: Promise<{ id: string; versao: string }> },
 ) {
   const { id } = await params;
-  if (
-    !/^[\w-]+$/.test(id) ||
-    !(await fotosDoDrive()).some((f) => f.id === id)
-  ) {
+  if (!/^[\w-]+$/.test(id) || !(await serveEsta(id))) {
     return new Response("Não encontrada", { status: 404 });
   }
 

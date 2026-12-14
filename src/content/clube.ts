@@ -96,7 +96,6 @@ export const navegacao: readonly ItemMenu[] = [
     label: "Competição",
     filhos: [
       { href: "/competicao/regatas", label: "Regatas" },
-      { href: "/competicao/botes", label: "Botes" },
       { href: "/competicao/pesca", label: "Pesca" },
     ],
   },

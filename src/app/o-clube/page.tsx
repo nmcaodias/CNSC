@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { clube } from "@/content/clube";
 import { cronologia, missao, orgaosSociais, valores } from "@/content/orgaos";
-import { botesConhecidos, lanchasConhecidas } from "@/content/botes";
+import { botesConhecidos } from "@/content/botes";
 import Image from "next/image";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
+import { Frota } from "@/components/frota";
 import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
@@ -161,7 +162,7 @@ export default function OClube() {
 
       {/* Os botes — secção normal, como as outras da página: a faixa de
           fundo fica para a cronologia, que vem logo acima. */}
-      <Section>
+      <Section id="botes" className="scroll-mt-16">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <SectionTitle rotulo="Património">
             Quatro botes baleeiros
@@ -172,12 +173,21 @@ export default function OClube() {
               Preservar os botes é a razão pela qual o clube existe — e a razão
               pela qual a quota anual importa.
             </p>
-            <p className="mt-6 text-lg leading-relaxed text-tinta-700">
-              Saíram da época em que a baleação era trabalho e hoje continuam a
-              sair ao mar, à vela e a remo, nas provas do circuito regional. A
-              manutenção é contínua e depende das quotas e dos apoios que o
-              clube consegue angariar.
-            </p>
+            <div className="mt-6 space-y-5 text-lg leading-relaxed text-tinta-700">
+              <p>
+                {nomesDosBotes} foram classificados como Património Regional dos
+                Açores em 2012. Saíram da época em que a baleação era trabalho e
+                hoje continuam a sair ao mar, à vela e a remo, nas provas do
+                circuito regional. O clube guarda-os na Casa dos Botes e faz as
+                obras de conservação com o apoio da Direção Regional da Cultura.
+              </p>
+              <p>
+                Em 2026, «Bote Baleeiro Açoriano: arte de manuseamento e
+                construção nas Lajes do Pico» entrou no Inventário Nacional do
+                Património Cultural Imaterial, e o clube é citado na ficha. O
+                clube apoia também a candidatura do bote baleeiro à UNESCO.
+              </p>
+            </div>
             <div className="mt-10">
               <ButtonLink href="/socios/adesao">Apoiar o clube</ButtonLink>
             </div>
@@ -185,28 +195,10 @@ export default function OClube() {
         </div>
       </Section>
 
-      {/* A frota tem página própria, com as fotografias de cada bote */}
-      <Section className="border-t border-tinta-200 !pt-16">
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-20">
-          <SectionTitle rotulo="A frota">Os quatro botes</SectionTitle>
-          <div>
-            <p className="leading-relaxed text-tinta-700">
-              {nomesDosBotes}, todos classificados como Património Regional dos
-              Açores, e a lancha{" "}
-              {lanchasConhecidas.map((e) => e.nome).join(", ")}. Cada bote tem a
-              sua ficha, com os resultados da época e as obras feitas.
-            </p>
-            <div className="mt-6">
-              <ButtonLink href="/competicao/botes" variante="secundario">
-                Conhecer os botes
-              </ButtonLink>
-            </div>
-          </div>
-        </div>
-      </Section>
+      <Frota />
 
       {/* Órgãos sociais */}
-      <Section>
+      <Section className="border-t border-tinta-200">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
             <SectionTitle rotulo="Governação">Órgãos sociais</SectionTitle>

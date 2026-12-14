@@ -54,6 +54,7 @@ export type Noticia = {
 export const noticiasLocais: readonly Noticia[] = [
   {
     slug: "assembleia-legislativa-aprova-dois-votos-de-congratulacao-pelos-25-anos-do-clube",
+    imagem: "remoDoClube",
     titulo:
       "Assembleia Legislativa aprova dois votos de congratulação pelos 25 anos do Clube",
     data: "2026-09-17",
@@ -70,6 +71,7 @@ export const noticiasLocais: readonly Noticia[] = [
   },
   {
     slug: "pesca-desportiva-a-ultima-prova-do-campeonato-foi-em-santa-cruz",
+    imagem: "molheDeCima",
     titulo: "Pesca desportiva: a última prova do campeonato foi em Santa Cruz",
     data: "2026-09-20",
     categoria: "Pesca",
@@ -101,6 +103,7 @@ export const noticiasLocais: readonly Noticia[] = [
   },
   {
     slug: "santa-cruz-terra-do-mar-tres-dias-de-festa-nos-25-anos-do-clube",
+    imagem: "naGrelha",
     titulo: "Santa Cruz, Terra do Mar: três dias de festa nos 25 anos do Clube",
     data: "2026-08-16",
     categoria: "Eventos",

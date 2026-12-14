@@ -4,7 +4,12 @@ import { notFound } from "next/navigation";
 import { obterNoticia, obterNoticias } from "@/lib/noticias";
 import { formatarData } from "@/lib/format";
 import { Section, Seta } from "@/components/ui";
-import { CapaNoticia, CorpoNoticia, temCapa } from "@/components/noticia";
+import {
+  CapaDeFundo,
+  CapaNoticia,
+  CorpoNoticia,
+  temCapa,
+} from "@/components/noticia";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -46,61 +51,124 @@ export default async function NoticiaPagina({ params }: Props) {
   const { noticia, noticias } = await obterNoticia(slug);
   if (!noticia) notFound();
 
-  const outras = noticias.filter((n) => n.slug !== noticia.slug).slice(0, 3);
+  // As notícias vêm da mais recente para a mais antiga.
+  const i = noticias.findIndex((n) => n.slug === noticia.slug);
+  const maisRecente = noticias[i - 1];
+  const maisAntiga = noticias[i + 1];
+  const outras = noticias
+    .filter((n) => ![noticia, maisRecente, maisAntiga].includes(n))
+    .slice(0, 3);
+
+  const comFoto = temCapa(noticia);
+  const data = (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <span className={`rotulo ${comFoto ? "!text-white/75" : ""}`}>
+        {noticia.categoria}
+      </span>
+      <time
+        dateTime={noticia.data}
+        className={`numeral ${comFoto ? "!text-white/75" : ""}`}
+      >
+        {formatarData(noticia.data)}
+      </time>
+    </div>
+  );
 
   return (
     <>
-      <header className="border-b border-tinta-200">
-        <div className="container-page pt-12 pb-14 sm:pt-16 sm:pb-20">
-          <nav aria-label="Migalhas">
+      {comFoto ? (
+        /* Abertura com a fotografia de capa e o título por cima */
+        <header className="relative isolate flex min-h-[34rem] items-end overflow-hidden bg-noite-950 text-white sm:min-h-[40rem] lg:min-h-[78vh]">
+          <div className="absolute inset-0 -z-10">
+            <CapaDeFundo noticia={noticia} sizes="100vw" />
+            {/* Escurece o fundo onde está o texto, para se ler sempre. */}
+            <div className="absolute inset-0 bg-gradient-to-t from-noite-950/90 via-noite-950/45 to-noite-950/10" />
+          </div>
+          <div className="container-page w-full pt-24 pb-12 sm:pb-16">
+            <Link
+              href="/noticias"
+              className="text-[0.9375rem] font-medium text-white/75 transition-colors hover:text-white"
+            >
+              ← Todas as notícias
+            </Link>
+            <div className="mt-8">{data}</div>
+            <h1 className="mt-5 max-w-4xl text-[2.25rem] leading-[1.05] text-white sm:text-6xl">
+              {noticia.titulo}
+            </h1>
+            {noticia.autor && (
+              <p className="mt-6 text-[0.9375rem] text-white/75">
+                Por {noticia.autor}
+              </p>
+            )}
+          </div>
+        </header>
+      ) : (
+        <header className="border-b border-tinta-200">
+          <div className="container-page pt-12 pb-14 sm:pt-16 sm:pb-20">
             <Link
               href="/noticias"
               className="text-[0.9375rem] font-medium text-tinta-500 transition-colors hover:text-tinta-950"
             >
               ← Todas as notícias
             </Link>
-          </nav>
-
-          <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span className="rotulo">{noticia.categoria}</span>
-            <time dateTime={noticia.data} className="numeral">
-              {formatarData(noticia.data)}
-            </time>
+            <div className="mt-10">{data}</div>
+            <h1 className="mt-6 max-w-4xl text-[2.25rem] leading-[1.05] sm:text-6xl">
+              {noticia.titulo}
+            </h1>
+            {noticia.autor && (
+              <p className="mt-7 text-[0.9375rem] text-tinta-500">
+                Por {noticia.autor}
+              </p>
+            )}
           </div>
-
-          <h1 className="mt-6 max-w-4xl text-[2.25rem] leading-[1.05] sm:text-6xl">
-            {noticia.titulo}
-          </h1>
-
-          {noticia.autor && (
-            <p className="mt-7 text-[0.9375rem] text-tinta-500">
-              Por {noticia.autor}
-            </p>
-          )}
-        </div>
-      </header>
-
-      {temCapa(noticia) && (
-        <div className="container-page pt-12">
-          <CapaNoticia
-            noticia={noticia}
-            proporcao="larga"
-            sizes="(min-width: 1280px) 76rem, 100vw"
-            priority
-          />
-        </div>
+        </header>
       )}
 
+      {/* O texto numa coluna centrada, à medida de uma leitura confortável */}
       <Section>
-        <article className="max-w-[40rem]">
+        <article className="mx-auto max-w-[42rem]">
           {noticia.resumo && (
-            <p className="mb-8 text-xl leading-relaxed text-tinta-950">
+            <p className="mb-10 text-[1.375rem] leading-[1.6] text-tinta-950 sm:text-2xl">
               {noticia.resumo}
             </p>
           )}
           <CorpoNoticia corpo={noticia.corpo} />
         </article>
       </Section>
+
+      {/* Ler a seguir */}
+      {(maisAntiga || maisRecente) && (
+        <nav
+          aria-label="Notícia anterior e seguinte"
+          className="container-page"
+        >
+          <div className="grid border-t border-tinta-200 sm:grid-cols-2">
+            {[
+              { n: maisAntiga, rotulo: "← Anterior", lado: "" },
+              {
+                n: maisRecente,
+                rotulo: "Seguinte →",
+                lado: "sm:border-l sm:text-right",
+              },
+            ].map(({ n, rotulo, lado }) =>
+              n ? (
+                <Link
+                  key={rotulo}
+                  href={`/noticias/${n.slug}`}
+                  className={`group border-tinta-200 py-10 first:border-b sm:py-12 sm:first:border-b-0 ${lado} ${lado ? "sm:pl-10" : "sm:pr-10"}`}
+                >
+                  <span className="rotulo">{rotulo}</span>
+                  <span className="mt-3 block text-xl font-medium tracking-tight text-tinta-950 transition-colors group-hover:text-mar-600 sm:text-2xl">
+                    {n.titulo}
+                  </span>
+                </Link>
+              ) : (
+                <span key={rotulo} aria-hidden="true" />
+              ),
+            )}
+          </div>
+        </nav>
+      )}
 
       {outras.length > 0 && (
         <Section className="border-t border-tinta-200 !pt-14">
@@ -109,15 +177,23 @@ export default async function NoticiaPagina({ params }: Props) {
             <Seta href="/noticias">Ver todas</Seta>
           </div>
           <ul
-            className={`mt-8 grid gap-px bg-tinta-200 ${colunas[outras.length] ?? "sm:grid-cols-3"}`}
+            className={`mt-8 grid gap-10 sm:gap-8 ${colunas[outras.length] ?? "sm:grid-cols-3"}`}
           >
             {outras.map((n) => (
-              <li key={n.slug} className="bg-papel">
-                <Link href={`/noticias/${n.slug}`} className="group block p-7">
+              <li key={n.slug}>
+                <Link href={`/noticias/${n.slug}`} className="group block">
+                  {temCapa(n) && (
+                    <CapaNoticia
+                      noticia={n}
+                      proporcao="cartao"
+                      sizes="(min-width: 640px) 24rem, 100vw"
+                      className="mb-5"
+                    />
+                  )}
                   <time dateTime={n.data} className="numeral">
                     {formatarData(n.data)}
                   </time>
-                  <h3 className="mt-4 text-lg font-medium tracking-tight text-tinta-950 transition-colors group-hover:text-mar-600">
+                  <h3 className="mt-3 text-lg font-medium tracking-tight text-tinta-950 transition-colors group-hover:text-mar-600">
                     {n.titulo}
                   </h3>
                 </Link>

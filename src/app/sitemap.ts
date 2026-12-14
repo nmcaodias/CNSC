@@ -13,7 +13,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: "/o-clube", priority: 0.8 },
     { url: "/atividades", priority: 0.8 },
     { url: "/competicao/regatas", priority: 0.8 },
-    { url: "/competicao/botes", priority: 0.7 },
     { url: "/competicao/pesca", priority: 0.6 },
     { url: "/servicos", priority: 0.7 },
     { url: "/socios", priority: 0.9 },

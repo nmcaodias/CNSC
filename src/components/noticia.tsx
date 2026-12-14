@@ -51,6 +51,44 @@ export function CapaNoticia({
 export const temCapa = (n: Pick<Noticia, "imagem" | "capa">) =>
   Boolean(n.imagem || n.capa);
 
+/**
+ * A fotografia de capa a encher o elemento onde está (que tem de ter
+ * `position: relative`): para a abertura da página da notícia.
+ */
+export function CapaDeFundo({
+  noticia,
+  sizes,
+}: {
+  noticia: Pick<Noticia, "imagem" | "capa">;
+  sizes: string;
+}) {
+  if (noticia.imagem) {
+    const foto = fotos[noticia.imagem];
+    return (
+      <Image
+        src={foto.src}
+        alt={foto.alt}
+        fill
+        sizes={sizes}
+        priority
+        placeholder="blur"
+        className="object-cover"
+      />
+    );
+  }
+  if (!noticia.capa) return null;
+  return (
+    <Image
+      src={noticia.capa.src}
+      alt={noticia.capa.alt}
+      fill
+      sizes={sizes}
+      priority
+      className="object-cover"
+    />
+  );
+}
+
 function Trechos({ trechos }: { trechos: readonly Trecho[] }) {
   return trechos.map((t, i) => {
     // As quebras de linha do documento (Shift+Enter) mantêm-se.
@@ -81,7 +119,7 @@ function Trechos({ trechos }: { trechos: readonly Trecho[] }) {
 /** O corpo de uma notícia, bloco a bloco. */
 export function CorpoNoticia({ corpo }: { corpo: readonly Bloco[] }) {
   return (
-    <div className="space-y-6 text-lg leading-relaxed text-tinta-700">
+    <div className="space-y-7 text-[1.1875rem] leading-[1.75] text-tinta-900">
       {corpo.map((b, i) => {
         if (typeof b === "string") return <p key={i}>{b}</p>;
         switch (b.tipo) {
@@ -95,7 +133,7 @@ export function CorpoNoticia({ corpo }: { corpo: readonly Bloco[] }) {
             return (
               <h2
                 key={i}
-                className="!mt-12 text-2xl leading-snug tracking-tight text-tinta-950"
+                className="!mt-14 text-[1.75rem] leading-snug tracking-tight text-tinta-950"
               >
                 {b.texto}
               </h2>
@@ -116,16 +154,25 @@ export function CorpoNoticia({ corpo }: { corpo: readonly Bloco[] }) {
             );
           }
           case "imagem":
+            // As fotografias saem da coluna do texto para ganhar largura.
             return (
-              <figure key={i} className="!my-10">
+              <figure key={i} className="!my-12 lg:-mx-24">
                 <Image
                   src={b.imagem.src}
                   alt={b.imagem.alt}
                   width={b.imagem.largura}
                   height={b.imagem.altura}
-                  sizes="(min-width: 768px) 40rem, 100vw"
+                  sizes="(min-width: 1024px) 54rem, 100vw"
                   className="h-auto w-full bg-tinta-100"
                 />
+                {b.imagem.alt && (
+                  <figcaption
+                    aria-hidden="true"
+                    className="mt-3 text-[0.9375rem] leading-relaxed text-tinta-500 lg:mx-24"
+                  >
+                    {b.imagem.alt}
+                  </figcaption>
+                )}
               </figure>
             );
         }

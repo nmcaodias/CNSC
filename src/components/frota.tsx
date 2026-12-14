@@ -1,16 +1,8 @@
-import type { Metadata } from "next";
-import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
+import { ButtonLink, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 import { botesConhecidos, lanchasConhecidas } from "@/content/botes";
 import { epocaAtual, obras2026 } from "@/content/competicao";
-
-export const metadata: Metadata = {
-  title: "Botes",
-  description:
-    "Os quatro botes baleeiros classificados como Património Regional dos Açores que o clube guarda e põe no mar, e a lancha Açoreana.",
-  alternates: { canonical: "/competicao/botes" },
-};
 
 const regrasABordo = [
   "Todos a bordo usam colete de salvação, sempre.",
@@ -19,18 +11,15 @@ const regrasABordo = [
   "O mar e as indicações da Capitania mandam: uma saída pode ser cancelada no próprio dia.",
 ];
 
-export default function Botes() {
+/**
+ * A frota do clube: cada bote com a sua fotografia, a alternar de lado, a
+ * lancha Açoreana e as regras para sair num bote. Vive na página O Clube.
+ */
+export function Frota() {
   return (
     <>
-      <PageHeader
-        sobretitulo="Competição"
-        titulo="Os botes"
-        descricao="Quatro botes baleeiros classificados como Património Regional dos Açores. O clube guarda-os, trata deles e leva-os ao mar."
-        foto="companhaSentada"
-      />
-
       {/* Um bote de cada vez, a alternar de lado */}
-      <Section>
+      <Section className="!pt-0">
         <ul className="divide-y divide-tinta-200 border-b border-tinta-200">
           {botesConhecidos.map((b, i) => {
             const resultado = epocaAtual.classificacoes.find(
@@ -57,9 +46,9 @@ export default function Botes() {
                     <p className="font-mono text-[0.875rem] text-tinta-500">
                       {b.registo}
                     </p>
-                    <h2 className="mt-2 text-3xl sm:text-[2.5rem] sm:leading-[1.1]">
+                    <h3 className="mt-2 text-3xl sm:text-[2.5rem] sm:leading-[1.1]">
                       {b.nome}
-                    </h2>
+                    </h3>
 
                     <dl className="mt-8 divide-y divide-tinta-200 border-y border-tinta-200">
                       {b.ano !== "A CONFIRMAR" && (
@@ -107,29 +96,6 @@ export default function Botes() {
         </ul>
       </Section>
 
-      {/* Património */}
-      <Section className="!pt-0">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <SectionTitle rotulo="Património">
-            Mais do que barcos de regata
-          </SectionTitle>
-          <div className="space-y-5 text-lg leading-relaxed text-tinta-700">
-            <p>
-              Os quatro botes foram classificados como Património Regional dos
-              Açores em 2012. Fazem parte da memória de toda a freguesia: o
-              clube guarda-os na Casa dos Botes, faz as obras de conservação com
-              o apoio da Direção Regional da Cultura e leva-os às regatas.
-            </p>
-            <p>
-              Em 2026, «Bote Baleeiro Açoriano: arte de manuseamento e
-              construção nas Lajes do Pico» entrou no Inventário Nacional do
-              Património Cultural Imaterial, e o clube é citado na ficha. O
-              clube apoia também a candidatura do bote baleeiro à UNESCO.
-            </p>
-          </div>
-        </div>
-      </Section>
-
       {/* A lancha */}
       {lanchasConhecidas.map((e) => (
         <Section key={e.registo} className="border-t border-tinta-200">
@@ -143,9 +109,9 @@ export default function Botes() {
             )}
             <div>
               <p className="rotulo">A lancha</p>
-              <h2 className="mt-4 text-3xl sm:text-[2.5rem] sm:leading-[1.1]">
+              <h3 className="mt-4 text-3xl sm:text-[2.5rem] sm:leading-[1.1]">
                 {e.nome}
-              </h2>
+              </h3>
               <p className="mt-2 font-mono text-[0.875rem] text-tinta-500">
                 {e.registo}
               </p>

@@ -43,7 +43,7 @@ const soma = (itens: Item[]) => itens.reduce((t, i) => t + i.centimos, 0);
 
 /** Os apoios públicos reconhecem-se pelo nome da categoria. */
 const eApoio = (categoria: string) =>
-  /apoio|subs[ií]dio|comparticipa|contrato|munic[ií]pio|c[aâ]mara|junta|dra|governo/i.test(
+  /apoio|subs[ií]dio|comparticipa|contrato|munic[ií]pio|c[aâ]mara|junta|\bdrac?\b|dire[cç][aã]o regional|governo/i.test(
     categoria,
   );
 
@@ -131,6 +131,14 @@ export function PainelContas({ anos }: { anos: ContasDoAno[] }) {
           {notaDoEstado[atual.estado]}
         </p>
       </div>
+
+      {atual.notas.length > 0 && (
+        <div className="mt-6 max-w-3xl border-l-2 border-tinta-300 pl-4 text-[0.9375rem] leading-relaxed text-tinta-700">
+          {atual.notas.map((n) => (
+            <p key={n}>{n}</p>
+          ))}
+        </div>
+      )}
 
       {/* Totais do ano */}
       <dl

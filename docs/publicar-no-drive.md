@@ -50,11 +50,25 @@ não `rel_ativ_v3_final.pdf`.
 3. Escreva:
    - **Nome do documento** (em cima, à esquerda) → é o título da notícia.
    - **Uma fotografia no topo**, antes do texto → é a fotografia de capa.
-     (_Inserir_ → _Imagem_.) Opcional.
+     (_Inserir_ → _Imagem_.)
    - **Primeiro parágrafo** → é o resumo que aparece nas listas e na página
      inicial. Uma ou duas frases.
    - **O resto** → o texto da notícia. Pode usar negrito, itálico,
      ligações, listas, títulos (_Título 2_) e mais fotografias pelo meio.
+
+**Cada notícia deve ter uma fotografia de capa** que tenha a ver com ela:
+aparece em grande no topo da notícia, com o título por cima, e nas listas.
+Há duas maneiras de a pôr:
+
+- **Uma fotografia no topo do documento**, como acima. Atenção: o Google
+  Docs reduz as imagens, por isso em ecrãs grandes pode ficar menos nítida.
+- **Uma fotografia na pasta Notícias com o mesmo nome do documento**, por
+  exemplo `Regata JBM.jpg` ao lado do documento `Regata JBM`. Fica com a
+  qualidade original e tem prioridade sobre a do documento. Escreva-lhe uma
+  descrição (botão direito → _Informações do ficheiro_ → _Descrição_): é o
+  texto para quem não vê a imagem. JPG, PNG ou WebP.
+
+Se mudar o título da notícia, mude também o nome da fotografia.
 
 Opcionalmente, nas primeiras linhas do documento (não aparecem no site):
 
@@ -92,8 +106,8 @@ As contas vivem na folha de cálculo **Contas do clube**. O site lê a
 **primeira folha** (o primeiro separador) e desenha os totais e os gráficos
 do Portal da transparência.
 
-Uma linha por categoria, com estas colunas (a ordem não importa, e pode
-acrescentar uma coluna de notas, que o site ignora):
+Uma linha por categoria, com estas colunas (a ordem não importa, e as
+colunas a mais são ignoradas):
 
 | Ano  | Tipo    | Categoria       | Valor   | Estado     |
 | ---- | ------- | --------------- | ------- | ---------- |
@@ -110,6 +124,15 @@ acrescentar uma coluna de notas, que o site ignora):
   categorias juntam-se num "Outras" no gráfico (a tabela mostra todas).
 - Uma categoria com "apoio", "Município", "Junta", "DRAC"… no nome conta
   para o total de **apoios públicos**.
+- **Nota** (coluna opcional): uma frase que aparece junto das contas desse
+  ano, por exemplo o que falta receber ou pagar. Pode ir numa linha só com
+  o ano e a nota, sem tipo nem valor.
+
+As contas de 2026 foram lançadas a partir da reconciliação bancária do
+Tesoureiro (de 1 de janeiro a 14 de dezembro), somadas por rubrica. Quando
+as contas forem aprovadas em Assembleia Geral, acerte os valores e mude o
+estado para `Aprovado`. Os anos anteriores entram quando houver contas
+fechadas.
 
 Uma linha que o site não perceba (sem ano, com tipo errado, valor com
 letras) é ignorada, e as outras continuam a aparecer.

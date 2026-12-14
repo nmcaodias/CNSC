@@ -13,9 +13,12 @@
  *   "Provisório" (o ano ainda a decorrer ou por aprovar) ou "Orçamento".
  *   Se um ano tiver estados diferentes, vale o menos definitivo.
  *
+ * - Nota (opcional): uma frase que o site mostra junto das contas desse
+ *   ano, por exemplo o que falta receber ou pagar. Pode ir numa linha só
+ *   com o ano e a nota.
+ *
  * As colunas encontram-se pelo nome do cabeçalho, por isso a ordem não
- * importa e pode haver colunas a mais (notas, por exemplo), que o site
- * ignora. Linhas incompletas ou com valores que não se percebem são
+ * importa e pode haver colunas a mais, que o site ignora. Linhas incompletas ou com valores que não se percebem são
  * ignoradas e avisadas no registo do servidor.
  *
  * Sem DRIVE_FOLHA_CONTAS, não há contas: a página mostra que estão por
@@ -41,6 +44,8 @@ export type ContasDoAno = {
   estado: Estado;
   receitas: { categoria: string; centimos: number }[];
   despesas: { categoria: string; centimos: number }[];
+  /** As notas da coluna Nota desse ano, sem repetidas. */
+  notas: string[];
 };
 
 export type Contas = {
@@ -144,6 +149,7 @@ export function interpretarContas(texto: string): ContasDoAno[] {
   const iCategoria = coluna("categoria", "rubrica");
   const iValor = coluna("valor", "montante", "valor (eur)", "valor (€)");
   const iEstado = coluna("estado");
+  const iNota = coluna("nota", "notas", "observacoes", "observacao");
   if ([iAno, iTipo, iCategoria, iValor].some((i) => i < 0)) {
     console.warn(
       "[contas] a folha precisa das colunas Ano, Tipo, Categoria e Valor:",
@@ -158,8 +164,27 @@ export function interpretarContas(texto: string): ContasDoAno[] {
       estado: Estado;
       receitas: Map<string, number>;
       despesas: Map<string, number>;
+      notas: Set<string>;
     }
   >();
+
+  const doAno = (ano: number, estado: Estado) => {
+    let d = porAno.get(ano);
+    if (!d) {
+      d = {
+        estado,
+        receitas: new Map(),
+        despesas: new Map(),
+        notas: new Set(),
+      };
+      porAno.set(ano, d);
+    }
+    if (ordemDosEstados.indexOf(estado) < ordemDosEstados.indexOf(d.estado))
+      d.estado = estado;
+    return d;
+  };
+  const anoValido = (ano: number) =>
+    Number.isInteger(ano) && ano >= 1990 && ano <= 2100;
 
   for (const [n, l] of linhas.entries()) {
     const ano = Number(l[iAno]?.trim());
@@ -169,12 +194,18 @@ export function interpretarContas(texto: string): ContasDoAno[] {
     const estado =
       (iEstado >= 0 ? lerEstado(l[iEstado] ?? "") : null) ?? "Provisório";
 
+    const nota = iNota >= 0 ? (l[iNota] ?? "").trim() : "";
+
+    // Uma linha só com o ano e a nota.
+    if (nota && anoValido(ano) && !tipo && !categoria && !l[iValor]?.trim()) {
+      doAno(ano, estado).notas.add(nota);
+      continue;
+    }
+
     const receita = tipo.startsWith("rec");
     const despesa = tipo.startsWith("desp");
     if (
-      !Number.isInteger(ano) ||
-      ano < 1990 ||
-      ano > 2100 ||
+      !anoValido(ano) ||
       (!receita && !despesa) ||
       !categoria ||
       centimos === null ||
@@ -184,15 +215,9 @@ export function interpretarContas(texto: string): ContasDoAno[] {
       continue;
     }
 
-    let doAno = porAno.get(ano);
-    if (!doAno) {
-      doAno = { estado, receitas: new Map(), despesas: new Map() };
-      porAno.set(ano, doAno);
-    }
-    if (ordemDosEstados.indexOf(estado) < ordemDosEstados.indexOf(doAno.estado))
-      doAno.estado = estado;
-
-    const mapa = receita ? doAno.receitas : doAno.despesas;
+    const d = doAno(ano, estado);
+    if (nota) d.notas.add(nota);
+    const mapa = receita ? d.receitas : d.despesas;
     mapa.set(categoria, (mapa.get(categoria) ?? 0) + centimos);
   }
 
@@ -208,6 +233,7 @@ export function interpretarContas(texto: string): ContasDoAno[] {
       estado: d.estado,
       receitas: ordenar(d.receitas),
       despesas: ordenar(d.despesas),
+      notas: [...d.notas],
     }))
     .filter((a) => a.receitas.length + a.despesas.length > 0)
     .sort((a, b) => b.ano - a.ano);

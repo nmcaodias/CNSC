@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
         destination: "/transparencia",
         permanent: true,
       },
+      // Os botes passaram de Competição para dentro da página O Clube.
+      {
+        source: "/competicao/botes",
+        destination: "/o-clube#botes",
+        permanent: true,
+      },
     ];
   },
   images: {

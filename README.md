@@ -6,8 +6,8 @@ Lajes do Pico, ilha do Pico, Açores.
 Fundado a 7 de junho de 2001, guardião de quatro botes baleeiros classificados
 como Património Regional dos Açores.
 
-Páginas: **O Clube**, **Atividades**, **Competição** (Regatas, Botes e
-Pesca), **Serviços**, **Sócios**, **Notícias**, **Portal da transparência** e
+Páginas: **O Clube** (com os botes e a lancha), **Atividades**,
+**Competição** (Regatas e Pesca), **Serviços**, **Sócios**, **Notícias**, **Portal da transparência** e
 **Contactos**, com pedido de adesão online e formulário de contacto. A quota
 paga-se por transferência bancária para o IBAN do clube.
 
