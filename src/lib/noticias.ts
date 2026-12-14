@@ -21,11 +21,7 @@
  */
 
 import "server-only";
-import {
-  noticiasLocais,
-  type Bloco,
-  type Noticia,
-} from "@/content/noticias";
+import { noticiasLocais, type Bloco, type Noticia } from "@/content/noticias";
 import {
   DOCUMENTO_GOOGLE,
   driveConfigurado,
