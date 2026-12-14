@@ -65,14 +65,14 @@ dados. Há dois sítios marcados com `POR LIGAR`:
 Todo o conteúdo editorial está em `src/content/`, em ficheiros TypeScript
 simples. Não é preciso mexer nas páginas.
 
-| Ficheiro | O que contém |
-| --- | --- |
-| `clube.ts` | Morada, emails, departamentos, NIF, IBAN, redes sociais, coordenadas |
-| `quotas.ts` | Quota, benefícios de sócio, passos da adesão e deveres |
-| `atividades.ts` | As seis modalidades e os eventos do clube |
-| `servicos.ts` | Os seis serviços |
-| `noticias.ts` | Notícias de recurso (a época de 2026), mostradas só enquanto o site não estiver ligado ao Drive |
-| `orgaos.ts` | Missão, valores, cronologia e órgãos sociais |
+| Ficheiro        | O que contém                                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------------- |
+| `clube.ts`      | Morada, emails, departamentos, NIF, IBAN, redes sociais, coordenadas                            |
+| `quotas.ts`     | Quota, benefícios de sócio, passos da adesão e deveres                                          |
+| `atividades.ts` | As seis modalidades e os eventos do clube                                                       |
+| `servicos.ts`   | Os seis serviços                                                                                |
+| `noticias.ts`   | Notícias de recurso (a época de 2026), mostradas só enquanto o site não estiver ligado ao Drive |
+| `orgaos.ts`     | Missão, valores, cronologia e órgãos sociais                                                    |
 
 ### Acrescentar categorias de sócio
 
@@ -179,17 +179,20 @@ preferência.
 
 ## Relatórios, notícias e galeria
 
-Os **relatórios**, as **notícias** e as **contas** publicam-se no Google
-Drive do clube, não no código: o site lê duas pastas e a folha de cálculo
-"Contas do clube" (que vira os gráficos do Portal da transparência, em
-`/transparencia`) e atualiza-se sozinho em cerca de um minuto. O guia completo — como publicar e como preparar as pastas e a
+Os **relatórios**, as **notícias**, as **contas** e as **fotografias novas
+da galeria** publicam-se no Google Drive do clube, não no código: o site lê
+três pastas e a folha de cálculo "Contas do clube" (que vira os gráficos do
+Portal da transparência, em `/transparencia`) e atualiza-se sozinho em cerca
+de um minuto. O guia completo — como publicar e como preparar as pastas e a
 chave — está em [`docs/publicar-no-drive.md`](docs/publicar-no-drive.md).
 
-A página `/galeria` reúne todas as fotografias declaradas em
-`src/content/fotos.ts` e agrupa-as pelo campo `ano`. As que não tiverem ano
-caem numa secção "Sem data" no fim. Clicar numa abre um visor em ecrã
-grande: fecha com Esc ou com um clique fora, e as setas ← → passam de
-fotografia em fotografia.
+A página `/galeria` junta as fotografias da pasta "Galeria" do Drive com as
+que estão em `src/content/fotos.ts`. Filtra-se por ano (abre no mais
+recente) e por tema (campo `tema`, com os nomes em `temas`); a escolha fica
+no endereço, por exemplo `/galeria?ano=2021&tema=remo`. As fotografias
+aparecem na sua proporção, em filas justificadas, sem cortes. Clicar numa
+abre um visor em ecrã grande: fecha com Esc ou com um clique fora, e as
+setas ← → passam de fotografia em fotografia, dentro do que está filtrado.
 
 ## Logótipo
 

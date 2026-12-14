@@ -12,6 +12,7 @@
  *   DRIVE_PASTA_RELATORIOS     id da pasta "Relatórios e contas"
  *   DRIVE_PASTA_NOTICIAS       id da pasta "Notícias"
  *   DRIVE_FOLHA_CONTAS         id da folha de cálculo "Contas do clube"
+ *   DRIVE_PASTA_GALERIA        id da pasta "Galeria"
  *
  * Sem estas variáveis o site continua a funcionar com o conteúdo de
  * `src/content/` — é o que acontece em desenvolvimento.
@@ -41,6 +42,8 @@ export type FicheiroDrive = {
   modifiedTime: string;
   description?: string;
   webViewLink?: string;
+  /** Só nas fotografias: tamanho em píxeis e rodagem feita no Drive. */
+  imageMediaMetadata?: { width?: number; height?: number; rotation?: number };
 };
 
 /** Diz se há chave e pasta para ler. Sem isso usa-se o conteúdo local. */
@@ -74,7 +77,7 @@ export async function listarPasta(pasta: string): Promise<FicheiroDrive[]> {
     const params = new URLSearchParams({
       q: `'${pasta.replace(/'/g, "\\'")}' in parents and trashed = false`,
       fields:
-        "nextPageToken,files(id,name,mimeType,createdTime,modifiedTime,description,webViewLink)",
+        "nextPageToken,files(id,name,mimeType,createdTime,modifiedTime,description,webViewLink,imageMediaMetadata(width,height,rotation))",
       orderBy: "name",
       pageSize: "1000",
       supportsAllDrives: "true",
@@ -103,6 +106,22 @@ export async function exportarHtml(id: string): Promise<string> {
 export async function exportarCsv(id: string): Promise<string> {
   const params = new URLSearchParams({ mimeType: "text/csv" });
   return (await pedir(`${API}/files/${id}/export?${params}`)).text();
+}
+
+/**
+ * O conteúdo de um ficheiro (uma fotografia, por exemplo), tal como está no
+ * Drive. Não passa pela cache das leituras: uma foto pode ter vários MB, e
+ * quem a guarda é o otimizador de imagens do Next.
+ */
+export async function lerConteudo(id: string): Promise<Response> {
+  const resposta = await fetch(`${API}/files/${id}?alt=media`, {
+    headers: { "X-Goog-Api-Key": process.env.GOOGLE_API_KEY ?? "" },
+    cache: "no-store",
+  });
+  if (!resposta.ok) {
+    throw new Error(`Google Drive respondeu ${resposta.status} a ${id}`);
+  }
+  return resposta;
 }
 
 /** Endereço para ver um ficheiro no Drive (só leitura para quem não é dono). */

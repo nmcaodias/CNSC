@@ -19,7 +19,6 @@ import molhe from "@/fotos/molhe.jpg";
 import frota from "@/fotos/frota.jpg";
 import remo from "@/fotos/remo.jpg";
 import remoPico from "@/fotos/remo-pico.jpg";
-import frotaEmLinha from "@/fotos/frota-em-linha.jpg";
 import partidaDaFrota from "@/fotos/partida-da-frota.jpg";
 import remoEquipa from "@/fotos/remo-equipa.jpg";
 import remoEsforco from "@/fotos/remo-esforco.jpg";
@@ -46,7 +45,6 @@ import botesEncostados from "@/fotos/botes-encostados.jpg";
 import aMeterNaAgua from "@/fotos/a-meter-na-agua.jpg";
 import saidaDoPorto from "@/fotos/saida-do-porto.jpg";
 import velasAoLargoCosta from "@/fotos/velas-ao-largo-costa.jpg";
-import boteVelaCosta from "@/fotos/bote-vela-costa.jpg";
 import boteBordaAmarelaVela from "@/fotos/bote-borda-amarela-vela.jpg";
 import cruzDeCristoNaVela from "@/fotos/cruz-de-cristo-na-vela.jpg";
 import doisBotesEmProva from "@/fotos/dois-botes-em-prova.jpg";
@@ -68,7 +66,6 @@ import doisBotesMarAberto from "@/fotos/dois-botes-mar-aberto.jpg";
 import boteCostaVerde from "@/fotos/bote-costa-verde.jpg";
 import frotaJuntoAEncosta from "@/fotos/frota-junto-a-encosta.jpg";
 import tripulacaoAoPano from "@/fotos/tripulacao-ao-pano.jpg";
-import montanhaEFrota from "@/fotos/montanha-e-frota.jpg";
 import boteVistoDeProa from "@/fotos/bote-visto-de-proa.jpg";
 import aBordoEmProva from "@/fotos/a-bordo-em-prova.jpg";
 import companhaSentada from "@/fotos/companha-sentada.jpg";
@@ -98,7 +95,6 @@ import encostaEVinhas from "@/fotos/encosta-e-vinhas.jpg";
 import montanhaDoPicoDoAr from "@/fotos/montanha-do-pico-do-ar.jpg";
 import vilaEOPorto from "@/fotos/vila-e-o-porto.jpg";
 import ruaDaVila from "@/fotos/rua-da-vila.jpg";
-import telhadosDaVila from "@/fotos/telhados-da-vila.jpg";
 import acoreanaAtracada from "@/fotos/acoreana-atracada.jpg";
 import muralDoCais from "@/fotos/mural-do-cais.jpg";
 import entradaDoPorto from "@/fotos/entrada-do-porto.jpg";
@@ -115,7 +111,6 @@ import companhaFemininaNoPorto from "@/fotos/companha-feminina-no-porto.jpg";
 import aArrumarOsRemos from "@/fotos/a-arrumar-os-remos.jpg";
 import remosNaAgua from "@/fotos/remos-na-agua.jpg";
 import publicoNaLancha from "@/fotos/publico-na-lancha.jpg";
-import boteARemar from "@/fotos/bote-a-remar.jpg";
 import remoEmProva from "@/fotos/remo-em-prova.jpg";
 import companhaRosa from "@/fotos/companha-rosa.jpg";
 import regataVistaDoCais from "@/fotos/regata-vista-do-cais.jpg";
@@ -152,8 +147,6 @@ import vilaVistaDoMar from "@/fotos/vila-vista-do-mar.jpg";
 import lanchaARebocarBotes from "@/fotos/lancha-a-rebocar-botes.jpg";
 import boteJuntoAoMolhe from "@/fotos/bote-junto-ao-molhe.jpg";
 import boteASairVistoDeCima from "@/fotos/bote-a-sair-visto-de-cima.jpg";
-import mergulhoDoCais from "@/fotos/mergulho-do-cais.jpg";
-import boteDaCaudaDeBaleia from "@/fotos/bote-da-cauda-de-baleia.jpg";
 import caudaDeBaleiaCosta from "@/fotos/cauda-de-baleia-costa.jpg";
 import acoreanaComBoias from "@/fotos/acoreana-com-boias.jpg";
 import lanchaVerde from "@/fotos/lancha-verde.jpg";
@@ -167,7 +160,6 @@ import botesEmTerraNaProva from "@/fotos/botes-em-terra-na-prova.jpg";
 import aMeterOsBotesNaAgua from "@/fotos/a-meter-os-botes-na-agua.jpg";
 import botesASairDoPorto from "@/fotos/botes-a-sair-do-porto.jpg";
 import boteSolitarioAVela from "@/fotos/bote-solitario-a-vela.jpg";
-import velasFrenteAsCasas from "@/fotos/velas-frente-as-casas.jpg";
 import tresVelas from "@/fotos/tres-velas.jpg";
 import aOrganizacaoNoCais from "@/fotos/a-organizacao-no-cais.jpg";
 import vilaDoMarComPublico from "@/fotos/vila-do-mar-com-publico.jpg";
@@ -204,7 +196,8 @@ import corridaDeSacos from "@/fotos/corrida-de-sacos.jpg";
  * Para trocar uma foto:
  *  1. Substitua o ficheiro em `src/fotos/` (mesmo nome, ou mude o `import`).
  *  2. Reescreva o `alt` — descreve o que se vê, para quem não vê a imagem.
- *  3. Acerte o `ano`, que é o que agrupa a galeria.
+ *  3. Acerte o `ano`, que é o que agrupa a galeria, e o `tema` (ver
+ *     `temas`), que é o filtro.
  *
  * Nenhuma página usa caminhos de ficheiro: todas pedem `fotos.<nome>`.
  *
@@ -237,974 +230,1137 @@ export type Foto = {
   credito?: Credito;
   /** Ano da fotografia. Agrupa a galeria; sem ele, fica em "sem data". */
   ano?: number;
+  /** Assunto da fotografia: é o filtro de temas da galeria. */
+  tema: Tema;
 };
+
+/**
+ * Os temas da galeria, pela ordem em que aparecem nos filtros. Cada foto tem
+ * um só tema: o que mais se vê nela.
+ */
+export const temas = {
+  vela: "À vela",
+  remo: "A remos",
+  cais: "No cais",
+  lanchas: "Lanchas e passeios",
+  festa: "Festa e público",
+  escola: "Escola e canoagem",
+  vila: "A vila e a costa",
+} as const;
+
+export type Tema = keyof typeof temas;
 
 export const fotos = {
   capaRegata: {
     src: capaRegata,
+    tema: "vela",
     alt: "Dois botes baleeiros a navegar lado a lado à vista de Santa Cruz das Ribeiras, com a cruz de Cristo encarnada pintada na vela do primeiro e a encosta de vinha e casas atrás.",
     legenda: "Dois botes à vela, à vista das Ribeiras",
   },
   boteAVela: {
     src: boteAVela,
+    tema: "vela",
     ano: 2021,
     alt: "Um bote baleeiro de borda amarela a navegar à vela com a tripulação sentada a bordo, o pano branco cheio de vento e outro bote ao longe.",
     legenda: "Bote baleeiro em prova, ao largo das Ribeiras",
   },
   velaAncora: {
     src: velaAncora,
+    tema: "vela",
     ano: 2021,
     alt: "Um bote baleeiro adornado sob rajada, com uma âncora negra pintada na vela grande e a tripulação a barlavento.",
     legenda: "A vela da âncora, sob rajada",
   },
   regata: {
     src: regata,
+    tema: "vela",
     ano: 2021,
     alt: "Dois botes baleeiros lado a lado em regata, de velas cheias, com o mar aberto em volta e uma embarcação de apoio ao fundo.",
     legenda: "Dois botes em regata",
   },
   tripulacao: {
     src: tripulacao,
+    tema: "vela",
     ano: 2021,
     alt: "Tripulação de coletes salva-vidas azuis a bordo de um bote de borda encarnada, a trabalhar no pano enquanto o bote navega.",
     legenda: "A bordo, durante um passeio à vela",
   },
   aBordo: {
     src: aBordo,
+    tema: "vela",
     ano: 2021,
     alt: "Vista próxima de um bote baleeiro em navegação, com a tripulação a manobrar as velas e o mastro de madeira ao centro.",
     legenda: "Manobra a bordo",
   },
   boteAmarelo: {
     src: boteAmarelo,
+    tema: "vela",
     ano: 2021,
     alt: "Bote baleeiro de casco branco e borda amarela a navegar com as duas velas abertas e a tripulação de coletes encarnados.",
     legenda: "Bote de borda amarela, com as velas abertas",
   },
   boteRosa: {
     src: boteRosa,
+    tema: "vela",
     ano: 2021,
     alt: "Bote baleeiro de borda rosa e azul a navegar junto à costa, com a vela grande cheia e a encosta verde do Pico ao fundo.",
     legenda: "Junto à costa, com a encosta do Pico ao fundo",
   },
   casaDosBotes: {
     src: casaDosBotes,
+    tema: "cais",
     ano: 2021,
     alt: 'Sócios a tirar um bote da casa dos botes, um edifício branco com portões azuis e as letras "Clube Náutico de Santa Cruz" na fachada.',
     legenda: "A casa dos botes, em dia de regata",
   },
   botesNoCais: {
     src: botesNoCais,
+    tema: "cais",
     ano: 2021,
     alt: "Um grupo de sócios a preparar dois botes baleeiros no cais, com os mastros e as velas pousados dentro do casco.",
     legenda: "A preparar os botes, antes de ir ao mar",
   },
   vistaRibeiras: {
     src: vistaRibeiras,
+    tema: "vila",
     ano: 2018,
     alt: "Santa Cruz das Ribeiras vista do ar: o cais em primeiro plano, a piscina natural à esquerda, as casas de telhado vermelho e a igreja encostadas à encosta verde.",
     legenda: "Santa Cruz das Ribeiras, vista do mar",
   },
   porto: {
     src: porto,
+    tema: "vila",
     ano: 2018,
     alt: "O porto das Ribeiras visto de cima: o molhe a entrar pelo mar turquesa, a rampa, a piscina natural e a vila logo atrás.",
     legenda: "O porto e o molhe das Ribeiras",
   },
   piscina: {
     src: piscina,
+    tema: "vila",
     ano: 2018,
     alt: "A piscina da vila, construída sobre a rocha de lava à beira-mar, com as casas e a igreja das Ribeiras atrás.",
     legenda: "A piscina, sobre a rocha",
   },
   costa: {
     src: costa,
+    tema: "vila",
     ano: 2018,
     alt: "A costa sul do Pico vista do ar, com a encosta verde a descer até ao mar azul-escuro e a vila das Ribeiras no canto inferior.",
     legenda: "A costa sul do Pico, a partir das Ribeiras",
   },
   aldeia: {
     src: aldeia,
+    tema: "vila",
     ano: 2018,
     alt: "As casas de Santa Cruz das Ribeiras vistas de cima, com os telhados vermelhos, os currais de vinha e o cais junto ao mar.",
     legenda: "A vila das Ribeiras",
   },
   molhe: {
     src: molhe,
+    tema: "vila",
     ano: 2018,
     alt: "O molhe das Ribeiras a entrar pelo mar, com embarcações encostadas ao cais e a rebentação nas rochas.",
     legenda: "O molhe, a abrigar o porto",
   },
   frota: {
     src: frota,
+    tema: "vela",
     ano: 2016,
     alt: "Vários botes baleeiros a navegar juntos à vista da costa, durante a Semana dos Baleeiros.",
     legenda: "A frota de botes, na Semana dos Baleeiros",
   },
   remo: {
     src: remo,
+    tema: "remo",
     ano: 2016,
     alt: "Tripulação a bogar um bote baleeiro à pagaia dentro do porto, com o quebra-mar e a montanha do Pico ao fundo.",
     legenda: "A remar, com a montanha ao fundo",
   },
   remoPico: {
     src: remoPico,
+    tema: "remo",
     ano: 2016,
     alt: "Um bote baleeiro a remos junto à costa de lava, com a montanha do Pico a erguer-se atrás.",
     legenda: "A remos, junto à costa",
   },
-  frotaEmLinha: {
-    src: frotaEmLinha,
-    ano: 2026,
-    alt: "Vários botes baleeiros alinhados à vela junto à costa de rocha escura, com as velas brancas abertas na partida da regata.",
-  },
   partidaDaFrota: {
     src: partidaDaFrota,
+    tema: "vela",
     ano: 2026,
     alt: "A frota de botes baleeiros agrupada antes da partida, com as velas sobrepostas contra a encosta.",
   },
   remoEquipa: {
     src: remoEquipa,
+    tema: "remo",
     ano: 2026,
     alt: "Companha a remar um bote baleeiro de borda verde, os remos de madeira a sair da água em conjunto.",
   },
   remoEsforco: {
     src: remoEsforco,
+    tema: "remo",
     ano: 2026,
     alt: "Remadores de camisola azul a puxar os remos de madeira a bordo do bote do clube, vistos de perto.",
   },
   boteCauda: {
     src: boteCauda,
+    tema: "vela",
     ano: 2026,
     alt: "Bote baleeiro com uma cauda de baleia pintada no casco, a navegar à vela com a tripulação de coletes a bordo.",
   },
   velaPintada: {
     src: velaPintada,
+    tema: "vela",
     ano: 2026,
     alt: "Pormenor de uma vela de bote baleeiro com uma ave pintada a encarnado, e o mastro de madeira ao lado.",
   },
   lanchaAcoreana: {
     src: lanchaAcoreana,
+    tema: "lanchas",
     ano: 2026,
     alt: 'A lancha baleeira "Açoreana", LP-73-B, com pessoas a bordo junto à costa de lava.',
   },
   mergulhoNoCais: {
     src: mergulhoNoCais,
+    tema: "festa",
     ano: 2026,
     alt: "Um rapaz a mergulhar do cais para a água, com a igreja e as casas das Ribeiras ao fundo.",
   },
   companhaFeminina: {
     src: companhaFeminina,
+    tema: "remo",
     ano: 2023,
     alt: "Companha feminina a bordo de um bote de borda encarnada, com as pagaias preparadas.",
   },
   botesNaRampa: {
     src: botesNaRampa,
+    tema: "cais",
     ano: 2023,
     alt: "Botes baleeiros a serem metidos à água na rampa do porto, com outros alinhados no cais.",
   },
   publicoNoMolhe: {
     src: publicoNoMolhe,
+    tema: "festa",
     ano: 2023,
     alt: "Lancha baleeira cheia de gente a assistir à regata, junto ao molhe onde se juntou mais público.",
   },
   escolaDeVela: {
     src: escolaDeVela,
+    tema: "escola",
     ano: 2019,
     alt: "Pequenos barcos à vela da escola náutica dentro do porto, com jovens ao leme.",
   },
   escolaDeVelaIgreja: {
     src: escolaDeVelaIgreja,
+    tema: "escola",
     ano: 2019,
     alt: "Dois barcos à vela de iniciação dentro do porto das Ribeiras, com a igreja e a vila atrás.",
   },
   remoFeminino: {
     src: remoFeminino,
+    tema: "remo",
     ano: 2019,
     alt: "Três tripulantes a bogar um bote baleeiro à pagaia, vistas de perto.",
   },
   passeioDeBote: {
     src: passeioDeBote,
+    tema: "lanchas",
     ano: 2019,
     alt: "Passageiros de colete salva-vidas sentados num bote baleeiro durante um passeio, com a costa do Pico atrás.",
   },
   passeioDeLancha: {
     src: passeioDeLancha,
+    tema: "lanchas",
     ano: 2019,
     alt: "Lancha baleeira em navegação com passageiros a bordo e a esteira branca atrás.",
   },
   remoCompanhaFeminina: {
     src: remoCompanhaFeminina,
+    tema: "remo",
     ano: 2023,
     alt: "A companha feminina do clube a bogar o bote LP-59-B à pagaia, de faixa azul-escura e interior rosa, dentro do porto.",
   },
   remoCompanha: {
     src: remoCompanha,
+    tema: "remo",
     ano: 2023,
     alt: "Companha feminina a remar um bote junto à costa de lava, com a lancha de apoio atrás.",
   },
   boteAVela2026: {
     src: boteAVela2026,
+    tema: "vela",
     ano: 2026,
     alt: "Bote do clube, de faixa azul-escura, a navegar à vela junto à costa com a tripulação a bordo.",
   },
   doisRemadores: {
     src: doisRemadores,
+    tema: "remo",
     ano: 2026,
     alt: "Dois tripulantes a bordo de um bote do clube, vistos de perto, com a faixa azul-escura e o interior rosa à vista.",
   },
   embarque: {
     src: embarque,
+    tema: "cais",
     ano: 2026,
     alt: "Tripulações a entrar nos botes junto à costa, com os remos de madeira já preparados.",
   },
   botesEncostados: {
     src: botesEncostados,
+    tema: "cais",
     ano: 2021,
     alt: "Dois botes baleeiros encostados ao cais, com sócios a arrumar o aparelho dentro do casco.",
   },
   aMeterNaAgua: {
     src: aMeterNaAgua,
+    tema: "cais",
     ano: 2021,
     alt: "Sócios a empurrar um bote baleeiro para a água, junto ao paredão do porto.",
   },
   saidaDoPorto: {
     src: saidaDoPorto,
+    tema: "cais",
     ano: 2021,
     alt: "Bote baleeiro a sair do porto, visto de popa, com a companha sentada a bordo.",
   },
   velasAoLargoCosta: {
     src: velasAoLargoCosta,
+    tema: "vela",
     ano: 2021,
     alt: "Dois botes baleeiros à vela ao largo, com a costa escura do Pico ao fundo.",
   },
-  boteVelaCosta: {
-    src: boteVelaCosta,
-    ano: 2021,
-    alt: "Bote baleeiro à vela ao largo das Ribeiras, com a encosta verde atrás.",
-  },
   boteBordaAmarelaVela: {
     src: boteBordaAmarelaVela,
+    tema: "vela",
     ano: 2021,
     alt: "Bote baleeiro de borda amarela a navegar com o pano cheio, visto de través.",
   },
   cruzDeCristoNaVela: {
     src: cruzDeCristoNaVela,
+    tema: "vela",
     ano: 2021,
     alt: "Bote com a cruz de Cristo encarnada pintada na vela, a navegar junto à costa de lava.",
   },
   doisBotesEmProva: {
     src: doisBotesEmProva,
+    tema: "vela",
     ano: 2021,
     alt: "Dois botes baleeiros bordo a bordo em prova, de velas cheias.",
   },
   velaDaAncoraAoLargo: {
     src: velaDaAncoraAoLargo,
+    tema: "vela",
     ano: 2021,
     alt: "Bote com uma âncora pintada na vela, sozinho em mar aberto.",
   },
   duasVelasBrancas: {
     src: duasVelasBrancas,
+    tema: "vela",
     ano: 2021,
     alt: "Dois botes à vela em mar aberto, as velas brancas recortadas no azul.",
   },
   aVerDeBordo: {
     src: aVerDeBordo,
+    tema: "festa",
     ano: 2021,
     alt: "Espectadores encostados à amurada de uma embarcação, a ver a regata ao longe.",
   },
   velaJuntoAEncosta: {
     src: velaJuntoAEncosta,
+    tema: "vela",
     ano: 2021,
     alt: "Bote baleeiro à vela rente à encosta verde, com a tripulação a bordo.",
   },
   boteDeVelasAbertas: {
     src: boteDeVelasAbertas,
+    tema: "vela",
     ano: 2021,
     alt: "Bote baleeiro com as duas velas abertas, a navegar junto à costa.",
   },
   lanchaAcoreanaAoLargo: {
     src: lanchaAcoreanaAoLargo,
+    tema: "lanchas",
     ano: 2021,
     alt: "A lancha baleeira Açoreana a navegar ao largo, com gente a bordo.",
   },
   boteDoClubeAVela: {
     src: boteDoClubeAVela,
+    tema: "vela",
     ano: 2021,
     alt: "Bote do clube, de faixa azul-escura e interior rosa, a navegar à vela junto à costa.",
   },
   velaDaAve: {
     src: velaDaAve,
+    tema: "vela",
     ano: 2021,
     alt: "Bote do clube com uma ave encarnada pintada na vela, a navegar com a encosta atrás.",
   },
   boteDaAncoraAVela: {
     src: boteDaAncoraAVela,
+    tema: "vela",
     ano: 2021,
     alt: "Bote do clube a navegar com a vela da âncora, visto de proa.",
   },
   boteJuntoARocha: {
     src: boteJuntoARocha,
+    tema: "vela",
     ano: 2021,
     alt: "Bote do clube junto à rocha, com a tripulação sentada ao longo da borda.",
   },
   aArmarOMastro: {
     src: aArmarOMastro,
+    tema: "vela",
     ano: 2021,
     alt: "Tripulantes de colete a armar o mastro a bordo de um bote do clube.",
   },
   companhaDeColete: {
     src: companhaDeColete,
+    tema: "vela",
     ano: 2016,
     alt: "Companha de coletes azuis a bordo de um bote, durante a Semana dos Baleeiros.",
   },
   boteEmVelocidade: {
     src: boteEmVelocidade,
+    tema: "vela",
     ano: 2016,
     alt: "Bote do clube a navegar com a companha a bordo e a proa a levantar espuma.",
   },
   fabricaDaBaleia: {
     src: fabricaDaBaleia,
+    tema: "vila",
     ano: 2016,
     alt: "As casas brancas e a rampa da antiga fábrica da baleia, à beira-mar.",
   },
   doisBotesMarAberto: {
     src: doisBotesMarAberto,
+    tema: "vela",
     ano: 2016,
     alt: "Dois botes baleeiros à vela em mar aberto, de bordos opostos.",
   },
   boteCostaVerde: {
     src: boteCostaVerde,
+    tema: "vela",
     ano: 2016,
     alt: "Bote baleeiro a navegar rente à costa, com os currais de vinha na encosta.",
   },
   frotaJuntoAEncosta: {
     src: frotaJuntoAEncosta,
+    tema: "vela",
     ano: 2016,
     alt: "A frota de botes à vela alinhada junto à encosta, durante a Semana dos Baleeiros.",
   },
   tripulacaoAoPano: {
     src: tripulacaoAoPano,
+    tema: "vela",
     ano: 2016,
     alt: "Tripulação de camisola azul a trabalhar no pano, a bordo de um bote do clube.",
   },
-  montanhaEFrota: {
-    src: montanhaEFrota,
-    ano: 2016,
-    alt: "A montanha do Pico atrás da frota de botes à vela, vista do mar.",
-  },
   boteVistoDeProa: {
     src: boteVistoDeProa,
+    tema: "vela",
     ano: 2016,
     alt: "Bote do clube visto de proa, em navegação, com a companha a bordo.",
   },
   aBordoEmProva: {
     src: aBordoEmProva,
+    tema: "vela",
     ano: 2016,
     alt: "A bordo de um bote do clube durante a prova, com a companha a postos.",
   },
   companhaSentada: {
     src: companhaSentada,
+    tema: "vela",
     ano: 2016,
     alt: "Companha sentada ao longo da borda de um bote do clube, em navegação.",
   },
   frotaDeVelas: {
     src: frotaDeVelas,
+    tema: "vela",
     ano: 2016,
     alt: "Várias velas de botes baleeiros juntas, com a encosta do Pico atrás.",
   },
   manobraNoBote: {
     src: manobraNoBote,
+    tema: "vela",
     ano: 2016,
     alt: "Tripulante de pé a manobrar o aparelho, a bordo de um bote do clube.",
   },
   picoEaFrota: {
     src: picoEaFrota,
+    tema: "vela",
     ano: 2016,
     alt: "A montanha do Pico com a frota de botes espalhada pelo mar.",
   },
   boteComRemoAoAlto: {
     src: boteComRemoAoAlto,
+    tema: "remo",
     ano: 2016,
     alt: "Tripulante com um remo de madeira ao alto, a bordo de um bote do clube.",
   },
   boteCostaDeLava: {
     src: boteCostaDeLava,
+    tema: "vela",
     ano: 2016,
     alt: "Bote do clube a navegar junto à costa de lava, com a companha a bordo.",
   },
   aVelejarDePerto: {
     src: aVelejarDePerto,
+    tema: "vela",
     ano: 2016,
     alt: "Vista próxima da popa de um bote do clube em navegação.",
   },
   aRebocarOBote: {
     src: aRebocarOBote,
+    tema: "cais",
     ano: 2016,
     alt: "Bote do clube a ser rebocado para o porto, com a companha a bordo.",
   },
   picoEVelas: {
     src: picoEVelas,
+    tema: "vela",
     ano: 2016,
     alt: "O cone da montanha do Pico acima das velas dos botes.",
   },
   companhaAoRemo: {
     src: companhaAoRemo,
+    tema: "remo",
     ano: 2016,
     alt: "Companha a pegar nos remos de madeira a bordo de um bote do clube.",
   },
   portoCheioDeBotes: {
     src: portoCheioDeBotes,
+    tema: "cais",
     ano: 2016,
     alt: "O porto cheio de botes e de lanchas, em dia de Semana dos Baleeiros.",
   },
   aEntrarNoPorto: {
     src: aEntrarNoPorto,
+    tema: "cais",
     ano: 2016,
     alt: "Bote do clube a entrar no porto, com a vila atrás.",
   },
   boteDeVelaEPano: {
     src: boteDeVelaEPano,
+    tema: "vela",
     ano: 2016,
     alt: "Bote do clube à vela, visto de proa, com o pano cheio.",
   },
   boteContraARocha: {
     src: boteContraARocha,
+    tema: "vela",
     ano: 2016,
     alt: "Bote à vela recortado contra um ilhéu de rocha escura.",
   },
   companhaAoLeme: {
     src: companhaAoLeme,
+    tema: "vela",
     ano: 2016,
     alt: "Companha de coletes azuis a bordo, com o patrão ao leme.",
   },
   aEntrarPeloMolhe: {
     src: aEntrarPeloMolhe,
+    tema: "cais",
     ano: 2016,
     alt: "Bote a entrar pelo molhe do porto, rebocado por uma lancha.",
   },
   velaDaAncoraPerto: {
     src: velaDaAncoraPerto,
+    tema: "vela",
     ano: 2016,
     alt: "A vela da âncora cheia de vento, vista de perto, junto à costa.",
   },
   remadoresDeChapeu: {
     src: remadoresDeChapeu,
+    tema: "remo",
     ano: 2016,
     alt: "Dois tripulantes a remar um bote, com remos de madeira compridos.",
   },
   boteCheioDeGente: {
     src: boteCheioDeGente,
+    tema: "cais",
     ano: 2016,
     alt: "Bote do clube cheio de gente, a sair para o mar.",
   },
   botesARemosNoPorto: {
     src: botesARemosNoPorto,
+    tema: "remo",
     ano: 2016,
     alt: "Botes a remos dentro do porto, com a vila atrás.",
   },
   portoVistoDeCima: {
     src: portoVistoDeCima,
+    tema: "vila",
     ano: 2018,
     alt: "O porto das Ribeiras visto a direito de cima, com o molhe e a piscina.",
   },
   piscinaDeCima: {
     src: piscinaDeCima,
+    tema: "vila",
     ano: 2018,
     alt: "A piscina da vila vista do ar, encaixada na rocha negra.",
   },
   pontaDaVila: {
     src: pontaDaVila,
+    tema: "vila",
     ano: 2018,
     alt: "A ponta da vila vista do ar, com a piscina, o cais e as casas.",
   },
   encostaEVinhas: {
     src: encostaEVinhas,
+    tema: "vila",
     ano: 2018,
     alt: "A encosta das Ribeiras vista do ar, com as vinhas e as casas dispersas.",
   },
   montanhaDoPicoDoAr: {
     src: montanhaDoPicoDoAr,
+    tema: "vila",
     ano: 2018,
     alt: "A montanha do Pico vista do ar, acima das pastagens.",
   },
   vilaEOPorto: {
     src: vilaEOPorto,
+    tema: "vila",
     alt: "A vila e o porto das Ribeiras vistos do alto da encosta.",
   },
   ruaDaVila: {
     src: ruaDaVila,
+    tema: "vila",
     alt: "A rua principal da vila, com as casas brancas e os telhados vermelhos.",
-  },
-  telhadosDaVila: {
-    src: telhadosDaVila,
-    alt: "Os telhados vermelhos das Ribeiras vistos de cima, com a igreja ao meio.",
   },
   acoreanaAtracada: {
     src: acoreanaAtracada,
+    tema: "lanchas",
     alt: "A lancha baleeira Açoreana, LP-73-B, atracada no cais.",
   },
   muralDoCais: {
     src: muralDoCais,
+    tema: "festa",
     alt: "Um casal a ver o mural pintado no paredão do cais.",
   },
   entradaDoPorto: {
     src: entradaDoPorto,
+    tema: "vila",
     alt: "A entrada do porto das Ribeiras, com o molhe e a água clara.",
   },
   vilaEIgreja: {
     src: vilaEIgreja,
+    tema: "vila",
     alt: "A vila das Ribeiras, com a igreja e o cais, vista do alto.",
   },
   molheDeCima: {
     src: molheDeCima,
+    tema: "vila",
     alt: "O molhe das Ribeiras a entrar pelo mar, visto do alto.",
   },
   guindasteDoCais: {
     src: guindasteDoCais,
+    tema: "vila",
     alt: "O guindaste antigo do cais, com gente a apanhar sol no paredão.",
   },
   botesNaRampaAlinhados: {
     src: botesNaRampaAlinhados,
+    tema: "cais",
     ano: 2023,
     alt: "Botes baleeiros alinhados na rampa do porto, antes da prova.",
   },
   lanchasNoPorto: {
     src: lanchasNoPorto,
+    tema: "lanchas",
     ano: 2023,
     alt: "Lanchas baleeiras fundeadas no porto, com a costa ao fundo.",
   },
   lanchasAtracadas: {
     src: lanchasAtracadas,
+    tema: "lanchas",
     ano: 2023,
     alt: "As lanchas Senhora de Fátima e José Alexandre atracadas lado a lado.",
   },
   botesEmTerra: {
     src: botesEmTerra,
+    tema: "cais",
     ano: 2023,
     alt: "Botes em terra no cais, com os remos e as velas ao lado.",
   },
   aLevarOBote: {
     src: aLevarOBote,
+    tema: "cais",
     ano: 2023,
     alt: "Companhas a levar um bote para a água, na rampa do porto.",
   },
   companhaAoRemoNoPorto: {
     src: companhaAoRemoNoPorto,
+    tema: "remo",
     ano: 2023,
     alt: "Companha a remar um bote do clube dentro do porto.",
   },
   companhaFemininaNoPorto: {
     src: companhaFemininaNoPorto,
+    tema: "remo",
     ano: 2023,
     alt: "Companha feminina a bordo do bote do clube, dentro do porto.",
   },
   aArrumarOsRemos: {
     src: aArrumarOsRemos,
+    tema: "remo",
     ano: 2023,
     alt: "Duas remadoras a arrumar os remos de madeira dentro do bote.",
   },
   remosNaAgua: {
     src: remosNaAgua,
+    tema: "remo",
     ano: 2023,
     alt: "Companha feminina do clube a remar, com os remos de madeira na água.",
   },
   publicoNaLancha: {
     src: publicoNaLancha,
+    tema: "festa",
     ano: 2023,
     alt: "Público a assistir à regata de bordo de uma lancha baleeira.",
   },
-  boteARemar: {
-    src: boteARemar,
-    ano: 2023,
-    alt: "Bote do clube a remar junto à costa de lava, com a lancha de apoio atrás.",
-  },
   remoEmProva: {
     src: remoEmProva,
+    tema: "remo",
     ano: 2023,
     alt: "Companha do clube a remar em prova, os remos de madeira a bater na água.",
   },
   companhaRosa: {
     src: companhaRosa,
+    tema: "remo",
     ano: 2023,
     alt: "Companha de camisola rosa a remar um bote, junto à costa.",
   },
   regataVistaDoCais: {
     src: regataVistaDoCais,
+    tema: "festa",
     ano: 2023,
     alt: "A regata vista do cais, com os botes ao longe e público a assistir.",
   },
   publicoNoMolheLancha: {
     src: publicoNoMolheLancha,
+    tema: "festa",
     ano: 2023,
     alt: "O molhe cheio de público e a lancha LP-70-B carregada de gente.",
   },
   lanchasEMolhe: {
     src: lanchasEMolhe,
+    tema: "lanchas",
     ano: 2023,
     alt: "Lanchas fundeadas junto ao molhe, com público no paredão.",
   },
   concertoNaMareCheia: {
     src: concertoNaMareCheia,
+    tema: "festa",
     ano: 2019,
     alt: "Concerto ao ar livre durante a Maré Cheia, com a banda em palco.",
   },
   aFritarNaFesta: {
     src: aFritarNaFesta,
+    tema: "festa",
     ano: 2019,
     alt: "Sócio a fritar massa na cozinha da sede, durante a festa.",
   },
   escolaDeVelaAoLargo: {
     src: escolaDeVelaAoLargo,
+    tema: "escola",
     ano: 2019,
     alt: "Pequenos barcos à vela da escola, ao largo, com a costa atrás.",
   },
   malassadas: {
     src: malassadas,
+    tema: "festa",
     ano: 2019,
     alt: "Travessa de malassadas acabadas de fritar, na festa do clube.",
   },
   boteASairDoCais: {
     src: boteASairDoCais,
+    tema: "cais",
     ano: 2019,
     alt: "Bote a sair do cais com a companha a bordo, em dia de festa.",
   },
   remoFemininoNoPorto: {
     src: remoFemininoNoPorto,
+    tema: "remo",
     ano: 2019,
     alt: "Companha feminina a remar um bote do clube dentro do porto.",
   },
   remoNoPorto: {
     src: remoNoPorto,
+    tema: "remo",
     ano: 2019,
     alt: "Companha a remar um bote do clube, com os remos de madeira na água.",
   },
   casasSobreARocha: {
     src: casasSobreARocha,
+    tema: "vila",
     ano: 2019,
     alt: "Casas brancas das Ribeiras assentes sobre a rocha, à beira-mar.",
   },
   variosBotesARemos: {
     src: variosBotesARemos,
+    tema: "remo",
     ano: 2019,
     alt: "Vários botes a remos juntos no porto, com gente a bordo.",
   },
   remosAoAlto: {
     src: remosAoAlto,
+    tema: "remo",
     ano: 2019,
     alt: "Companha com os remos ao alto, a bordo de um bote do clube.",
   },
   companhaVermelha: {
     src: companhaVermelha,
+    tema: "remo",
     ano: 2019,
     alt: "Companha de camisola encarnada a remar um bote junto ao paredão.",
   },
   remadoresDePerto: {
     src: remadoresDePerto,
+    tema: "remo",
     ano: 2019,
     alt: "Remadores a puxar os remos de madeira, vistos de perto.",
   },
   igrejaEOsBotes: {
     src: igrejaEOsBotes,
+    tema: "cais",
     ano: 2019,
     alt: "A igreja das Ribeiras e os botes alinhados no cais, com gente em volta.",
   },
   velaAoEntardecer: {
     src: velaAoEntardecer,
+    tema: "vela",
     ano: 2019,
     alt: "Bote à vela ao entardecer, com a lancha de apoio ao lado.",
   },
   doisBotesAoAnoitecer: {
     src: doisBotesAoAnoitecer,
+    tema: "vela",
     ano: 2019,
     alt: "Dois botes à vela ao fim da tarde, com o mar calmo.",
   },
   acoreanaCompleta: {
     src: acoreanaCompleta,
+    tema: "lanchas",
     ano: 2019,
     alt: "A lancha baleeira Açoreana, LP-73-B, vista de través.",
   },
   acoreanaEmNavegacao: {
     src: acoreanaEmNavegacao,
+    tema: "lanchas",
     ano: 2019,
     alt: "A Açoreana em navegação, a deixar esteira branca.",
   },
   apopaDaAcoreana: {
     src: apopaDaAcoreana,
+    tema: "lanchas",
     ano: 2019,
     alt: "A popa da Açoreana, com o nome das Lajes do Pico e passageiros a bordo.",
   },
   boteDePasseio: {
     src: boteDePasseio,
+    tema: "lanchas",
     ano: 2019,
     alt: "Bote do clube com passageiros de colete, num passeio pela costa.",
   },
   aBordoDoPasseio: {
     src: aBordoDoPasseio,
+    tema: "lanchas",
     ano: 2019,
     alt: "Passageiros de colete a bordo de um bote do clube, durante um passeio.",
   },
   moinhoDoPico: {
     src: moinhoDoPico,
+    tema: "vila",
     ano: 2019,
     alt: "Um moinho de vento encarnado na encosta, visto do mar.",
   },
   igrejaDaCosta: {
     src: igrejaDaCosta,
+    tema: "vila",
     ano: 2019,
     alt: "Uma igreja branca na costa do Pico, vista do mar.",
   },
   costaDoPico: {
     src: costaDoPico,
+    tema: "vila",
     ano: 2019,
     alt: "A costa sul do Pico vista do mar, verde até à beira da água.",
   },
   avesNoMar: {
     src: avesNoMar,
+    tema: "vila",
     ano: 2019,
     alt: "Um bando de aves marinhas a pescar à superfície, ao largo da costa do Pico.",
   },
   pontaDoPico: {
     src: pontaDoPico,
+    tema: "vila",
     ano: 2019,
     alt: "A montanha do Pico a aparecer acima da costa, vista do mar.",
   },
   proaDoBoteEaMontanha: {
     src: proaDoBoteEaMontanha,
+    tema: "lanchas",
     ano: 2019,
     alt: "A proa rosa de um bote do clube, com a montanha do Pico ao fundo.",
   },
   aSeguirALancha: {
     src: aSeguirALancha,
+    tema: "lanchas",
     ano: 2019,
     alt: "A lancha de apoio a abrir caminho, vista da proa de um bote.",
   },
   vilaVistaDoMar: {
     src: vilaVistaDoMar,
+    tema: "vila",
     ano: 2019,
     alt: "Santa Cruz das Ribeiras vista do mar, com a igreja e o cais.",
   },
   lanchaARebocarBotes: {
     src: lanchaARebocarBotes,
+    tema: "lanchas",
     ano: 2019,
     alt: "A lancha a rebocar dois botes para fora do porto.",
   },
   boteJuntoAoMolhe: {
     src: boteJuntoAoMolhe,
+    tema: "cais",
     ano: 2019,
     alt: "Bote do clube junto ao molhe, com a companha a bordo.",
   },
   boteASairVistoDeCima: {
     src: boteASairVistoDeCima,
+    tema: "cais",
     ano: 2019,
     alt: "Bote a sair do porto, visto de cima, com a companha de colete.",
   },
-  mergulhoDoCais: {
-    src: mergulhoDoCais,
-    ano: 2026,
-    alt: "Um jovem a mergulhar do cais para a água, junto à piscina.",
-  },
-  boteDaCaudaDeBaleia: {
-    src: boteDaCaudaDeBaleia,
-    ano: 2026,
-    alt: "Bote com uma cauda de baleia pintada no casco, a navegar à vela.",
-  },
   caudaDeBaleiaCosta: {
     src: caudaDeBaleiaCosta,
+    tema: "vela",
     ano: 2026,
     alt: "O bote da cauda de baleia a navegar junto à costa de lava.",
   },
   acoreanaComBoias: {
     src: acoreanaComBoias,
+    tema: "lanchas",
     ano: 2026,
     alt: "A lancha Açoreana com as boias de percurso a bordo, a sair para a prova.",
   },
   lanchaVerde: {
     src: lanchaVerde,
+    tema: "lanchas",
     ano: 2026,
     alt: "Lancha baleeira de casco verde e encarnado, junto à costa.",
   },
   remoDoClube: {
     src: remoDoClube,
+    tema: "remo",
     ano: 2026,
     alt: "Companha do clube a remar o bote, com os remos de madeira abertos.",
   },
   grelhadosNaFesta: {
     src: grelhadosNaFesta,
+    tema: "festa",
     ano: 2026,
     alt: "Sócios a grelhar carne na festa do clube, no cais.",
   },
   naGrelha: {
     src: naGrelha,
+    tema: "festa",
     ano: 2026,
     alt: "Sócio a pôr carne na grelha, durante a festa do clube.",
   },
   barDoClube: {
     src: barDoClube,
+    tema: "festa",
     ano: 2026,
     alt: "O bar do clube em dia de prova, com sócios a servir.",
   },
   botesARemosJuntos: {
     src: botesARemosJuntos,
+    tema: "remo",
     ano: 2026,
     alt: "Dois botes a remos lado a lado, junto à costa.",
   },
   caisCheioDeBotes: {
     src: caisCheioDeBotes,
+    tema: "cais",
     ano: 2026,
     alt: "O cais cheio de botes e de gente, com a igreja ao fundo.",
   },
   botesEmTerraNaProva: {
     src: botesEmTerraNaProva,
+    tema: "cais",
     ano: 2026,
     alt: "Botes alinhados em terra antes da prova, com as companhas em volta.",
   },
   aMeterOsBotesNaAgua: {
     src: aMeterOsBotesNaAgua,
+    tema: "cais",
     ano: 2026,
     alt: "Companhas a meter os botes à água na rampa do porto.",
   },
   botesASairDoPorto: {
     src: botesASairDoPorto,
+    tema: "remo",
     ano: 2026,
     alt: "Botes a sair do porto a remos, um atrás do outro.",
   },
   boteSolitarioAVela: {
     src: boteSolitarioAVela,
+    tema: "vela",
     ano: 2026,
     alt: "Bote baleeiro sozinho à vela, em mar calmo.",
   },
-  velasFrenteAsCasas: {
-    src: velasFrenteAsCasas,
-    ano: 2026,
-    alt: "Botes à vela em frente às casas das Ribeiras.",
-  },
   tresVelas: {
     src: tresVelas,
+    tema: "vela",
     ano: 2026,
     alt: "Três botes à vela juntos, em frente à vila.",
   },
   aOrganizacaoNoCais: {
     src: aOrganizacaoNoCais,
+    tema: "cais",
     ano: 2026,
     alt: "A organização da prova debaixo da tenda, no cais.",
   },
   vilaDoMarComPublico: {
     src: vilaDoMarComPublico,
+    tema: "festa",
     ano: 2026,
     alt: "A vila vista do mar, com público no paredão a assistir.",
   },
   frotaEmProva: {
     src: frotaEmProva,
+    tema: "vela",
     ano: 2026,
     alt: "A frota de botes à vela em prova, junto à encosta.",
   },
   velasAoLongeEncosta: {
     src: velasAoLongeEncosta,
+    tema: "vela",
     ano: 2026,
     alt: "Botes à vela ao longe, recortados contra a encosta escura.",
   },
   doisBotesDeVelaCheia: {
     src: doisBotesDeVelaCheia,
+    tema: "vela",
     ano: 2026,
     alt: "Dois botes de velas cheias, lado a lado, junto à costa.",
   },
   velaComEmblema: {
     src: velaComEmblema,
+    tema: "vela",
     ano: 2026,
     alt: "Bote baleeiro à vela com um emblema pintado no pano, junto à encosta.",
   },
   botesEmLinhaDeProva: {
     src: botesEmLinhaDeProva,
+    tema: "vela",
     ano: 2026,
     alt: "Botes em linha de prova, com as velas sobrepostas.",
   },
   publicoNoParedao: {
     src: publicoNoParedao,
+    tema: "festa",
     ano: 2026,
     alt: "Público sentado no paredão a ver a regata.",
   },
   aBordoDaLancha: {
     src: aBordoDaLancha,
+    tema: "lanchas",
     ano: 2026,
     alt: "A bordo da lancha de apoio, com a bandeira portuguesa à popa.",
   },
   frotaEaLancha: {
     src: frotaEaLancha,
+    tema: "vela",
     ano: 2026,
     alt: "A frota de botes à vela com a lancha de apoio pelo meio.",
   },
   frotaDianteDaVila: {
     src: frotaDianteDaVila,
+    tema: "vela",
     ano: 2026,
     alt: "A frota de botes à vela em frente à vila.",
   },
   velasAoLongeMarCalmo: {
     src: velasAoLongeMarCalmo,
+    tema: "vela",
     ano: 2026,
     alt: "As velas dos botes ao longe, em mar liso.",
   },
   doisBotesEncosta: {
     src: doisBotesEncosta,
+    tema: "vela",
     ano: 2026,
     alt: "Dois botes à vela junto à encosta de rocha escura.",
   },
   boteDeBanhistas: {
     src: boteDeBanhistas,
+    tema: "lanchas",
     ano: 2026,
     alt: "Bote cheio de banhistas, parado junto à costa.",
   },
   remadoresDeBranco: {
     src: remadoresDeBranco,
+    tema: "remo",
     ano: 2026,
     alt: "Companha de camisola branca a remar um bote, junto à lancha.",
   },
   remadoresNaAgua: {
     src: remadoresNaAgua,
+    tema: "remo",
     ano: 2026,
     alt: "Remadores vistos de perto, com os remos de madeira a entrar na água.",
   },
   garajauNaBoia: {
     src: garajauNaBoia,
+    tema: "vila",
     ano: 2026,
     alt: "Um garajau pousado na boia amarela que marca o percurso.",
   },
   vilaEaCostaDoMar: {
     src: vilaEaCostaDoMar,
+    tema: "vila",
     ano: 2026,
     alt: "A vila das Ribeiras e a costa de lava, vistas do mar.",
   },
   lanchaVerdeFundeada: {
     src: lanchaVerdeFundeada,
+    tema: "lanchas",
     ano: 2026,
     alt: "Lancha baleeira verde fundeada, com dois tripulantes a bordo.",
   },
   canoagemDoAr: {
     src: canoagemDoAr,
+    tema: "escola",
     ano: 2019,
     alt: "Canoas a treinar à saída do porto, vistas do ar.",
   },
   canoagemNoCais: {
     src: canoagemNoCais,
+    tema: "escola",
     ano: 2019,
     alt: "Canoas junto ao cais das Ribeiras, vistas do ar.",
   },
   marGrossoNoMolhe: {
     src: marGrossoNoMolhe,
+    tema: "vila",
     ano: 2021,
     alt: "Mar grosso a varrer o molhe das Ribeiras, em dia de temporal.",
   },
   ondasNaVila: {
     src: ondasNaVila,
+    tema: "vila",
     ano: 2021,
     alt: "Ondas a rebentar sobre o paredão, junto às casas da vila.",
   },
   pauDeSebo: {
     src: pauDeSebo,
+    tema: "festa",
     alt: "O pau de sebo armado sobre a água do porto, na festa da Senhora da Boa Viagem.",
   },
   corridaDeSacos: {
     src: corridaDeSacos,
+    tema: "festa",
     alt: "Crianças numa corrida de sacos em frente à igreja, na festa da freguesia.",
   },
 } as const satisfies Record<string, Foto>;

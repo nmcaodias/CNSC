@@ -1,6 +1,6 @@
-# Publicar relatórios, notícias e contas pelo Google Drive
+# Publicar relatórios, notícias, contas e fotografias pelo Google Drive
 
-O site lê duas pastas e uma folha de cálculo do Google Drive do clube. O que se põe nelas aparece
+O site lê três pastas e uma folha de cálculo do Google Drive do clube. O que se põe nelas aparece
 no site **sozinho, em cerca de um minuto**, sem ser preciso publicar o site de
 novo.
 
@@ -9,6 +9,8 @@ novo.
 - **Notícias** — cada Documento Google é uma notícia.
 - **Contas do clube** — uma folha de cálculo com as receitas e as despesas
   de cada ano. No Portal da transparência viram totais e gráficos.
+- **Galeria** — fotografias, numa subpasta por ano. Aparecem na galeria do
+  site.
 
 Com pressa? Depois de publicar, abra **`<endereço do site>/api/drive/atualizar`**
 (por exemplo `https://clubenauticosantacruz.pt/api/drive/atualizar`). O site
@@ -115,6 +117,41 @@ letras) é ignorada, e as outras continuam a aparecer.
 Nunca ponha na folha dados pessoais (nomes de sócios, NIF, IBAN): é pública
 para quem tiver o link.
 
+### Pôr fotografias na galeria
+
+1. Abra a pasta **Galeria**. Lá dentro há uma subpasta por ano, com o ano
+   à cabeça do nome: `2027`, ou `2027 Regata JBM` se quiser separar por
+   acontecimento. Se o ano ainda não tiver pasta, crie-a.
+2. Arraste as fotografias para a subpasta certa. Em menos de um minuto
+   aparecem na galeria, no ano dessa pasta, antes das que já lá estavam.
+3. **Escreva uma descrição em cada fotografia** (botão direito →
+   _Informações do ficheiro_ → _Descrição_): uma frase sobre o que se vê,
+   como "Companha feminina a remar dentro do porto". É o que lê quem não
+   vê a imagem, e é também daí que o site tira o **tema** do filtro:
+
+   | Se a descrição falar de…                    | Tema               |
+   | ------------------------------------------- | ------------------ |
+   | escola, canoa, canoagem, formação           | Escola e canoagem  |
+   | festa, público, concerto, grelha, mergulho  | Festa e público    |
+   | lancha, Açoreana, passeio, passageiros      | Lanchas e passeios |
+   | remo, remar, remadores, companha, pagaia    | A remos            |
+   | cais, rampa, em terra, preparar, arrumar    | No cais            |
+   | vela, velas, regata, pano                   | À vela             |
+   | vila, costa, porto, molhe, montanha, igreja | A vila e a costa   |
+
+   Vale a primeira linha da tabela que encaixar. O nome da subpasta também
+   conta: numa pasta `2027 Escola de vela`, tudo cai em Escola e canoagem.
+   Uma fotografia sem tema reconhecido aparece só com o tema "Todos".
+
+- **Formatos:** JPG, PNG ou WebP. As fotografias HEIC do iPhone não
+  aparecem: no iPhone, _Definições_ → _Câmara_ → _Formatos_ → **Mais
+  compatível**, ou converta-as antes.
+- Fotografias soltas na pasta Galeria, ou numa subpasta sem ano no nome,
+  ficam em **Sem data**.
+- Para tirar uma fotografia do site, apague-a ou tire-a da pasta.
+- Ponha só fotografias que o clube possa mostrar. Se aparecerem crianças de
+  perto, que haja autorização dos pais.
+
 ## Preparar, uma vez só
 
 Faz-se com a **conta Google do clube**, para as pastas não dependerem de
@@ -122,13 +159,15 @@ uma pessoa.
 
 ### 1. As pastas
 
-1. No Drive do clube, crie as pastas **Relatórios e contas** e **Notícias**.
+1. No Drive do clube, crie as pastas **Relatórios e contas**, **Notícias**
+   e **Galeria**.
 2. Em cada uma: _Partilhar_ → _Acesso geral_ → **Qualquer pessoa com o
    link** → **Leitor**.
    Os ficheiros lá dentro herdam esta partilha. É o que permite ao site
    lê-los e a quem visita abrir os PDFs — só para ver, sem editar.
 3. Para quem escreve as notícias: partilhe a pasta **Notícias** com essas
-   pessoas como **Editor**.
+   pessoas como **Editor**. O mesmo com a pasta **Galeria**, para quem põe
+   fotografias.
 4. Copie o **id** de cada pasta: é a parte final do endereço quando a abre,
    `https://drive.google.com/drive/folders/`**`1AbC…xyz`**.
 5. Crie a folha de cálculo **Contas do clube** (fora da pasta Relatórios e
@@ -166,6 +205,7 @@ Hostinger: nas definições da aplicação Node.js), acrescente:
 | `DRIVE_PASTA_RELATORIOS` | id da pasta Relatórios e contas |
 | `DRIVE_PASTA_NOTICIAS`   | id da pasta Notícias            |
 | `DRIVE_FOLHA_CONTAS`     | id da folha Contas do clube     |
+| `DRIVE_PASTA_GALERIA`    | id da pasta Galeria             |
 
 E publique o site uma última vez. A partir daí, relatórios e notícias vão
 só pelo Drive.
@@ -184,7 +224,8 @@ conta do clube. Há duas maneiras:
   propriedade_; a conta do clube aceita o pedido. As pastas ficam com o
   mesmo id e o site não dá por nada — não é preciso mudar variáveis.
 - **Pastas novas** na conta do clube, com o conteúdo copiado: é preciso
-  trocar `DRIVE_PASTA_RELATORIOS` e `DRIVE_PASTA_NOTICIAS` no alojamento e
+  trocar `DRIVE_PASTA_RELATORIOS`, `DRIVE_PASTA_NOTICIAS` e
+  `DRIVE_PASTA_GALERIA` no alojamento e
   publicar o site uma vez.
 
 A chave da Google não depende das pastas: só deixa de servir se o projeto da
@@ -196,7 +237,8 @@ pena criar lá uma chave nova e trocar `GOOGLE_API_KEY`.
 ## Para quem mantém o site
 
 - O código está em `src/lib/drive.ts` (leitura do Drive),
-  `src/lib/relatorios.ts`, `src/lib/noticias.ts` e `src/lib/google-docs.ts`
+  `src/lib/relatorios.ts`, `src/lib/noticias.ts`, `src/lib/galeria.ts` e
+  `src/lib/google-docs.ts`
   (conversão do Documento Google em blocos).
 - As páginas que usam o Drive exportam `revalidate = 60`: são servidas da
   cache e refeitas em segundo plano, no máximo uma vez por minuto. Precisam
