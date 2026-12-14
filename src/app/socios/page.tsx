@@ -31,7 +31,7 @@ const perguntas = [
   },
   {
     q: "É preciso viver em Santa Cruz das Ribeiras?",
-    r: "Não. Há sócios noutras freguesias do Pico, noutras ilhas e no continente, que apoiam o clube à distância.",
+    r: "Não. Há sócios noutras freguesias do Pico, noutras ilhas e no continente, que apoiam o clube à distância. E quem viver fora do Pico há mais de um ano pode pedir à Direção, por escrito, a dispensa da quota, como preveem os estatutos.",
   },
   {
     q: "Quanto custa e com que frequência se paga?",
@@ -39,7 +39,7 @@ const perguntas = [
   },
   {
     q: "O que acontece se tiver quotas em atraso?",
-    r: "Pode regularizar até três anos de uma só vez na página de pagamento de quotas. Sócios com quotas em atraso não podem votar em Assembleia Geral.",
+    r: "Pode regularizar até três anos de uma só vez na página de pagamento de quotas. Segundo os estatutos, quem fica mais de um ano sem pagar perde a qualidade de sócio, mas pode pedir à Direção para ser readmitido, sem joia. Se pagar as quotas em atraso, mantém a antiguidade.",
   },
   {
     q: "Posso pagar presencialmente?",

@@ -1,10 +1,13 @@
 /**
  * Quota e condições de sócio.
  *
- * O site anterior anunciava uma quota única de 10 € por ano. A estrutura
- * abaixo é uma lista para que o clube possa acrescentar categorias no
- * futuro sem mexer no código: basta juntar entradas a `categorias`, e os
- * formulários passam a mostrar um seletor.
+ * O site anterior anunciava uma quota única de 10 € por ano, e a Direção
+ * mantém-na: uma quota igual para todos, sem joia. Os Estatutos de 2001
+ * (art. 3.º e 4.º) preveem mais categorias (efetivo, auxiliar para menores,
+ * contributivo para quem está na ilha de passagem) e uma joia igual a um
+ * ano de quota; se o clube as quiser aplicar, a estrutura abaixo já é uma
+ * lista: basta juntar entradas a `categorias`, e os formulários passam a
+ * mostrar um seletor.
  */
 
 export type CategoriaId = string;
@@ -53,16 +56,16 @@ export const introSocios =
 
 export const beneficios = [
   {
-    titulo: "Acesso preferencial a atividades",
-    texto: "Vela, remo, botes baleeiros, formação e eventos.",
+    titulo: "Acesso às atividades",
+    texto: "Vela, remo, botes baleeiros, pesca desportiva, formação e eventos.",
   },
   {
     titulo: "Participação em competições",
-    texto: "Provas, regatas e campeonatos regionais com prioridade.",
+    texto: "Fazer parte das companhas do clube nas regatas e provas.",
   },
   {
-    titulo: "Formação náutica preferencial",
-    texto: "Escola de vela e remo com condições especiais.",
+    titulo: "Formação náutica",
+    texto: "As sessões e os cursos de vela e remo tradicional do clube.",
   },
   {
     titulo: "Comunidade e pertença",
@@ -86,13 +89,9 @@ export const passosAdesao = [
       "Pode pagar já por MB WAY, Multibanco ou cartão, ou optar por transferência bancária e pagamento presencial.",
   },
   {
-    titulo: "A secretaria confirma",
+    titulo: "A Direção confirma",
     texto:
-      "Validamos o pedido e entramos em contacto por email com a confirmação da inscrição.",
-  },
-  {
-    titulo: "Bem-vindo ao clube",
-    texto: "Acesso imediato a todas as atividades e benefícios.",
+      "Validamos o pedido e enviamos a confirmação da inscrição por email. A partir daí, bem-vindo ao clube.",
   },
 ] as const;
 

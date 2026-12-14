@@ -227,8 +227,7 @@ export default async function Home() {
               <p className="mt-6 text-lg leading-relaxed text-white/80">
                 Ser sócio é mais do que pagar uma quota — é fazer parte de uma
                 comunidade com raízes no mar. A quota sustenta a frota e a
-                formação dos mais novos, e dá acesso preferencial a todas as
-                atividades.
+                formação dos mais novos, e dá acesso a todas as atividades.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <ButtonLink
