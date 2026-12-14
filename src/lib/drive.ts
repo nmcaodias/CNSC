@@ -11,6 +11,7 @@
  *   GOOGLE_API_KEY             chave da Google Cloud com a Drive API ativa
  *   DRIVE_PASTA_RELATORIOS     id da pasta "Relatórios e contas"
  *   DRIVE_PASTA_NOTICIAS       id da pasta "Notícias"
+ *   DRIVE_FOLHA_CONTAS         id da folha de cálculo "Contas do clube"
  *
  * Sem estas variáveis o site continua a funcionar com o conteúdo de
  * `src/content/` — é o que acontece em desenvolvimento.
@@ -95,6 +96,12 @@ export async function listarPasta(pasta: string): Promise<FicheiroDrive[]> {
 /** Um Documento Google exportado como HTML. */
 export async function exportarHtml(id: string): Promise<string> {
   const params = new URLSearchParams({ mimeType: "text/html" });
+  return (await pedir(`${API}/files/${id}/export?${params}`)).text();
+}
+
+/** A primeira folha de uma Folha de cálculo Google, em CSV. */
+export async function exportarCsv(id: string): Promise<string> {
+  const params = new URLSearchParams({ mimeType: "text/csv" });
   return (await pedir(`${API}/files/${id}/export?${params}`)).text();
 }
 

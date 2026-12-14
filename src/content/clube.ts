@@ -113,17 +113,21 @@ export const ligacoesMenu: readonly LigacaoMenu[] = navegacao.flatMap((i) =>
 
 /**
  * Entidades que apoiam o clube, na faixa "Com o apoio de" do rodapé.
- * Sem `logo`, aparece o nome por extenso. Os logótipos são brancos sobre o
- * azul da faixa: um ficheiro novo deve ter o mesmo fundo ou ser transparente.
+ * Cada logótipo tem duas versões de fundo transparente, em `public/apoios/`:
+ * `-claro` (tinta escura, para o tema claro) e `-escuro` (branco, para o
+ * tema escuro). Sem `logo`, aparece o nome por extenso.
  */
-export const apoios: readonly {
+export type Apoio = {
   nome: string;
-  logo?: { src: string; largura: number; altura: number };
-}[] = [
+  logo?: { claro: string; escuro: string; largura: number; altura: number };
+};
+
+export const apoios: readonly Apoio[] = [
   {
     nome: "Município das Lajes do Pico",
     logo: {
-      src: "/apoios/municipio-lajes-do-pico.png",
+      claro: "/apoios/municipio-lajes-do-pico-claro.png",
+      escuro: "/apoios/municipio-lajes-do-pico-escuro.png",
       largura: 224,
       altura: 105,
     },
@@ -131,11 +135,10 @@ export const apoios: readonly {
   {
     nome: "Junta de Freguesia das Ribeiras",
     logo: {
-      src: "/apoios/junta-de-freguesia-das-ribeiras.png",
+      claro: "/apoios/junta-de-freguesia-das-ribeiras-claro.png",
+      escuro: "/apoios/junta-de-freguesia-das-ribeiras-escuro.png",
       largura: 272,
       altura: 105,
     },
   },
-  // Falta o logótipo: até lá aparece o nome.
-  { nome: "Direção Regional da Cultura" },
 ];

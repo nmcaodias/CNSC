@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { clube } from "@/content/clube";
 import { anosDe, obterRelatorios } from "@/lib/relatorios";
+import { obterContas } from "@/lib/contas";
+import { PainelContas } from "@/components/painel-contas";
 import { formatarData } from "@/lib/format";
 import {
   Aviso,
@@ -11,17 +13,21 @@ import {
 } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Relatórios e contas",
+  title: "Portal da transparência",
   description:
-    "Relatórios de atividades e contas do Clube Náutico de Santa Cruz das Ribeiras, organizados por ano, e os documentos que regem o clube.",
-  alternates: { canonical: "/relatorios-e-contas" },
+    "As contas do Clube Náutico de Santa Cruz das Ribeiras em números, os relatórios de atividades e contas de cada ano e os documentos que regem o clube.",
+  alternates: { canonical: "/transparencia" },
 };
 
-// Os documentos vêm do Drive: a página volta a lê-lo de minuto a minuto.
+// As contas e os documentos vêm do Drive: a página volta a lê-lo de
+// minuto a minuto.
 export const revalidate = 60;
 
-export default async function RelatoriosEContas() {
-  const { relatorios, institucionais, doDrive } = await obterRelatorios();
+export default async function Transparencia() {
+  const [{ relatorios, institucionais, doDrive }, contas] = await Promise.all([
+    obterRelatorios(),
+    obterContas(),
+  ]);
   const haRelatorios = relatorios.length > 0;
   const doAno = (ano: number) => relatorios.filter((d) => d.ano === ano);
   const algumPorPublicar = institucionais.some((d) => !d.ficheiro);
@@ -30,42 +36,37 @@ export default async function RelatoriosEContas() {
     <>
       <PageHeader
         sobretitulo="Transparência"
-        titulo="Relatórios e contas"
-        descricao="O clube publica aqui os relatórios de atividades e as contas de cada ano, para os sócios, para os parceiros e para quem quiser acompanhar o trabalho feito."
+        titulo="Portal da transparência"
+        descricao="O clube vive de quotas, de apoios públicos e do trabalho dos sócios. Quem contribui tem direito a saber de onde vem cada euro e para onde vai."
       />
 
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <SectionTitle rotulo="Porquê">
-            Contas à vista de quem paga a quota
-          </SectionTitle>
+      {/* As contas em números, da folha "Contas do clube" no Drive */}
+      <Section id="contas" className="scroll-mt-16">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionTitle rotulo="As contas">Contas à vista</SectionTitle>
+          {contas.folha && contas.anos.length > 0 && (
+            <a
+              href={contas.folha}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[0.9375rem] text-tinta-700 underline decoration-tinta-300 underline-offset-4 hover:text-tinta-950 hover:decoration-tinta-950"
+            >
+              Ver a folha de cálculo
+              <span className="sr-only"> (abre noutro separador)</span>
+            </a>
+          )}
+        </div>
 
-          <div className="space-y-6 text-lg leading-relaxed text-tinta-700">
-            <p>
-              O clube vive de quotas, de apoios públicos e do trabalho dos
-              sócios. Quem contribui tem direito a saber onde foi parar cada
-              euro — e a conferir se o que foi prometido em Assembleia Geral foi
-              feito.
+        <div className="mt-12">
+          {contas.anos.length > 0 ? (
+            <PainelContas anos={contas.anos} />
+          ) : (
+            <p className="max-w-2xl text-lg leading-relaxed text-tinta-500">
+              As contas em números aparecem aqui assim que a Direção as lançar.
+              Até lá, estão nos relatórios de cada ano, mais abaixo, e podem ser
+              pedidas à secretaria.
             </p>
-            <p>Os documentos desta página mostram, de cada época:</p>
-            <ul className="space-y-3 text-base">
-              {[
-                "as iniciativas desportivas e os eventos náuticos realizados",
-                "a participação em competições e as atividades de formação",
-                "a gestão dos recursos financeiros e os investimentos feitos",
-              ].map((item) => (
-                <li
-                  key={item}
-                  className="flex gap-4 border-b border-tinta-200 pb-3"
-                >
-                  <span aria-hidden="true" className="text-tinta-300">
-                    —
-                  </span>
-                  <span className="leading-relaxed">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          )}
         </div>
       </Section>
 

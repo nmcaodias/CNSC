@@ -1,12 +1,14 @@
-# Publicar relatórios e notícias pelo Google Drive
+# Publicar relatórios, notícias e contas pelo Google Drive
 
-O site lê duas pastas do Google Drive do clube. O que se põe nelas aparece
+O site lê duas pastas e uma folha de cálculo do Google Drive do clube. O que se põe nelas aparece
 no site **sozinho, em cerca de um minuto**, sem ser preciso publicar o site de
 novo.
 
 - **Relatórios e contas** — PDFs, arrumados por ano. No site, abrem no
   Google Drive só para ver.
 - **Notícias** — cada Documento Google é uma notícia.
+- **Contas do clube** — uma folha de cálculo com as receitas e as despesas
+  de cada ano. No Portal da transparência viram totais e gráficos.
 
 Com pressa? Depois de publicar, abra **`<endereço do site>/api/drive/atualizar`**
 (por exemplo `https://clubenauticosantacruz.pt/api/drive/atualizar`). O site
@@ -82,6 +84,37 @@ fica sempre com o aspeto do site, escreva-se o documento como se escrever.
 
 ---
 
+### Lançar as contas
+
+As contas vivem na folha de cálculo **Contas do clube**. O site lê a
+**primeira folha** (o primeiro separador) e desenha os totais e os gráficos
+do Portal da transparência.
+
+Uma linha por categoria, com estas colunas (a ordem não importa, e pode
+acrescentar uma coluna de notas, que o site ignora):
+
+| Ano  | Tipo    | Categoria       | Valor   | Estado     |
+| ---- | ------- | --------------- | ------- | ---------- |
+| 2026 | Receita | Quotas          | 400,00  | Provisório |
+| 2026 | Despesa | Obras nos botes | 4060,00 | Provisório |
+
+- **Tipo:** `Receita` ou `Despesa`.
+- **Valor:** em euros, sempre positivo. Pode levar `€` e casas decimais.
+- **Estado:** `Aprovado` quando as contas do ano forem aprovadas em
+  Assembleia Geral, `Provisório` enquanto não forem, `Orçamento` para o que
+  se prevê. Use o mesmo em todas as linhas do ano: o site avisa o visitante
+  de qual é.
+- Categorias com o mesmo nome no mesmo ano somam-se. Mais de sete
+  categorias juntam-se num "Outras" no gráfico (a tabela mostra todas).
+- Uma categoria com "apoio", "Município", "Junta", "DRAC"… no nome conta
+  para o total de **apoios públicos**.
+
+Uma linha que o site não perceba (sem ano, com tipo errado, valor com
+letras) é ignorada, e as outras continuam a aparecer.
+
+Nunca ponha na folha dados pessoais (nomes de sócios, NIF, IBAN): é pública
+para quem tiver o link.
+
 ## Preparar, uma vez só
 
 Faz-se com a **conta Google do clube**, para as pastas não dependerem de
@@ -98,6 +131,10 @@ uma pessoa.
    pessoas como **Editor**.
 4. Copie o **id** de cada pasta: é a parte final do endereço quando a abre,
    `https://drive.google.com/drive/folders/`**`1AbC…xyz`**.
+5. Crie a folha de cálculo **Contas do clube** (fora da pasta Relatórios e
+   contas, para não aparecer na lista de documentos), com a linha de
+   cabeçalho `Ano, Tipo, Categoria, Valor, Estado`, e partilhe-a da mesma
+   forma, como **Leitor**. O id dela está entre `/d/` e `/edit` no endereço.
 
 Se não quiser que os PDFs se possam descarregar ou imprimir: em cada
 ficheiro, _Partilhar_ → ⚙️ → desmarcar "Os leitores e comentadores podem ver
@@ -128,6 +165,7 @@ Hostinger: nas definições da aplicação Node.js), acrescente:
 | `GOOGLE_API_KEY`         | a chave do passo 2              |
 | `DRIVE_PASTA_RELATORIOS` | id da pasta Relatórios e contas |
 | `DRIVE_PASTA_NOTICIAS`   | id da pasta Notícias            |
+| `DRIVE_FOLHA_CONTAS`     | id da folha Contas do clube     |
 
 E publique o site uma última vez. A partir daí, relatórios e notícias vão
 só pelo Drive.

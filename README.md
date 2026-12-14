@@ -6,7 +6,8 @@ Lajes do Pico, ilha do Pico, Açores.
 Fundado a 7 de junho de 2001, guardião de quatro botes baleeiros classificados
 como Património Regional dos Açores.
 
-Páginas: **O Clube**, **Atividades**, **Serviços**, **Sócios**, **Notícias** e
+Páginas: **O Clube**, **Atividades**, **Competição** (Regatas, Botes e
+Pesca), **Serviços**, **Sócios**, **Notícias**, **Portal da transparência** e
 **Contactos**, com pedido de adesão online e formulário de contacto. A quota
 paga-se por transferência bancária para o IBAN do clube.
 
@@ -178,9 +179,10 @@ preferência.
 
 ## Relatórios, notícias e galeria
 
-Os **relatórios e contas** e as **notícias** publicam-se no Google Drive do
-clube, não no código: o site lê duas pastas e atualiza-se sozinho em cerca
-de um minuto. O guia completo — como publicar e como preparar as pastas e a
+Os **relatórios**, as **notícias** e as **contas** publicam-se no Google
+Drive do clube, não no código: o site lê duas pastas e a folha de cálculo
+"Contas do clube" (que vira os gráficos do Portal da transparência, em
+`/transparencia`) e atualiza-se sozinho em cerca de um minuto. O guia completo — como publicar e como preparar as pastas e a
 chave — está em [`docs/publicar-no-drive.md`](docs/publicar-no-drive.md).
 
 A página `/galeria` reúne todas as fotografias declaradas em

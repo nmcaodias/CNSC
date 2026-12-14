@@ -15,6 +15,15 @@
   /* Papel: o fundo da página e dos cartões. */
   --color-papel: #ffffff;
 
+  /*
+   * As duas séries dos gráficos de contas (Portal da transparência):
+   * receitas a azul, despesas a laranja. Validadas para daltonismo nos dois
+   * temas; no claro o laranja fica abaixo de 3:1, por isso os gráficos
+   * levam sempre o valor escrito e uma tabela.
+   */
+  --color-receita: #257de0;
+  --color-despesa: #f47230;
+
   /* Noite: escuro fixo, igual nos dois temas. */
   --color-noite-900: #171716;
   --color-noite-950: #0b0b0a;
@@ -63,6 +72,8 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --color-papel: #0e0e0d;
+    --color-receita: #338ced;
+    --color-despesa: #e76624;
 
     --color-tinta-50: #151514;
     --color-tinta-100: #1b1b19;
