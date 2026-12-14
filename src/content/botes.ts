@@ -74,12 +74,3 @@ export const botesConhecidos = comNome.filter((e) => e.classificado);
 
 /** O que é do clube mas não é bote: a lancha, num bloco à parte. */
 export const lanchasConhecidas = comNome.filter((e) => !e.classificado);
-
-/**
- * As fotografias dos botes só entram na grelha quando os quatro tiverem
- * uma: com três cartões de texto e um com fotografia, a linha de baixo
- * cresce e deixa um buraco ao lado. Assim que faltar só preencher o
- * último `foto`, a grelha ganha-as sozinha.
- */
-export const botesTodosComFoto =
-  botesConhecidos.length > 0 && botesConhecidos.every((e) => e.foto !== null);

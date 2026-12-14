@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import { clube } from "@/content/clube";
 import { cronologia, missao, orgaosSociais, valores } from "@/content/orgaos";
-import {
-  botesConhecidos,
-  botesTodosComFoto,
-  lanchasConhecidas,
-} from "@/content/botes";
+import { botesConhecidos, lanchasConhecidas } from "@/content/botes";
 import Image from "next/image";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
@@ -16,6 +12,12 @@ export const metadata: Metadata = {
   description: `Fundado em ${clube.fundacao}, o Clube Náutico de Santa Cruz das Ribeiras é guardião de quatro botes baleeiros classificados como Património Regional dos Açores.`,
   alternates: { canonical: "/o-clube" },
 };
+
+const nomes = botesConhecidos.map((e) => e.nome);
+const nomesDosBotes =
+  nomes.length > 1
+    ? `${nomes.slice(0, -1).join(", ")} e ${nomes.at(-1)}`
+    : nomes.join("");
 
 /** Junta numa linha só os membros que partilham o cargo (os vogais). */
 function agrupar(membros: readonly { cargo: string; nome: string }[]) {
@@ -183,140 +185,25 @@ export default function OClube() {
         </div>
       </Section>
 
-      {/* A frota: os botes num bloco, a lancha noutro */}
-      {botesConhecidos.length > 0 && (
-        <Section className="border-t border-tinta-200 !pt-16">
+      {/* A frota tem página própria, com as fotografias de cada bote */}
+      <Section className="border-t border-tinta-200 !pt-16">
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-20">
           <SectionTitle rotulo="A frota">Os quatro botes</SectionTitle>
-          <p className="mt-6 max-w-2xl leading-relaxed text-tinta-700">
-            Todos classificados como Património Regional dos Açores.
-          </p>
-
-          {/* Com fotografia de todos, o nome vai por cima da imagem; sem
-              elas, ficam os cartões de texto. */}
-          {botesTodosComFoto ? (
-            <ul className="mt-12 grid gap-6 sm:grid-cols-2 sm:gap-8">
-              {botesConhecidos.map((e) => (
-                <li key={e.nome} className="relative isolate">
-                  <Foto
-                    foto={fotos[e.foto!]}
-                    proporcao="cartao"
-                    sizes="(min-width: 640px) 32rem, 100vw"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-noite-950/90 via-noite-950/35 via-45% to-noite-950/5"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
-                    <h3 className="text-2xl tracking-tight text-white sm:text-[1.75rem]">
-                      {e.nome}
-                    </h3>
-                    <dl className="mt-1.5 flex flex-wrap gap-x-6 gap-y-0.5 text-[0.875rem] text-white/60">
-                      {e.registo !== "A CONFIRMAR" && (
-                        <div className="flex gap-2">
-                          <dt className="sr-only">Registo</dt>
-                          <dd className="font-mono text-white/85">
-                            {e.registo}
-                          </dd>
-                        </div>
-                      )}
-                      {e.ano !== "A CONFIRMAR" && (
-                        <div className="flex gap-2">
-                          <dt>Construído</dt>
-                          <dd className="text-white/85">{e.ano}</dd>
-                        </div>
-                      )}
-                      {e.construtor && (
-                        <div className="flex gap-2">
-                          <dt>Mestre</dt>
-                          <dd className="text-white/85">{e.construtor}</dd>
-                        </div>
-                      )}
-                    </dl>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <ul className="mt-12 grid border-t border-l border-tinta-200 sm:grid-cols-2">
-              {botesConhecidos.map((e) => (
-                <li
-                  key={e.nome}
-                  className="border-r border-b border-tinta-200 p-7"
-                >
-                  <div>
-                    <h3 className="text-2xl tracking-tight">{e.nome}</h3>
-                    <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-[0.9375rem] text-tinta-500">
-                      {e.registo !== "A CONFIRMAR" && (
-                        <div className="flex gap-2">
-                          <dt>Registo</dt>
-                          <dd className="font-mono text-tinta-900">
-                            {e.registo}
-                          </dd>
-                        </div>
-                      )}
-                      {e.ano !== "A CONFIRMAR" && (
-                        <div className="flex gap-2">
-                          <dt>Construído</dt>
-                          <dd className="text-tinta-900">{e.ano}</dd>
-                        </div>
-                      )}
-                      {e.construtor && (
-                        <div className="flex gap-2">
-                          <dt>Mestre</dt>
-                          <dd className="text-tinta-900">{e.construtor}</dd>
-                        </div>
-                      )}
-                    </dl>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {lanchasConhecidas.map((e) => (
-            <div key={e.nome} className="mt-16 border-t border-tinta-200 pt-10">
-              <p className="rotulo text-center">A lancha</p>
-              {/* A lancha é uma só: fica centrada, não encostada a um lado. */}
-              <div className="mx-auto mt-6 max-w-xl text-center">
-                <div>
-                  {e.foto && (
-                    <Foto
-                      foto={fotos[e.foto]}
-                      proporcao="paisagem"
-                      sizes="(min-width: 640px) 36rem, 100vw"
-                    />
-                  )}
-                  <div className={e.foto ? "mt-6" : ""}>
-                    <h3 className="text-2xl tracking-tight">{e.nome}</h3>
-                    <dl className="mt-3 flex flex-wrap justify-center gap-x-8 gap-y-1 text-[0.9375rem] text-tinta-500">
-                      {e.registo !== "A CONFIRMAR" && (
-                        <div className="flex gap-2">
-                          <dt>Registo</dt>
-                          <dd className="font-mono text-tinta-900">
-                            {e.registo}
-                          </dd>
-                        </div>
-                      )}
-                      {e.ano !== "A CONFIRMAR" && (
-                        <div className="flex gap-2">
-                          <dt>Construído</dt>
-                          <dd className="text-tinta-900">{e.ano}</dd>
-                        </div>
-                      )}
-                      {e.construtor && (
-                        <div className="flex gap-2">
-                          <dt>Mestre</dt>
-                          <dd className="text-tinta-900">{e.construtor}</dd>
-                        </div>
-                      )}
-                    </dl>
-                  </div>
-                </div>
-              </div>
+          <div>
+            <p className="leading-relaxed text-tinta-700">
+              {nomesDosBotes}, todos classificados como Património Regional dos
+              Açores, e a lancha{" "}
+              {lanchasConhecidas.map((e) => e.nome).join(", ")}. Cada bote tem a
+              sua ficha, com os resultados da época e as obras feitas.
+            </p>
+            <div className="mt-6">
+              <ButtonLink href="/competicao/botes" variante="secundario">
+                Conhecer os botes
+              </ButtonLink>
             </div>
-          ))}
-        </Section>
-      )}
+          </div>
+        </div>
+      </Section>
 
       {/* Órgãos sociais */}
       <Section>
