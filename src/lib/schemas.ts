@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { categorias, anosDisponiveis } from "@/content/quotas";
+import { categorias } from "@/content/quotas";
 
 const idsCategoria = categorias.map((c) => c.id) as [string, ...string[]];
 
@@ -22,7 +22,10 @@ const telefone = texto("Indique o telefone.")
   .trim()
   .min(9, "Indique um número de telefone válido.")
   .max(20, "Número de telefone demasiado longo.")
-  .regex(/^[+\d\s()-]+$/, "O telefone só pode conter dígitos, espaços, +, - e ().");
+  .regex(
+    /^[+\d\s()-]+$/,
+    "O telefone só pode conter dígitos, espaços, +, - e ().",
+  );
 
 export const adesaoSchema = z.object({
   nome: texto("Indique o nome completo.")
@@ -47,7 +50,10 @@ export const adesaoSchema = z.object({
     .refine((v) => v === "" || nifValido(v), "O NIF indicado não é válido.")
     .optional()
     .or(z.literal("")),
-  morada: texto("Indique a morada.").trim().min(5, "Indique a morada.").max(200),
+  morada: texto("Indique a morada.")
+    .trim()
+    .min(5, "Indique a morada.")
+    .max(200),
   codigoPostal: texto("Indique o código postal.")
     .trim()
     .regex(/^\d{4}-\d{3}$/, "Código postal no formato 0000-000."),
@@ -70,41 +76,6 @@ export const adesaoSchema = z.object({
 
 export type AdesaoInput = z.infer<typeof adesaoSchema>;
 
-export const quotaSchema = z.object({
-  nome: texto("Indique o nome do sócio.")
-    .trim()
-    .min(3, "Indique o nome do sócio.")
-    .max(120),
-  email: texto("Indique um email válido.")
-    .trim()
-    .toLowerCase()
-    .pipe(z.email("Indique um email válido.")),
-  numeroSocio: z
-    .string()
-    .trim()
-    .max(20, "Número de sócio demasiado longo.")
-    .optional()
-    .or(z.literal("")),
-  categoria: z.enum(idsCategoria, "Escolha a sua categoria de sócio."),
-  anos: z
-    .array(z.coerce.number().int(), { error: "Escolha pelo menos um ano para pagar." })
-    .min(1, "Escolha pelo menos um ano para pagar.")
-    .max(3, "Só é possível regularizar até três anos de uma só vez.")
-    .refine(
-      (anos) => anos.every((a) => anosDisponiveis().includes(a)),
-      "Ano inválido. Para anos mais antigos, contacte o clube.",
-    )
-    .refine((anos) => new Set(anos).size === anos.length, "Anos repetidos."),
-  /** Donativo adicional opcional, em euros. */
-  donativo: z.coerce
-    .number()
-    .min(0, "O donativo não pode ser negativo.")
-    .max(5000, "Para donativos acima de 5000 €, contacte-nos diretamente.")
-    .default(0),
-});
-
-export type QuotaInput = z.infer<typeof quotaSchema>;
-
 /** Converte os erros do Zod num mapa campo → primeira mensagem. */
 export function errosPorCampo(error: z.ZodError): Record<string, string> {
   const out: Record<string, string> = {};
@@ -116,7 +87,10 @@ export function errosPorCampo(error: z.ZodError): Record<string, string> {
 }
 
 export const contactoSchema = z.object({
-  nome: texto("Indique o seu nome.").trim().min(2, "Indique o seu nome.").max(120),
+  nome: texto("Indique o seu nome.")
+    .trim()
+    .min(2, "Indique o seu nome.")
+    .max(120),
   email: texto("Indique um email válido.")
     .trim()
     .toLowerCase()

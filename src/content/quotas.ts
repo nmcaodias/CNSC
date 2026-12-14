@@ -45,12 +45,6 @@ export const categoriaPadrao =
 export const categoriaPorId = (id: string): Categoria | undefined =>
   categorias.find((c) => c.id === id);
 
-/** Anos selecionáveis no pagamento de quotas: o corrente e os dois anteriores. */
-export function anosDisponiveis(hoje = new Date()): number[] {
-  const ano = hoje.getFullYear();
-  return [ano, ano - 1, ano - 2];
-}
-
 export const introSocios =
   "Ser sócio do Clube Náutico de Santa Cruz das Ribeiras é mais do que pagar uma quota — é fazer parte de uma comunidade com raízes no mar e compromisso com o futuro.";
 
@@ -86,7 +80,7 @@ export const passosAdesao = [
   {
     titulo: "Regularize a quota",
     texto:
-      "Pode pagar já por MB WAY, Multibanco ou cartão, ou optar por transferência bancária e pagamento presencial.",
+      "Por transferência bancária para o IBAN do clube, com a referência do pedido no descritivo.",
   },
   {
     titulo: "A Direção confirma",

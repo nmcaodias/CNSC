@@ -2,11 +2,16 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { categorias, categoriaPadrao, temVariasCategorias } from "@/content/quotas";
+import {
+  categorias,
+  categoriaPadrao,
+  temVariasCategorias,
+} from "@/content/quotas";
 import { atividades } from "@/content/atividades";
 import { clube } from "@/content/clube";
 import { formatarEuros } from "@/lib/format";
 import { Button, Aviso } from "@/components/ui";
+import { DadosTransferencia } from "@/components/dados-transferencia";
 import {
   Campo,
   Checkbox,
@@ -18,17 +23,18 @@ import {
 } from "@/components/form";
 
 type Resposta =
-  | { ok: true; url: string }
-  | { ok: true; semPagamento: true; referencia: string }
+  | { ok: true; referencia: string; totalCentimos: number }
   | { ok: false; erros?: Record<string, string>; mensagem?: string };
 
 export function FormularioAdesao() {
   const [categoria, setCategoria] = useState(categoriaPadrao.id);
-  const [pagarAgora, setPagarAgora] = useState(true);
   const [erros, setErros] = useState<Record<string, string>>({});
   const [aEnviar, setAEnviar] = useState(false);
   const [mensagem, setMensagem] = useState<string | null>(null);
-  const [referencia, setReferencia] = useState<string | null>(null);
+  const [enviado, setEnviado] = useState<{
+    referencia: string;
+    totalCentimos: number;
+  } | null>(null);
 
   const escolhida = categorias.find((c) => c.id === categoria)!;
   const total = escolhida.joiaCentimos + escolhida.quotaAnualCentimos;
@@ -49,13 +55,12 @@ export function FormularioAdesao() {
       morada: dados.get("morada"),
       codigoPostal: dados.get("codigoPostal"),
       localidade: dados.get("localidade"),
-      categoria: dados.get("categoria"),
+      categoria,
       modalidades: dados.getAll("modalidades"),
       mensagem: dados.get("mensagem") ?? "",
       responsavel: dados.get("responsavel") ?? "",
       rgpd: dados.get("rgpd") === "on",
       estatutos: dados.get("estatutos") === "on",
-      pagarAgora,
     };
 
     try {
@@ -67,11 +72,11 @@ export function FormularioAdesao() {
       const json: Resposta = await resposta.json();
 
       if (json.ok) {
-        if ("url" in json) {
-          window.location.href = json.url;
-        } else {
-          setReferencia(json.referencia);
-        }
+        setEnviado({
+          referencia: json.referencia,
+          totalCentimos: json.totalCentimos,
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
@@ -94,30 +99,30 @@ export function FormularioAdesao() {
     }
   }
 
-  if (referencia) {
+  if (enviado) {
     return (
-      <div className="rounded-xl border border-mar-200 bg-mar-50 p-8">
-        <h2 className="text-2xl font-medium tracking-tight text-tinta-950">
-          Pedido enviado
-        </h2>
-        <p className="mt-3 leading-relaxed text-tinta-700">
-          Recebemos o seu pedido de adesão. A direção entra em contacto por
-          email para confirmar a inscrição e enviar os dados de pagamento.
-        </p>
-        <p className="mt-4 text-sm text-tinta-700">
-          Guarde a referência do pedido:{" "}
-          <strong className="font-mono text-tinta-950">{referencia}</strong>
-        </p>
-        <p className="mt-6 text-sm text-tinta-700">
-          Para qualquer questão, escreva para{" "}
-          <a
-            href={`mailto:${clube.contactos.emailSocios}`}
-            className="font-medium text-tinta-950 underline underline-offset-4"
-          >
-            {clube.contactos.emailSocios}
-          </a>
-          .
-        </p>
+      <div className="space-y-8">
+        <div className="rounded-xl border border-mar-200 bg-mar-50 p-8">
+          <h2 className="text-2xl font-medium tracking-tight text-tinta-950">
+            Pedido enviado
+          </h2>
+          <p className="mt-3 leading-relaxed text-tinta-700">
+            Recebemos o seu pedido de adesão. Para o concluir, pague a primeira
+            quota por transferência bancária, com a referência do pedido no
+            descritivo. A Direção confirma a inscrição por email.
+          </p>
+          <p className="mt-4 text-sm text-tinta-700">
+            Referência do pedido:{" "}
+            <strong className="font-mono text-tinta-950">
+              {enviado.referencia}
+            </strong>
+          </p>
+        </div>
+        <DadosTransferencia
+          titulo="Pagar a primeira quota"
+          valor={formatarEuros(enviado.totalCentimos)}
+          descritivo={enviado.referencia}
+        />
       </div>
     );
   }
@@ -229,11 +234,7 @@ export function FormularioAdesao() {
             </Campo>
           </div>
 
-          <Campo
-            etiqueta="Código postal"
-            obrigatorio
-            erro={erros.codigoPostal}
-          >
+          <Campo etiqueta="Código postal" obrigatorio erro={erros.codigoPostal}>
             {(p) => (
               <Input
                 {...p}
@@ -343,11 +344,7 @@ export function FormularioAdesao() {
         <ul className="grid gap-3 sm:grid-cols-2">
           {atividades.map((a) => (
             <li key={a.slug}>
-              <Checkbox
-                name="modalidades"
-                value={a.nome}
-                etiqueta={a.nome}
-              />
+              <Checkbox name="modalidades" value={a.nome} etiqueta={a.nome} />
             </li>
           ))}
         </ul>
@@ -401,58 +398,9 @@ export function FormularioAdesao() {
         </div>
       </Fieldset>
 
-      <Fieldset
-        legenda="Pagamento"
-        descricao="Pode pagar já por MB WAY, Multibanco ou cartão, ou tratar disso depois na sede."
-      >
-        <div className="space-y-3">
-          <label className="flex cursor-pointer gap-3 rounded-lg border border-tinta-300 p-4 has-checked:border-mar-500 has-checked:bg-mar-50">
-            <input
-              type="radio"
-              name="quandoPagar"
-              checked={pagarAgora}
-              onChange={() => setPagarAgora(true)}
-              className="mt-0.5 h-5 w-5 shrink-0 text-mar-600 focus:ring-2 focus:ring-mar-300"
-            />
-            <span>
-              <span className="block font-medium text-tinta-900">
-                Pagar agora {formatarEuros(total)}
-              </span>
-              <span className="mt-0.5 block text-sm text-tinta-500">
-                Segue para pagamento seguro. A inscrição fica concluída assim
-                que o pagamento for confirmado.
-              </span>
-            </span>
-          </label>
-
-          <label className="flex cursor-pointer gap-3 rounded-lg border border-tinta-300 p-4 has-checked:border-mar-500 has-checked:bg-mar-50">
-            <input
-              type="radio"
-              name="quandoPagar"
-              checked={!pagarAgora}
-              onChange={() => setPagarAgora(false)}
-              className="mt-0.5 h-5 w-5 shrink-0 text-mar-600 focus:ring-2 focus:ring-mar-300"
-            />
-            <span>
-              <span className="block font-medium text-tinta-900">
-                Enviar o pedido e pagar depois
-              </span>
-              <span className="mt-0.5 block text-sm text-tinta-500">
-                A direção entra em contacto por email com os dados para
-                transferência bancária.
-              </span>
-            </span>
-          </label>
-        </div>
-      </Fieldset>
-
       <div className="flex flex-wrap items-center gap-4 border-t border-tinta-200 pt-8">
         <Button type="submit" disabled={aEnviar}>
-          {aEnviar
-            ? "A enviar…"
-            : pagarAgora
-              ? `Continuar para pagamento · ${formatarEuros(total)}`
-              : "Enviar pedido de adesão"}
+          {aEnviar ? "A enviar…" : "Enviar pedido de adesão"}
         </Button>
         <p className="text-sm text-tinta-500">
           Dúvidas? {clube.contactos.emailSocios}

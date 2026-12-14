@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FormularioAdesao } from "@/components/formulario-adesao";
-import { MetodosPagamento } from "@/components/metodos-pagamento";
 import { PageHeader, Section } from "@/components/ui";
-import { stripeConfigurado } from "@/lib/stripe";
-import { Aviso } from "@/components/ui";
+import { clube } from "@/content/clube";
 
 export const metadata: Metadata = {
   title: "Pedido de adesão",
   description:
-    "Torne-se sócio do Clube Náutico de Santa Cruz das Ribeiras. Preencha o pedido de adesão e pague a joia e a primeira quota por MB WAY, Multibanco ou cartão.",
+    "Torne-se sócio do Clube Náutico de Santa Cruz das Ribeiras. Preencha o pedido de adesão e pague a primeira quota por transferência bancária.",
   alternates: { canonical: "/socios/adesao" },
 };
 
@@ -25,20 +23,23 @@ export default function Adesao() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
           <div>
-            {!stripeConfigurado() && (
-              <div className="mb-10">
-                <Aviso tom="atencao" titulo="Pagamento online ainda por ativar">
-                  A ligação à Stripe não está configurada neste ambiente. Pode
-                  enviar o pedido escolhendo <em>pagar depois</em> — a direção
-                  responde com os dados para transferência bancária.
-                </Aviso>
-              </div>
-            )}
             <FormularioAdesao />
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-            <MetodosPagamento />
+            <div className="rounded-xl border border-tinta-200 bg-tinta-50 p-7">
+              <h2 className="text-xl font-medium tracking-tight text-tinta-950">
+                Como se paga
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-tinta-700">
+                Por transferência bancária para o IBAN do clube,{" "}
+                <span className="font-mono whitespace-nowrap text-tinta-950">
+                  {clube.identificacao.iban}
+                </span>
+                . Depois de enviar o pedido, mostramos os dados completos e a
+                referência a pôr no descritivo.
+              </p>
+            </div>
 
             <div className="rounded-xl border border-tinta-200 p-7">
               <h2 className="text-xl font-medium tracking-tight text-tinta-950">

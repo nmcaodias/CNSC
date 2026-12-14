@@ -45,7 +45,12 @@ export const clube = {
 
   identificacao: {
     nif: "512 060 231", // NIPC da associação
-    iban: "A CONFIRMAR", // ex.: "PT50 0000 0000 0000 0000 0000 0"
+    // Conta à ordem no Crédito Agrícola (Lajes do Pico), a única forma de
+    // pagamento das quotas e da adesão.
+    iban: "PT50 0045 8067 4030 6657 3625 2",
+    bic: "CCCMPTPL",
+    banco: "Crédito Agrícola",
+    titular: "Clube Náutico de Santa Cruz",
   },
 
   redes: {
@@ -78,12 +83,59 @@ export const SITE_URL =
  */
 export const logoFicheiro: string | null = "/logo.png";
 
-export const navegacao = [
+export type LigacaoMenu = { href: string; label: string };
+export type ItemMenu =
+  | LigacaoMenu
+  | { label: string; filhos: readonly LigacaoMenu[] };
+
+/** Menu do cabeçalho. Um item com `filhos` abre um submenu. */
+export const navegacao: readonly ItemMenu[] = [
   { href: "/o-clube", label: "O Clube" },
   { href: "/atividades", label: "Atividades" },
+  {
+    label: "Competição",
+    filhos: [
+      { href: "/competicao/regatas", label: "Regatas" },
+      { href: "/competicao/botes", label: "Botes" },
+      { href: "/competicao/pesca", label: "Pesca" },
+    ],
+  },
   { href: "/servicos", label: "Serviços" },
   { href: "/socios", label: "Sócios" },
-  { href: "/galeria", label: "Galeria" },
   { href: "/noticias", label: "Notícias" },
   { href: "/contactos", label: "Contactos" },
-] as const;
+];
+
+/** Todas as ligações do menu, sem submenus: é a lista do rodapé. */
+export const ligacoesMenu: readonly LigacaoMenu[] = navegacao.flatMap((i) =>
+  "filhos" in i ? i.filhos : [i],
+);
+
+/**
+ * Entidades que apoiam o clube, na faixa "Com o apoio de" do rodapé.
+ * Sem `logo`, aparece o nome por extenso. Os logótipos são brancos sobre o
+ * azul da faixa: um ficheiro novo deve ter o mesmo fundo ou ser transparente.
+ */
+export const apoios: readonly {
+  nome: string;
+  logo?: { src: string; largura: number; altura: number };
+}[] = [
+  {
+    nome: "Município das Lajes do Pico",
+    logo: {
+      src: "/apoios/municipio-lajes-do-pico.png",
+      largura: 224,
+      altura: 105,
+    },
+  },
+  {
+    nome: "Junta de Freguesia das Ribeiras",
+    logo: {
+      src: "/apoios/junta-de-freguesia-das-ribeiras.png",
+      largura: 272,
+      altura: 105,
+    },
+  },
+  // Falta o logótipo: até lá aparece o nome.
+  { nome: "Direção Regional da Cultura" },
+];

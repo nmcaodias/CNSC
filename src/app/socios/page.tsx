@@ -39,11 +39,11 @@ const perguntas = [
   },
   {
     q: "O que acontece se tiver quotas em atraso?",
-    r: "Pode regularizar até três anos de uma só vez na página de pagamento de quotas. Segundo os estatutos, quem fica mais de um ano sem pagar perde a qualidade de sócio, mas pode pedir à Direção para ser readmitido, sem joia. Se pagar as quotas em atraso, mantém a antiguidade.",
+    r: "Pode pagar vários anos de uma só vez, numa única transferência. Segundo os estatutos, quem fica mais de um ano sem pagar perde a qualidade de sócio, mas pode pedir à Direção para ser readmitido, sem joia. Se pagar as quotas em atraso, mantém a antiguidade.",
   },
   {
-    q: "Posso pagar presencialmente?",
-    r: "Sim. Pode pagar na sede ou por transferência bancária. O pagamento online por MB WAY, Multibanco ou cartão é apenas uma alternativa mais cómoda.",
+    q: "Como pago a quota?",
+    r: `Por transferência bancária para o IBAN ${clube.identificacao.iban}, com o seu nome e o ano da quota no descritivo. Depois envie o comprovativo para ${clube.contactos.emailSocios}. O clube responde com o recibo.`,
   },
   {
     q: "Como cancelo a minha inscrição?",
@@ -91,8 +91,8 @@ export default function Socios() {
               regatas.
             </p>
             <p className="mt-6 leading-relaxed text-tinta-500">
-              Pode pagar online por MB WAY, Multibanco ou cartão, ou na sede.
-              Qualquer dúvida:{" "}
+              Paga-se por transferência bancária para o IBAN do clube. Qualquer
+              dúvida:{" "}
               <a
                 href={`mailto:${clube.contactos.emailSocios}`}
                 className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"

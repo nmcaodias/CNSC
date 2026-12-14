@@ -1,45 +1,72 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FormularioQuotas } from "@/components/formulario-quotas";
-import { MetodosPagamento } from "@/components/metodos-pagamento";
-import { Aviso, PageHeader, Section } from "@/components/ui";
-import { stripeConfigurado } from "@/lib/stripe";
-import { clube } from "@/content/clube";
+import { DadosTransferencia } from "@/components/dados-transferencia";
+import { PageHeader, Section } from "@/components/ui";
+import { categoriaPadrao } from "@/content/quotas";
+import { formatarEuros } from "@/lib/format";
+
+const quota = formatarEuros(categoriaPadrao.quotaAnualCentimos);
 
 export const metadata: Metadata = {
   title: "Pagar quotas",
-  description:
-    "Pague a quota anual do Clube Náutico de Santa Cruz das Ribeiras por MB WAY, Multibanco ou cartão. Pode regularizar até três anos de uma só vez.",
+  description: `A quota anual do Clube Náutico de Santa Cruz das Ribeiras é de ${quota} e paga-se por transferência bancária para o IBAN do clube.`,
   alternates: { canonical: "/socios/quotas" },
 };
 
+const passos = [
+  {
+    titulo: "Faça a transferência",
+    texto: `${quota} por cada ano de quota. Pode pagar vários anos em atraso na mesma transferência, e juntar um donativo se quiser.`,
+  },
+  {
+    titulo: "Identifique-se no descritivo",
+    texto:
+      "Escreva «Quota», o ano e o seu nome, por exemplo «Quota 2027 Maria Silva». Se pagar por outra pessoa, ponha o nome do sócio.",
+  },
+  {
+    titulo: "Envie o comprovativo",
+    texto:
+      "Por email, para a tesouraria fazer o registo e lhe mandar o recibo.",
+  },
+];
+
 export default function Quotas() {
+  const ano = new Date().getFullYear();
+
   return (
     <>
       <PageHeader
         sobretitulo="Sócios"
         titulo="Pagar quotas"
-        descricao="A quota é anual e deve ser paga até 31 de março. Pode regularizar anos em atraso e juntar um donativo ao clube."
+        descricao={`A quota é anual, de ${quota}, e deve ser paga até 31 de março. Paga-se por transferência bancária.`}
       />
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
-          <div>
-            {!stripeConfigurado() && (
-              <div className="mb-10">
-                <Aviso tom="atencao" titulo="Pagamento online ainda por ativar">
-                  A ligação à Stripe não está configurada neste ambiente.
-                  Entretanto, pode pagar por transferência bancária para o IBAN{" "}
-                  {clube.identificacao.iban} e enviar o comprovativo para{" "}
-                  {clube.contactos.emailSocios}.
-                </Aviso>
-              </div>
-            )}
-            <FormularioQuotas />
-          </div>
+        <div className="grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
+          <ol className="divide-y divide-tinta-200 self-start border-y border-tinta-200">
+            {passos.map((p, i) => (
+              <li
+                key={p.titulo}
+                className="grid gap-2 py-7 sm:grid-cols-[4rem_1fr] sm:gap-6"
+              >
+                <span className="numeral pt-1.5">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h2 className="text-xl">{p.titulo}</h2>
+                  <p className="mt-2 leading-relaxed text-tinta-700">
+                    {p.texto}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
 
           <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-            <MetodosPagamento />
+            <DadosTransferencia
+              valor={`${quota} por ano`}
+              descritivo={`Quota ${ano} e o seu nome`}
+            />
 
             <div className="rounded-xl border border-tinta-200 p-7">
               <h2 className="text-xl font-medium tracking-tight text-tinta-950">

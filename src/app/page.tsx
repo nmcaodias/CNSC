@@ -311,8 +311,8 @@ export default async function Home() {
             Há sempre lugar para mais um na companha
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-tinta-700">
-            A adesão faz-se online em poucos minutos, com pagamento por MB WAY,
-            Multibanco ou cartão.
+            O pedido de adesão faz-se online em poucos minutos. A quota paga-se
+            por transferência bancária.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <ButtonLink href="/socios/adesao">Pedido de adesão</ButtonLink>

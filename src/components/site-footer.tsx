@@ -1,5 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
-import { clube, navegacao } from "@/content/clube";
+import { apoios, clube, ligacoesMenu } from "@/content/clube";
+
+// A Galeria saiu do menu do cabeçalho e fica só aqui, a seguir às Notícias.
+const navegacaoRodape = ligacoesMenu.flatMap((l) =>
+  l.href === "/noticias" ? [l, { href: "/galeria", label: "Galeria" }] : [l],
+);
 
 const socios = [
   { href: "/socios/adesao", label: "Pedido de adesão" },
@@ -9,7 +15,10 @@ const socios = [
 
 const documentos = [
   { href: "/relatorios-e-contas#estatutos", label: "Estatutos" },
-  { href: "/relatorios-e-contas#regulamento-interno", label: "Regulamento interno" },
+  {
+    href: "/relatorios-e-contas#regulamento-interno",
+    label: "Regulamento interno",
+  },
   { href: "/relatorios-e-contas", label: "Relatórios e contas" },
   { href: "/privacidade", label: "Política de privacidade" },
   { href: "/creditos", label: "Créditos das imagens" },
@@ -31,7 +40,7 @@ export function SiteFooter() {
             Navegação
           </h2>
           <ul className="mt-5 space-y-2.5">
-            {navegacao.map((item) => (
+            {navegacaoRodape.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -110,6 +119,38 @@ export function SiteFooter() {
           </address>
         </div>
       </div>
+
+      {/* Com o apoio de: faixa azul com os logótipos brancos, igual nos
+          dois temas (os logótipos trazem este fundo). */}
+      <section aria-labelledby="rodape-apoios" className="bg-[#0b2545]">
+        <div className="container-page flex flex-col items-center gap-8 py-10 sm:flex-row sm:justify-center sm:gap-14">
+          <h2
+            id="rodape-apoios"
+            className="font-mono text-[0.6875rem] tracking-[0.14em] text-white/70 uppercase"
+          >
+            Com o apoio de
+          </h2>
+          <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
+            {apoios.map((a) => (
+              <li key={a.nome}>
+                {a.logo ? (
+                  <Image
+                    src={a.logo.src}
+                    alt={a.nome}
+                    width={a.logo.largura}
+                    height={a.logo.altura}
+                    className="h-14 w-auto sm:h-16"
+                  />
+                ) : (
+                  <span className="block max-w-40 text-lg leading-tight font-medium text-white">
+                    {a.nome}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <div className="border-t border-tinta-200">
         <div className="container-page flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">

@@ -21,8 +21,8 @@ const seccoes = [
     titulo: "Que dados recolhemos",
     paragrafos: [
       "No pedido de adesão: nome, data de nascimento, email, telefone, morada, código postal, localidade, categoria de sócio pretendida e, opcionalmente, NIF, modalidades de interesse, mensagem livre e nome do encarregado de educação, no caso de menores.",
-      "No pagamento de quotas: nome, email, número de sócio (se indicado), categoria, anos a pagar e valor de eventual donativo.",
-      "Não recolhemos dados de cartão. Os pagamentos são processados pela Stripe Payments Europe, Ltd., que atua como subcontratante e trata esses dados nos seus próprios sistemas.",
+      "No pagamento de quotas: o nome do ordenante e o descritivo da transferência, tal como aparecem no extrato bancário, e o comprovativo que nos enviar por email.",
+      "Não recebemos pagamentos online nem recolhemos dados de cartão.",
     ],
   },
   {
@@ -52,7 +52,6 @@ const seccoes = [
   {
     titulo: "Com quem partilhamos",
     paragrafos: [
-      "Com a Stripe, para processamento de pagamentos.",
       "Com as federações e associações desportivas, quando necessário à inscrição em provas.",
       "Com entidades públicas, quando a lei o exija.",
       "Não vendemos nem cedemos dados pessoais para fins comerciais.",
@@ -70,7 +69,6 @@ const seccoes = [
     titulo: "Cookies",
     paragrafos: [
       "Este site não usa cookies de publicidade nem de análise de tráfego.",
-      "Durante o pagamento, a Stripe pode usar cookies próprios, necessários à segurança da transação e à prevenção de fraude.",
       "O mapa da página de contactos é carregado a partir do OpenStreetMap, que recebe o seu endereço IP ao servir as imagens.",
     ],
   },

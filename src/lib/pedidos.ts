@@ -11,9 +11,9 @@ import type { AdesaoInput } from "@/lib/schemas";
  *   • gravar numa base de dados (Postgres/Neon, Supabase);
  *   • acrescentar uma linha a uma folha de cálculo do clube.
  *
- * A função é chamada depois da validação e antes de criar a sessão de
- * pagamento, pelo que o pedido fica registado mesmo que o sócio desista
- * no checkout.
+ * A função é chamada depois da validação. O pagamento é por transferência:
+ * a referência do pedido vai no descritivo, para o tesoureiro a encontrar
+ * no extrato.
  */
 export async function registarPedidoAdesao(
   pedido: AdesaoInput & { referencia: string },
@@ -28,8 +28,8 @@ export async function registarPedidoAdesao(
   });
 }
 
-/** Referência interna legível, para o clube cruzar com o extrato da Stripe. */
-export function gerarReferencia(prefixo: "AD" | "QT" | "MS"): string {
+/** Referência interna legível, para o clube cruzar com o extrato do banco. */
+export function gerarReferencia(prefixo: "AD" | "MS"): string {
   const agora = new Date();
   const data = agora.toISOString().slice(2, 10).replace(/-/g, "");
   const aleatorio = Math.random().toString(36).slice(2, 6).toUpperCase();
