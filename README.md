@@ -103,7 +103,7 @@ simples. Não é preciso mexer nas páginas.
 | `quotas.ts` | Quota, benefícios de sócio, passos da adesão e deveres |
 | `atividades.ts` | As seis modalidades e os eventos do clube |
 | `servicos.ts` | Os seis serviços |
-| `noticias.ts` | Notícias de exemplo, mostradas só enquanto o site não estiver ligado ao Drive |
+| `noticias.ts` | Notícias de recurso (a época de 2026), mostradas só enquanto o site não estiver ligado ao Drive |
 | `orgaos.ts` | Missão, valores, cronologia e órgãos sociais |
 
 ### Acrescentar categorias de sócio
@@ -120,12 +120,14 @@ O site foi construído com conteúdo de exemplo onde não havia informação
 verificada. Está tudo marcado com `A CONFIRMAR` no código e assinalado com um
 aviso visível nas próprias páginas. Antes de publicar, rever:
 
-- **`src/content/clube.ts`** — número de telefone, NIF, IBAN e endereço do
+- **`src/content/clube.ts`** — número de telefone, IBAN e endereço do
   Facebook; coordenadas exatas do Largo do Ramal (as atuais são as do código
   postal 9930-309)
-- **`src/content/orgaos.ts`** — nomes dos órgãos sociais
-- **`src/content/noticias.ts`** — substituir as notícias de exemplo pelas reais
-- **`src/content/atividades.ts`** — datas das edições de cada evento
+- **`src/content/orgaos.ts`** — nomes da Mesa da Assembleia Geral e do
+  Conselho Fiscal
+- **`src/content/botes.ts`** — ano de construção de cada bote
+- **`src/content/atividades.ts`** — as datas de 2027 são provisórias:
+  confirmar a cada edição
 - **`src/app/privacidade/page.tsx`** — rever a política de privacidade
 - **`src/components/logo.tsx`** — é um redesenho do emblema a partir de uma
   imagem; se existir o ficheiro vetorial original, substituir

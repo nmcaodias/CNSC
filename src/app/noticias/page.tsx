@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { obterNoticias } from "@/lib/noticias";
 import { formatarData } from "@/lib/format";
-import { Aviso, PageHeader, Section } from "@/components/ui";
+import { PageHeader, Section } from "@/components/ui";
 import { CapaNoticia, temCapa } from "@/components/noticia";
 
 // As notícias vêm do Drive: a página volta a lê-lo de minuto a minuto.
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Noticias() {
-  const { noticias, demonstracao } = await obterNoticias();
+  const { noticias } = await obterNoticias();
   const [destaque, ...restantes] = noticias;
 
   return (
@@ -28,15 +28,6 @@ export default async function Noticias() {
       />
 
       <Section>
-        {demonstracao && (
-          <div className="mb-14">
-            <Aviso tom="atencao" titulo="Conteúdo de demonstração">
-              As notícias abaixo são exemplos para mostrar o aspeto da página.
-              Vão ser substituídas pelas notícias reais do clube.
-            </Aviso>
-          </div>
-        )}
-
         {!destaque && (
           <p className="max-w-2xl text-lg leading-relaxed text-tinta-500">
             Ainda não há notícias publicadas. Volte em breve.

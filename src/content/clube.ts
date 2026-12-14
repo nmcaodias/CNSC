@@ -44,7 +44,7 @@ export const clube = {
   ],
 
   identificacao: {
-    nif: "A CONFIRMAR", // NIPC da associação
+    nif: "512 060 231", // NIPC da associação
     iban: "A CONFIRMAR", // ex.: "PT50 0000 0000 0000 0000 0000 0"
   },
 

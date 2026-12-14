@@ -10,6 +10,8 @@ import { Capa } from "@/components/capa";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
+// Os dois últimos são da época de 2026 (relatório de atividades da Direção):
+// atualize-os no fim de cada época.
 const numeros = [
   { valor: "04", rotulo: "botes baleeiros classificados" },
   {
@@ -19,6 +21,17 @@ const numeros = [
     ),
     rotulo: `anos de clube, desde ${clube.anoFundacao}`,
   },
+  { valor: "02", rotulo: "títulos da Rota dos Baleeiros em 2026" },
+  { valor: "14", rotulo: "vitórias em 16 provas com classificação, em 2026" },
+];
+
+// Linhas entre os números: uma coluna no telemóvel, duas no tablet,
+// quatro no ecrã largo.
+const separadores = [
+  "sm:pr-8",
+  "border-t sm:border-t-0 sm:border-l sm:pl-8 lg:pr-8",
+  "border-t sm:pr-8 lg:border-t-0 lg:border-l lg:pl-8",
+  "border-t sm:border-l sm:pl-8 lg:border-t-0",
 ];
 
 const galeria = [
@@ -36,7 +49,7 @@ const galeria = [
 export const revalidate = 60;
 
 export default async function Home() {
-  const { noticias, demonstracao } = await obterNoticias();
+  const { noticias } = await obterNoticias();
   const destaques = noticias.slice(0, 3);
 
   return (
@@ -68,11 +81,11 @@ export default async function Home() {
 
       {/* Números */}
       <div className="border-y border-tinta-200">
-        <dl className="container-page grid divide-y divide-tinta-200 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+        <dl className="container-page grid sm:grid-cols-2 lg:grid-cols-4">
           {numeros.map((n, i) => (
             <div
               key={n.rotulo}
-              className={`py-8 ${i > 0 ? "sm:pl-8" : "sm:pr-8"}`}
+              className={`border-tinta-200 py-8 ${separadores[i]}`}
             >
               <dt className="sr-only">{n.rotulo}</dt>
               <dd>
@@ -241,14 +254,6 @@ export default async function Home() {
             <SectionTitle rotulo="Notícias">Últimas do clube</SectionTitle>
             <Seta href="/noticias">Arquivo completo</Seta>
           </div>
-
-          {demonstracao && (
-            <p className="mt-8 border-l-2 border-tinta-300 pl-4 text-[0.9375rem] leading-relaxed text-tinta-500">
-              Conteúdo de demonstração: os textos abaixo são exemplos, para
-              mostrar o aspeto da página. Vão ser substituídos pelas notícias
-              verdadeiras do clube.
-            </p>
-          )}
 
           <ul className="mt-14 divide-y divide-tinta-200 border-t border-tinta-200">
             {destaques.map((n) => (

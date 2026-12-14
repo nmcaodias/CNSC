@@ -1,6 +1,7 @@
 /**
  * Missão, valores, cronologia e órgãos sociais.
- * Conteúdo retomado do site anterior.
+ * Conteúdo retomado do site anterior, com a cronologia corrigida a partir
+ * do arquivo da Direção (relatório de atividades de 2026).
  */
 
 export const missao =
@@ -15,7 +16,7 @@ export const valores = [
   {
     titulo: "Transparência",
     texto:
-      "As contas são aprovadas em Assembleia Geral. Os relatórios, os estatutos e o regulamento interno podem ser consultados na sede ou pedidos por email.",
+      "As contas são aprovadas em Assembleia Geral. Os relatórios, as contas e os estatutos ficam publicados neste site, para os sócios e para quem os quiser ler.",
   },
   {
     titulo: "Tradição",
@@ -57,10 +58,10 @@ export const cronologia = [
       "Em 7 de junho de 2001, o clube é fundado para preservar as tradições náuticas.",
   },
   {
-    ano: "Séc. XXI",
-    titulo: "Classificação do Património",
+    ano: "2012",
+    titulo: "Classificação dos botes",
     texto:
-      "Os quatro botes são classificados como Património Regional dos Açores.",
+      "O Boavista, o São Miguel, o São João e o Maria da Boa Viagem são classificados como património baleeiro regional.",
   },
   {
     ano: "2022–2025",
@@ -68,9 +69,16 @@ export const cronologia = [
     texto: "Evento de Interesse Público pelo Governo Regional dos Açores.",
   },
   {
-    ano: "2025",
-    titulo: "Nova direção, nova visão",
-    texto: "Programa de modernização institucional, digital e operacional.",
+    ano: "Março de 2026",
+    titulo: "Nova Direção, Mar Aberto",
+    texto:
+      "A nova Direção toma posse a 15 de março, com um programa de transparência e de abertura do clube à comunidade.",
+  },
+  {
+    ano: "2026",
+    titulo: "25 anos, dois títulos",
+    texto:
+      "Campeões da Rota dos Baleeiros no remo masculino e no feminino, dois votos de congratulação da Assembleia Legislativa e o bote baleeiro açoriano no Inventário Nacional do Património Cultural Imaterial.",
   },
 ] as const;
 

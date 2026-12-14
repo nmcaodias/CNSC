@@ -16,13 +16,13 @@
  * Um documento cujo nome começa por "Rascunho" não aparece, e as subpastas
  * também não são lidas: é lá que se pode ir escrevendo antes de publicar.
  *
- * Sem Drive configurado, mostram-se as notícias de exemplo de
+ * Sem Drive configurado, mostram-se as notícias de recurso de
  * `src/content/noticias.ts`.
  */
 
 import "server-only";
 import {
-  noticiasDeExemplo,
+  noticiasLocais,
   type Bloco,
   type Noticia,
 } from "@/content/noticias";
@@ -39,8 +39,8 @@ import { lerData, lerDocumentoGoogle, textoDe } from "./google-docs";
 export type Noticias = {
   /** Da mais recente para a mais antiga. */
   noticias: Noticia[];
-  /** Verdadeiro enquanto o site mostra as notícias de exemplo. */
-  demonstracao: boolean;
+  /** Falso enquanto o site não está ligado ao Drive (notícias de recurso). */
+  doDrive: boolean;
 };
 
 export function criarSlug(titulo: string): string {
@@ -158,27 +158,27 @@ async function lerPasta(pasta: string): Promise<Noticias> {
     return { ...n, slug };
   });
 
-  return { noticias: comSlug.reverse(), demonstracao: false };
+  return { noticias: comSlug.reverse(), doDrive: true };
 }
 
 export async function obterNoticias(): Promise<Noticias> {
   const pasta = process.env.DRIVE_PASTA_NOTICIAS;
   if (!driveConfigurado(pasta)) {
     return {
-      noticias: [...noticiasDeExemplo].sort((a, b) =>
+      noticias: [...noticiasLocais].sort((a, b) =>
         b.data.localeCompare(a.data),
       ),
-      demonstracao: true,
+      doDrive: false,
     };
   }
   return lerDoDrive(() => lerPasta(pasta), {
     noticias: [],
-    demonstracao: false,
+    doDrive: true,
   });
 }
 
 export async function obterNoticia(slug: string) {
-  const { noticias, demonstracao } = await obterNoticias();
+  const { noticias } = await obterNoticias();
   const noticia = noticias.find((n) => n.slug === slug);
-  return { noticia, noticias, demonstracao };
+  return { noticia, noticias };
 }

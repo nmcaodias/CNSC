@@ -133,8 +133,8 @@ E publique o site uma última vez. A partir daí, relatórios e notícias vão
 só pelo Drive.
 
 Enquanto estas variáveis não existirem, o site mostra as notícias de
-exemplo (marcadas como "Conteúdo de demonstração") e a página de relatórios
-vazia — é o que acontece em desenvolvimento.
+recurso de `src/content/noticias.ts` e a página de relatórios vazia — é o
+que acontece em desenvolvimento.
 
 ### Mudar as pastas para outra conta
 

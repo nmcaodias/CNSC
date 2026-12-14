@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { obterNoticia, obterNoticias } from "@/lib/noticias";
 import { formatarData } from "@/lib/format";
-import { Aviso, Section, Seta } from "@/components/ui";
+import { Section, Seta } from "@/components/ui";
 import { CapaNoticia, CorpoNoticia, temCapa } from "@/components/noticia";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function NoticiaPagina({ params }: Props) {
   const { slug } = await params;
-  const { noticia, noticias, demonstracao } = await obterNoticia(slug);
+  const { noticia, noticias } = await obterNoticia(slug);
   if (!noticia) notFound();
 
   const outras = noticias.filter((n) => n.slug !== noticia.slug).slice(0, 3);
@@ -92,16 +92,6 @@ export default async function NoticiaPagina({ params }: Props) {
       )}
 
       <Section>
-        {demonstracao && (
-          <div className="mb-10 max-w-[40rem]">
-            <Aviso tom="atencao" titulo="Conteúdo de demonstração">
-              Este texto é um exemplo, escrito à volta de factos reais do clube,
-              para mostrar o aspeto de uma notícia. Vai ser substituído pela
-              notícia verdadeira.
-            </Aviso>
-          </div>
-        )}
-
         <article className="max-w-[40rem]">
           {noticia.resumo && (
             <p className="mb-8 text-xl leading-relaxed text-tinta-950">
