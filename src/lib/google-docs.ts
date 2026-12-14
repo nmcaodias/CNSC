@@ -111,6 +111,13 @@ function lerTrechos(el: HTMLElement, estilos: Map<string, Estilo>): Trecho[] {
       if (e?.negrito) atual.negrito = true;
       if (e?.italico) atual.italico = true;
     }
+    // O Google tanto exporta com classes como com estilos no próprio
+    // elemento; estes mandam, e também desligam (font-weight:400).
+    const inline = n.getAttribute("style") ?? "";
+    const peso = inline.match(/font-weight:\s*(\w+)/)?.[1];
+    if (peso) atual.negrito = peso === "bold" || Number(peso) >= 600;
+    const forma = inline.match(/font-style:\s*(\w+)/)?.[1];
+    if (forma) atual.italico = forma === "italic" || forma === "oblique";
     if (tag === "b" || tag === "strong") atual.negrito = true;
     if (tag === "i" || tag === "em") atual.italico = true;
     if (tag === "a") {

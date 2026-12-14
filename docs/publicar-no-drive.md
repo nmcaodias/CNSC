@@ -131,6 +131,23 @@ Enquanto estas variáveis não existirem, o site mostra as notícias de
 exemplo (marcadas como "Conteúdo de demonstração") e a página de relatórios
 vazia — é o que acontece em desenvolvimento.
 
+### Mudar as pastas para outra conta
+
+As pastas podem começar no Drive de uma pessoa e passar mais tarde para a
+conta do clube. Há duas maneiras:
+
+- **Transferir a propriedade** (recomendado): no Drive, *Partilhar* a pasta
+  com a conta do clube como Editor e, na mesma janela, *Transferir
+  propriedade*; a conta do clube aceita o pedido. As pastas ficam com o
+  mesmo id e o site não dá por nada — não é preciso mudar variáveis.
+- **Pastas novas** na conta do clube, com o conteúdo copiado: é preciso
+  trocar `DRIVE_PASTA_RELATORIOS` e `DRIVE_PASTA_NOTICIAS` no alojamento e
+  publicar o site uma vez.
+
+A chave da Google não depende das pastas: só deixa de servir se o projeto da
+Google Cloud onde foi criada for apagado. Ao mudar tudo para o clube, vale a
+pena criar lá uma chave nova e trocar `GOOGLE_API_KEY`.
+
 ---
 
 ## Para quem mantém o site
