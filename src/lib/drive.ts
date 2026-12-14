@@ -3,7 +3,7 @@
  *
  * O site não guarda os relatórios nem as notícias: lê-os de pastas do Drive
  * do clube, partilhadas como "Qualquer pessoa com o link pode ver". Cada
- * página volta a ler o Drive no máximo de 10 em 10 minutos (ver
+ * página volta a ler o Drive no máximo uma vez por minuto (ver
  * `REVALIDAR`), por isso o que se põe na pasta aparece no site sozinho, sem
  * publicar o site de novo.
  *
@@ -21,7 +21,7 @@
 import "server-only";
 
 /** Segundos entre leituras do Drive. As páginas exportam o mesmo número. */
-export const REVALIDAR = 600;
+export const REVALIDAR = 60;
 
 /** Etiqueta de cache de todas as leituras do Drive. */
 export const ETIQUETA = "drive";

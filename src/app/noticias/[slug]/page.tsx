@@ -15,8 +15,8 @@ const colunas: Record<number, string> = {
 };
 
 // Notícias novas no Drive ganham página no primeiro pedido; as que já
-// existem voltam a ser lidas de 10 em 10 minutos.
-export const revalidate = 600;
+// existem voltam a ser lidas de minuto a minuto.
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   const { noticias } = await obterNoticias();

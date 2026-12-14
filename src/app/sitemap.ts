@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/content/clube";
 import { obterNoticias } from "@/lib/noticias";
 
-export const revalidate = 600;
+export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const agora = new Date();

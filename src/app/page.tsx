@@ -32,8 +32,8 @@ const galeria = [
   fotos.ondasNaVila,
 ];
 
-// As últimas notícias vêm do Drive: a página volta a lê-lo de 10 em 10 minutos.
-export const revalidate = 600;
+// As últimas notícias vêm do Drive: a página volta a lê-lo de minuto a minuto.
+export const revalidate = 60;
 
 export default async function Home() {
   const { noticias, demonstracao } = await obterNoticias();

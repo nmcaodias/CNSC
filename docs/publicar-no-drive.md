@@ -1,7 +1,7 @@
 # Publicar relatórios e notícias pelo Google Drive
 
 O site lê duas pastas do Google Drive do clube. O que se põe nelas aparece
-no site **sozinho, em até 10 minutos**, sem ser preciso publicar o site de
+no site **sozinho, em cerca de um minuto**, sem ser preciso publicar o site de
 novo.
 
 - **Relatórios e contas** — PDFs, arrumados por ano. No site, abrem no
@@ -30,7 +30,7 @@ não `rel_ativ_v3_final.pdf`.
 
 - **Uma linha de explicação por baixo do título** (por exemplo "Aprovado em
   Assembleia Geral de 28 de março de 2026"): no Drive, botão direito no
-  ficheiro → *Informações do ficheiro* → *Detalhes* → *Descrição*.
+  ficheiro → _Informações do ficheiro_ → _Detalhes_ → _Descrição_.
 - **Ordem dentro do ano:** é a dos nomes. Para mandar noutra, comece os
   nomes por `1 `, `2 `… — o número não aparece no site.
 - **Estatutos e Regulamento interno** vão na raiz da pasta, fora dos anos,
@@ -42,15 +42,15 @@ não `rel_ativ_v3_final.pdf`.
 ### Publicar uma notícia
 
 1. Abra a pasta **Notícias** no Drive do clube.
-2. *Novo* → *Documentos Google*.
+2. _Novo_ → _Documentos Google_.
 3. Escreva:
    - **Nome do documento** (em cima, à esquerda) → é o título da notícia.
    - **Uma fotografia no topo**, antes do texto → é a fotografia de capa.
-     (*Inserir* → *Imagem*.) Opcional.
+     (_Inserir_ → _Imagem_.) Opcional.
    - **Primeiro parágrafo** → é o resumo que aparece nas listas e na página
      inicial. Uma ou duas frases.
    - **O resto** → o texto da notícia. Pode usar negrito, itálico,
-     ligações, listas, títulos (*Título 2*) e mais fotografias pelo meio.
+     ligações, listas, títulos (_Título 2_) e mais fotografias pelo meio.
 
 Opcionalmente, nas primeiras linhas do documento (não aparecem no site):
 
@@ -90,7 +90,7 @@ uma pessoa.
 ### 1. As pastas
 
 1. No Drive do clube, crie as pastas **Relatórios e contas** e **Notícias**.
-2. Em cada uma: *Partilhar* → *Acesso geral* → **Qualquer pessoa com o
+2. Em cada uma: _Partilhar_ → _Acesso geral_ → **Qualquer pessoa com o
    link** → **Leitor**.
    Os ficheiros lá dentro herdam esta partilha. É o que permite ao site
    lê-los e a quem visita abrir os PDFs — só para ver, sem editar.
@@ -100,18 +100,18 @@ uma pessoa.
    `https://drive.google.com/drive/folders/`**`1AbC…xyz`**.
 
 Se não quiser que os PDFs se possam descarregar ou imprimir: em cada
-ficheiro, *Partilhar* → ⚙️ → desmarcar "Os leitores e comentadores podem ver
+ficheiro, _Partilhar_ → ⚙️ → desmarcar "Os leitores e comentadores podem ver
 a opção para transferir, imprimir e copiar".
 
 ### 2. A chave da Google (gratuita)
 
 1. Em <https://console.cloud.google.com>, com a conta do clube, crie um
    projeto (por exemplo "Site CNSC").
-2. *APIs e serviços* → *Biblioteca* → **Google Drive API** → *Ativar*.
-3. *APIs e serviços* → *Credenciais* → *Criar credenciais* → **Chave de
+2. _APIs e serviços_ → _Biblioteca_ → **Google Drive API** → _Ativar_.
+3. _APIs e serviços_ → _Credenciais_ → _Criar credenciais_ → **Chave de
    API**.
-4. Na chave: *Restrições da API* → **Restringir chave** → só **Google Drive
-   API**. Em *Restrições de aplicações*, deixe **Nenhuma** (é o servidor do
+4. Na chave: _Restrições da API_ → **Restringir chave** → só **Google Drive
+   API**. Em _Restrições de aplicações_, deixe **Nenhuma** (é o servidor do
    site que a usa, não o navegador).
 
 A chave só consegue ler o que já é público por link. Mesmo assim, não a
@@ -120,14 +120,14 @@ alojamento.
 
 ### 3. As variáveis no alojamento
 
-No painel do alojamento (Vercel: *Settings* → *Environment Variables*;
+No painel do alojamento (Vercel: _Settings_ → _Environment Variables_;
 Hostinger: nas definições da aplicação Node.js), acrescente:
 
-| Variável | Valor |
-| --- | --- |
-| `GOOGLE_API_KEY` | a chave do passo 2 |
+| Variável                 | Valor                           |
+| ------------------------ | ------------------------------- |
+| `GOOGLE_API_KEY`         | a chave do passo 2              |
 | `DRIVE_PASTA_RELATORIOS` | id da pasta Relatórios e contas |
-| `DRIVE_PASTA_NOTICIAS` | id da pasta Notícias |
+| `DRIVE_PASTA_NOTICIAS`   | id da pasta Notícias            |
 
 E publique o site uma última vez. A partir daí, relatórios e notícias vão
 só pelo Drive.
@@ -141,9 +141,9 @@ vazia — é o que acontece em desenvolvimento.
 As pastas podem começar no Drive de uma pessoa e passar mais tarde para a
 conta do clube. Há duas maneiras:
 
-- **Transferir a propriedade** (recomendado): no Drive, *Partilhar* a pasta
-  com a conta do clube como Editor e, na mesma janela, *Transferir
-  propriedade*; a conta do clube aceita o pedido. As pastas ficam com o
+- **Transferir a propriedade** (recomendado): no Drive, _Partilhar_ a pasta
+  com a conta do clube como Editor e, na mesma janela, _Transferir
+  propriedade_; a conta do clube aceita o pedido. As pastas ficam com o
   mesmo id e o site não dá por nada — não é preciso mudar variáveis.
 - **Pastas novas** na conta do clube, com o conteúdo copiado: é preciso
   trocar `DRIVE_PASTA_RELATORIOS` e `DRIVE_PASTA_NOTICIAS` no alojamento e
@@ -160,8 +160,8 @@ pena criar lá uma chave nova e trocar `GOOGLE_API_KEY`.
 - O código está em `src/lib/drive.ts` (leitura do Drive),
   `src/lib/relatorios.ts`, `src/lib/noticias.ts` e `src/lib/google-docs.ts`
   (conversão do Documento Google em blocos).
-- As páginas que usam o Drive exportam `revalidate = 600`: são servidas da
-  cache e refeitas em segundo plano, no máximo de 10 em 10 minutos. Precisam
+- As páginas que usam o Drive exportam `revalidate = 60`: são servidas da
+  cache e refeitas em segundo plano, no máximo uma vez por minuto. Precisam
   de um alojamento que corra Next.js no servidor (Vercel, ou na Hostinger os
   planos com aplicações Node.js — Business ou Cloud). Alojamento só de
   ficheiros estáticos não serve.

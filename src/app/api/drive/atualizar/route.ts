@@ -1,7 +1,7 @@
 /**
  * "Atualizar agora": quem acabou de publicar no Drive abre
  * /api/drive/atualizar e o site volta a ler o Drive logo no pedido
- * seguinte, sem esperar pelos 10 minutos.
+ * seguinte, sem esperar pelo minuto.
  *
  * Não precisa de senha: o pior que alguém pode fazer é obrigar o site a
  * reler o Drive — e mesmo isso no máximo uma vez a cada 20 segundos.

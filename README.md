@@ -210,8 +210,8 @@ preferência.
 ## Relatórios, notícias e galeria
 
 Os **relatórios e contas** e as **notícias** publicam-se no Google Drive do
-clube, não no código: o site lê duas pastas e atualiza-se sozinho em até 10
-minutos. O guia completo — como publicar e como preparar as pastas e a
+clube, não no código: o site lê duas pastas e atualiza-se sozinho em cerca
+de um minuto. O guia completo — como publicar e como preparar as pastas e a
 chave — está em [`docs/publicar-no-drive.md`](docs/publicar-no-drive.md).
 
 A página `/galeria` reúne todas as fotografias declaradas em

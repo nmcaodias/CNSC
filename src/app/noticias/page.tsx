@@ -5,8 +5,8 @@ import { formatarData } from "@/lib/format";
 import { Aviso, PageHeader, Section } from "@/components/ui";
 import { CapaNoticia, temCapa } from "@/components/noticia";
 
-// As notícias vêm do Drive: a página volta a lê-lo de 10 em 10 minutos.
-export const revalidate = 600;
+// As notícias vêm do Drive: a página volta a lê-lo de minuto a minuto.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Notícias",

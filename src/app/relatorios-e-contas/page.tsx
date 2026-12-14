@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/relatorios-e-contas" },
 };
 
-// Os documentos vêm do Drive: a página volta a lê-lo de 10 em 10 minutos.
-export const revalidate = 600;
+// Os documentos vêm do Drive: a página volta a lê-lo de minuto a minuto.
+export const revalidate = 60;
 
 export default async function RelatoriosEContas() {
   const { relatorios, institucionais, doDrive } = await obterRelatorios();
