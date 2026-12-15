@@ -63,6 +63,7 @@ export default function Atividades() {
                     foto={fotos[a.foto]}
                     proporcao="paisagem"
                     sizes="(min-width: 1024px) 34rem, 100vw"
+                    posicao={a.posicao}
                     className={i % 2 === 1 ? "lg:order-2" : undefined}
                   />
                 )}

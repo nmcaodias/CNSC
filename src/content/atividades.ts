@@ -16,6 +16,8 @@ export type Atividade = {
   detalhes?: string;
   /** Fotografia de abertura da secção, de `src/content/fotos.ts`. */
   foto?: NomeFoto;
+  /** `object-position` da fotografia, quando o motivo não está ao centro. */
+  posicao?: string;
 };
 
 export const resumoAtividades =
@@ -54,6 +56,7 @@ export const atividades: readonly Atividade[] = [
   {
     slug: "formacao",
     foto: "cafreEsperancaNaFesta",
+    posicao: "50% 73%",
     nome: "Formação",
     resumo:
       "Programa de Formação em Vela e Remo Tradicional, com uma embarcação tipo CAFRE construída pelos sócios, em parceria com o Município e a Associação Cultural Terra Baleeira.",
@@ -73,7 +76,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "eventos",
-    foto: "grelhadosNaFesta",
+    foto: "festaDoClubeANoite",
     nome: "Eventos e Dias Abertos",
     resumo:
       "O festival Santa Cruz, Terra do Mar, a Open Regatta e os encontros Porto Aberto: o Clube aberto à comunidade.",

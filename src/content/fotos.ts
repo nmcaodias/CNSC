@@ -194,7 +194,8 @@ import mariaDaBoaViagemAVela from "@/fotos/maria-da-boa-viagem-a-vela.jpg";
 import mariaDaBoaViagemCaisAgosto from "@/fotos/maria-da-boa-viagem-cais-agosto.jpg";
 import boavistaAVela from "@/fotos/boavista-a-vela.jpg";
 import saoJoaquimAVela from "@/fotos/sao-joaquim-a-vela.jpg";
-import cafreEsperancaNaFesta from "@/fotos/noticias/festival-passeios-em-botes.jpg";
+import cafreEsperancaNaFesta from "@/fotos/cafre-esperanca-a-embarcar.jpg";
+import festaDoClubeANoite from "@/fotos/festa-do-clube-a-noite.jpg";
 
 // A lancha Açoreana, enviada pela Direção.
 import acoreanaComGenteABordo from "@/fotos/acoreana-com-gente-a-bordo.jpg";
@@ -1669,8 +1670,16 @@ export const fotos = {
     src: cafreEsperancaNaFesta,
     tema: "escola",
     ano: 2026,
-    alt: "Famílias a embarcar no CAFRE Esperança, de casco azul-claro e borda cor-de-rosa, junto aos degraus do cais, com a igreja das Ribeiras ao fundo.",
+    alt: "Crianças de colete a embarcar no CAFRE Esperança, de casco azul-claro e borda cor-de-rosa, enquanto um jovem iça a vela, com a igreja de Santa Cruz ao fundo.",
     legenda: "O CAFRE Esperança no cais, na festa do clube de 2026.",
+  },
+  // Enviada pela Direção a 15 de dezembro de 2026.
+  festaDoClubeANoite: {
+    src: festaDoClubeANoite,
+    tema: "festa",
+    ano: 2026,
+    alt: "O largo cheio de gente à noite, com a igreja de Santa Cruz iluminada e a vela de um bote a servir de fundo ao palco.",
+    legenda: "A noite da festa do clube, no largo da igreja.",
   },
   // Enviada pela Direção a 15 de dezembro de 2026. A marca do fotógrafo
   // fica na imagem, sem cortes: é dele, com direitos reservados.
