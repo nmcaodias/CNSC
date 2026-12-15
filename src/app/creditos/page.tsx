@@ -6,7 +6,7 @@ import { Foto } from "@/components/foto";
 export const metadata: Metadata = {
   title: "Créditos das imagens",
   description:
-    "Origem e direitos das fotografias usadas no site do Clube Náutico de Santa Cruz das Ribeiras.",
+    "Autoria das fotografias usadas no site do Clube Náutico de Santa Cruz das Ribeiras, instituição sem fins lucrativos, e como pedir um crédito ou a remoção de uma imagem.",
   alternates: { canonical: "/creditos" },
 };
 
@@ -16,46 +16,52 @@ export default function Creditos() {
       <PageHeader
         sobretitulo="Créditos"
         titulo="As imagens deste site"
-        descricao="As fotografias do site são do clube e dos seus sócios, tiradas nas Ribeiras e ao largo da costa sul do Pico."
+        descricao="O clube é uma instituição sem fins lucrativos. As imagens estão aqui para preservar a memória e promover a cultura baleeira de Santa Cruz das Ribeiras, e muitas pertencem a outros autores."
       />
 
       <Section>
         <div className="max-w-2xl space-y-6 leading-relaxed text-tinta-700">
           <p>
-            Todas as fotografias publicadas neste site pertencem ao Clube
-            Náutico de Santa Cruz das Ribeiras. Foram tiradas em regatas, na
-            Semana dos Baleeiros e no dia a dia do porto, e cedidas ao clube
-            por sócios e amigos. Podem ser vistas reunidas na{" "}
+            O Clube Náutico de Santa Cruz das Ribeiras é uma instituição sem
+            fins lucrativos. As fotografias deste site são usadas sem qualquer
+            fim comercial, apenas para preservar a memória dos botes baleeiros e
+            das gentes das Ribeiras e para promover a nossa cultura.
+          </p>
+          <p>
+            Muitas destas fotografias foram recolhidas na internet, nas redes
+            sociais e nos arquivos de sócios e amigos, e pertencem a outros
+            autores ou proprietários. Procuramos identificar, tanto quanto
+            conseguimos, quem fez cada imagem ou a quem ela pertence, e
+            indicamos o nome sempre que o conhecemos. Os autores já
+            identificados estão no fim desta página, e as fotografias podem ser
+            vistas reunidas na{" "}
             <a
               href="/galeria"
               className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
             >
               galeria
             </a>
-            , organizadas por ano.
+            .
           </p>
           <p>
-            Para usar alguma destas imagens fora do site, peça autorização ao
-            clube. Se for autor de uma fotografia aqui publicada e quiser ser
-            creditado ou que a retiremos, diga-nos pelos{" "}
+            Se é autor ou proprietário de uma fotografia aqui publicada e quer
+            que o seu nome seja indicado, que o crédito seja corrigido ou que a
+            imagem seja retirada, fale connosco pelos{" "}
             <a
               href="/contactos"
               className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
             >
               contactos
             </a>
-            .
+            . Tratamos do pedido logo que o recebermos.
           </p>
-          <p>
-            O emblema do clube é propriedade do clube. Os textos do site são do
-            clube.
-          </p>
+          <p>O emblema e os textos do site são do clube.</p>
         </div>
       </Section>
 
       {fotosComCredito.length > 0 && (
         <Section className="border-t border-tinta-200">
-          <SectionTitle rotulo="Imagens de terceiros">
+          <SectionTitle rotulo="Autores identificados">
             Autoria, licença e origem
           </SectionTitle>
 
@@ -80,19 +86,21 @@ export default function Creditos() {
                       <dt className="w-20 shrink-0 text-tinta-500">Licença</dt>
                       <dd className="text-tinta-900">{f.credito.licenca}</dd>
                     </div>
-                    <div className="flex gap-3">
-                      <dt className="w-20 shrink-0 text-tinta-500">Origem</dt>
-                      <dd>
-                        <a
-                          href={f.credito.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="break-all text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
-                        >
-                          Ver origem
-                        </a>
-                      </dd>
-                    </div>
+                    {f.credito.url && (
+                      <div className="flex gap-3">
+                        <dt className="w-20 shrink-0 text-tinta-500">Origem</dt>
+                        <dd>
+                          <a
+                            href={f.credito.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="break-all text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
+                          >
+                            Ver origem
+                          </a>
+                        </dd>
+                      </div>
+                    )}
                   </dl>
                 </div>
               </li>

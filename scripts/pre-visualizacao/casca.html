@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="__HTML_CLASS__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNSC — pré-visualização do site</title>
+<meta name="claude:search" content="Pré-visualização navegável do site do Clube Náutico de Santa Cruz das Ribeiras: página inicial, o clube e os botes baleeiros, atividades, regatas, pesca, sócios, notícias, galeria, portal da transparência e contactos. Navega-se pelo menu como no site; é uma cópia para ver o aspeto, em estilo minimalista a preto, branco e azul.">
+<link rel="stylesheet" href="site.css">
+<style>
+  .pv-barra { background: #0b0b0a; color: #f7f7f5; font: 500 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .02em; padding: 8px 16px; text-align: center; }
+  .pv-barra span { opacity: .65; }
+  #pv-app { display: contents; }
+  .pv-aviso { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 1000; max-width: min(92vw, 30rem); background: #0b0b0a; color: #fff; font-size: 14px; line-height: 1.45; padding: 12px 18px; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+  [data-so-no-site] { cursor: help; }
+</style>
+</head>
+<body class="__BODY_CLASS__">
+<div class="pv-barra">Pré-visualização do site · atualizada a __QUANDO__ <span>· formulário e filtros da galeria só no site publicado</span></div>
+<div id="pv-app"></div>
+<script>
+(function () {
+  var ROTAS = __ROTAS__;
+  var MENU = __MENU__;
+  var app = document.getElementById('pv-app');
+  var atual = null, ancora = null, aviso = null;
+
+  function avisar(texto) {
+    if (aviso) aviso.remove();
+    aviso = document.createElement('div');
+    aviso.className = 'pv-aviso';
+    aviso.setAttribute('role', 'status');
+    aviso.textContent = texto;
+    document.body.appendChild(aviso);
+    var este = aviso;
+    setTimeout(function () { este.remove(); }, 4500);
+  }
+
+  function assentar() {
+    var alvo = ancora && document.getElementById(ancora);
+    ancora = null;
+    if (alvo) alvo.scrollIntoView({ behavior: 'instant', block: 'start' }); else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+
+  // Carrossel de fotografias: na pré-visualização baralha as que lá estão.
+  function andar(caixa, sentido) {
+    var pista = caixa.querySelector('[data-carrossel-pista]');
+    if (!pista || !pista.firstElementChild) return;
+    var passo = pista.firstElementChild.offsetWidth + (parseFloat(getComputedStyle(pista).columnGap) || 0);
+    var noFim = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 8;
+    if (sentido === 1 && noFim) pista.scrollTo({ left: 0, behavior: 'smooth' });
+    else if (sentido === -1 && pista.scrollLeft <= 8) pista.scrollTo({ left: pista.scrollWidth, behavior: 'smooth' });
+    else pista.scrollBy({ left: sentido * passo, behavior: 'smooth' });
+  }
+  function baralharCarrosseis() {
+    document.querySelectorAll('[data-carrossel-pista]').forEach(function (pista) {
+      for (var i = pista.children.length; i > 0; i--) pista.appendChild(pista.children[Math.floor(Math.random() * i)]);
+      pista.scrollLeft = 0;
+    });
+  }
+  setInterval(function () {
+    if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('[data-carrossel]').forEach(function (c) { if (!c.matches(':hover')) andar(c, 1); });
+  }, 4500);
+
+  function mostrar() {
+    var r = decodeURIComponent(location.hash.slice(1)) || 'inicio';
+    if (ROTAS.indexOf(r) === -1) r = 'inicio';
+    if (r === atual) return assentar();
+    fetch('paginas/' + r + '.html').then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      return res.text();
+    }).then(function (txt) {
+      var doc = new DOMParser().parseFromString(txt, 'text/html');
+      app.innerHTML = doc.body.innerHTML;
+      document.title = doc.title + ' (pré-visualização)';
+      atual = r;
+      baralharCarrosseis();
+      assentar();
+    }).catch(function () {
+      app.innerHTML = '<p style="padding:3rem 1.5rem;text-align:center">Não foi possível abrir esta página da pré-visualização.</p>';
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target : e.target.parentElement;
+    if (!el) return;
+
+    var botaoMenu = el.closest('button[aria-controls="menu-movel"]');
+    if (botaoMenu) {
+      var aberto = document.getElementById('menu-movel');
+      if (aberto) aberto.remove(); else botaoMenu.closest('header').insertAdjacentHTML('beforeend', MENU);
+      botaoMenu.setAttribute('aria-expanded', aberto ? 'false' : 'true');
+      return;
+    }
+
+    var passo = el.closest('[data-carrossel-passo]');
+    if (passo) return andar(passo.closest('[data-carrossel]'), Number(passo.getAttribute('data-carrossel-passo')));
+
+    var botaoSub = el.closest('button[aria-controls^="submenu-"]');
+    document.querySelectorAll('button[aria-controls^="submenu-"]').forEach(function (b) {
+      var painel = document.getElementById(b.getAttribute('aria-controls'));
+      if (!painel) return;
+      var abrir = b === botaoSub && painel.hidden;
+      painel.hidden = !abrir;
+      b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    });
+    if (botaoSub) return;
+
+    var a = el.closest('a');
+    if (!a) return;
+    if (a.hasAttribute('data-so-no-site')) return avisar('Esta ligação só funciona no site publicado.');
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) !== '#') return;
+    ancora = a.getAttribute('data-ancora');
+    var menu = document.getElementById('menu-movel');
+    if (menu && menu.contains(a)) menu.remove();
+    if (href.slice(1) === atual) { e.preventDefault(); assentar(); }
+  });
+
+  document.addEventListener('submit', function (e) {
+    e.preventDefault();
+    avisar('Isto é uma pré-visualização: o pedido não foi enviado. No site publicado, o formulário funciona.');
+  });
+
+  window.addEventListener('hashchange', mostrar);
+  mostrar();
+})();
+</script>
+</body>
+</html>

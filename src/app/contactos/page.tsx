@@ -3,18 +3,17 @@ import { clube } from "@/content/clube";
 import { PageHeader, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
+import { CaixaDeSugestoes } from "@/components/caixa-de-sugestoes";
+import { Redes } from "@/components/redes";
 
 export const metadata: Metadata = {
   title: "Contactos",
-  description: `Emails por área e morada do Clube Náutico de Santa Cruz das Ribeiras, ${clube.morada.linha1}, ${clube.concelho}.`,
+  description: `Email, morada e caixa de sugestões do Clube Náutico de Santa Cruz das Ribeiras, ${clube.morada.linha1}, ${clube.concelho}.`,
   alternates: { canonical: "/contactos" },
 };
 
 const ligacao =
   "break-all text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950";
-
-const botaoRede =
-  "inline-flex min-h-11 items-center rounded-full border border-tinta-300 px-5 text-[0.9375rem] font-medium text-tinta-950 transition-colors hover:border-tinta-950";
 
 export default function Contactos() {
   const { lat, lng } = clube.coordenadas;
@@ -23,20 +22,6 @@ export default function Contactos() {
   const altura = 0.013;
   const largura = (altura * 1.6) / Math.cos((lat * Math.PI) / 180);
   const mapa = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - largura}%2C${lat - altura}%2C${lng + largura}%2C${lat + altura}&layer=mapnik&marker=${lat}%2C${lng}`;
-
-  const enderecos = [
-    {
-      nome: "Sócios e quotas",
-      email: clube.contactos.emailSocios,
-      para: "Inscrição, quotas e comprovativos de pagamento",
-    },
-    ...clube.departamentos,
-    {
-      nome: "Presidência",
-      email: clube.contactos.emailPresidente,
-      para: "Assuntos institucionais e parcerias",
-    },
-  ];
 
   // Enquanto o número estiver por confirmar, a linha do telefone não aparece.
   const numero: string = clube.contactos.telefone;
@@ -47,7 +32,7 @@ export default function Contactos() {
       <PageHeader
         sobretitulo="Contactos"
         titulo="Fale connosco"
-        descricao="O clube responde por email. Escreva para o endereço geral ou, se o assunto for de uma área, diretamente para quem trata dele."
+        descricao="O clube responde por email, num endereço só. E tem uma caixa de sugestões aberta a todos, sócios ou não."
       />
 
       <Section>
@@ -63,7 +48,8 @@ export default function Contactos() {
                 {clube.contactos.email}
               </a>
               <p className="mt-3 leading-relaxed text-tinta-700">
-                Para dúvidas, pedidos e tudo o que não saiba a quem enviar.
+                Sócios e quotas, regatas, pesca, eventos, faturas e tudo o
+                resto: é este o endereço. Diga no assunto do que se trata.
               </p>
               {telefone && (
                 <p className="mt-6 text-lg text-tinta-900">
@@ -83,7 +69,7 @@ export default function Contactos() {
               <address className="mt-4 text-lg leading-relaxed text-tinta-900 not-italic">
                 {clube.nome}
                 <br />
-                {clube.morada.linha1}, {clube.morada.linha2}
+                {clube.morada.linha1}
                 <br />
                 {clube.morada.codigoPostal} {clube.morada.localidade}
                 <br />
@@ -95,62 +81,20 @@ export default function Contactos() {
 
             <div>
               <p className="rotulo">Redes</p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <a
-                  href={clube.redes.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={botaoRede}
-                >
-                  Instagram
-                  <span className="sr-only">(abre noutro separador)</span>
-                </a>
-                {clube.redes.facebook && (
-                  <a
-                    href={clube.redes.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={botaoRede}
-                  >
-                    Facebook
-                    <span className="sr-only">(abre noutro separador)</span>
-                  </a>
-                )}
-              </div>
+              <Redes className="mt-4" />
             </div>
           </div>
 
-          {/* Endereços por área */}
-          <div>
+          {/* Caixa de sugestões */}
+          <div id="sugestoes" className="scroll-mt-24">
             <h2 className="text-2xl font-medium tracking-tight text-tinta-950">
-              Para quem escrever
+              Caixa de sugestões
             </h2>
-            <p className="mt-3 leading-relaxed text-tinta-700">
-              Cada área tem o seu endereço. Escrever diretamente poupa um
-              reencaminhamento.
+            <p className="mt-3 mb-8 leading-relaxed text-tinta-700">
+              Uma ideia para o clube, uma crítica, um reparo a este site. Não
+              precisa de ser sócio nem de dizer quem é. A Direção lê todas.
             </p>
-            <dl className="mt-8 divide-y divide-tinta-200 border-y border-tinta-200">
-              {enderecos.map((e) => (
-                <div
-                  key={e.email}
-                  className="grid gap-x-8 gap-y-1.5 py-5 sm:grid-cols-[1fr_auto] sm:items-baseline"
-                >
-                  <dt>
-                    <span className="block font-medium text-tinta-950">
-                      {e.nome}
-                    </span>
-                    <span className="mt-0.5 block text-[0.9375rem] text-tinta-500">
-                      {e.para}
-                    </span>
-                  </dt>
-                  <dd className="text-[0.9375rem]">
-                    <a href={`mailto:${e.email}`} className={ligacao}>
-                      {e.email}
-                    </a>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <CaixaDeSugestoes />
           </div>
         </div>
       </Section>
@@ -164,7 +108,7 @@ export default function Contactos() {
             </SectionTitle>
             <p className="mt-6 leading-relaxed text-tinta-700">
               Santa Cruz das Ribeiras fica na costa sul da ilha do Pico, na
-              freguesia das Ribeiras, concelho das Lajes do Pico. A sede é no{" "}
+              freguesia das Ribeiras, concelho das Lajes do Pico. A sede é em{" "}
               {clube.morada.linha1}.
             </p>
             <p className="mt-6 text-sm text-tinta-500">

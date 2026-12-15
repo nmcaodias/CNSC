@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { clube, navegacao, type LigacaoMenu } from "@/content/clube";
+import {
+  clube,
+  ligacoesMenu,
+  navegacao,
+  type LigacaoMenu,
+} from "@/content/clube";
 import { Logo } from "@/components/logo";
 
 export function SiteHeader() {
@@ -42,8 +47,15 @@ export function SiteHeader() {
     };
   }, [aberto, submenu]);
 
-  const ativo = (href: string) =>
+  const dentroDe = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
+  // Uma página dentro de outra (História, dentro de O Clube) só acende a
+  // sua própria ligação, não a da página de cima.
+  const ativo = (href: string) =>
+    dentroDe(href) &&
+    !ligacoesMenu.some(
+      (l) => l.href.startsWith(`${href}/`) && dentroDe(l.href),
+    );
   const grupoAtivo = (filhos: readonly LigacaoMenu[]) =>
     filhos.some((f) => ativo(f.href));
 
@@ -56,7 +68,7 @@ export function SiteHeader() {
         <Link
           href="/"
           className="flex items-center gap-2.5"
-          aria-label={`${clube.nome} — página inicial`}
+          aria-label={`${clube.nome}, página inicial`}
         >
           <Logo className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" />
           <span className="text-[0.9375rem] leading-none font-medium tracking-tight text-tinta-950">

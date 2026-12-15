@@ -5,7 +5,7 @@
  *
  * Um ano de cada vez (o seletor fica por cima de tudo e muda tudo): os
  * totais, de onde veio o dinheiro, para onde foi e, com mais de um ano,
- * a evolução. Receitas a azul e despesas a laranja em todos os gráficos.
+ * a evolução. Receitas a azul-escuro e despesas a azul-claro em todos os gráficos.
  * Cada barra tem o valor escrito, o pormenor ao passar o rato (ou com o
  * teclado) e cada gráfico tem a sua tabela.
  */

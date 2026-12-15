@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { clube } from "@/content/clube";
 import { atividades } from "@/content/atividades";
 import { IconeAtividade } from "@/components/icones";
@@ -10,8 +11,10 @@ import { Capa } from "@/components/capa";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
-// Os dois últimos são da época de 2026 (relatório de atividades da Direção):
-// atualize-os no fim de cada época.
+// O terceiro é da época de 2026 (relatório de atividades da Direção):
+// atualize-o no fim de cada época. O quarto lugar da faixa é o convite
+// "Junta-te ao clube", mais abaixo: é um convite a ser atleta e a participar
+// nas atividades, não a pagar quota (isso é na página dos sócios).
 const numeros = [
   { valor: "04", rotulo: "botes baleeiros classificados" },
   {
@@ -22,7 +25,6 @@ const numeros = [
     rotulo: `anos de clube, desde ${clube.anoFundacao}`,
   },
   { valor: "02", rotulo: "títulos da Rota dos Baleeiros em 2026" },
-  { valor: "14", rotulo: "vitórias em 16 provas com classificação, em 2026" },
 ];
 
 // Linhas entre os números: uma coluna no telemóvel, duas no tablet,
@@ -73,8 +75,15 @@ export default async function Home() {
             Vela, remo, formação e pesca desportiva, para todas as idades.
           </p>
           <p className="text-[0.9375rem] leading-relaxed text-tinta-500 lg:pt-2">
-            Na capa: {fotos.capaRegata.legenda}. Todas as fotografias deste site
-            são do clube e dos seus sócios.
+            Na capa: {fotos.capaRegata.legenda}. Sobre a autoria das fotografias
+            deste site, veja os{" "}
+            <Link
+              href="/creditos"
+              className="underline decoration-tinta-300 underline-offset-4 hover:text-tinta-950"
+            >
+              créditos
+            </Link>
+            .
           </p>
         </div>
       </Section>
@@ -98,6 +107,29 @@ export default async function Home() {
               </dd>
             </div>
           ))}
+          {/* O quarto lugar: o convite */}
+          <div className={`border-tinta-200 py-8 ${separadores[3]}`}>
+            <dt className="sr-only">Ser atleta do clube</dt>
+            <dd>
+              <Link
+                href="/atividades#participar"
+                className="group block rounded-lg focus-visible:outline-offset-4"
+              >
+                <span className="flex h-10 items-center gap-2.5 text-[1.75rem] font-medium tracking-tight whitespace-nowrap text-tinta-950 transition-colors group-hover:text-mar-600">
+                  Junta-te ao clube
+                  <span
+                    aria-hidden="true"
+                    className="text-2xl transition-transform group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </span>
+                <span className="mt-2 block text-[0.9375rem] leading-snug text-tinta-500">
+                  Sê nosso atleta: vela, remo e pesca desportiva
+                </span>
+              </Link>
+            </dd>
+          </div>
         </dl>
       </div>
 
@@ -118,13 +150,13 @@ export default async function Home() {
               </p>
               <p>
                 Os quatro botes estão classificados como Património Regional dos
-                Açores — e continuam a sair ao mar, à vela e a remo, nas provas
-                do circuito regional. A manutenção é feita pelos sócios:
+                Açores e continuam a sair ao mar, à vela e a remo, nas provas do
+                circuito regional. A manutenção é feita pelos sócios:
                 carpintaria, pintura, cabos e aparelho.
               </p>
             </div>
             <div className="mt-9">
-              <Seta href="/o-clube">Conhecer a história</Seta>
+              <Seta href="/o-clube/historia">Conhecer a história</Seta>
             </div>
           </div>
         </div>
@@ -139,7 +171,7 @@ export default async function Home() {
           </div>
           <div>
             <Foto
-              foto={fotos.pontaDaVila}
+              foto={fotos.aMeterNaAgua}
               proporcao="paisagem"
               sizes="(min-width: 1024px) 30rem, (min-width: 640px) 40vw, 100vw"
             />
@@ -216,7 +248,7 @@ export default async function Home() {
                 {formatarEuros(categoriaPadrao.quotaAnualCentimos)}
               </p>
               <p className="mt-3 text-[0.9375rem] text-white/60">
-                por ano, sem joia de inscrição
+                por ano, com inscrição gratuita
               </p>
             </div>
 
@@ -225,9 +257,9 @@ export default async function Home() {
                 O clube vive dos seus sócios
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-white/80">
-                Ser sócio é mais do que pagar uma quota — é fazer parte de uma
-                comunidade com raízes no mar. A quota sustenta a frota e a
-                formação dos mais novos, e dá acesso a todas as atividades.
+                Ser sócio é fazer parte de uma comunidade com raízes no mar. A
+                quota sustenta os nossos botes e a formação dos mais novos, e dá
+                acesso a todas as atividades.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <ButtonLink

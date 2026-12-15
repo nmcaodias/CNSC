@@ -63,6 +63,7 @@ export default function Atividades() {
                     foto={fotos[a.foto]}
                     proporcao="paisagem"
                     sizes="(min-width: 1024px) 34rem, 100vw"
+                    posicao={a.posicao}
                     className={i % 2 === 1 ? "lg:order-2" : undefined}
                   />
                 )}
@@ -138,9 +139,15 @@ export default function Atividades() {
         />
         <div className="container-page py-20 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            <SectionTitle rotulo="Participar" claro>
-              Como entrar numa companha
-            </SectionTitle>
+            <div id="participar" className="scroll-mt-24">
+              <SectionTitle rotulo="Participar" claro>
+                Como ser atleta do clube
+              </SectionTitle>
+              <p className="mt-6 max-w-md leading-relaxed text-white/80">
+                Vela, remo ou pesca desportiva: diga-nos o que quer experimentar
+                e combinamos o primeiro treino.
+              </p>
+            </div>
 
             <div>
               <ul className="space-y-4">
@@ -163,14 +170,14 @@ export default function Atividades() {
               </ul>
 
               <div className="mt-10 flex flex-wrap gap-3">
-                <ButtonLink href="/socios/adesao" variante="claro">
-                  Tornar-me sócio
-                </ButtonLink>
                 <ButtonLink
-                  href={`mailto:${clube.contactos.email}?subject=Informa%C3%A7%C3%B5es%20sobre%20atividades`}
-                  variante="contorno"
+                  href={`mailto:${clube.contactos.email}?subject=Quero%20ser%20atleta%20do%20clube`}
+                  variante="claro"
                 >
-                  Pedir informações
+                  Quero participar
+                </ButtonLink>
+                <ButtonLink href="/socios/adesao" variante="contorno">
+                  Tornar-me sócio
                 </ButtonLink>
               </div>
             </div>

@@ -2,8 +2,8 @@
  * Atividades e eventos do clube.
  *
  * Os factos e números vêm do relatório de atividades de 2026 e do plano de
- * atividades para 2027 da Direção. As datas de 2027 são as que o clube
- * entregou ao Município e podem ainda mudar: confirme-as a cada edição.
+ * atividades para 2027 da Direção. O calendário de 2027 está por definir:
+ * as datas entram aqui quando forem anunciadas.
  */
 
 import type { NomeFoto } from "./fotos";
@@ -16,6 +16,8 @@ export type Atividade = {
   detalhes?: string;
   /** Fotografia de abertura da secção, de `src/content/fotos.ts`. */
   foto?: NomeFoto;
+  /** `object-position` da fotografia, quando o motivo não está ao centro. */
+  posicao?: string;
 };
 
 export const resumoAtividades =
@@ -35,7 +37,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "vela",
-    foto: "velaAncora",
+    foto: "botesAVelaEmRegata",
     nome: "Vela",
     resumo:
       "Os botes do Clube à vela na Rota dos Baleeiros, com companhas que aprendem com quem tem muita experiência no bote.",
@@ -53,14 +55,15 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "formacao",
-    foto: "escolaDeVela",
+    foto: "cafreEsperancaNaFesta",
+    posicao: "50% 73%",
     nome: "Formação",
     resumo:
-      "Programa de Formação em Vela e Remo Tradicional, com uma embarcação tipo CAFRE construída pelos sócios com o Município.",
+      "Programa de Formação em Vela e Remo Tradicional, com uma embarcação tipo CAFRE construída pelos sócios, em parceria com o Município e a Associação Cultural Terra Baleeira.",
     descricao:
-      "Com o Município das Lajes do Pico, o clube está a construir uma embarcação tipo CAFRE, à escala de quem começa. O Município cede o kit de construção, os sócios constroem em voluntariado e a embarcação fica do clube. O lançamento está previsto para junho de 2027, com sessões abertas às crianças, às escolas, às famílias e às instituições da freguesia.",
+      "Com o Município das Lajes do Pico, o clube está a construir uma embarcação tipo CAFRE, à escala de quem começa. A Associação Cultural Terra Baleeira cede o kit de construção, pelo contrato-programa assinado com o Município e o clube a 10 de dezembro de 2026; os sócios constroem em voluntariado e a embarcação fica do clube. O lançamento está previsto para junho de 2027, com sessões abertas às crianças, às escolas, às famílias e às instituições da freguesia.",
     detalhes:
-      "Em 2026, cerca de 40 pessoas experimentaram o mar com o CAFRE cedido pelo Município.",
+      "Em 2026, cerca de 40 pessoas experimentaram o mar com o CAFRE Esperança, cedido pelo Município.",
   },
   {
     slug: "pesca-desportiva",
@@ -69,11 +72,11 @@ export const atividades: readonly Atividade[] = [
     resumo:
       "Equipa federada no campeonato da Associação de Pesca Desportiva da Ilha do Pico. Uma modalidade aberta a todas as idades.",
     descricao:
-      "O clube é filiado na Federação Portuguesa de Pesca Desportiva e compete no campeonato da Associação de Pesca Desportiva da Ilha do Pico, de abril a setembro. Em 2026 teve 11 pescadores inscritos e organizou no Porto de Santa Cruz a última prova do campeonato. É das atividades mais abertas do clube, para todas as idades, com ou sem experiência de competição.",
+      "O clube é filiado na Federação Portuguesa de Pesca Desportiva e compete no campeonato da Associação de Pesca Desportiva da Ilha do Pico, de abril a setembro. Em 2026 teve 11 pescadores inscritos e organizou no Porto de Santa Cruz a 8.ª prova do campeonato. Em novembro, a equipa foi também a Santa Maria. É das atividades mais abertas do clube, para todas as idades, com ou sem experiência de competição.",
   },
   {
     slug: "eventos",
-    foto: "grelhadosNaFesta",
+    foto: "festaDoClubeANoite",
     nome: "Eventos e Dias Abertos",
     resumo:
       "O festival Santa Cruz, Terra do Mar, a Open Regatta e os encontros Porto Aberto: o Clube aberto à comunidade.",
@@ -83,15 +86,15 @@ export const atividades: readonly Atividade[] = [
 ] as const;
 
 /**
- * Eventos do clube. As datas de 2027 são as do plano entregue ao Município;
- * as marcadas "provisório" podem mudar.
+ * Eventos do clube. Para 2027 só o festival tem fim de semana previsto; as
+ * outras datas entram aqui quando forem anunciadas.
  */
 export const eventos = [
   {
     nome: "Regata João Baptista Medina",
     detalhe:
       "A prova do clube, no Porto das Ribeiras. Conta para a Rota dos Baleeiros e foi declarada de interesse público pelo Governo Regional.",
-    quando: "15 de agosto",
+    quando: "Agosto, no festival",
   },
   {
     nome: "Santa Cruz, Terra do Mar",
@@ -103,7 +106,7 @@ export const eventos = [
     nome: "Porto Aberto e Open Regatta",
     detalhe:
       "Regata aberta e gratuita, com companhas mistas, nos botes do clube. É o dia de quem nunca entrou num bote.",
-    quando: "2027: 5 jun, 24 jul e 25 set (provisório)",
+    quando: "2027: de junho a setembro, datas a anunciar",
   },
   {
     nome: "Rota dos Baleeiros",

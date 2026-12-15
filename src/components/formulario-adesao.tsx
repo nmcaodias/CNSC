@@ -23,7 +23,7 @@ import {
 } from "@/components/form";
 
 type Resposta =
-  | { ok: true; referencia: string; totalCentimos: number }
+  | { ok: true; entregue: boolean; referencia: string; totalCentimos: number }
   | { ok: false; erros?: Record<string, string>; mensagem?: string };
 
 export function FormularioAdesao() {
@@ -34,6 +34,8 @@ export function FormularioAdesao() {
   const [enviado, setEnviado] = useState<{
     referencia: string;
     totalCentimos: number;
+    /** `null` se o pedido seguiu por email; senão, a ligação para o enviar. */
+    porEmail: string | null;
   } | null>(null);
 
   const escolhida = categorias.find((c) => c.id === categoria)!;
@@ -61,6 +63,7 @@ export function FormularioAdesao() {
       responsavel: dados.get("responsavel") ?? "",
       rgpd: dados.get("rgpd") === "on",
       estatutos: dados.get("estatutos") === "on",
+      sitio: dados.get("sitio") ?? "",
     };
 
     try {
@@ -72,9 +75,34 @@ export function FormularioAdesao() {
       const json: Resposta = await resposta.json();
 
       if (json.ok) {
+        // Se o servidor não conseguiu mandar o pedido ao clube, fica aqui
+        // uma mensagem pronta para a pessoa o enviar do seu próprio email.
+        const linhas = [
+          `Pedido de adesão ${json.referencia}`,
+          "",
+          `Nome: ${corpo.nome}`,
+          `Data de nascimento: ${corpo.dataNascimento}`,
+          `Email: ${corpo.email}`,
+          `Telefone: ${corpo.telefone}`,
+          corpo.nif ? `NIF: ${corpo.nif}` : null,
+          `Morada: ${corpo.morada}, ${corpo.codigoPostal} ${corpo.localidade}`,
+          `Categoria: ${escolhida.nome}`,
+          corpo.modalidades.length
+            ? `Modalidades: ${corpo.modalidades.join(", ")}`
+            : null,
+          corpo.responsavel
+            ? `Encarregado de educação: ${corpo.responsavel}`
+            : null,
+          corpo.mensagem ? `Mensagem: ${corpo.mensagem}` : null,
+          "",
+          "Aceito o tratamento dos meus dados pessoais e os estatutos do clube.",
+        ].filter((l) => l !== null);
         setEnviado({
           referencia: json.referencia,
           totalCentimos: json.totalCentimos,
+          porEmail: json.entregue
+            ? null
+            : `mailto:${clube.contactos.email}?subject=${encodeURIComponent(`Pedido de adesão ${json.referencia}`)}&body=${encodeURIComponent(linhas.join("\n"))}`,
         });
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
@@ -104,13 +132,32 @@ export function FormularioAdesao() {
       <div className="space-y-8">
         <div className="rounded-xl border border-mar-200 bg-mar-50 p-8">
           <h2 className="text-2xl font-medium tracking-tight text-tinta-950">
-            Pedido enviado
+            {enviado.porEmail ? "Falta só enviar o pedido" : "Pedido enviado"}
           </h2>
-          <p className="mt-3 leading-relaxed text-tinta-700">
-            Recebemos o seu pedido de adesão. Para o concluir, pague a primeira
-            quota por transferência bancária, com a referência do pedido no
-            descritivo. A Direção confirma a inscrição por email.
-          </p>
+          {enviado.porEmail ? (
+            <>
+              <p className="mt-3 leading-relaxed text-tinta-700">
+                O pedido está preenchido, mas ainda não chegou ao clube. Envie-o
+                por email: o botão abre a mensagem já escrita, com os dados que
+                indicou. Depois pague a primeira quota por transferência
+                bancária, com a referência no descritivo.
+              </p>
+              <p className="mt-6">
+                <a
+                  href={enviado.porEmail}
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-tinta-950 px-6 text-[0.9375rem] font-medium text-papel transition-colors hover:bg-tinta-900"
+                >
+                  Enviar o pedido por email
+                </a>
+              </p>
+            </>
+          ) : (
+            <p className="mt-3 leading-relaxed text-tinta-700">
+              Recebemos o seu pedido de adesão. Para o concluir, pague a
+              primeira quota por transferência bancária, com a referência do
+              pedido no descritivo. A Direção confirma a inscrição por email.
+            </p>
+          )}
           <p className="mt-4 text-sm text-tinta-700">
             Referência do pedido:{" "}
             <strong className="font-mono text-tinta-950">
@@ -136,6 +183,15 @@ export function FormularioAdesao() {
           {mensagem}
         </Aviso>
       )}
+
+      {/* Armadilha para spam: escondido de quem vê e de quem usa leitor de
+          ecrã. Só um programa o preenche, e o servidor recusa esse pedido. */}
+      <div aria-hidden="true" className="hidden">
+        <label>
+          Não preencha este campo
+          <input type="text" name="sitio" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
 
       <Fieldset
         legenda="Dados pessoais"
@@ -282,7 +338,7 @@ export function FormularioAdesao() {
                 >
                   {categorias.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.nome} — {formatarEuros(c.quotaAnualCentimos)}/ano
+                      {c.nome}: {formatarEuros(c.quotaAnualCentimos)}/ano
                     </option>
                   ))}
                 </Select>
@@ -302,7 +358,7 @@ export function FormularioAdesao() {
             <dl className="mt-4 space-y-1.5 border-t border-tinta-200 pt-4 text-sm">
               {escolhida.joiaCentimos > 0 && (
                 <div className="flex justify-between gap-4">
-                  <dt className="text-tinta-700">Joia de inscrição</dt>
+                  <dt className="text-tinta-700">Inscrição</dt>
                   <dd className="font-medium text-tinta-900">
                     {formatarEuros(escolhida.joiaCentimos)}
                   </dd>
@@ -403,7 +459,7 @@ export function FormularioAdesao() {
           {aEnviar ? "A enviar…" : "Enviar pedido de adesão"}
         </Button>
         <p className="text-sm text-tinta-500">
-          Dúvidas? {clube.contactos.emailSocios}
+          Dúvidas? {clube.contactos.email}
         </p>
       </div>
     </form>

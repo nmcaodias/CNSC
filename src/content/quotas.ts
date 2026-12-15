@@ -46,7 +46,7 @@ export const categoriaPorId = (id: string): Categoria | undefined =>
   categorias.find((c) => c.id === id);
 
 export const introSocios =
-  "Ser sócio do Clube Náutico de Santa Cruz das Ribeiras é mais do que pagar uma quota — é fazer parte de uma comunidade com raízes no mar e compromisso com o futuro.";
+  "Ser sócio do Clube Náutico de Santa Cruz das Ribeiras é fazer parte de uma comunidade com raízes no mar e compromisso com o futuro.";
 
 export const beneficios = [
   {

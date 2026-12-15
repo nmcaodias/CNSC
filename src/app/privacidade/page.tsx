@@ -22,6 +22,7 @@ const seccoes = [
     paragrafos: [
       "No pedido de adesão: nome, data de nascimento, email, telefone, morada, código postal, localidade, categoria de sócio pretendida e, opcionalmente, NIF, modalidades de interesse, mensagem livre e nome do encarregado de educação, no caso de menores.",
       "No pagamento de quotas: o nome do ordenante e o descritivo da transferência, tal como aparecem no extrato bancário, e o comprovativo que nos enviar por email.",
+      "Na caixa de sugestões: o texto da sugestão e, só se os quiser deixar, o nome e o email. Servem para a Direção ler a sugestão e, se for o caso, responder.",
       "Não recebemos pagamentos online nem recolhemos dados de cartão.",
     ],
   },

@@ -15,7 +15,7 @@ import {
   SectionTitle,
   Seta,
 } from "@/components/ui";
-import { Foto } from "@/components/foto";
+import { Carrossel } from "@/components/carrossel";
 import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
@@ -24,6 +24,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/socios" },
 };
 
+// Só as fotografias ao baixo (o carrossel recorta-as todas a 4:3) e só as
+// da vida do clube: as vistas da vila ficam para a galeria.
+const paraOCarrossel = Object.values(fotos)
+  .filter((f) => f.src.width >= f.src.height && f.tema !== "vila")
+  .map((f) => ({ src: f.src.src, alt: f.alt }));
+
 const perguntas = [
   {
     q: "Quem pode ser sócio?",
@@ -31,23 +37,23 @@ const perguntas = [
   },
   {
     q: "É preciso viver em Santa Cruz das Ribeiras?",
-    r: "Não. Há sócios noutras freguesias do Pico, noutras ilhas e no continente, que apoiam o clube à distância. E quem viver fora do Pico há mais de um ano pode pedir à Direção, por escrito, a dispensa da quota, como preveem os estatutos.",
+    r: "Não. Há sócios noutras freguesias do Pico, noutras ilhas, no continente e emigrados por todo o mundo, que apoiam o clube à distância. E quem viver fora do Pico há mais de um ano pode pedir à Direção, por escrito, a dispensa da quota, como preveem os estatutos.",
   },
   {
     q: "Quanto custa e com que frequência se paga?",
-    r: `A quota é de ${formatarEuros(categoriaPadrao.quotaAnualCentimos)} por ano, sem joia de inscrição. Paga-se uma vez por ano civil.`,
+    r: `A quota é de ${formatarEuros(categoriaPadrao.quotaAnualCentimos)} por ano, paga uma vez por ano civil. A inscrição é gratuita.`,
   },
   {
     q: "O que acontece se tiver quotas em atraso?",
-    r: "Pode pagar vários anos de uma só vez, numa única transferência. Segundo os estatutos, quem fica mais de um ano sem pagar perde a qualidade de sócio, mas pode pedir à Direção para ser readmitido, sem joia. Se pagar as quotas em atraso, mantém a antiguidade.",
+    r: "Pode pagar vários anos de uma só vez, numa única transferência. Segundo os estatutos, quem fica mais de um ano sem pagar perde a qualidade de sócio, mas pode pedir à Direção para ser readmitido, sem pagar nova inscrição. Se pagar as quotas em atraso, mantém a antiguidade.",
   },
   {
     q: "Como pago a quota?",
-    r: `Por transferência bancária para o IBAN ${clube.identificacao.iban}, com o seu nome e o ano da quota no descritivo. Depois envie o comprovativo para ${clube.contactos.emailSocios}. O clube responde com o recibo.`,
+    r: `Por transferência bancária para o IBAN ${clube.identificacao.iban}, com o seu nome e o ano da quota no descritivo. Depois envie o comprovativo para ${clube.contactos.email}. O clube responde com o recibo.`,
   },
   {
     q: "Como cancelo a minha inscrição?",
-    r: `Envie um email para ${clube.contactos.emailSocios} a pedir a exoneração. Não há fidelização; as quotas já pagas não são reembolsadas.`,
+    r: `Envie um email para ${clube.contactos.email} a pedir a exoneração. Não há fidelização; as quotas já pagas não são reembolsadas.`,
   },
 ];
 
@@ -63,6 +69,7 @@ export default function Socios() {
         sobretitulo="Sócios"
         titulo="O clube vive dos seus sócios"
         descricao={introSocios}
+        retrato="baleeiroNationalGeographic"
       />
 
       {/* Quota */}
@@ -74,7 +81,7 @@ export default function Socios() {
               {formatarEuros(categoriaPadrao.quotaAnualCentimos)}
             </p>
             <p className="mt-5 text-tinta-500">
-              Por ano civil, sem joia de inscrição.
+              Por ano civil. A inscrição é gratuita.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <ButtonLink href="/socios/adesao">Tornar-me sócio</ButtonLink>
@@ -86,18 +93,18 @@ export default function Socios() {
 
           <div className="lg:pt-10">
             <p className="text-xl leading-relaxed text-tinta-700">
-              É pouco, e é o que mantém quatro botes baleeiros no mar. A quota
-              paga tinta, madeira, cabo e pano — e o trabalho de quem os leva às
-              regatas.
+              É pouco, e é o que mantém vivos os nossos botes, as nossas
+              atividades e as tradições da comunidade. A quota paga tinta,
+              madeira, cabo e pano, e ajuda quem leva os botes ao mar.
             </p>
             <p className="mt-6 leading-relaxed text-tinta-500">
               Paga-se por transferência bancária para o IBAN do clube. Qualquer
               dúvida:{" "}
               <a
-                href={`mailto:${clube.contactos.emailSocios}`}
+                href={`mailto:${clube.contactos.email}`}
                 className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
               >
-                {clube.contactos.emailSocios}
+                {clube.contactos.email}
               </a>
               .
             </p>
@@ -157,27 +164,26 @@ export default function Socios() {
         </div>
       </Section>
 
-      {/* Deveres */}
+      {/* A vida do clube, em fotografias tiradas à sorte da galeria. */}
       <Section className="border-t border-tinta-200 !pt-16">
-        <SectionTitle rotulo="Imagens">O que a quota sustenta</SectionTitle>
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {[
-            fotos.aLevarOBote,
-            fotos.remoEquipa,
-            fotos.companhaDeColete,
-            fotos.botesEmTerra,
-          ].map((f) => (
-            <li key={f.src.src}>
-              <Foto
-                foto={f}
-                proporcao="quadrada"
-                sizes="(min-width: 1024px) 18rem, 45vw"
-              />
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+          <div>
+            <SectionTitle rotulo="Vida do clube">
+              É disto que se faz parte
+            </SectionTitle>
+            <p className="mt-5 max-w-xl leading-relaxed text-tinta-700">
+              Regatas, festas, obras nos botes e dias de cais. As fotografias
+              mudam a cada visita.
+            </p>
+          </div>
+          <Seta href="/galeria">Ver a galeria</Seta>
+        </div>
+        <div className="mt-12">
+          <Carrossel fotos={paraOCarrossel} />
+        </div>
       </Section>
 
+      {/* Deveres */}
       <section className="bg-tinta-50">
         <div className="container-page py-16 sm:py-24">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">

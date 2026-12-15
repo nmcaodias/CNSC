@@ -64,10 +64,7 @@ export function Campo({
       </div>
 
       {erro && (
-        <p
-          id={idErro}
-          className="mt-1.5 text-sm font-medium text-alerta-700"
-        >
+        <p id={idErro} className="mt-1.5 text-sm font-medium text-alerta-700">
           {erro}
         </p>
       )}
@@ -95,10 +92,7 @@ export function Select({
   ...props
 }: ComponentProps<"select"> & { erro?: string }) {
   return (
-    <select
-      className={`${baseCampo} ${comErro(erro)} ${className}`}
-      {...props}
-    >
+    <select className={`${baseCampo} ${comErro(erro)} ${className}`} {...props}>
       {children}
     </select>
   );

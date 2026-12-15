@@ -205,6 +205,38 @@ aparecem na sua proporção, em filas justificadas, sem cortes. Clicar numa
 abre um visor em ecrã grande: fecha com Esc ou com um clique fora, e as
 setas ← → passam de fotografia em fotografia, dentro do que está filtrado.
 
+## Calendário
+
+As datas das provas estão em `calendario`, em `src/content/competicao.ts`.
+Cada entrada tem o texto que se lê na página (`quando`) e as mesmas datas em
+formato `AAAA-MM-DD` (`inicio` e, se durar mais de um dia, `fim`). É dessas
+que sai `/calendario.ics`, o calendário que se subscreve no telemóvel a
+partir da página das regatas: quem subscreveu recebe sozinho as alterações.
+
+Enquanto `datasProvisorias` for `true`, as datas seguem marcadas como por
+confirmar. Quando o calendário da época fechar, ponha `false`.
+
+## Partilha e motores de busca
+
+- **Imagem de partilha** — o que aparece quando alguém envia o endereço do
+  site pelo WhatsApp ou o publica no Facebook: a fotografia da capa com o
+  emblema e o lema, desenhada em `src/app/opengraph-image.tsx` sobre
+  `src/app/og-fundo.jpg`. As notícias com fotografia de capa partilham-se
+  com a sua.
+- **Dados estruturados** — `src/components/json-ld.tsx` diz ao Google quem é
+  o clube (nome, morada, email, redes) e o que é cada notícia.
+- **Ecrã principal do telemóvel** — `src/app/manifest.ts` e os ícones
+  (`src/app/apple-icon.png`, `public/icone-*.png`) dão nome e emblema ao
+  atalho de quem adiciona o site ao ecrã principal. Se o logótipo mudar,
+  gere-os outra vez.
+
+## Segurança
+
+- O pedido de adesão tem um campo-armadilha contra spam e um limite de cinco
+  pedidos por endereço em cada dez minutos (`src/lib/limite.ts`).
+- O site envia os cabeçalhos de segurança habituais, definidos em
+  `next.config.ts`.
+
 ## Logótipo
 
 O emblema do clube está em `public/logo.png` (512 px, fundo transparente) e
