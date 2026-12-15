@@ -63,7 +63,7 @@ export const frota: readonly Embarcacao[] = [
     registo: "LP-73-B",
     ano: "A CONFIRMAR",
     classificado: false,
-    foto: "acoreanaAtracada",
+    foto: "acoreanaComGenteABordo",
   },
 ];
 

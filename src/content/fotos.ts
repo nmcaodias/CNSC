@@ -194,6 +194,9 @@ import saoMiguelAVela from "@/fotos/sao-miguel-a-vela.jpg";
 import mariaDaBoaViagemAVela from "@/fotos/maria-da-boa-viagem-a-vela.jpg";
 import boavistaAVela from "@/fotos/boavista-a-vela.jpg";
 
+// A lancha Açoreana, enviada pela Direção.
+import acoreanaComGenteABordo from "@/fotos/acoreana-com-gente-a-bordo.jpg";
+
 // Pesca desportiva: fotografias de prova, enviadas pela Direção.
 import pescaEmProvaCanal from "@/fotos/pesca-em-prova-canal.jpg";
 import pescaEmProvaRocha from "@/fotos/pesca-em-prova-rocha.jpg";
@@ -1415,6 +1418,12 @@ export const fotos = {
       autor: "Semana do Mar (Horta)",
       licenca: "Direitos reservados à organização",
     },
+  },
+  acoreanaComGenteABordo: {
+    src: acoreanaComGenteABordo,
+    tema: "lanchas",
+    alt: "A lancha baleeira Açoreana, LP-73-B, com gente a bordo e as boias cor de laranja do percurso, junto à costa de lava.",
+    legenda: "A Açoreana (LP-73-B), a lancha de apoio do clube.",
   },
   pescaEmProvaCanal: {
     src: pescaEmProvaCanal,
