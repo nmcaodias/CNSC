@@ -42,6 +42,11 @@ const nextConfig: NextConfig = {
         destination: "/o-clube#botes",
         permanent: true,
       },
+      {
+        source: "/o-clube/botes",
+        destination: "/o-clube#botes",
+        permanent: false,
+      },
     ];
   },
   images: {

@@ -11,7 +11,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paginas = [
     { url: "", priority: 1 },
     { url: "/o-clube", priority: 0.8 },
-    { url: "/o-clube/botes", priority: 0.8 },
     { url: "/o-clube/historia", priority: 0.6 },
     { url: "/apoiar", priority: 0.6 },
     { url: "/atividades", priority: 0.8 },

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
+import { Frota } from "@/components/frota";
 
 export const metadata: Metadata = {
   title: "O Clube",
@@ -102,6 +103,42 @@ export default function OClube() {
         </div>
       </Section>
 
+      {/* Os botes: logo a seguir a quem somos, para ninguém ter de os procurar. */}
+      <Section id="botes" className="scroll-mt-16 border-t border-tinta-200">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <SectionTitle rotulo="Património">
+            Quatro botes baleeiros
+          </SectionTitle>
+
+          <div>
+            <p className="text-xl leading-relaxed text-tinta-950">
+              Preservar os botes é a razão de ser do clube, e é por isso que a
+              quota anual importa.
+            </p>
+            <div className="mt-6 space-y-5 text-lg leading-relaxed text-tinta-700">
+              <p>
+                {nomesDosBotes} foram classificados como Património Regional dos
+                Açores em 2012. Saíram da época em que a baleação era trabalho e
+                hoje continuam a sair ao mar, à vela e a remo, nas provas do
+                circuito regional. O clube guarda-os na Casa dos Botes e faz as
+                obras de conservação com o apoio da Direção Regional da Cultura.
+              </p>
+              <p>
+                Em 2026, «Bote Baleeiro Açoriano: arte de manuseamento e
+                construção nas Lajes do Pico» entrou no Inventário Nacional do
+                Património Cultural Imaterial, e o clube é citado na ficha. O
+                clube apoia também a candidatura do bote baleeiro à UNESCO.
+              </p>
+            </div>
+            <div className="mt-10">
+              <ButtonLink href="/socios/adesao">Apoiar o clube</ButtonLink>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Frota />
+
       {/* Valores */}
       <Section className="border-t border-tinta-200 !pt-16">
         <SectionTitle rotulo="Valores">O que nos orienta</SectionTitle>
@@ -158,30 +195,6 @@ export default function OClube() {
           </div>
         </div>
       </section>
-
-      {/* Os botes têm página própria: aqui fica só a porta de entrada. */}
-      <Section id="botes" className="scroll-mt-16">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <Foto
-            foto={fotos.botesNaRampaAlinhados}
-            proporcao="paisagem"
-            sizes="(min-width: 1024px) 34rem, 100vw"
-          />
-          <div>
-            <SectionTitle rotulo="Património">
-              Quatro botes baleeiros
-            </SectionTitle>
-            <p className="mt-6 text-lg leading-relaxed text-tinta-700">
-              {nomesDosBotes}: classificados como Património Regional dos Açores
-              e levados ao mar pelos sócios. Com eles andam o São Joaquim e a
-              lancha Açoreana, e todos se guardam na Casa dos Botes.
-            </p>
-            <div className="mt-8">
-              <ButtonLink href="/o-clube/botes">Conhecer os botes</ButtonLink>
-            </div>
-          </div>
-        </div>
-      </Section>
 
       {/* Órgãos sociais */}
       <Section className="border-t border-tinta-200">
