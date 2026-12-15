@@ -167,7 +167,8 @@ const carregarTudo = async (p) => {
     if (!res.ok || !ext[tipo]) throw new Error('imagem ' + pedido + ' → ' + res.status + ' ' + tipo);
     const dados = Buffer.from(await res.arrayBuffer());
     bytes += dados.length;
-    ficheiro[chave] = 'img/' + String(Object.keys(ficheiro).length + 1).padStart(3, '0') + '.' + ext[tipo];
+    // O nome vem da própria imagem, não da ordem: assim só se republica o que mudou.
+    ficheiro[chave] = 'img/' + chave + '.' + ext[tipo];
     fs.writeFileSync(path.join(OUT, ficheiro[chave]), dados);
   }
   const comImagens = (h) => h.replace(/PVIMG:([0-9a-f-]+):/g, (_, k) => ficheiro[k]);
