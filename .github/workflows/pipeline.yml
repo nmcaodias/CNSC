@@ -4,7 +4,7 @@
 #   construção e páginas). O merge só deve acontecer com isto verde.
 # - Em cada push para o main (ou seja, cada merge): verifica outra vez e,
 #   se tudo passar, publica — atualiza o branch `producao`, que é o branch
-#   que o Hostinger está ligado a publicar.
+#   que o Netlify está ligado a publicar.
 #
 # Ver docs/deploy.md.
 
@@ -41,7 +41,7 @@ jobs:
         run: npm ci
 
       - name: Lint
-        run: npm run lint
+        run: npm run lint -- --max-warnings 0
 
       - name: Tipos
         run: npm run typecheck
@@ -76,6 +76,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      # O Hostinger publica sozinho quando o branch `producao` muda.
+      # O Netlify publica sozinho quando o branch `producao` muda.
       - name: Atualizar o branch producao
         run: git push --force origin HEAD:refs/heads/producao

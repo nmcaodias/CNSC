@@ -1,0 +1,15 @@
+# Configuração do Netlify. Ver docs/deploy.md.
+#
+# O Netlify só publica o branch `producao`, que a pipeline do GitHub
+# atualiza depois de os testes passarem no `main`. Qualquer outro branch ou
+# pull request é ignorado, para não gastar créditos do plano gratuito.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+  # Sai com 0 (= não construir) quando o branch não é o producao.
+  ignore = 'test "$BRANCH" != "producao"'
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"

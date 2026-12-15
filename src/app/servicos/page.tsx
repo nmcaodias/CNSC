@@ -3,7 +3,6 @@ import { IconeServico } from "@/components/icones";
 import Image from "next/image";
 import Link from "next/link";
 import { resumoServicos, servicos } from "@/content/servicos";
-import { clube } from "@/content/clube";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
@@ -36,8 +35,8 @@ export default function Servicos() {
               posicao="58% 50%"
             />
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-tinta-500">
-              O clube atende na sede e no porto, e responde por email ao que não
-              se resolve lá.
+              O clube responde por email, e cada área tem o seu endereço na
+              página de contactos.
             </p>
           </div>
 
