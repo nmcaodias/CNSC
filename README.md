@@ -193,8 +193,8 @@ preferência.
 Os **relatórios**, as **notícias**, as **contas** e as **fotografias novas
 da galeria** publicam-se no Google Drive do clube, não no código: o site lê
 três pastas e a folha de cálculo "Contas do clube" (que vira os gráficos do
-Portal da transparência, em `/transparencia`) e atualiza-se sozinho em cerca
-de um minuto. O guia completo — como publicar e como preparar as pastas e a
+Portal da transparência, em `/transparencia`) e atualiza-se sozinho numa hora,
+no máximo (ou logo, abrindo `/api/drive/atualizar`). O guia completo — como publicar e como preparar as pastas e a
 chave — está em [`docs/publicar-no-drive.md`](docs/publicar-no-drive.md).
 
 A página `/galeria` junta as fotografias da pasta "Galeria" do Drive com as

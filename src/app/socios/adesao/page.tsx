@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ligacao";
 import { FormularioAdesao } from "@/components/formulario-adesao";
 import { PageHeader, Section } from "@/components/ui";
 import { clube } from "@/content/clube";

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ligacao";
 import { obterNoticias } from "@/lib/noticias";
 import { formatarData, formatarMes } from "@/lib/format";
 import { PageHeader, Section } from "@/components/ui";
 import { CapaNoticia, temCapa } from "@/components/noticia";
 
-// As notícias vêm do Drive: a página volta a lê-lo de minuto a minuto.
-export const revalidate = 60;
+// As notícias vêm do Drive: a página volta a lê-lo de hora a hora.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Notícias",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { logoFicheiro } from "@/content/clube";
 
 /**
@@ -7,15 +8,16 @@ import { logoFicheiro } from "@/content/clube";
  */
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    // Sem next/image: o ficheiro é pequeno, de tamanho fixo e aparece em
-    // todas as páginas — não há nada a otimizar e evita-se um pedido extra.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+    // O original tem 512 px e 190 KB; no cabeçalho aparece com 44 px no
+    // máximo. O next/image serve-o reduzido a esse tamanho (uns 5 KB), a
+    // partir do mesmo ficheiro: o desenho é sempre o do emblema original.
+    <Image
       src={logoFicheiro}
       alt=""
       aria-hidden="true"
-      width={512}
-      height={512}
+      width={44}
+      height={44}
+      priority
       className={className}
     />
   );

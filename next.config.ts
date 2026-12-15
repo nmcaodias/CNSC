@@ -50,6 +50,9 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // 75 é o normal; 60 só nas miniaturas da galeria, que são muitas e
+    // pequenas: um terço mais leves sem diferença que se veja.
+    qualities: [60, 75],
     // As imagens das notícias escritas no Google Docs vêm daqui.
     remotePatterns: [
       { protocol: "https", hostname: "**.googleusercontent.com" },

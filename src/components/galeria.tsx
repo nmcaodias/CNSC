@@ -164,6 +164,7 @@ function Grelha({
                       src={f.src}
                       alt={f.alt}
                       fill
+                      quality={60}
                       sizes="(min-width: 1024px) 28rem, (min-width: 640px) 22rem, 60vw"
                       placeholder={typeof f.src === "string" ? "empty" : "blur"}
                       onLoad={(e) => {

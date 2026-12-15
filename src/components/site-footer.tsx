@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ligacao";
 import { apoios, clube, ligacoesMenu } from "@/content/clube";
 import { Redes } from "@/components/redes";
 
