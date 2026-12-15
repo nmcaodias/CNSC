@@ -66,6 +66,10 @@ sozinho com o seu adaptador de Next.js; não é preciso instalar nada.
    - `DRIVE_PASTA_NOTICIAS`
    - `DRIVE_FOLHA_CONTAS`
    - `DRIVE_PASTA_GALERIA`
+   - `RESEND_API_KEY` e `EMAIL_REMETENTE` (opcionais): para os pedidos de
+     adesão e a caixa de sugestões chegarem por email ao endereço geral,
+     pelo serviço Resend. Sem elas, o site não envia nada e abre o email
+     do visitante com a mensagem já escrita.
 5. Em **Site configuration → Build & deploy → Branches and deploy
    contexts**: _Production branch_ `producao`, _Branch deploys_ **None**,
    _Deploy previews_ **None**. Poupa créditos e garante que só o que passou

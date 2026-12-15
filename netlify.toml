@@ -15,7 +15,8 @@
   NEXT_TELEMETRY_DISABLED = "1"
   # O detetor de segredos do Netlify falha a construção quando encontra o
   # valor de uma variável nas páginas. Estas não são segredo: o endereço do
-  # site e os ids das pastas e da folha do Drive, partilhadas por link e
-  # ligadas a partir do site. A GOOGLE_API_KEY continua a ser
-  # verificada.
-  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SITE_URL,DRIVE_PASTA_RELATORIOS,DRIVE_PASTA_NOTICIAS,DRIVE_FOLHA_CONTAS,DRIVE_PASTA_GALERIA"
+  # site, os ids das pastas e da folha do Drive, partilhadas por link e
+  # ligadas a partir do site, e o remetente dos emails, que aparece como
+  # exemplo no código. A GOOGLE_API_KEY e a RESEND_API_KEY continuam a ser
+  # verificadas.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SITE_URL,DRIVE_PASTA_RELATORIOS,DRIVE_PASTA_NOTICIAS,DRIVE_FOLHA_CONTAS,DRIVE_PASTA_GALERIA,EMAIL_REMETENTE"
