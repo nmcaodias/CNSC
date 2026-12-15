@@ -60,7 +60,11 @@ export default async function GaleriaPagina() {
   // As do Drive vêm primeiro: são as mais recentes de cada ano.
   const vistas = new Set<string>();
   const todas = [...(await fotosDoDrive()), ...dosArtigos, ...doSite].filter(
-    (f) => !vistas.has(f.id) && vistas.add(f.id),
+    (f) => {
+      // A mesma imagem pode vir de um artigo e de `fotos`: conta uma vez.
+      const imagem = typeof f.src === "string" ? f.src : f.src.src;
+      return !vistas.has(imagem) && vistas.add(imagem);
+    },
   );
 
   return (

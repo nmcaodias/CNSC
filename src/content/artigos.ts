@@ -84,7 +84,7 @@ export const artigosDoClube: readonly Artigo[] = [
       { tipo: "titulo", texto: "O que prevê o contrato" },
       "A Associação Cultural Terra Baleeira cede gratuitamente ao Clube um kit de construção de uma embarcação do tipo CAFRE, inspirada no bote baleeiro açoriano. A construção fica a cargo do Clube, tendo como referência o modelo «CAFRE Esperança». Depois de pronta, a embarcação será usada em atividades de iniciação e formação em vela e remo.",
       { tipo: "titulo", texto: "Porque é importante para as Ribeiras" },
-      "É o passo que faltava ao Programa de Formação em Vela e Remo Tradicional, aprovado pela Direção a 6 de julho de 2026. Em 2026, cerca de 40 participantes experimentaram o mar nas atividades com o CAFRE cedido pelo Município. Agora o Clube vai ter a sua própria embarcação, construída aqui, para que cada criança e cada jovem das Ribeiras possa ter o primeiro contacto com o mar e com o bote baleeiro.",
+      "É o passo que faltava ao Programa de Formação em Vela e Remo Tradicional, aprovado pela Direção a 6 de julho de 2026. Em 2026, cerca de 40 participantes experimentaram o mar nas atividades com o CAFRE Esperança, cedido pelo Município. Agora o Clube vai ter a sua própria embarcação, construída aqui, para que cada criança e cada jovem das Ribeiras possa ter o primeiro contacto com o mar e com o bote baleeiro.",
       "O saber do bote passou sempre de mão em mão, no porto e no mar. O CAFRE é a forma de o continuar a passar às novas gerações, com quem tem muita experiência no remo e na vela do bote baleeiro a ensinar os mais novos.",
       { tipo: "titulo", texto: "Os próximos passos" },
       {
@@ -339,8 +339,8 @@ export const artigosDoClube: readonly Artigo[] = [
           ),
           foto(
             festivalPasseios,
-            "Pessoas a entrar para um bote à vela no cais, com a igreja ao fundo.",
-            "Passeios em botes baleeiros.",
+            "Famílias a embarcar no CAFRE Esperança junto aos degraus do cais, com a igreja ao fundo.",
+            "A embarcar no CAFRE Esperança, no cais.",
           ),
         ],
       },
@@ -456,7 +456,7 @@ export const artigosDoClube: readonly Artigo[] = [
       "A Direção aprovou por unanimidade, a 6 de julho, o Programa de Formação em Vela e Remo Tradicional com embarcação tipo CAFRE, definido com o Município das Lajes do Pico. Decorre de agosto de 2026 a agosto de 2027.",
       "A Associação Cultural Terra Baleeira cede o kit de construção e a embarcação fica do clube, para fins formativos, desportivos, educativos e culturais. A construção é feita em voluntariado pelos sócios.",
       "O objetivo é pôr a embarcação no mar em junho de 2027 e abrir as sessões às crianças, às escolas, às famílias e a instituições como a Santa Casa da Misericórdia. É a pensar em quem vai levar o bote ao mar daqui a vinte anos.",
-      "No Open Day de 27 de junho já houve sessões de formação com o CAFRE cedido pelo Município.",
+      "No Open Day de 27 de junho já houve sessões de formação com o CAFRE Esperança, cedido pelo Município.",
     ],
     autor: "Direção do CNSC",
   },

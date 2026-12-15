@@ -194,6 +194,7 @@ import mariaDaBoaViagemAVela from "@/fotos/maria-da-boa-viagem-a-vela.jpg";
 import mariaDaBoaViagemCaisAgosto from "@/fotos/maria-da-boa-viagem-cais-agosto.jpg";
 import boavistaAVela from "@/fotos/boavista-a-vela.jpg";
 import saoJoaquimAVela from "@/fotos/sao-joaquim-a-vela.jpg";
+import cafreEsperancaNaFesta from "@/fotos/noticias/festival-passeios-em-botes.jpg";
 
 // A lancha Açoreana, enviada pela Direção.
 import acoreanaComGenteABordo from "@/fotos/acoreana-com-gente-a-bordo.jpg";
@@ -1660,6 +1661,16 @@ export const fotos = {
     ano: 2026,
     alt: "Participantes do trilho a caminhar em fila sobre a lava, entre erva alta, com o mar ao fundo.",
     legenda: "O trilho do festival de 2026.",
+  },
+  // A mesma fotografia do artigo do festival: o CAFRE Esperança, cedido
+  // pelo Município, com que o clube fez a formação de 2026. Indicada pela
+  // Direção para ilustrar a Formação. Vê-se uma criança a bordo.
+  cafreEsperancaNaFesta: {
+    src: cafreEsperancaNaFesta,
+    tema: "escola",
+    ano: 2026,
+    alt: "Famílias a embarcar no CAFRE Esperança, de casco azul-claro e borda cor-de-rosa, junto aos degraus do cais, com a igreja das Ribeiras ao fundo.",
+    legenda: "O CAFRE Esperança no cais, na festa do clube de 2026.",
   },
   // Enviada pela Direção a 15 de dezembro de 2026. A marca do fotógrafo
   // fica na imagem, sem cortes: é dele, com direitos reservados.
