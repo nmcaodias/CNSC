@@ -18,11 +18,15 @@ export function PageHeader({
   titulo,
   descricao,
   foto,
+  retrato,
 }: {
   sobretitulo?: string;
   titulo: string;
   descricao?: string;
+  /** Fotografia de fundo, a toda a largura. */
   foto?: NomeFoto;
+  /** Fotografia ao alto, ao lado do texto (em vez de fundo). */
+  retrato?: NomeFoto;
 }) {
   if (foto) {
     const f = fotos[foto];
@@ -58,18 +62,52 @@ export function PageHeader({
     );
   }
 
+  const texto = (
+    <div>
+      {sobretitulo && <p className="rotulo">{sobretitulo}</p>}
+      <h1 className="mt-5 max-w-4xl text-[2.5rem] leading-[1.05] sm:text-6xl">
+        {titulo}
+      </h1>
+      {descricao && (
+        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-tinta-700 sm:text-xl">
+          {descricao}
+        </p>
+      )}
+    </div>
+  );
+
+  // Com retrato: o texto à esquerda e a fotografia ao alto à direita, sem
+  // cortes e no seu tamanho (não serve de fundo: é um retrato, não uma vista).
+  if (retrato) {
+    const r = fotos[retrato];
+    return (
+      <header className="border-b border-tinta-200">
+        <div className="container-page grid items-center gap-10 pt-16 pb-14 sm:pt-20 sm:pb-16 lg:grid-cols-[1fr_auto] lg:gap-16">
+          {texto}
+          <figure className="w-full max-w-[19rem] justify-self-start lg:justify-self-end">
+            <Image
+              src={r.src}
+              alt={r.alt}
+              sizes="19rem"
+              priority
+              placeholder="blur"
+              className="h-auto w-full"
+            />
+            {"legenda" in r && r.legenda && (
+              <figcaption className="mt-3 text-[0.8125rem] leading-snug text-tinta-500">
+                {r.legenda}
+              </figcaption>
+            )}
+          </figure>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header className="border-b border-tinta-200">
       <div className="container-page pt-16 pb-14 sm:pt-24 sm:pb-20">
-        {sobretitulo && <p className="rotulo">{sobretitulo}</p>}
-        <h1 className="mt-5 max-w-4xl text-[2.5rem] leading-[1.05] sm:text-6xl">
-          {titulo}
-        </h1>
-        {descricao && (
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-tinta-700 sm:text-xl">
-            {descricao}
-          </p>
-        )}
+        {texto}
       </div>
     </header>
   );

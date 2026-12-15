@@ -3,6 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { obterNoticia, obterNoticias } from "@/lib/noticias";
 import { formatarData } from "@/lib/format";
+import { fotos } from "@/content/fotos";
+import { clube, SITE_URL } from "@/content/clube";
+import type { Noticia } from "@/content/noticias";
+import { JsonLdNoticia } from "@/components/json-ld";
 import { Section, Seta } from "@/components/ui";
 import {
   CapaDeFundo,
@@ -28,10 +32,44 @@ export async function generateStaticParams() {
   return noticias.map((n) => ({ slug: n.slug }));
 }
 
+/**
+ * A fotografia de capa, para a partilha nas redes e para os motores de
+ * busca. Sem capa, a notícia partilha-se com a imagem geral do site.
+ *
+ * Vai pelo otimizador de imagens do Next, a 1200 px de largura: uma
+ * fotografia posta no Drive tal como saiu do telemóvel pesa vários MB, e
+ * o WhatsApp não mostra pré-visualizações desse tamanho.
+ */
+const LARGURA_PARTILHA = 1200;
+
+function imagemDePartilha(noticia: Noticia) {
+  const capa = noticia.imagem
+    ? {
+        src: fotos[noticia.imagem].src.src,
+        alt: fotos[noticia.imagem].alt,
+        largura: fotos[noticia.imagem].src.width,
+        altura: fotos[noticia.imagem].src.height,
+      }
+    : noticia.capa;
+  if (!capa) return null;
+
+  const largura = Math.min(LARGURA_PARTILHA, capa.largura);
+  return {
+    url:
+      capa.largura > LARGURA_PARTILHA
+        ? `/_next/image?url=${encodeURIComponent(capa.src)}&w=${LARGURA_PARTILHA}&q=75`
+        : capa.src,
+    width: largura,
+    height: Math.round((capa.altura * largura) / capa.largura),
+    alt: capa.alt,
+  };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { noticia } = await obterNoticia(slug);
   if (!noticia) return { title: "Notícia não encontrada" };
+  const imagem = imagemDePartilha(noticia);
 
   return {
     title: noticia.titulo,
@@ -42,6 +80,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: noticia.titulo,
       description: noticia.resumo,
       publishedTime: noticia.data,
+      url: `/noticias/${noticia.slug}`,
+      locale: "pt_PT",
+      siteName: clube.nome,
+      ...(imagem && { images: [imagem] }),
     },
   };
 }
@@ -60,6 +102,7 @@ export default async function NoticiaPagina({ params }: Props) {
     .slice(0, 3);
 
   const comFoto = temCapa(noticia);
+  const imagem = imagemDePartilha(noticia);
   const data = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
       <span className={`rotulo ${comFoto ? "!text-white/75" : ""}`}>
@@ -76,6 +119,10 @@ export default async function NoticiaPagina({ params }: Props) {
 
   return (
     <>
+      <JsonLdNoticia
+        noticia={noticia}
+        imagem={imagem ? new URL(imagem.url, SITE_URL).href : undefined}
+      />
       {comFoto ? (
         /* Abertura com a fotografia de capa e o título por cima */
         <header className="relative isolate flex min-h-[34rem] items-end overflow-hidden bg-noite-950 text-white sm:min-h-[40rem] lg:min-h-[78vh]">
@@ -127,6 +174,11 @@ export default async function NoticiaPagina({ params }: Props) {
       {/* O texto numa coluna centrada, à medida de uma leitura confortável */}
       <Section>
         <article className="mx-auto max-w-[42rem]">
+          {noticia.capa?.legenda && (
+            <p className="-mt-6 mb-10 border-b border-tinta-200 pb-5 text-[0.9375rem] leading-relaxed text-tinta-500 sm:-mt-10">
+              {noticia.capa.legenda}
+            </p>
+          )}
           {noticia.resumo && (
             <p className="mb-10 text-[1.375rem] leading-[1.6] text-tinta-950 sm:text-2xl">
               {noticia.resumo}

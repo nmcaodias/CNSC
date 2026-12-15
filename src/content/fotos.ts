@@ -24,7 +24,6 @@ import remoEquipa from "@/fotos/remo-equipa.jpg";
 import remoEsforco from "@/fotos/remo-esforco.jpg";
 import boteCauda from "@/fotos/bote-cauda-de-baleia.jpg";
 import velaPintada from "@/fotos/vela-pintada.jpg";
-import lanchaAcoreana from "@/fotos/lancha-acoreana.jpg";
 import mergulhoNoCais from "@/fotos/mergulho-no-cais.jpg";
 import companhaFeminina from "@/fotos/companha-feminina.jpg";
 import botesNaRampa from "@/fotos/botes-na-rampa.jpg";
@@ -187,6 +186,95 @@ import ondasNaVila from "@/fotos/ondas-na-vila.jpg";
 import pauDeSebo from "@/fotos/pau-de-sebo.jpg";
 import corridaDeSacos from "@/fotos/corrida-de-sacos.jpg";
 
+// Os quatro botes, um a um: fotografias de terceiros enviadas pela Direção.
+// Mantêm a marca do autor e levam crédito.
+import saoJoaoAVela from "@/fotos/sao-joao-a-vela.jpg";
+import saoMiguelAVela from "@/fotos/sao-miguel-a-vela.jpg";
+import mariaDaBoaViagemAVela from "@/fotos/maria-da-boa-viagem-a-vela.jpg";
+import mariaDaBoaViagemCaisAgosto from "@/fotos/maria-da-boa-viagem-cais-agosto.jpg";
+import boavistaAVela from "@/fotos/boavista-a-vela.jpg";
+import saoJoaquimAVela from "@/fotos/sao-joaquim-a-vela.jpg";
+import botesAVelaEmRegata from "@/fotos/botes-a-vela-em-regata.jpg";
+
+// Da pasta "05 Atividades e Fotografias / 2026" do Drive do clube, escolhidas
+// a 15 de dezembro de 2026: festa, trilho, procissão, Open Day e cozinha do
+// festival. Sem crianças em primeiro plano.
+import trilho2026PelaEstrada from "@/fotos/trilho-2026-pela-estrada.jpg";
+import trilho2026JuntoAoMuro from "@/fotos/trilho-2026-junto-ao-muro.jpg";
+import trilho2026NaPonte from "@/fotos/trilho-2026-na-ponte.jpg";
+import trilho2026NoLargo from "@/fotos/trilho-2026-no-largo.jpg";
+import trilho2026VistaDaCosta from "@/fotos/trilho-2026-vista-da-costa.jpg";
+import trilho2026SobAArvore from "@/fotos/trilho-2026-sob-a-arvore.jpg";
+import trilho2026NaRua from "@/fotos/trilho-2026-na-rua.jpg";
+import trilho2026GrupoAChegar from "@/fotos/trilho-2026-grupo-a-chegar.jpg";
+import trilho2026NoMato from "@/fotos/trilho-2026-no-mato.jpg";
+import trilho2026FilaNaLava from "@/fotos/trilho-2026-fila-na-lava.jpg";
+import curraisJuntoAoMar from "@/fotos/currais-junto-ao-mar.jpg";
+import festa2026Musicos from "@/fotos/festa-2026-musicos.jpg";
+import procissao2026BoteNoPorto from "@/fotos/procissao-2026-bote-no-porto.jpg";
+import procissao2026ImagemABordo from "@/fotos/procissao-2026-imagem-a-bordo.jpg";
+import festa2026LeituraJuntoAImagem from "@/fotos/festa-2026-leitura-junto-a-imagem.jpg";
+import festa2026MissaNoLargo from "@/fotos/festa-2026-missa-no-largo.jpg";
+import acoreana2026Embandeirada from "@/fotos/acoreana-2026-embandeirada.jpg";
+import festa2026ArranjosDeFlores from "@/fotos/festa-2026-arranjos-de-flores.jpg";
+import festa2026JantarNaTenda from "@/fotos/festa-2026-jantar-na-tenda.jpg";
+import festa2026Balcao from "@/fotos/festa-2026-balcao.jpg";
+import festa2026IgrejaEBotes from "@/fotos/festa-2026-igreja-e-botes.jpg";
+import festa2026PalcoEIgreja from "@/fotos/festa-2026-palco-e-igreja.jpg";
+import cafre2026AVelaNaBaia from "@/fotos/cafre-2026-a-vela-na-baia.jpg";
+import cafre2026AVelaAoLargo from "@/fotos/cafre-2026-a-vela-ao-largo.jpg";
+import premios2026EquipaComTaca from "@/fotos/premios-2026-equipa-com-taca.jpg";
+import premios2026CamisolaDoClube from "@/fotos/premios-2026-camisola-do-clube.jpg";
+import festival2026AArranjarLulas from "@/fotos/festival-2026-a-arranjar-lulas.jpg";
+import festival2026Chourico from "@/fotos/festival-2026-chourico.jpg";
+import festival2026Lulas from "@/fotos/festival-2026-lulas.jpg";
+import festival2026Espetadas from "@/fotos/festival-2026-espetadas.jpg";
+import openDay2026Domino from "@/fotos/open-day-2026-domino.jpg";
+import openDay2026NaProa from "@/fotos/open-day-2026-na-proa.jpg";
+import openDay2026AoRemo from "@/fotos/open-day-2026-ao-remo.jpg";
+import openDay2026Remadoras from "@/fotos/open-day-2026-remadoras.jpg";
+import openDay2026SaoMiguel from "@/fotos/open-day-2026-sao-miguel.jpg";
+import cafreEsperancaNaFesta from "@/fotos/cafre-esperanca-a-embarcar.jpg";
+import festaDoClubeANoite from "@/fotos/festa-do-clube-a-noite.jpg";
+
+// A lancha Açoreana, enviada pela Direção.
+import acoreanaComGenteABordo from "@/fotos/acoreana-com-gente-a-bordo.jpg";
+import baleeiroNationalGeographic from "@/fotos/baleeiro-national-geographic.jpg";
+
+// A Casa dos Botes em dia de dominó, enviada pela Direção. Recortada para
+// não mostrar as crianças que estavam em primeiro plano.
+import dominoAPortaDaCasaDosBotes from "@/fotos/domino-a-porta-da-casa-dos-botes.jpg";
+
+// Do Drive do clube (pastas de 2026: regatas, obras do Boavista e galeria
+// do site), passadas a 15 de dezembro de 2026.
+import boteEACosta2026 from "@/fotos/regata-2026-bote-e-a-costa.jpg";
+import boteDePerto2026 from "@/fotos/regata-2026-bote-de-perto.jpg";
+import frotaAtras2026 from "@/fotos/regata-2026-frota-atras.jpg";
+import boteAdornado2026 from "@/fotos/regata-2026-bote-adornado.jpg";
+import quatroVelas2026 from "@/fotos/regata-2026-quatro-velas.jpg";
+import doisBotes2026 from "@/fotos/regata-2026-dois-botes.jpg";
+import aBolina2026 from "@/fotos/regata-2026-a-bolina.jpg";
+import companhaABorda2026 from "@/fotos/regata-2026-companha-a-borda.jpg";
+import obrasCavernasNovas from "@/fotos/obras-boavista-cavernas-novas.jpg";
+import obrasCascoNu from "@/fotos/obras-boavista-casco-nu.jpg";
+import obrasCostado from "@/fotos/obras-boavista-costado.jpg";
+import obrasALuzDoFoco from "@/fotos/obras-boavista-a-luz-do-foco.jpg";
+import obrasPorDentro from "@/fotos/obras-boavista-por-dentro.jpg";
+import obrasSociosABordo from "@/fotos/obras-boavista-socios-a-bordo.jpg";
+import obrasDeProa from "@/fotos/obras-boavista-de-proa.jpg";
+import obrasInteriorRosa from "@/fotos/obras-boavista-interior-rosa.jpg";
+import obrasPintado from "@/fotos/obras-boavista-pintado.jpg";
+import obrasProaPintada from "@/fotos/obras-boavista-proa-pintada.jpg";
+import velaJuntoAoCais2026 from "@/fotos/festival-vela-junto-ao-cais.jpg";
+import velaNaBaia2026 from "@/fotos/festival-vela-na-baia.jpg";
+import boavistaFemininoDeFrente from "@/fotos/boavista-feminino-de-frente.jpg";
+import trilhoGrupo2026 from "@/fotos/trilho-grupo-a-porta-do-clube.jpg";
+import trilhoNaLava2026 from "@/fotos/trilho-na-lava.jpg";
+
+// Pesca desportiva: fotografias de prova, enviadas pela Direção.
+import pescaEmProvaCanal from "@/fotos/pesca-em-prova-canal.jpg";
+import pescaEmProvaRocha from "@/fotos/pesca-em-prova-rocha.jpg";
+
 /**
  * FOTOGRAFIAS DO CLUBE
  *
@@ -209,15 +297,15 @@ import corridaDeSacos from "@/fotos/corrida-de-sacos.jpg";
  * branco com faixa azul-escura e filete vermelho, interior rosa. Os botes de
  * outros clubes, que aparecem nas regatas, ficam só na página /galeria.
  *
- * A lancha baleeira Açoreana (LP-73-B) é do clube e pode aparecer em
- * qualquer página.
+ * A lancha baleeira Açoreana (LP-73-B) é da Junta de Freguesia das
+ * Ribeiras, associada ao clube, e pode aparecer em qualquer página.
  */
 
 export type Credito = {
   autor: string;
   licenca: string;
   /** Página de origem da imagem, quando houver. */
-  url: string;
+  url?: string;
 };
 
 export type Foto = {
@@ -246,6 +334,7 @@ export const temas = {
   festa: "Festa e público",
   escola: "Escola e canoagem",
   vila: "A vila e a costa",
+  pesca: "Pesca desportiva",
 } as const;
 
 export type Tema = keyof typeof temas;
@@ -412,12 +501,6 @@ export const fotos = {
     tema: "vela",
     ano: 2026,
     alt: "Pormenor de uma vela de bote baleeiro com uma ave pintada a encarnado, e o mastro de madeira ao lado.",
-  },
-  lanchaAcoreana: {
-    src: lanchaAcoreana,
-    tema: "lanchas",
-    ano: 2026,
-    alt: 'A lancha baleeira "Açoreana", LP-73-B, com pessoas a bordo junto à costa de lava.',
   },
   mergulhoNoCais: {
     src: mergulhoNoCais,
@@ -627,7 +710,9 @@ export const fotos = {
     src: fabricaDaBaleia,
     tema: "vila",
     ano: 2016,
-    alt: "As casas brancas e a rampa da antiga fábrica da baleia, à beira-mar.",
+    // São as casas dos botes das Lajes do Pico, não as de Santa Cruz: não
+    // serve para ilustrar o clube, só as idas às regatas das Lajes.
+    alt: "As casas dos botes e a rampa das Lajes do Pico, vistas do mar.",
   },
   doisBotesMarAberto: {
     src: doisBotesMarAberto,
@@ -1363,11 +1448,577 @@ export const fotos = {
     tema: "festa",
     alt: "Crianças numa corrida de sacos em frente à igreja, na festa da freguesia.",
   },
+  saoJoaoAVela: {
+    src: saoJoaoAVela,
+    tema: "vela",
+    alt: "O bote São João à vela junto à costa do Pico, com uma ave vermelha pintada na vela grande e a cruz de Cristo na giba.",
+    legenda: "O São João (LP-39-B) à vela.",
+    credito: {
+      autor: "Magda Oliveira",
+      licenca: "Direitos reservados à autora",
+    },
+  },
+  saoMiguelAVela: {
+    src: saoMiguelAVela,
+    tema: "vela",
+    alt: "O bote São Miguel à vela, adornado pelo vento junto à costa do Pico, com a âncora e a cruz pintadas na vela grande.",
+    legenda: "O São Miguel (LP-51-B) à vela.",
+    credito: {
+      autor: "Magda Oliveira",
+      licenca: "Direitos reservados à autora",
+    },
+  },
+  mariaDaBoaViagemAVela: {
+    src: mariaDaBoaViagemAVela,
+    tema: "vela",
+    ano: 2015,
+    alt: "O bote Maria da Boa Viagem à vela junto à costa, com uma rosa dos ventos pintada na vela grande e a companha sentada na borda.",
+    legenda: "O Maria da Boa Viagem (LP-53-B) à vela, em 2015.",
+    credito: {
+      autor: "José Macedo",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  // Enviada pela Direção para a ficha do bote, com autorização para a usar
+  // (confirmada pela Direção). Traz o logótipo do festival Cais Agosto 2024,
+  // que não se corta: é o crédito de quem a fez. Na vela
+  // de proa lê-se LP-39-B e no casco 53.
+  mariaDaBoaViagemCaisAgosto: {
+    src: mariaDaBoaViagemCaisAgosto,
+    tema: "vela",
+    ano: 2024,
+    alt: "O bote Maria da Boa Viagem à vela em mar azul, com uma rosa dos ventos na vela grande, a companha deitada a bordo e o molhe do porto ao fundo.",
+    legenda: "O Maria da Boa Viagem à vela, no Cais Agosto de 2024.",
+    credito: {
+      autor: "Cais Agosto 2024",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boavistaAVela: {
+    src: boavistaAVela,
+    tema: "vela",
+    alt: "O bote Boavista à vela em mar aberto, com a cruz de Cristo vermelha na vela grande e a companha deitada a bordo.",
+    legenda: "O Boavista (LP-59-B) à vela, na Semana do Mar, na Horta.",
+    credito: {
+      autor: "Semana do Mar (Horta)",
+      licenca: "Direitos reservados à organização",
+    },
+  },
+  // Do Drive do clube, 2026: a regata de vela (fotografias de Rui Costa),
+  // as obras do Boavista e o festival.
+  boteEACosta2026: {
+    src: boteEACosta2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Bote baleeiro à vela, de casco branco, visto da lancha de apoio, com a costa do Pico atrás e o céu carregado de nuvens.",
+    legenda: "Regata de vela de 2026, vista da lancha.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  boteDePerto2026: {
+    src: boteDePerto2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Bote baleeiro à vela a passar de perto, com a vela grande cheia e a esteira da lancha em primeiro plano.",
+    legenda: "Regata de vela de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  frotaAtras2026: {
+    src: frotaAtras2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Um bote à vela à frente e outros três atrás, vistos da popa da lancha, com a esteira branca na água.",
+    legenda: "A frota à vela, na regata de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  boteAdornado2026: {
+    src: boteAdornado2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Bote baleeiro adornado pelo vento, em mar azul e céu limpo.",
+    legenda: "Regata de vela de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  quatroVelas2026: {
+    src: quatroVelas2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Quatro botes à vela em fila, ao largo, debaixo de um céu de nuvens altas.",
+    legenda: "Regata de vela de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  doisBotes2026: {
+    src: doisBotes2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Dois botes à vela lado a lado: no primeiro, a companha sentada à borda; no segundo, um símbolo verde pintado na vela.",
+    legenda: "Regata de vela de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  aBolina2026: {
+    src: aBolina2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Bote baleeiro à vela, inclinado, a cortar um mar azul-escuro.",
+    legenda: "Regata de vela de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  companhaABorda2026: {
+    src: companhaABorda2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Bote à vela visto de muito perto, com a companha de azul sentada à borda, e outro bote atrás, junto à costa.",
+    legenda: "Regata de vela de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  obrasCavernasNovas: {
+    src: obrasCavernasNovas,
+    tema: "cais",
+    ano: 2026,
+    alt: "Cavernas novas de madeira, já cortadas à medida, alinhadas no chão da oficina.",
+    legenda: "As cavernas novas do Boavista, nas obras de 2026.",
+  },
+  obrasCascoNu: {
+    src: obrasCascoNu,
+    tema: "cais",
+    ano: 2026,
+    alt: "O casco de um bote baleeiro em cavaletes na oficina, raspado até à madeira.",
+    legenda: "O Boavista com o casco raspado, nas obras de 2026.",
+  },
+  obrasCostado: {
+    src: obrasCostado,
+    tema: "cais",
+    ano: 2026,
+    alt: "O costado de um bote visto de perto, com as tábuas de madeira à vista e restos de tinta azul junto à borda.",
+    legenda: "O costado do Boavista, antes da pintura.",
+  },
+  obrasALuzDoFoco: {
+    src: obrasALuzDoFoco,
+    tema: "cais",
+    ano: 2026,
+    alt: "Dois sócios junto ao casco de madeira do bote, à luz de um foco, na oficina.",
+    legenda: "Trabalho à noite no Boavista, nas obras de 2026.",
+  },
+  obrasPorDentro: {
+    src: obrasPorDentro,
+    tema: "cais",
+    ano: 2026,
+    alt: "O interior de um bote baleeiro visto da proa, com as cavernas e os bancos à vista, na oficina.",
+    legenda: "O Boavista por dentro, nas obras de 2026.",
+  },
+  obrasSociosABordo: {
+    src: obrasSociosABordo,
+    tema: "cais",
+    ano: 2026,
+    alt: "Três sócios sentados dentro do bote, a trabalhar no fundo, entre bancos pintados de azul.",
+    legenda: "Sócios a trabalhar dentro do Boavista, nas obras de 2026.",
+  },
+  obrasDeProa: {
+    src: obrasDeProa,
+    tema: "cais",
+    ano: 2026,
+    alt: "O bote visto de proa, em cavaletes, com um sócio de cada lado, na oficina.",
+    legenda: "O Boavista visto de proa, nas obras de 2026.",
+  },
+  obrasInteriorRosa: {
+    src: obrasInteriorRosa,
+    tema: "cais",
+    ano: 2026,
+    alt: "O interior cor-de-rosa do bote, pintado de novo, visto da popa.",
+    legenda: "O interior do Boavista, pintado de novo.",
+  },
+  obrasPintado: {
+    src: obrasPintado,
+    tema: "cais",
+    ano: 2026,
+    alt: "O casco do bote já pintado: branco, com a faixa azul e o filete vermelho, a brilhar à luz da oficina.",
+    legenda: "O Boavista pintado, no fim das obras de 2026.",
+  },
+  obrasProaPintada: {
+    src: obrasProaPintada,
+    tema: "cais",
+    ano: 2026,
+    alt: "A proa do bote pintada de branco, com a faixa azul e a borda cor-de-rosa, sobre cavaletes.",
+    legenda: "A proa do Boavista, pronta para voltar ao mar.",
+  },
+  velaJuntoAoCais2026: {
+    src: velaJuntoAoCais2026,
+    tema: "escola",
+    ano: 2026,
+    alt: "Um pequeno barco à vela a navegar junto ao cais, com a encosta verde e casas brancas ao fundo.",
+    legenda: "Vela ligeira na baía de Santa Cruz, em 2026.",
+  },
+  velaNaBaia2026: {
+    src: velaNaBaia2026,
+    tema: "escola",
+    ano: 2026,
+    alt: "Um pequeno barco à vela sozinho na baía, com nuvens baixas sobre a encosta.",
+    legenda: "Vela ligeira na baía de Santa Cruz, em 2026.",
+  },
+  boavistaFemininoDeFrente: {
+    src: boavistaFemininoDeFrente,
+    tema: "remo",
+    ano: 2026,
+    alt: "A companha feminina a remar num bote do clube, vista de frente, com a oficial de pé à popa.",
+    legenda: "A companha feminina do Boavista, em 2026.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  trilhoGrupo2026: {
+    src: trilhoGrupo2026,
+    tema: "festa",
+    ano: 2026,
+    alt: "Um grupo grande de participantes do trilho, em pose, em frente à Casa dos Botes.",
+    legenda: "O grupo do trilho, à porta do clube, no festival de 2026.",
+  },
+  trilhoNaLava2026: {
+    src: trilhoNaLava2026,
+    tema: "festa",
+    ano: 2026,
+    alt: "Participantes do trilho a caminhar em fila sobre a lava, entre erva alta, com o mar ao fundo.",
+    legenda: "O trilho do festival de 2026.",
+  },
+  // A mesma fotografia do artigo do festival: o CAFRE Esperança, cedido
+  // pelo Município, com que o clube fez a formação de 2026. Indicada pela
+  // Direção para ilustrar a Formação. Vê-se uma criança a bordo.
+  cafreEsperancaNaFesta: {
+    src: cafreEsperancaNaFesta,
+    tema: "escola",
+    ano: 2026,
+    alt: "Crianças de colete a embarcar no CAFRE Esperança, de casco azul-claro e borda cor-de-rosa, enquanto um jovem iça a vela, com a igreja de Santa Cruz ao fundo.",
+    legenda: "O CAFRE Esperança no cais, na festa do clube de 2026.",
+  },
+  // Enviada pela Direção a 15 de dezembro de 2026.
+  festaDoClubeANoite: {
+    src: festaDoClubeANoite,
+    tema: "festa",
+    ano: 2026,
+    alt: "O largo cheio de gente à noite, com a igreja de Santa Cruz iluminada e a vela de um bote a servir de fundo ao palco.",
+    legenda: "A noite da festa do clube, no largo da igreja.",
+  },
+  // Enviada pela Direção a 15 de dezembro de 2026. A marca do fotógrafo
+  // fica na imagem, sem cortes: é dele, com direitos reservados.
+  saoJoaquimAVela: {
+    src: saoJoaquimAVela,
+    tema: "vela",
+    ano: 2026,
+    alt: "O bote São Joaquim à vela, adornado e a levantar espuma, com as iniciais SJ numa rosa dos ventos pintada na vela grande e quatro homens a bordo.",
+    legenda: "O São Joaquim à vela, em 2026.",
+    credito: {
+      autor: "Pedro Silva",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  // Pasta 2026 do Drive do clube (ver os imports).
+  trilho2026PelaEstrada: {
+    src: trilho2026PelaEstrada,
+    tema: "festa",
+    ano: 2026,
+    alt: "Participantes do trilho a caminhar por uma estrada estreita entre árvores, vistos de costas.",
+    legenda: "O trilho do festival, em 2026.",
+  },
+  trilho2026JuntoAoMuro: {
+    src: trilho2026JuntoAoMuro,
+    tema: "festa",
+    ano: 2026,
+    alt: "Dois caminhantes a subir um caminho de erva junto a um muro de pedra, com o mar ao fundo.",
+  },
+  trilho2026NaPonte: {
+    src: trilho2026NaPonte,
+    tema: "festa",
+    ano: 2026,
+    alt: "Caminhantes a atravessar uma pequena ponte metálica, com socalcos de pedra e vinha na encosta.",
+  },
+  trilho2026NoLargo: {
+    src: trilho2026NoLargo,
+    tema: "festa",
+    ano: 2026,
+    alt: "Grupos de caminhantes num terreiro aberto, com a encosta verde coberta de nuvens.",
+  },
+  trilho2026VistaDaCosta: {
+    src: trilho2026VistaDaCosta,
+    tema: "vila",
+    ano: 2026,
+    alt: "Estrada de terra preta com vista para a costa sul do Pico e para as casas na encosta.",
+    legenda: "A costa das Ribeiras, vista do trilho.",
+  },
+  trilho2026SobAArvore: {
+    src: trilho2026SobAArvore,
+    tema: "festa",
+    ano: 2026,
+    alt: "O grupo do trilho a passar debaixo de uma árvore grande, a caminho do mar.",
+  },
+  trilho2026NaRua: {
+    src: trilho2026NaRua,
+    tema: "festa",
+    ano: 2026,
+    alt: "Caminhantes a descer uma rua estreita da freguesia, entre casas.",
+  },
+  trilho2026GrupoAChegar: {
+    src: trilho2026GrupoAChegar,
+    tema: "festa",
+    ano: 2026,
+    alt: "O grupo do trilho a avançar por um caminho de terra, com três homens a sorrir à frente.",
+  },
+  trilho2026NoMato: {
+    src: trilho2026NoMato,
+    tema: "festa",
+    ano: 2026,
+    alt: "Um caminhante num trilho estreito no meio da vegetação.",
+  },
+  trilho2026FilaNaLava: {
+    src: trilho2026FilaNaLava,
+    tema: "festa",
+    ano: 2026,
+    alt: "Uma fila de caminhantes num caminho de lava, entre canas, a caminho do mar.",
+  },
+  curraisJuntoAoMar: {
+    src: curraisJuntoAoMar,
+    tema: "vila",
+    ano: 2026,
+    alt: "Currais de pedra negra junto ao mar, com erva verde e ovelhas a pastar.",
+    legenda: "Currais junto ao mar, nas Ribeiras.",
+  },
+  festa2026Musicos: {
+    src: festa2026Musicos,
+    tema: "festa",
+    ano: 2026,
+    alt: "Três músicos a tocar à noite debaixo de um toldo, num estrado enfeitado com hortênsias: teclas, voz e viola.",
+    legenda: "Música ao vivo na festa de 2026.",
+  },
+  procissao2026BoteNoPorto: {
+    src: procissao2026BoteNoPorto,
+    tema: "remo",
+    ano: 2026,
+    alt: "Um bote do clube a remos dentro do porto, com o padre de pé a bordo e a vila ao fundo.",
+    legenda: "A procissão no mar, na festa de 2026.",
+  },
+  procissao2026ImagemABordo: {
+    src: procissao2026ImagemABordo,
+    tema: "remo",
+    ano: 2026,
+    alt: "A imagem de Nossa Senhora, enfeitada com flores, levada num bote a remos com o padre a bordo.",
+    legenda: "A imagem a bordo do bote, na procissão.",
+  },
+  festa2026LeituraJuntoAImagem: {
+    src: festa2026LeituraJuntoAImagem,
+    tema: "festa",
+    ano: 2026,
+    alt: "Um homem a ler ao microfone, ao lado da imagem de Nossa Senhora enfeitada com hortênsias e pousada no CAFRE Esperança.",
+  },
+  festa2026MissaNoLargo: {
+    src: festa2026MissaNoLargo,
+    tema: "festa",
+    ano: 2026,
+    alt: "A igreja de Santa Cruz com um bote de vela içada e o altar montados à porta, para a missa da festa.",
+    legenda: "A missa da festa, com o bote à porta da igreja.",
+  },
+  acoreana2026Embandeirada: {
+    src: acoreana2026Embandeirada,
+    tema: "lanchas",
+    ano: 2026,
+    alt: "A lancha Açoreana embandeirada, com gente a bordo e as boias laranja, junto à rocha.",
+    legenda: "A lancha Açoreana embandeirada, em 2026.",
+  },
+  festa2026ArranjosDeFlores: {
+    src: festa2026ArranjosDeFlores,
+    tema: "festa",
+    ano: 2026,
+    alt: "Duas senhoras a preparar arranjos de hortênsias e verdura numa mesa, à noite.",
+    legenda: "A preparar as flores para a festa.",
+  },
+  festa2026JantarNaTenda: {
+    src: festa2026JantarNaTenda,
+    tema: "festa",
+    ano: 2026,
+    alt: "Mesas compridas cheias de gente a jantar debaixo da tenda, à noite.",
+    legenda: "O jantar da festa, na tenda.",
+  },
+  festa2026Balcao: {
+    src: festa2026Balcao,
+    tema: "festa",
+    ano: 2026,
+    alt: "Dois homens ao balcão, de costas, com a tenda cheia de gente atrás.",
+  },
+  festa2026IgrejaEBotes: {
+    src: festa2026IgrejaEBotes,
+    tema: "festa",
+    ano: 2026,
+    alt: "A igreja iluminada à noite, com os botes em cavaletes no largo e a festa ao fundo.",
+    legenda: "A igreja iluminada e os botes no largo.",
+  },
+  festa2026PalcoEIgreja: {
+    src: festa2026PalcoEIgreja,
+    tema: "festa",
+    ano: 2026,
+    alt: "A igreja iluminada à noite, com uma vela de bote a servir de fundo ao palco e o largo cheio.",
+  },
+  cafre2026AVelaNaBaia: {
+    src: cafre2026AVelaNaBaia,
+    tema: "escola",
+    ano: 2026,
+    alt: "Um pequeno barco à vela a navegar na baía, debaixo da encosta verde, visto do cais.",
+    legenda: "O CAFRE à vela na baía, em 2026.",
+  },
+  cafre2026AVelaAoLargo: {
+    src: cafre2026AVelaAoLargo,
+    tema: "escola",
+    ano: 2026,
+    alt: "Um pequeno barco de vela branca a navegar junto à encosta, com as nuvens baixas.",
+  },
+  premios2026EquipaComTaca: {
+    src: premios2026EquipaComTaca,
+    tema: "festa",
+    ano: 2026,
+    alt: "Cinco remadores de camisola do São Joaquim agachados com a taça, e homens de pé atrás, na entrega de prémios.",
+    legenda: "A companha do São Joaquim com a taça, em 2026.",
+  },
+  premios2026CamisolaDoClube: {
+    src: premios2026CamisolaDoClube,
+    tema: "festa",
+    ano: 2026,
+    alt: "Uma senhora a mostrar uma camisola do clube entre quatro homens, com uma taça na mesa.",
+  },
+  festival2026AArranjarLulas: {
+    src: festival2026AArranjarLulas,
+    tema: "festa",
+    ano: 2026,
+    alt: "Mãos a arranjar lulas à faca numa bancada, à volta de um alguidar azul.",
+    legenda: "A arranjar as lulas para o festival de 2026.",
+  },
+  festival2026Chourico: {
+    src: festival2026Chourico,
+    tema: "festa",
+    ano: 2026,
+    alt: "Mãos a cortar chouriço às rodelas em tábuas de cozinha.",
+    legenda: "A preparar o chouriço.",
+  },
+  festival2026Lulas: {
+    src: festival2026Lulas,
+    tema: "festa",
+    ano: 2026,
+    alt: "Lulas limpas numa caixa, prontas para a grelha.",
+  },
+  festival2026Espetadas: {
+    src: festival2026Espetadas,
+    tema: "festa",
+    ano: 2026,
+    alt: "Mãos a montar espetadas de lula, camarão e pimento, por cima de alguidares.",
+    legenda: "A montar as espetadas.",
+  },
+  openDay2026Domino: {
+    src: openDay2026Domino,
+    tema: "cais",
+    ano: 2026,
+    alt: "Quatro homens sentados a jogar dominó à mesa.",
+    legenda: "Dominó na Casa dos Botes, no Open Day de 2026.",
+  },
+  openDay2026NaProa: {
+    src: openDay2026NaProa,
+    tema: "cais",
+    ano: 2026,
+    alt: "Um rapaz de casaco vermelho de pé na proa do Maria da Boa Viagem, dentro do porto.",
+  },
+  openDay2026AoRemo: {
+    src: openDay2026AoRemo,
+    tema: "remo",
+    ano: 2026,
+    alt: "Um bote do clube a remos junto à costa, com o oficial de pé à popa e a companha a remar.",
+    legenda: "Ao remo, no Open Day de 2026.",
+  },
+  openDay2026Remadoras: {
+    src: openDay2026Remadoras,
+    tema: "remo",
+    ano: 2026,
+    alt: "Duas mulheres a remar lado a lado num bote do clube, vistas de perto.",
+  },
+  openDay2026SaoMiguel: {
+    src: openDay2026SaoMiguel,
+    tema: "remo",
+    ano: 2026,
+    alt: "O nome S. Miguel pintado entre rosas na borda do bote, com os remadores sentados a bordo.",
+    legenda: "O São Miguel, visto de perto.",
+  },
+  // Enviada pela Direção a 15 de dezembro de 2026, para a secção da Vela.
+  // A marca do fotógrafo fica na imagem, sem cortes.
+  botesAVelaEmRegata: {
+    src: botesAVelaEmRegata,
+    tema: "vela",
+    alt: "Mais de uma dezena de botes baleeiros à vela em regata, com o São João em primeiro plano e bandeirinhas de festa desfocadas à frente.",
+    legenda: "A frota à vela em regata, com o São João à frente.",
+    credito: {
+      autor: "Helder Silveira",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  // Enviada pela Direção, com autorização para a usar (confirmada pela
+  // Direção). O logótipo e o título da National Geographic não se cortam:
+  // são o crédito de quem a publicou.
+  baleeiroNationalGeographic: {
+    src: baleeiroNationalGeographic,
+    tema: "cais",
+    alt: "Um antigo baleeiro de cabelo grisalho, óculos e camisola azul segura um arpão, com um rolo de cabo atrás. No canto, o logótipo da National Geographic e o título «Pictures of Azorean Whalers: The Last of Their Kind».",
+    legenda:
+      "Na National Geographic: «Pictures of Azorean Whalers: The Last of Their Kind».",
+    credito: {
+      autor: "National Geographic",
+      licenca: "Direitos reservados; usada com autorização",
+    },
+  },
+  acoreanaComGenteABordo: {
+    src: acoreanaComGenteABordo,
+    tema: "lanchas",
+    alt: "A lancha baleeira Açoreana, LP-73-B, com gente a bordo e as boias cor de laranja do percurso, junto à costa de lava.",
+    legenda: "A Açoreana (LP-73-B), a lancha de apoio nas regatas.",
+  },
+  dominoAPortaDaCasaDosBotes: {
+    src: dominoAPortaDaCasaDosBotes,
+    tema: "cais",
+    alt: 'Um grupo de sócios a jogar dominó numa mesa à porta da Casa dos Botes, um edifício branco de portões azuis com as letras "Clube Náutico de Santa Cruz" na fachada.',
+    legenda: "Dominó à porta da Casa dos Botes.",
+  },
+  pescaEmProvaCanal: {
+    src: pescaEmProvaCanal,
+    tema: "pesca",
+    ano: 2024,
+    alt: "Um pescador em prova, de colete e boné do clube, de pé na rocha de lava junto à placa do pesqueiro B.03, com o canal e a ilha do Faial ao fundo.",
+  },
+  pescaEmProvaRocha: {
+    src: pescaEmProvaRocha,
+    tema: "pesca",
+    ano: 2024,
+    alt: "Um pescador em prova, de cana na mão, na rocha de lava junto à placa do pesqueiro A.03, com o mar aberto atrás.",
+  },
 } as const satisfies Record<string, Foto>;
 
 export type NomeFoto = keyof typeof fotos;
 
-/** Fotos que precisam de atribuição. Hoje nenhuma: são todas do clube. */
+/** Fotos que precisam de atribuição: as que não são do clube. */
 const todas: readonly Foto[] = Object.values(fotos);
 
 export const fotosComCredito = todas.filter(

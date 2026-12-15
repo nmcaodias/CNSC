@@ -112,16 +112,30 @@ export async function exportarCsv(id: string): Promise<string> {
  * O conteúdo de um ficheiro (uma fotografia, por exemplo), tal como está no
  * Drive. Não passa pela cache das leituras: uma foto pode ter vários MB, e
  * quem a guarda é o otimizador de imagens do Next.
+ *
+ * Quando uma página pede várias fotografias de uma vez, o Drive recusa
+ * algumas por excesso de pedidos (403 ou 429). Espera-se um pouco e
+ * tenta-se outra vez, em vez de deixar a fotografia em branco.
  */
 export async function lerConteudo(id: string): Promise<Response> {
-  const resposta = await fetch(`${API}/files/${id}?alt=media`, {
-    headers: { "X-Goog-Api-Key": process.env.GOOGLE_API_KEY ?? "" },
-    cache: "no-store",
-  });
-  if (!resposta.ok) {
-    throw new Error(`Google Drive respondeu ${resposta.status} a ${id}`);
+  const esperas = [400, 1200, 2500];
+  for (let tentativa = 0; ; tentativa++) {
+    const resposta = await fetch(`${API}/files/${id}?alt=media`, {
+      headers: { "X-Goog-Api-Key": process.env.GOOGLE_API_KEY ?? "" },
+      cache: "no-store",
+    });
+    if (resposta.ok) return resposta;
+
+    const passageiro = [403, 429, 500, 502, 503].includes(resposta.status);
+    const espera = esperas[tentativa];
+    if (!passageiro || espera === undefined) {
+      throw new Error(`Google Drive respondeu ${resposta.status} a ${id}`);
+    }
+    // Sem esperar: o Next duplica o corpo da resposta, e esperar pelo
+    // cancelamento de uma das cópias pode nunca acabar.
+    void resposta.body?.cancel().catch(() => {});
+    await new Promise((feito) => setTimeout(feito, espera));
   }
-  return resposta;
 }
 
 /** Endereço para ver um ficheiro no Drive (só leitura para quem não é dono). */

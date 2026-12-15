@@ -76,6 +76,24 @@ export const adesaoSchema = z.object({
 
 export type AdesaoInput = z.infer<typeof adesaoSchema>;
 
+/** Caixa de sugestões: só o texto é obrigatório. */
+export const sugestaoSchema = z.object({
+  texto: texto("Escreva a sua sugestão.")
+    .trim()
+    .min(10, "Escreva a sugestão com um pouco mais de detalhe.")
+    .max(2000, "A sugestão é demasiado longa: fique pelos 2000 caracteres."),
+  nome: z.string().trim().max(120).optional().or(z.literal("")),
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .pipe(z.email("O email indicado não é válido."))
+    .optional()
+    .or(z.literal("")),
+});
+
+export type SugestaoInput = z.infer<typeof sugestaoSchema>;
+
 /** Converte os erros do Zod num mapa campo → primeira mensagem. */
 export function errosPorCampo(error: z.ZodError): Record<string, string> {
   const out: Record<string, string> = {};

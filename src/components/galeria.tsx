@@ -1,14 +1,7 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { temas, type Tema } from "@/content/fotos";
 
 /** Uma fotografia da galeria: do site (`src/fotos/`) ou da pasta do Drive. */
@@ -20,144 +13,64 @@ export type FotoGaleria = {
   alt: string;
   legenda?: string;
   ano?: number;
-  /** As fotografias do Drive sem tema reconhecido só aparecem em "Todos". */
+  /** O tema aparece na legenda do visor, quando se conhece. */
   tema?: Tema;
 };
 
-type Ano = number | "sem" | "todos";
+type Ano = number | "sem";
 
-const nomeDoAno = (a: Ano) =>
-  a === "sem" ? "Sem data" : a === "todos" ? "Todos" : String(a);
+const nomeDoAno = (a: Ano) => (a === "sem" ? "Outros anos" : String(a));
 
-const anoDe = (f: FotoGaleria): Exclude<Ano, "todos"> => f.ano ?? "sem";
-
-// O endereço não muda sem a galeria saber: não há nada a que subscrever.
-const semSubscricao = () => () => {};
+const anoDe = (f: FotoGaleria): Ano => f.ano ?? "sem";
 
 const plural = (n: number) => `${n} ${n === 1 ? "fotografia" : "fotografias"}`;
 
 /**
- * Galeria com filtros por ano e por tema, fotografias na sua proporção real
- * (em filas justificadas, sem cortes) e um visor em ecrã grande.
+ * Galeria: todas as fotografias de seguida, arrumadas por ano, na sua
+ * proporção real (em filas justificadas, sem cortes) e com um visor em ecrã
+ * grande.
  *
- * Os filtros ficam no endereço (?ano=2021&tema=remo), para se poder partilhar
- * uma escolha. O visor é um <dialog> nativo: fecha com Esc e devolve o foco
- * ao botão que o abriu. As setas ← → passam de fotografia em fotografia,
- * dentro do que está filtrado.
+ * Não há filtros: vê-se tudo de uma vez, como num álbum. Os anos, em cima,
+ * são ligações para a secção de cada ano. O visor é um <dialog> nativo:
+ * fecha com Esc e devolve o foco ao botão que o abriu. As setas ← → passam
+ * de fotografia em fotografia.
  */
 export function Galeria({ fotos }: { fotos: readonly FotoGaleria[] }) {
-  // Anos com fotografias, do mais recente para o mais antigo; "Sem data" no fim.
-  const anos = useMemo(() => {
+  // Anos com fotografias, do mais recente para o mais antigo; sem ano no fim.
+  const grupos = useMemo(() => {
     const comAno = [
       ...new Set(fotos.flatMap((f) => (f.ano ? [f.ano] : []))),
     ].sort((a, b) => b - a);
-    return [
+    const anos: Ano[] = [
       ...comAno,
       ...(fotos.some((f) => !f.ano) ? (["sem"] as const) : []),
-    ] as Exclude<Ano, "todos">[];
+    ];
+    return anos.map((ano) => ({
+      ano,
+      fotos: fotos.filter((f) => anoDe(f) === ano),
+    }));
   }, [fotos]);
-
-  // A escolha começa pelo endereço (?ano=2021&tema=remo), que só se lê no
-  // navegador; depois de um clique, manda o clique.
-  const busca = useSyncExternalStore(
-    semSubscricao,
-    () => window.location.search,
-    () => "",
-  );
-  const [escolha, setEscolha] = useState<{ ano: Ano; tema: Tema | "todos" }>();
-
-  const doEndereco = () => {
-    const q = new URLSearchParams(busca);
-    const a = q.get("ano");
-    const t = q.get("tema");
-    return {
-      ano:
-        a === "todos" || a === "sem"
-          ? (a as Ano)
-          : a && anos.includes(Number(a))
-            ? Number(a)
-            : (anos[0] ?? "todos"),
-      tema: t && t in temas ? (t as Tema) : ("todos" as const),
-    };
-  };
-  const { ano, tema } = escolha ?? doEndereco();
-
-  const escolher = (novoAno: Ano, novoTema: Tema | "todos") => {
-    setEscolha({ ano: novoAno, tema: novoTema });
-    const q = new URLSearchParams();
-    if (novoAno !== anos[0]) q.set("ano", String(novoAno));
-    if (novoTema !== "todos") q.set("tema", novoTema);
-    const texto = q.toString();
-    window.history.replaceState(
-      null,
-      "",
-      `${window.location.pathname}${texto ? `?${texto}` : ""}`,
-    );
-  };
-
-  const doAno = fotos.filter((f) => ano === "todos" || anoDe(f) === ano);
-  const contagem = (t: Tema) => doAno.filter((f) => f.tema === t).length;
-  const visiveis = doAno.filter((f) => tema === "todos" || f.tema === tema);
-
-  // Em "Todos", as fotografias continuam arrumadas por ano.
-  const grupos =
-    ano === "todos"
-      ? anos
-          .map((a) => ({
-            ano: a,
-            fotos: visiveis.filter((f) => anoDe(f) === a),
-          }))
-          .filter((g) => g.fotos.length > 0)
-      : [{ ano, fotos: visiveis }];
-  const ordem = grupos.flatMap((g) => g.fotos);
+  const ordem = useMemo(() => grupos.flatMap((g) => g.fotos), [grupos]);
 
   return (
     <>
-      <div className="flex flex-col gap-4 border-b border-tinta-200 pb-8">
-        <Filtro rotulo="Ano">
-          {[...anos, "todos" as const].map((a) => (
-            <Pastilha
-              key={a}
-              ativa={a === ano}
-              onClick={() => {
-                // Se o tema escolhido não existe nesse ano, larga-se o tema.
-                const temNoAno = fotos.some(
-                  (f) =>
-                    (a === "todos" || anoDe(f) === a) &&
-                    (tema === "todos" || f.tema === tema),
-                );
-                escolher(a, temNoAno ? tema : "todos");
-              }}
+      {grupos.length > 1 && (
+        <nav
+          aria-label="Anos"
+          className="flex flex-wrap items-baseline gap-x-6 gap-y-2 border-b border-tinta-200 pb-6"
+        >
+          <span className="rotulo">{plural(ordem.length)}</span>
+          {grupos.map((g) => (
+            <a
+              key={g.ano}
+              href={`#ano-${g.ano}`}
+              className="text-[0.9375rem] tabular-nums text-tinta-600 underline-offset-4 hover:text-tinta-950 hover:underline"
             >
-              {nomeDoAno(a)}
-            </Pastilha>
+              {nomeDoAno(g.ano)}
+            </a>
           ))}
-        </Filtro>
-        <Filtro rotulo="Tema">
-          <Pastilha
-            ativa={tema === "todos"}
-            onClick={() => escolher(ano, "todos")}
-          >
-            Todos
-          </Pastilha>
-          {(Object.keys(temas) as Tema[])
-            .filter((t) => contagem(t) > 0 || t === tema)
-            .map((t) => (
-              <Pastilha
-                key={t}
-                ativa={t === tema}
-                onClick={() => escolher(ano, t)}
-                conta={contagem(t)}
-              >
-                {temas[t]}
-              </Pastilha>
-            ))}
-        </Filtro>
-      </div>
-
-      <p aria-live="polite" className="sr-only">
-        {plural(ordem.length)}
-      </p>
+        </nav>
+      )}
 
       <Grelha grupos={grupos} ordem={ordem} />
     </>
@@ -209,7 +122,11 @@ function Grelha({
   return (
     <>
       {grupos.map((g) => (
-        <section key={g.ano} className="mt-12 first-of-type:mt-10">
+        <section
+          key={g.ano}
+          id={`ano-${g.ano}`}
+          className="mt-12 scroll-mt-24 first-of-type:mt-10"
+        >
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <h2 className="text-4xl font-medium tracking-tight tabular-nums text-tinta-950 sm:text-5xl">
               {nomeDoAno(g.ano)}
@@ -218,8 +135,8 @@ function Grelha({
           </div>
           {g.ano === "sem" && (
             <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-tinta-500">
-              Fotografias do arquivo do clube cuja data ainda não conseguimos
-              fixar. Se souber de que ano é alguma delas, diga-nos.
+              Momentos de que ainda não fixámos o ano. Se souber de quando é
+              alguma destas fotografias, diga-nos.
             </p>
           )}
 
@@ -266,12 +183,6 @@ function Grelha({
           </ul>
         </section>
       ))}
-
-      {total === 0 && (
-        <p className="mt-10 text-tinta-500">
-          Não há fotografias com esta escolha.
-        </p>
-      )}
 
       <dialog
         ref={dialogo}
@@ -325,62 +236,6 @@ function Grelha({
         )}
       </dialog>
     </>
-  );
-}
-
-function Filtro({
-  rotulo,
-  children,
-}: {
-  rotulo: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-start gap-2">
-      <span className="rotulo w-14 shrink-0 pt-2.5">{rotulo}</span>
-      {/* No telemóvel as pastilhas deslizam numa linha; no ecrã largo partem. */}
-      <div
-        role="group"
-        aria-label={rotulo}
-        className="-mr-5 flex min-w-0 gap-2 overflow-x-auto pr-5 [scrollbar-width:none] sm:mr-0 sm:flex-wrap sm:overflow-visible sm:pr-0"
-      >
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function Pastilha({
-  ativa,
-  onClick,
-  conta,
-  children,
-}: {
-  ativa: boolean;
-  onClick: () => void;
-  conta?: number;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={ativa}
-      onClick={onClick}
-      className={`shrink-0 cursor-pointer rounded-full border px-3.5 py-1.5 text-[0.9375rem] tabular-nums transition-colors ${
-        ativa
-          ? "border-tinta-950 bg-tinta-950 text-papel"
-          : "border-tinta-200 text-tinta-600 hover:border-tinta-400 hover:text-tinta-950"
-      }`}
-    >
-      {children}
-      {conta !== undefined && (
-        <span
-          className={`ml-1.5 ${ativa ? "text-papel/70" : "text-tinta-400"}`}
-        >
-          {conta}
-        </span>
-      )}
-    </button>
   );
 }
 

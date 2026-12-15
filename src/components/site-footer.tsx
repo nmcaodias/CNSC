@@ -1,16 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { apoios, clube, ligacoesMenu } from "@/content/clube";
+import { Redes } from "@/components/redes";
 
 // A Galeria saiu do menu do cabeçalho e fica só aqui, a seguir às Notícias.
+// No rodapé não há submenus: "Quem somos" volta a chamar-se "O Clube".
 const navegacaoRodape = ligacoesMenu.flatMap((l) =>
-  l.href === "/noticias" ? [l, { href: "/galeria", label: "Galeria" }] : [l],
+  l.href === "/noticias"
+    ? [l, { href: "/galeria", label: "Galeria" }]
+    : l.href === "/o-clube"
+      ? [{ ...l, label: "O Clube" }]
+      : [l],
 );
 
 const socios = [
   { href: "/socios/adesao", label: "Pedido de adesão" },
   { href: "/socios/quotas", label: "Pagar quotas" },
   { href: "/socios", label: "Benefícios" },
+  { href: "/apoiar", label: "Donativos e patrocínios" },
 ];
 
 const documentos = [
@@ -106,17 +113,15 @@ export function SiteFooter() {
               </a>
             </p>
             <p>
-              <a
-                href={clube.redes.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/contactos#sugestoes"
                 className="transition-colors hover:text-tinta-950"
               >
-                Instagram
-                <span className="sr-only"> (abre noutro separador)</span>
-              </a>
+                Caixa de sugestões
+              </Link>
             </p>
           </address>
+          <Redes className="mt-5" />
         </div>
       </div>
 
@@ -137,23 +142,30 @@ export function SiteFooter() {
                   <>
                     <Image
                       src={a.logo.claro}
-                      alt={a.nome}
+                      alt={a.detalhe ? `${a.nome}, ${a.detalhe}` : a.nome}
                       width={a.logo.largura}
                       height={a.logo.altura}
                       className="h-14 w-auto sm:h-16 dark:hidden"
                     />
                     <Image
                       src={a.logo.escuro}
-                      alt={a.nome}
+                      alt={a.detalhe ? `${a.nome}, ${a.detalhe}` : a.nome}
                       width={a.logo.largura}
                       height={a.logo.altura}
                       className="hidden h-14 w-auto sm:h-16 dark:block"
                     />
                   </>
                 ) : (
-                  <span className="block max-w-40 text-lg leading-tight font-medium text-tinta-950">
-                    {a.nome}
-                  </span>
+                  <p className="max-w-48 text-center sm:text-left">
+                    <span className="block text-lg leading-tight font-medium text-tinta-950">
+                      {a.nome}
+                    </span>
+                    {a.detalhe && (
+                      <span className="mt-1 block text-sm leading-snug text-tinta-500">
+                        {a.detalhe}
+                      </span>
+                    )}
+                  </p>
                 )}
               </li>
             ))}

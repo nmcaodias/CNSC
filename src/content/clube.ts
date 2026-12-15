@@ -21,44 +21,19 @@ export const clube = {
   regiao: "Açores",
 
   morada: {
-    linha1: "Largo do Ramal",
-    linha2: "Santa Cruz das Ribeiras",
+    linha1: "Cima da Ponte",
     codigoPostal: "9930-309",
-    localidade: "Lajes do Pico",
+    localidade: "Santa Cruz, Lajes do Pico",
     pais: "Portugal",
   },
 
+  // Um endereço só. Os endereços por área do site anterior (sócios,
+  // tesouraria, eventos, pesca, regatas, presidência) deixaram de funcionar:
+  // não os volte a pôr sem confirmar que alguém os lê.
   contactos: {
     email: "geral@clubenauticosantacruz.pt",
-    emailSocios: "socios@clubenauticosantacruz.pt",
-    emailPresidente: "presidente@clubenauticosantacruz.pt",
     telefone: "A CONFIRMAR",
   },
-
-  /** Endereços por área, como no site anterior. `para` diz, na página de
-   *  contactos, que assuntos vão para cada endereço. */
-  departamentos: [
-    {
-      nome: "Tesouraria",
-      email: "tesouraria@clubenauticosantacruz.pt",
-      para: "Faturas, recibos e pagamentos",
-    },
-    {
-      nome: "Eventos",
-      email: "eventos@clubenauticosantacruz.pt",
-      para: "Festival, festas e outros eventos do clube",
-    },
-    {
-      nome: "Pesca",
-      email: "pesca@clubenauticosantacruz.pt",
-      para: "Secção de Pesca e provas de pesca desportiva",
-    },
-    {
-      nome: "Regatas",
-      email: "regatas@clubenauticosantacruz.pt",
-      para: "Regatas de botes baleeiros e companhas",
-    },
-  ],
 
   identificacao: {
     nif: "512 060 231", // NIPC da associação
@@ -72,12 +47,12 @@ export const clube = {
 
   redes: {
     instagram: "https://www.instagram.com/clubenauticodesantacruz/",
-    facebook: "", // A CONFIRMAR — deixar vazio esconde o link
+    facebook: "https://www.facebook.com/clubenauticosantacruz",
   },
 
   /**
    * Coordenadas aproximadas de Santa Cruz das Ribeiras (código postal
-   * 9930-309). ⚠️ A CONFIRMAR: ajustar ao ponto exato do Largo do Ramal.
+   * 9930-309). ⚠️ A CONFIRMAR: ajustar ao ponto exato de Cima da Ponte.
    */
   coordenadas: { lat: 38.406, lng: -28.1897 },
 } as const;
@@ -88,17 +63,13 @@ export const SITE_URL =
 /**
  * LOGÓTIPO
  *
- * O emblema do clube, em `public/logo.png`. É ele que aparece no cabeçalho
- * e no rodapé.
- *
- * Para o trocar, ponha o novo ficheiro em `public/` e escreva aqui o
- * caminho, com barra à frente. Se puser `null`, o site passa a usar o
- * emblema desenhado em SVG (`src/components/logo.tsx`), que é um redesenho
- * e não o original. É também esse o recurso se o ficheiro faltar.
+ * O emblema original do clube, em `public/logo.png`. É ele que aparece no
+ * cabeçalho e no rodapé. Para o trocar, substitua esse ficheiro (quadrado,
+ * fundo transparente) ou ponha outro em `public/` e escreva aqui o caminho.
  *
  * O ícone do separador do browser é à parte: `src/app/icon.png`.
  */
-export const logoFicheiro: string | null = "/logo.png";
+export const logoFicheiro = "/logo.png";
 
 export type LigacaoMenu = { href: string; label: string };
 export type ItemMenu =
@@ -107,7 +78,13 @@ export type ItemMenu =
 
 /** Menu do cabeçalho. Um item com `filhos` abre um submenu. */
 export const navegacao: readonly ItemMenu[] = [
-  { href: "/o-clube", label: "O Clube" },
+  {
+    label: "O Clube",
+    filhos: [
+      { href: "/o-clube", label: "Quem somos" },
+      { href: "/o-clube/historia", label: "História" },
+    ],
+  },
   { href: "/atividades", label: "Atividades" },
   {
     label: "Competição",
@@ -131,14 +108,28 @@ export const ligacoesMenu: readonly LigacaoMenu[] = navegacao.flatMap((i) =>
  * Entidades que apoiam o clube, na faixa "Com o apoio de" do rodapé.
  * Cada logótipo tem duas versões de fundo transparente, em `public/apoios/`:
  * `-claro` (tinta escura, para o tema claro) e `-escuro` (branco, para o
- * tema escuro). Sem `logo`, aparece o nome por extenso.
+ * tema escuro). Sem `logo`, aparece o nome por extenso, com o serviço
+ * (`detalhe`) por baixo; com `logo`, o `detalhe` entra no texto alternativo.
  */
 export type Apoio = {
   nome: string;
+  detalhe?: string;
   logo?: { claro: string; escuro: string; largura: number; altura: number };
 };
 
 export const apoios: readonly Apoio[] = [
+  // Apoio à Salvaguarda do Património Baleeiro: obras nos botes e formação.
+  // O logótipo é o da Cultura do Governo dos Açores, enviado pela Direção.
+  {
+    nome: "Governo dos Açores",
+    detalhe: "Direção Regional da Cultura",
+    logo: {
+      claro: "/apoios/governo-dos-acores-cultura-claro.png",
+      escuro: "/apoios/governo-dos-acores-cultura-escuro.png",
+      largura: 532,
+      altura: 156,
+    },
+  },
   {
     nome: "Município das Lajes do Pico",
     logo: {

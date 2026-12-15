@@ -45,7 +45,9 @@ export function Capa({ children }: { children: ReactNode }) {
         className="absolute inset-0 -z-10 bg-gradient-to-t from-noite-950/95 from-5% via-noite-950/45 via-55% to-noite-950/10"
       />
 
-      <div className="container-page w-full pt-28 pb-14 sm:pb-20">{children}</div>
+      <div className="container-page w-full pt-28 pb-14 sm:pb-20">
+        {children}
+      </div>
     </section>
   );
 }
