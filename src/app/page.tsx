@@ -48,6 +48,25 @@ const galeria = [
 ];
 
 // As últimas notícias vêm do Drive: a página volta a lê-lo de hora a hora.
+/** O que se encontra no Portal da transparência. */
+const transparencia = [
+  {
+    href: "/transparencia#contas",
+    titulo: "Contas à vista",
+    texto: "Receitas e despesas do ano, por categoria, em gráficos.",
+  },
+  {
+    href: "/transparencia#relatorios",
+    titulo: "Relatórios",
+    texto: "O relatório de atividades e contas de cada ano.",
+  },
+  {
+    href: "/transparencia#documentos",
+    titulo: "Documentos",
+    texto: "Os estatutos e os regulamentos que regem o clube.",
+  },
+] as const;
+
 export const revalidate = 3600;
 
 export default async function Home() {
@@ -313,6 +332,46 @@ export default async function Home() {
           </ul>
         </Section>
       )}
+
+      {/* Transparência: fora do menu, para não o encher; tem aqui o seu
+          lugar e o rodapé leva lá em todas as páginas. */}
+      <Section className="border-t border-tinta-200">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <div>
+            <SectionTitle rotulo="Transparência">
+              As contas do clube, à vista de todos
+            </SectionTitle>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-tinta-700">
+              O clube vive de quotas, de apoios públicos e do trabalho dos
+              sócios. Quem contribui tem direito a saber de onde vem cada euro
+              e para onde vai.
+            </p>
+            <div className="mt-9">
+              <ButtonLink href="/transparencia">
+                Portal da transparência
+              </ButtonLink>
+            </div>
+          </div>
+
+          <ul className="divide-y divide-tinta-200 self-start border-y border-tinta-200">
+            {transparencia.map((t) => (
+              <li key={t.href}>
+                <Link
+                  href={t.href}
+                  className="group grid gap-2 py-6 transition-colors hover:bg-tinta-50 sm:grid-cols-[12rem_1fr] sm:gap-8"
+                >
+                  <span className="text-xl group-hover:text-mar-700">
+                    {t.titulo}
+                  </span>
+                  <span className="leading-relaxed text-tinta-500">
+                    {t.texto}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
 
       {/* Galeria */}
       <Section className="border-t border-tinta-200">
