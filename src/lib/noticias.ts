@@ -19,11 +19,16 @@
  * Um documento cujo nome começa por "Rascunho" não aparece, e as subpastas
  * também não são lidas: é lá que se pode ir escrevendo antes de publicar.
  *
- * Sem Drive configurado, mostram-se as notícias de recurso de
- * `src/content/noticias.ts`.
+ * A estas juntam-se sempre os artigos do Clube guardados no site
+ * (`src/content/artigos.ts`). Um documento do Drive com o mesmo título de um
+ * artigo, ou que o artigo diz substituir, não aparece.
+ *
+ * Sem Drive configurado, em vez dos documentos mostram-se as notícias de
+ * recurso de `src/content/noticias.ts`.
  */
 
 import "server-only";
+import { artigosDoClube } from "@/content/artigos";
 import { noticiasLocais, type Bloco, type Noticia } from "@/content/noticias";
 import {
   DOCUMENTO_GOOGLE,
@@ -173,13 +178,20 @@ async function lerPasta(pasta: string): Promise<Noticias> {
     }),
   );
 
-  // Mais recente primeiro; o mesmo dia desempata pela hora de criação.
-  const ordenadas = lidas
+  // Os artigos do Clube tomam o lugar dos documentos com o mesmo título e
+  // dos que dizem substituir.
+  const doDrive = lidas
     .filter((n) => n !== null)
-    .sort(
-      (a, b) =>
-        b.data.localeCompare(a.data) || b.criado.localeCompare(a.criado),
-    );
+    .filter((n) => !ocupados.has(criarSlug(n.titulo)));
+
+  // Mais recente primeiro; o mesmo dia desempata pela hora de criação (os
+  // artigos do site, sem hora, ficam pela ordem em que estão escritos).
+  const ordenadas = [
+    ...artigos.map((n, i) => ({ ...n, criado: `9999-${String(999 - i)}` })),
+    ...doDrive,
+  ].sort(
+    (a, b) => b.data.localeCompare(a.data) || b.criado.localeCompare(a.criado),
+  );
 
   // Endereços a partir do título. Dois títulos iguais: o mais antigo fica
   // com o endereço simples, para não mudar quando sai uma notícia nova.
@@ -197,18 +209,38 @@ async function lerPasta(pasta: string): Promise<Noticias> {
   return { noticias: comSlug.reverse(), doDrive: true };
 }
 
+/** Os artigos do Clube, sem o campo que só serve para arrumar. */
+const artigos: Omit<Noticia, "slug">[] = artigosDoClube.map((a) => {
+  const { substitui, ...n } = a;
+  void substitui;
+  return n;
+});
+
+/** Endereços que os artigos do Clube ocupam ou substituem. */
+const ocupados = new Set(
+  artigosDoClube.flatMap((a) => [criarSlug(a.titulo), ...(a.substitui ?? [])]),
+);
+
+const porData = (a: Noticia, b: Noticia) => b.data.localeCompare(a.data);
+
+const artigosComEndereco = (): Noticia[] =>
+  artigos.map((n) => ({ ...n, slug: criarSlug(n.titulo) })).sort(porData);
+
 export async function obterNoticias(): Promise<Noticias> {
   const pasta = process.env.DRIVE_PASTA_NOTICIAS;
   if (!driveConfigurado(pasta)) {
+    // Sem Drive: os artigos do Clube e as notícias de recurso.
     return {
-      noticias: [...noticiasLocais].sort((a, b) =>
-        b.data.localeCompare(a.data),
-      ),
+      noticias: [
+        ...artigosComEndereco(),
+        ...noticiasLocais.filter((n) => !ocupados.has(n.slug)),
+      ].sort(porData),
       doDrive: false,
     };
   }
+  // Se o Drive falhar, os artigos do Clube continuam a ver-se.
   return lerDoDrive(() => lerPasta(pasta), {
-    noticias: [],
+    noticias: artigosComEndereco(),
     doDrive: true,
   });
 }

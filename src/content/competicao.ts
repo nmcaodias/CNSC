@@ -20,11 +20,28 @@ export type Classificacao = {
   participacoes: number;
 };
 
+/** As provas de uma modalidade, uma a uma. */
+export type ProvaAProva = {
+  modalidade: string;
+  provas: readonly string[];
+  /** Um lugar por prova, pela ordem de `provas`, e a classificação final. */
+  linhas: readonly {
+    bote: string;
+    lugares: readonly string[];
+    final: string;
+  }[];
+};
+
 export type Epoca = {
   ano: number;
   numeros: readonly { valor: string; legenda: string }[];
   classificacoes: readonly Classificacao[];
   destaques: readonly { titulo: string; texto: string }[];
+  /**
+   * Prova a prova. "P": participou, sem classificação na lista oficial;
+   * "DNF": largou e não terminou; "·": não participou.
+   */
+  provaAProva: readonly ProvaAProva[];
   /** Provas fora da Rota dos Baleeiros. */
   foraDaRota: readonly {
     prova: string;
@@ -104,12 +121,130 @@ export const epocas: readonly Epoca[] = [
           "O São Miguel venceu em São João e em São Mateus e terminou em 3.º. Quatro botes do clube ficaram entre os oito primeiros.",
       },
     ],
+    provaAProva: [
+      {
+        modalidade: "Remo masculino",
+        provas: [
+          "São João",
+          "Calheta",
+          "São Mateus",
+          "Cais Agosto",
+          "Ribeiras",
+          "Semana dos Baleeiros",
+        ],
+        linhas: [
+          {
+            bote: "São Joaquim",
+            lugares: ["1.º", "1.º", "1.º", "1.º", "1.º", "1.º"],
+            final: "1.º",
+          },
+          {
+            bote: "Boavista",
+            lugares: ["6.º", "5.º", "3.º", "4.º", "2.º", "3.º"],
+            final: "3.º",
+          },
+          {
+            bote: "Maria da Boa Viagem",
+            lugares: ["7.º", "9.º", "7.º", "7.º", "8.º", "·"],
+            final: "7.º",
+          },
+          {
+            bote: "São Miguel",
+            lugares: ["·", "·", "·", "·", "7.º", "·"],
+            final: "8.º",
+          },
+          {
+            bote: "São João",
+            lugares: ["·", "·", "·", "·", "9.º", "·"],
+            final: "11.º",
+          },
+        ],
+      },
+      {
+        modalidade: "Remo feminino",
+        provas: [
+          "São João",
+          "Calheta",
+          "São Mateus",
+          "Cais Agosto",
+          "Ribeiras",
+          "Semana dos Baleeiros",
+        ],
+        linhas: [
+          {
+            bote: "Boavista",
+            lugares: ["1.º", "1.º", "1.º", "1.º", "2.º", "3.º"],
+            final: "1.º",
+          },
+          {
+            bote: "São Joaquim",
+            lugares: ["·", "·", "·", "·", "1.º", "1.º"],
+            final: "4.º",
+          },
+          {
+            bote: "Maria da Boa Viagem",
+            lugares: ["5.º", "6.º", "5.º", "·", "7.º", "10.º"],
+            final: "7.º",
+          },
+          {
+            bote: "São Miguel",
+            lugares: ["·", "·", "·", "·", "6.º", "·"],
+            final: "9.º",
+          },
+        ],
+      },
+      {
+        modalidade: "Vela",
+        provas: [
+          "Terra Baleeira",
+          "São João",
+          "Calheta",
+          "São Mateus",
+          "Cais Agosto",
+          "Ribeiras",
+          "Semana dos Baleeiros",
+        ],
+        linhas: [
+          {
+            bote: "São Miguel",
+            lugares: ["10.º", "1.º", "3.º", "1.º", "P", "·", "P"],
+            final: "3.º",
+          },
+          {
+            bote: "São Joaquim",
+            lugares: ["3.º", "4.º", "P", "7.º", "P", "·", "P"],
+            final: "4.º",
+          },
+          {
+            bote: "Boavista",
+            lugares: ["8.º", "7.º", "P", "5.º", "P", "·", "P"],
+            final: "6.º",
+          },
+          {
+            bote: "São João",
+            lugares: ["5.º", "6.º", "P", "DNF", "P", "·", "P"],
+            final: "8.º",
+          },
+          {
+            bote: "Maria da Boa Viagem",
+            lugares: ["·", "DNF", "·", "·", "·", "P", "P"],
+            final: "15.º",
+          },
+        ],
+      },
+    ],
     foraDaRota: [
       {
         prova: "2.ª Regata Cidade de Ponta Delgada",
         quando: "6 e 7 de junho",
         bote: "São Miguel",
         resultado: "1.º no remo masculino, 4.º na vela e 4.º no remo feminino",
+      },
+      {
+        prova: "Regata de Vela do Whaleboat Summit",
+        quando: "5 de outubro",
+        bote: "São Miguel",
+        resultado: "1.º na vela, nas Lajes do Pico",
       },
     ],
   },

@@ -59,6 +59,20 @@ function Lugar({ valor }: { valor: string }) {
   );
 }
 
+/** Um lugar numa prova: o ponto é quem não foi, P e DNF explicam-se em baixo. */
+function LugarNaProva({ valor }: { valor: string }) {
+  if (valor === "·")
+    return (
+      <span className="text-tinta-400">
+        <span aria-hidden="true">·</span>
+        <span className="sr-only">não participou</span>
+      </span>
+    );
+  if (valor === "P" || valor === "DNF")
+    return <span className="text-tinta-500">{valor}</span>;
+  return <Lugar valor={valor} />;
+}
+
 export default function Regatas() {
   const epoca = epocaAtual;
 
@@ -187,6 +201,76 @@ export default function Regatas() {
               conheça-os um a um
             </Link>
             .
+          </p>
+        </div>
+
+        {/* Prova a prova */}
+        <div className="mt-16 border-t border-tinta-200 pt-10">
+          <p className="rotulo">Prova a prova</p>
+          <div className="mt-8 space-y-14">
+            {epoca.provaAProva.map((t) => (
+              <div
+                key={t.modalidade}
+                className="relative -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0"
+              >
+                <table className="w-full min-w-[46rem] border-collapse text-left">
+                  <caption className="mb-4 text-left text-xl font-medium tracking-tight text-tinta-950">
+                    {t.modalidade}
+                  </caption>
+                  <thead>
+                    <tr className="border-b border-tinta-950 text-[0.8125rem] leading-tight text-tinta-500">
+                      <th scope="col" className="py-3 pr-4 font-normal">
+                        Bote
+                      </th>
+                      {t.provas.map((prova) => (
+                        <th
+                          key={prova}
+                          scope="col"
+                          className="px-2 py-3 text-center align-bottom font-normal"
+                        >
+                          {prova}
+                        </th>
+                      ))}
+                      <th
+                        scope="col"
+                        className="py-3 pl-4 text-right align-bottom font-normal"
+                      >
+                        Final
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {t.linhas.map((l) => (
+                      <tr key={l.bote} className="border-b border-tinta-200">
+                        <th
+                          scope="row"
+                          className="py-3.5 pr-4 font-medium tracking-tight whitespace-nowrap text-tinta-950"
+                        >
+                          {l.bote}
+                        </th>
+                        {l.lugares.map((lugar, i) => (
+                          <td
+                            key={t.provas[i]}
+                            className="px-2 py-3.5 text-center text-[0.9375rem] tabular-nums"
+                          >
+                            <LugarNaProva valor={lugar} />
+                          </td>
+                        ))}
+                        <td className="py-3.5 pl-4 text-right tabular-nums">
+                          <Lugar valor={l.final} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 max-w-2xl text-[0.9375rem] leading-relaxed text-tinta-500">
+            P: participou, sem classificação na lista oficial. DNF: largou e não
+            terminou. Ponto: não participou. A lista oficial de vela pontua
+            quatro provas. Classificações oficiais da Rota dos Baleeiros e da
+            Semana dos Baleeiros de {epoca.ano}.
           </p>
         </div>
 

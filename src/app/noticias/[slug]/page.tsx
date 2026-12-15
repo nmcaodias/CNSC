@@ -174,6 +174,11 @@ export default async function NoticiaPagina({ params }: Props) {
       {/* O texto numa coluna centrada, à medida de uma leitura confortável */}
       <Section>
         <article className="mx-auto max-w-[42rem]">
+          {noticia.capa?.legenda && (
+            <p className="-mt-6 mb-10 border-b border-tinta-200 pb-5 text-[0.9375rem] leading-relaxed text-tinta-500 sm:-mt-10">
+              {noticia.capa.legenda}
+            </p>
+          )}
           {noticia.resumo && (
             <p className="mb-10 text-[1.375rem] leading-[1.6] text-tinta-950 sm:text-2xl">
               {noticia.resumo}

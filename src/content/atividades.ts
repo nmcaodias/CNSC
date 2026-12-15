@@ -56,9 +56,9 @@ export const atividades: readonly Atividade[] = [
     foto: "escolaDeVela",
     nome: "Formação",
     resumo:
-      "Programa de Formação em Vela e Remo Tradicional, com uma embarcação tipo CAFRE construída pelos sócios com o Município.",
+      "Programa de Formação em Vela e Remo Tradicional, com uma embarcação tipo CAFRE construída pelos sócios, em parceria com o Município e a Associação Cultural Terra Baleeira.",
     descricao:
-      "Com o Município das Lajes do Pico, o clube está a construir uma embarcação tipo CAFRE, à escala de quem começa. O Município cede o kit de construção, os sócios constroem em voluntariado e a embarcação fica do clube. O lançamento está previsto para junho de 2027, com sessões abertas às crianças, às escolas, às famílias e às instituições da freguesia.",
+      "Com o Município das Lajes do Pico, o clube está a construir uma embarcação tipo CAFRE, à escala de quem começa. A Associação Cultural Terra Baleeira cede o kit de construção, pelo contrato-programa assinado com o Município e o clube a 10 de dezembro de 2026; os sócios constroem em voluntariado e a embarcação fica do clube. O lançamento está previsto para junho de 2027, com sessões abertas às crianças, às escolas, às famílias e às instituições da freguesia.",
     detalhes:
       "Em 2026, cerca de 40 pessoas experimentaram o mar com o CAFRE cedido pelo Município.",
   },
