@@ -47,6 +47,11 @@ export async function GET(
       "Content-Type": partes[1],
       // O endereço muda quando o documento muda: pode guardar-se para sempre.
       "Cache-Control": "public, max-age=31536000, immutable",
+      // No Netlify, a cópia guardada é partilhada por todos os servidores
+      // (durable): a fotografia só é lida do Drive uma vez, e não uma vez
+      // por servidor, o que poupa execuções da função.
+      "Netlify-CDN-Cache-Control":
+        "public, durable, max-age=31536000, immutable",
     },
   });
 }

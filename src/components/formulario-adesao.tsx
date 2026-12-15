@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ligacao";
 import { useState } from "react";
 import {
   categorias,

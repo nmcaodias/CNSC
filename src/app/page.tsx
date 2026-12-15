@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ligacao";
 import { clube } from "@/content/clube";
 import { atividades } from "@/content/atividades";
 import { IconeAtividade } from "@/components/icones";
@@ -47,8 +47,8 @@ const galeria = [
   fotos.ondasNaVila,
 ];
 
-// As últimas notícias vêm do Drive: a página volta a lê-lo de minuto a minuto.
-export const revalidate = 60;
+// As últimas notícias vêm do Drive: a página volta a lê-lo de hora a hora.
+export const revalidate = 3600;
 
 export default async function Home() {
   const { noticias } = await obterNoticias();

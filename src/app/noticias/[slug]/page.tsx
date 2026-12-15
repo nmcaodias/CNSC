@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ligacao";
 import { notFound } from "next/navigation";
 import { obterNoticia, obterNoticias } from "@/lib/noticias";
 import { formatarData } from "@/lib/format";
@@ -24,8 +24,8 @@ const colunas: Record<number, string> = {
 };
 
 // Notícias novas no Drive ganham página no primeiro pedido; as que já
-// existem voltam a ser lidas de minuto a minuto.
-export const revalidate = 60;
+// existem voltam a ser lidas de hora a hora (ou logo, com /api/drive/atualizar).
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   const { noticias } = await obterNoticias();

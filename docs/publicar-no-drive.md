@@ -1,7 +1,7 @@
 # Publicar relatórios, notícias, contas e fotografias pelo Google Drive
 
 O site lê três pastas e uma folha de cálculo do Google Drive do clube. O que se põe nelas aparece
-no site **sozinho, em cerca de um minuto**, sem ser preciso publicar o site de
+no site **sozinho, numa hora no máximo**, sem ser preciso publicar o site de
 novo.
 
 Estão todas na pasta **CNSC → CNSC - Site** do Drive do clube. Não as tire
@@ -16,10 +16,13 @@ site deixa de as ver.
 - **Galeria** — fotografias, numa subpasta por ano. Aparecem na galeria do
   site.
 
-Com pressa? Depois de publicar, abra **`<endereço do site>/api/drive/atualizar`**
+Quer que apareça já? Depois de publicar, abra **`<endereço do site>/api/drive/atualizar`**
 (por exemplo `https://clubenauticosantacruz.pt/api/drive/atualizar`). O site
 volta a ler o Drive logo, e a alteração aparece na visita seguinte. Vale a
 pena guardar esse endereço nos favoritos.
+
+O site só volta a ler o Drive sozinho de hora a hora porque, no Netlify,
+cada leitura gasta créditos do plano gratuito.
 
 ---
 
@@ -149,8 +152,8 @@ para quem tiver o link.
 1. Abra a pasta **Galeria**. Lá dentro há uma subpasta por ano, com o ano
    à cabeça do nome: `2027`, ou `2027 Regata JBM` se quiser separar por
    acontecimento. Se o ano ainda não tiver pasta, crie-a.
-2. Arraste as fotografias para a subpasta certa. Em menos de um minuto
-   aparecem na galeria, no ano dessa pasta, antes das que já lá estavam.
+2. Arraste as fotografias para a subpasta certa. Numa hora, no máximo (ou
+   logo, com o endereço de atualizar), aparecem na galeria, no ano dessa pasta, antes das que já lá estavam.
 3. **Escreva uma descrição em cada fotografia** (botão direito →
    _Informações do ficheiro_ → _Descrição_): uma frase sobre o que se vê,
    como "Companha feminina a remar dentro do porto". É o que lê quem não
@@ -267,8 +270,8 @@ pena criar lá uma chave nova e trocar `GOOGLE_API_KEY`.
   `src/lib/relatorios.ts`, `src/lib/noticias.ts`, `src/lib/galeria.ts` e
   `src/lib/google-docs.ts`
   (conversão do Documento Google em blocos).
-- As páginas que usam o Drive exportam `revalidate = 60`: são servidas da
-  cache e refeitas em segundo plano, no máximo uma vez por minuto. Precisam
+- As páginas que usam o Drive exportam `revalidate = 3600`: são servidas da
+  cache e refeitas em segundo plano, no máximo uma vez por hora. Precisam
   de um alojamento que corra Next.js no servidor (o site está no Netlify).
   Alojamento só de ficheiros estáticos não serve.
 - Se o Drive falhar durante o `npm run build`, a construção não pára: as

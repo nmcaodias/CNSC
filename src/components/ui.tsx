@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ligacao";
 import Image from "next/image";
 import type { ComponentProps, ReactNode } from "react";
 import { fotos, type NomeFoto } from "@/content/fotos";

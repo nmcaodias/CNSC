@@ -3,7 +3,7 @@
  *
  * O site não guarda os relatórios nem as notícias: lê-os de pastas do Drive
  * do clube, partilhadas como "Qualquer pessoa com o link pode ver". Cada
- * página volta a ler o Drive no máximo uma vez por minuto (ver
+ * página volta a ler o Drive no máximo uma vez por hora (ver
  * `REVALIDAR`), por isso o que se põe na pasta aparece no site sozinho, sem
  * publicar o site de novo.
  *
@@ -22,8 +22,14 @@
 
 import "server-only";
 
-/** Segundos entre leituras do Drive. As páginas exportam o mesmo número. */
-export const REVALIDAR = 60;
+/**
+ * Segundos entre leituras do Drive. As páginas exportam o mesmo número.
+ *
+ * Uma hora, e não um minuto: no Netlify cada vez que uma página é refeita
+ * gasta créditos de computação. Quem publica e tem pressa abre
+ * /api/drive/atualizar, e a alteração aparece logo.
+ */
+export const REVALIDAR = 3600;
 
 /** Etiqueta de cache de todas as leituras do Drive. */
 export const ETIQUETA = "drive";

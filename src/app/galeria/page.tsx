@@ -5,8 +5,8 @@ import { Galeria, type FotoGaleria } from "@/components/galeria";
 import { fotosDoDrive, temaDoTexto } from "@/lib/galeria";
 import { artigosDoClube } from "@/content/artigos";
 
-// As fotografias da pasta "Galeria" do Drive aparecem em menos de um minuto.
-export const revalidate = 60;
+// As fotografias da pasta "Galeria" do Drive aparecem numa hora, no máximo.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Galeria",

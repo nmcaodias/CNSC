@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 };
 
 // As contas e os documentos vêm do Drive: a página volta a lê-lo de
-// minuto a minuto.
-export const revalidate = 60;
+// hora a hora.
+export const revalidate = 3600;
 
 export default async function Transparencia() {
   const [{ relatorios, institucionais, doDrive }, contas] = await Promise.all([

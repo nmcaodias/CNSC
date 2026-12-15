@@ -5,6 +5,11 @@
 # - Em cada push para o main (ou seja, cada merge): verifica outra vez e,
 #   se tudo passar, publica — atualiza o branch `producao`, que é o branch
 #   que o Netlify está ligado a publicar.
+# - Cada publicação gasta 15 dos 300 créditos mensais do Netlify. Por isso,
+#   se o merge só mexeu no que não vai para o site (documentação, testes,
+#   esta pipeline, scripts de apoio), não se publica: o `producao` fica
+#   onde está e apanha essas alterações na publicação seguinte.
+# - "Run workflow" no separador Actions, no main, publica sempre.
 #
 # Ver docs/deploy.md.
 
@@ -60,7 +65,7 @@ jobs:
   publicar:
     name: Publicar
     needs: verificar
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment:
@@ -76,6 +81,38 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Ver se há alterações ao site
+        id: alteracoes
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          if [ "$EVENTO" = "workflow_dispatch" ]; then
+            echo "Publicação pedida à mão."
+            echo "publicar=sim" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! git rev-parse --verify --quiet origin/producao > /dev/null; then
+            echo "Ainda não há branch producao."
+            echo "publicar=sim" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Tudo o que mudou desde a última publicação, menos o que não
+          # entra no site.
+          mudou=$(git diff --name-only origin/producao HEAD -- . \
+            ':(exclude)docs/**' ':(exclude)tests/**' ':(exclude).github/**' \
+            ':(exclude)scripts/**' ':(exclude)*.md' ':(exclude).env.example' \
+            ':(exclude)vitest.config.mts' ':(exclude)eslint.config.mjs' \
+            ':(exclude).gitignore')
+          if [ -n "$mudou" ]; then
+            echo "Ficheiros do site alterados:"
+            echo "$mudou"
+            echo "publicar=sim" >> "$GITHUB_OUTPUT"
+          else
+            echo "Só mudou documentação, testes ou ferramentas: não se publica (poupa 15 créditos)."
+            echo "publicar=nao" >> "$GITHUB_OUTPUT"
+          fi
+
       # O Netlify publica sozinho quando o branch `producao` muda.
       - name: Atualizar o branch producao
+        if: steps.alteracoes.outputs.publicar == 'sim'
         run: git push --force origin HEAD:refs/heads/producao

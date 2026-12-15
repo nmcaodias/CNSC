@@ -3,8 +3,8 @@
  *
  * A pasta "Galeria" (DRIVE_PASTA_GALERIA) tem uma subpasta por ano ou por
  * acontecimento, com o ano à cabeça do nome: "2026", "2027 Regata JBM". As
- * fotografias que se põem lá aparecem na galeria do site em menos de um
- * minuto, a seguir às que já estão no site. Fotografias soltas na pasta, ou
+ * fotografias que se põem lá aparecem na galeria do site numa hora, no
+ * máximo, a seguir às que já estão no site. Fotografias soltas na pasta, ou
  * em subpastas sem ano no nome, ficam em "Sem data".
  *
  * A descrição da fotografia no Drive (botão direito → Informações do
