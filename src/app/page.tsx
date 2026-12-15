@@ -13,7 +13,8 @@ import { fotos } from "@/content/fotos";
 
 // O terceiro é da época de 2026 (relatório de atividades da Direção):
 // atualize-o no fim de cada época. O quarto lugar da faixa é o convite
-// "Junta-te ao clube", mais abaixo.
+// "Junta-te ao clube", mais abaixo: é um convite a ser atleta e a participar
+// nas atividades, não a pagar quota (isso é na página dos sócios).
 const numeros = [
   { valor: "04", rotulo: "botes baleeiros classificados" },
   {
@@ -101,10 +102,10 @@ export default async function Home() {
           ))}
           {/* O quarto lugar: o convite */}
           <div className={`border-tinta-200 py-8 ${separadores[3]}`}>
-            <dt className="sr-only">Ser sócio</dt>
+            <dt className="sr-only">Ser atleta do clube</dt>
             <dd>
               <Link
-                href="/socios/adesao"
+                href="/atividades#participar"
                 className="group block rounded-lg focus-visible:outline-offset-4"
               >
                 <span className="flex h-10 items-center gap-2.5 text-[1.75rem] font-medium tracking-tight whitespace-nowrap text-tinta-950 transition-colors group-hover:text-mar-600">
@@ -117,8 +118,7 @@ export default async function Home() {
                   </span>
                 </span>
                 <span className="mt-2 block text-[0.9375rem] leading-snug text-tinta-500">
-                  {formatarEuros(categoriaPadrao.quotaAnualCentimos)} por ano,
-                  sem joia de inscrição
+                  Sê nosso atleta: vela, remo e pesca desportiva
                 </span>
               </Link>
             </dd>

@@ -26,8 +26,8 @@ function Autoria({ foto }: { foto: TipoFoto }) {
 }
 
 /**
- * A frota do clube: cada bote com a sua fotografia, a alternar de lado, a
- * lancha Açoreana e as regras para sair num bote. Vive na página O Clube.
+ * A frota: cada bote do clube com a sua fotografia, a alternar de lado, a
+ * lancha Açoreana e o São Joaquim (associados) e as regras para sair num bote. Vive na página O Clube.
  */
 export function Frota() {
   return (
@@ -131,22 +131,25 @@ export function Frota() {
               <p className="mt-2 font-mono text-[0.875rem] text-tinta-500">
                 {e.registo}
               </p>
-              <p className="mt-6 leading-relaxed text-tinta-700">
-                A lancha baleeira do clube. Nas regatas é a embarcação de apoio:
-                leva as boias do percurso e acompanha os botes.
+              {e.de && (
+                <p className="mt-6 leading-relaxed text-tinta-900">{e.de}</p>
+              )}
+              <p className="mt-3 leading-relaxed text-tinta-700">
+                Nas regatas é a embarcação de apoio: leva as boias do percurso e
+                acompanha os botes.
               </p>
             </div>
           </div>
         </Section>
       ))}
 
-      {/* Associadas: andam com o clube, mas não são do clube */}
+      {/* Associados: andam com o clube, mas não são do clube */}
       <Section className="border-t border-tinta-200 !py-14 sm:!py-16">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
-            <p className="rotulo">Associadas ao clube</p>
+            <p className="rotulo">Associado ao clube</p>
             <p className="mt-4 max-w-sm leading-relaxed text-tinta-700">
-              Duas embarcações que andam com o clube e têm dono próprio.
+              Um bote que corre com o clube e tem dono próprio.
             </p>
           </div>
           <dl className="divide-y divide-tinta-200 border-y border-tinta-200">

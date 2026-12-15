@@ -227,8 +227,8 @@ import pescaEmProvaRocha from "@/fotos/pesca-em-prova-rocha.jpg";
  * branco com faixa azul-escura e filete vermelho, interior rosa. Os botes de
  * outros clubes, que aparecem nas regatas, ficam só na página /galeria.
  *
- * A lancha baleeira Açoreana (LP-73-B) é do clube e pode aparecer em
- * qualquer página.
+ * A lancha baleeira Açoreana (LP-73-B) é da Junta de Freguesia das
+ * Ribeiras, associada ao clube, e pode aparecer em qualquer página.
  */
 
 export type Credito = {
@@ -1407,8 +1407,9 @@ export const fotos = {
       licenca: "Direitos reservados ao autor",
     },
   },
-  // Enviada pela Direção para a ficha do bote. Traz o logótipo do festival
-  // Cais Agosto 2024, que não se corta: é o crédito de quem a fez. Na vela
+  // Enviada pela Direção para a ficha do bote, com autorização para a usar
+  // (confirmada pela Direção). Traz o logótipo do festival Cais Agosto 2024,
+  // que não se corta: é o crédito de quem a fez. Na vela
   // de proa lê-se LP-39-B e no casco 53.
   mariaDaBoaViagemCaisAgosto: {
     src: mariaDaBoaViagemCaisAgosto,
@@ -1435,7 +1436,7 @@ export const fotos = {
     src: acoreanaComGenteABordo,
     tema: "lanchas",
     alt: "A lancha baleeira Açoreana, LP-73-B, com gente a bordo e as boias cor de laranja do percurso, junto à costa de lava.",
-    legenda: "A Açoreana (LP-73-B), a lancha de apoio do clube.",
+    legenda: "A Açoreana (LP-73-B), a lancha de apoio nas regatas.",
   },
   dominoAPortaDaCasaDosBotes: {
     src: dominoAPortaDaCasaDosBotes,

@@ -151,14 +151,14 @@ export function SiteFooter() {
                   <>
                     <Image
                       src={a.logo.claro}
-                      alt={a.nome}
+                      alt={a.detalhe ? `${a.nome}, ${a.detalhe}` : a.nome}
                       width={a.logo.largura}
                       height={a.logo.altura}
                       className="h-14 w-auto sm:h-16 dark:hidden"
                     />
                     <Image
                       src={a.logo.escuro}
-                      alt={a.nome}
+                      alt={a.detalhe ? `${a.nome}, ${a.detalhe}` : a.nome}
                       width={a.logo.largura}
                       height={a.logo.altura}
                       className="hidden h-14 w-auto sm:h-16 dark:block"

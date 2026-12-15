@@ -64,17 +64,13 @@ export const SITE_URL =
 /**
  * LOGÓTIPO
  *
- * O emblema do clube, em `public/logo.png`. É ele que aparece no cabeçalho
- * e no rodapé.
- *
- * Para o trocar, ponha o novo ficheiro em `public/` e escreva aqui o
- * caminho, com barra à frente. Se puser `null`, o site passa a usar o
- * emblema desenhado em SVG (`src/components/logo.tsx`), que é um redesenho
- * e não o original. É também esse o recurso se o ficheiro faltar.
+ * O emblema original do clube, em `public/logo.png`. É ele que aparece no
+ * cabeçalho e no rodapé. Para o trocar, substitua esse ficheiro (quadrado,
+ * fundo transparente) ou ponha outro em `public/` e escreva aqui o caminho.
  *
  * O ícone do separador do browser é à parte: `src/app/icon.png`.
  */
-export const logoFicheiro: string | null = "/logo.png";
+export const logoFicheiro = "/logo.png";
 
 export type LigacaoMenu = { href: string; label: string };
 export type ItemMenu =
@@ -114,7 +110,7 @@ export const ligacoesMenu: readonly LigacaoMenu[] = navegacao.flatMap((i) =>
  * Cada logótipo tem duas versões de fundo transparente, em `public/apoios/`:
  * `-claro` (tinta escura, para o tema claro) e `-escuro` (branco, para o
  * tema escuro). Sem `logo`, aparece o nome por extenso, com o serviço
- * (`detalhe`) por baixo.
+ * (`detalhe`) por baixo; com `logo`, o `detalhe` entra no texto alternativo.
  */
 export type Apoio = {
   nome: string;
@@ -124,9 +120,17 @@ export type Apoio = {
 
 export const apoios: readonly Apoio[] = [
   // Apoio à Salvaguarda do Património Baleeiro: obras nos botes e formação.
-  // Falta o logótipo oficial (duas versões, como os outros) em `public/apoios/`:
-  // tem de ser o ficheiro das normas gráficas do Governo, não um redesenho.
-  { nome: "Governo dos Açores", detalhe: "Direção Regional da Cultura" },
+  // O logótipo é o da Cultura do Governo dos Açores, enviado pela Direção.
+  {
+    nome: "Governo dos Açores",
+    detalhe: "Direção Regional da Cultura",
+    logo: {
+      claro: "/apoios/governo-dos-acores-cultura-claro.png",
+      escuro: "/apoios/governo-dos-acores-cultura-escuro.png",
+      largura: 532,
+      altura: 156,
+    },
+  },
   {
     nome: "Município das Lajes do Pico",
     logo: {
