@@ -203,6 +203,32 @@ import baleeiroNationalGeographic from "@/fotos/baleeiro-national-geographic.jpg
 // não mostrar as crianças que estavam em primeiro plano.
 import dominoAPortaDaCasaDosBotes from "@/fotos/domino-a-porta-da-casa-dos-botes.jpg";
 
+// Do Drive do clube (pastas de 2026: regatas, obras do Boavista e galeria
+// do site), passadas a 15 de dezembro de 2026.
+import boteEACosta2026 from "@/fotos/regata-2026-bote-e-a-costa.jpg";
+import boteDePerto2026 from "@/fotos/regata-2026-bote-de-perto.jpg";
+import frotaAtras2026 from "@/fotos/regata-2026-frota-atras.jpg";
+import boteAdornado2026 from "@/fotos/regata-2026-bote-adornado.jpg";
+import quatroVelas2026 from "@/fotos/regata-2026-quatro-velas.jpg";
+import doisBotes2026 from "@/fotos/regata-2026-dois-botes.jpg";
+import aBolina2026 from "@/fotos/regata-2026-a-bolina.jpg";
+import companhaABorda2026 from "@/fotos/regata-2026-companha-a-borda.jpg";
+import obrasCavernasNovas from "@/fotos/obras-boavista-cavernas-novas.jpg";
+import obrasCascoNu from "@/fotos/obras-boavista-casco-nu.jpg";
+import obrasCostado from "@/fotos/obras-boavista-costado.jpg";
+import obrasALuzDoFoco from "@/fotos/obras-boavista-a-luz-do-foco.jpg";
+import obrasPorDentro from "@/fotos/obras-boavista-por-dentro.jpg";
+import obrasSociosABordo from "@/fotos/obras-boavista-socios-a-bordo.jpg";
+import obrasDeProa from "@/fotos/obras-boavista-de-proa.jpg";
+import obrasInteriorRosa from "@/fotos/obras-boavista-interior-rosa.jpg";
+import obrasPintado from "@/fotos/obras-boavista-pintado.jpg";
+import obrasProaPintada from "@/fotos/obras-boavista-proa-pintada.jpg";
+import velaJuntoAoCais2026 from "@/fotos/festival-vela-junto-ao-cais.jpg";
+import velaNaBaia2026 from "@/fotos/festival-vela-na-baia.jpg";
+import boavistaFemininoDeFrente from "@/fotos/boavista-feminino-de-frente.jpg";
+import trilhoGrupo2026 from "@/fotos/trilho-grupo-a-porta-do-clube.jpg";
+import trilhoNaLava2026 from "@/fotos/trilho-na-lava.jpg";
+
 // Pesca desportiva: fotografias de prova, enviadas pela Direção.
 import pescaEmProvaCanal from "@/fotos/pesca-em-prova-canal.jpg";
 import pescaEmProvaRocha from "@/fotos/pesca-em-prova-rocha.jpg";
@@ -1435,6 +1461,205 @@ export const fotos = {
       autor: "Semana do Mar (Horta)",
       licenca: "Direitos reservados à organização",
     },
+  },
+  // Do Drive do clube, 2026: a regata de vela (fotografias de Rui Costa),
+  // as obras do Boavista e o festival.
+  boteEACosta2026: {
+    src: boteEACosta2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Bote baleeiro à vela, de casco branco, visto da lancha de apoio, com a costa do Pico atrás e o céu carregado de nuvens.",
+    legenda: "Regata de vela de 2026, vista da lancha.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  boteDePerto2026: {
+    src: boteDePerto2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Bote baleeiro à vela a passar de perto, com a vela grande cheia e a esteira da lancha em primeiro plano.",
+    legenda: "Regata de vela de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  frotaAtras2026: {
+    src: frotaAtras2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Um bote à vela à frente e outros três atrás, vistos da popa da lancha, com a esteira branca na água.",
+    legenda: "A frota à vela, na regata de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  boteAdornado2026: {
+    src: boteAdornado2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Bote baleeiro adornado pelo vento, em mar azul e céu limpo.",
+    legenda: "Regata de vela de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  quatroVelas2026: {
+    src: quatroVelas2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Quatro botes à vela em fila, ao largo, debaixo de um céu de nuvens altas.",
+    legenda: "Regata de vela de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  doisBotes2026: {
+    src: doisBotes2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Dois botes à vela lado a lado: no primeiro, a companha sentada à borda; no segundo, um símbolo verde pintado na vela.",
+    legenda: "Regata de vela de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  aBolina2026: {
+    src: aBolina2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Bote baleeiro à vela, inclinado, a cortar um mar azul-escuro.",
+    legenda: "Regata de vela de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  companhaABorda2026: {
+    src: companhaABorda2026,
+    tema: "vela",
+    ano: 2026,
+    alt: "Bote à vela visto de muito perto, com a companha de azul sentada à borda, e outro bote atrás, junto à costa.",
+    legenda: "Regata de vela de 2026.",
+    credito: {
+      autor: "Rui Costa",
+      licenca: "Fotografia de sócio, cedida ao clube",
+    },
+  },
+  obrasCavernasNovas: {
+    src: obrasCavernasNovas,
+    tema: "cais",
+    ano: 2026,
+    alt: "Cavernas novas de madeira, já cortadas à medida, alinhadas no chão da oficina.",
+    legenda: "As cavernas novas do Boavista, nas obras de 2026.",
+  },
+  obrasCascoNu: {
+    src: obrasCascoNu,
+    tema: "cais",
+    ano: 2026,
+    alt: "O casco de um bote baleeiro em cavaletes na oficina, raspado até à madeira.",
+    legenda: "O Boavista com o casco raspado, nas obras de 2026.",
+  },
+  obrasCostado: {
+    src: obrasCostado,
+    tema: "cais",
+    ano: 2026,
+    alt: "O costado de um bote visto de perto, com as tábuas de madeira à vista e restos de tinta azul junto à borda.",
+    legenda: "O costado do Boavista, antes da pintura.",
+  },
+  obrasALuzDoFoco: {
+    src: obrasALuzDoFoco,
+    tema: "cais",
+    ano: 2026,
+    alt: "Dois sócios junto ao casco de madeira do bote, à luz de um foco, na oficina.",
+    legenda: "Trabalho à noite no Boavista, nas obras de 2026.",
+  },
+  obrasPorDentro: {
+    src: obrasPorDentro,
+    tema: "cais",
+    ano: 2026,
+    alt: "O interior de um bote baleeiro visto da proa, com as cavernas e os bancos à vista, na oficina.",
+    legenda: "O Boavista por dentro, nas obras de 2026.",
+  },
+  obrasSociosABordo: {
+    src: obrasSociosABordo,
+    tema: "cais",
+    ano: 2026,
+    alt: "Três sócios sentados dentro do bote, a trabalhar no fundo, entre bancos pintados de azul.",
+    legenda: "Sócios a trabalhar dentro do Boavista, nas obras de 2026.",
+  },
+  obrasDeProa: {
+    src: obrasDeProa,
+    tema: "cais",
+    ano: 2026,
+    alt: "O bote visto de proa, em cavaletes, com um sócio de cada lado, na oficina.",
+    legenda: "O Boavista visto de proa, nas obras de 2026.",
+  },
+  obrasInteriorRosa: {
+    src: obrasInteriorRosa,
+    tema: "cais",
+    ano: 2026,
+    alt: "O interior cor-de-rosa do bote, pintado de novo, visto da popa.",
+    legenda: "O interior do Boavista, pintado de novo.",
+  },
+  obrasPintado: {
+    src: obrasPintado,
+    tema: "cais",
+    ano: 2026,
+    alt: "O casco do bote já pintado: branco, com a faixa azul e o filete vermelho, a brilhar à luz da oficina.",
+    legenda: "O Boavista pintado, no fim das obras de 2026.",
+  },
+  obrasProaPintada: {
+    src: obrasProaPintada,
+    tema: "cais",
+    ano: 2026,
+    alt: "A proa do bote pintada de branco, com a faixa azul e a borda cor-de-rosa, sobre cavaletes.",
+    legenda: "A proa do Boavista, pronta para voltar ao mar.",
+  },
+  velaJuntoAoCais2026: {
+    src: velaJuntoAoCais2026,
+    tema: "escola",
+    ano: 2026,
+    alt: "Um pequeno barco à vela a navegar junto ao cais, com a encosta verde e casas brancas ao fundo.",
+    legenda: "Vela ligeira na baía de Santa Cruz, em 2026.",
+  },
+  velaNaBaia2026: {
+    src: velaNaBaia2026,
+    tema: "escola",
+    ano: 2026,
+    alt: "Um pequeno barco à vela sozinho na baía, com nuvens baixas sobre a encosta.",
+    legenda: "Vela ligeira na baía de Santa Cruz, em 2026.",
+  },
+  boavistaFemininoDeFrente: {
+    src: boavistaFemininoDeFrente,
+    tema: "remo",
+    ano: 2026,
+    alt: "A companha feminina a remar num bote do clube, vista de frente, com a oficial de pé à popa.",
+    legenda: "A companha feminina do Boavista, em 2026.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  trilhoGrupo2026: {
+    src: trilhoGrupo2026,
+    tema: "festa",
+    ano: 2026,
+    alt: "Um grupo grande de participantes do trilho, em pose, em frente à Casa dos Botes.",
+    legenda: "O grupo do trilho, à porta do clube, no festival de 2026.",
+  },
+  trilhoNaLava2026: {
+    src: trilhoNaLava2026,
+    tema: "festa",
+    ano: 2026,
+    alt: "Participantes do trilho a caminhar em fila sobre a lava, entre erva alta, com o mar ao fundo.",
+    legenda: "O trilho do festival de 2026.",
   },
   // Enviada pela Direção a 15 de dezembro de 2026. A marca do fotógrafo
   // fica na imagem, sem cortes: é dele, com direitos reservados.

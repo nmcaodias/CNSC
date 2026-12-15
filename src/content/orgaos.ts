@@ -88,9 +88,13 @@ export type Orgao = {
 };
 
 /**
- * Órgãos sociais. A Direção está preenchida; a Mesa da Assembleia Geral
- * e o Conselho Fiscal continuam por confirmar — enquanto um nome for
- * "A CONFIRMAR", a página mostra o aviso e esconde esse órgão.
+ * Órgãos sociais, como constam do termo de posse de 15 de março de 2026
+ * (ata n.º 13) e do Plano de Desenvolvimento Desportivo 2027, que traz os
+ * nomes com acentos. Eleitos na Assembleia Geral de 8 de março de 2026.
+ *
+ * A ata só tem nome e apelido dos membros da Assembleia Geral e do
+ * Conselho Fiscal; os nomes completos entram quando a Direção os der.
+ * Enquanto um nome for "A CONFIRMAR", a página esconde esse órgão.
  */
 export const orgaosSociais: readonly Orgao[] = [
   {
@@ -99,10 +103,10 @@ export const orgaosSociais: readonly Orgao[] = [
       { cargo: "Presidente", nome: "Rodrigo Tavares Quadros" },
       { cargo: "Vice-presidente", nome: "Rafael Francisco Fontes Costa" },
       { cargo: "Vice-presidente", nome: "Daniel Silva Goulart" },
+      { cargo: "Secretária", nome: "Leila Gonçalves" },
       { cargo: "Tesoureiro", nome: "Gustavo Fontes Xavier Jorge" },
       { cargo: "Vogal", nome: "Carlos Filipe Rodrigues Costa" },
       { cargo: "Vogal", nome: "Nuno Miguel de Castro de Amorim Oliveira Dias" },
-      { cargo: "Vogal", nome: "Leila Gonçalves" },
       { cargo: "Vogal", nome: "Délcio Arménio da Silva" },
       { cargo: "Vogal", nome: "Gustavo Silveira Pinheiro Machado" },
       { cargo: "Vogal", nome: "Gaspar Ávila Batista" },
@@ -120,21 +124,23 @@ export const orgaosSociais: readonly Orgao[] = [
       { cargo: "Vogal", nome: "Daniel Ribeiro Ferro" },
       { cargo: "Vogal", nome: "Marco Aurélio Simas Fagundes" },
       { cargo: "Vogal", nome: "Silvio Manuel Soares Gonçalves" },
+      { cargo: "Vogal", nome: "Heber Leal" },
     ],
   },
   {
     nome: "Mesa da Assembleia Geral",
     membros: [
-      { cargo: "Presidente", nome: "A CONFIRMAR" },
-      { cargo: "Secretário", nome: "A CONFIRMAR" },
+      { cargo: "Presidente", nome: "Jéssica Azevedo" },
+      { cargo: "Vice-presidente", nome: "César Tavares" },
+      { cargo: "Secretário", nome: "Walter Machado" },
     ],
   },
   {
     nome: "Conselho Fiscal",
     membros: [
-      { cargo: "Presidente", nome: "A CONFIRMAR" },
-      { cargo: "Vogal", nome: "A CONFIRMAR" },
-      { cargo: "Vogal", nome: "A CONFIRMAR" },
+      { cargo: "Presidente", nome: "Rui Fernando Azevedo Costa" },
+      { cargo: "Secretário", nome: "Jorge Silva" },
+      { cargo: "Relator", nome: "Luís Machado" },
     ],
   },
 ] as const;

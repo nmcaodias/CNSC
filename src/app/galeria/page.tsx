@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { fotos } from "@/content/fotos";
 import { PageHeader, Section } from "@/components/ui";
 import { Galeria, type FotoGaleria } from "@/components/galeria";
-import { fotosDoDrive } from "@/lib/galeria";
+import { fotosDoDrive, temaDoTexto } from "@/lib/galeria";
+import { artigosDoClube } from "@/content/artigos";
 
 // As fotografias da pasta "Galeria" do Drive aparecem em menos de um minuto.
 export const revalidate = 60;
@@ -26,9 +27,41 @@ const doSite: FotoGaleria[] = Object.entries(fotos).map(([nome, f]) => ({
   tema: f.tema,
 }));
 
+/**
+ * As fotografias dos artigos do Clube (a capa e as do texto) também são
+ * memórias: entram no ano do artigo, com a legenda que lá têm.
+ */
+const dosArtigos: FotoGaleria[] = artigosDoClube.flatMap((a) => {
+  const imagens = [
+    ...(a.capa ? [a.capa] : []),
+    ...a.corpo.flatMap((b) =>
+      typeof b === "string"
+        ? []
+        : b.tipo === "imagem"
+          ? [b.imagem]
+          : b.tipo === "galeria"
+            ? b.imagens
+            : [],
+    ),
+  ];
+  return imagens.map((i) => ({
+    id: i.src,
+    src: i.src,
+    largura: i.largura,
+    altura: i.altura,
+    alt: i.alt,
+    legenda: i.legenda,
+    ano: Number(a.data.slice(0, 4)),
+    tema: temaDoTexto(i.alt),
+  }));
+});
+
 export default async function GaleriaPagina() {
   // As do Drive vêm primeiro: são as mais recentes de cada ano.
-  const todas = [...(await fotosDoDrive()), ...doSite];
+  const vistas = new Set<string>();
+  const todas = [...(await fotosDoDrive()), ...dosArtigos, ...doSite].filter(
+    (f) => !vistas.has(f.id) && vistas.add(f.id),
+  );
 
   return (
     <>
