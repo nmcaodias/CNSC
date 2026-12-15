@@ -187,6 +187,17 @@ import ondasNaVila from "@/fotos/ondas-na-vila.jpg";
 import pauDeSebo from "@/fotos/pau-de-sebo.jpg";
 import corridaDeSacos from "@/fotos/corrida-de-sacos.jpg";
 
+// Os quatro botes, um a um: fotografias de terceiros enviadas pela Direção.
+// Mantêm a marca do autor e levam crédito.
+import saoJoaoAVela from "@/fotos/sao-joao-a-vela.jpg";
+import saoMiguelAVela from "@/fotos/sao-miguel-a-vela.jpg";
+import mariaDaBoaViagemAVela from "@/fotos/maria-da-boa-viagem-a-vela.jpg";
+import boavistaAVela from "@/fotos/boavista-a-vela.jpg";
+
+// Pesca desportiva: fotografias de prova, enviadas pela Direção.
+import pescaEmProvaCanal from "@/fotos/pesca-em-prova-canal.jpg";
+import pescaEmProvaRocha from "@/fotos/pesca-em-prova-rocha.jpg";
+
 /**
  * FOTOGRAFIAS DO CLUBE
  *
@@ -217,7 +228,7 @@ export type Credito = {
   autor: string;
   licenca: string;
   /** Página de origem da imagem, quando houver. */
-  url: string;
+  url?: string;
 };
 
 export type Foto = {
@@ -246,6 +257,7 @@ export const temas = {
   festa: "Festa e público",
   escola: "Escola e canoagem",
   vila: "A vila e a costa",
+  pesca: "Pesca desportiva",
 } as const;
 
 export type Tema = keyof typeof temas;
@@ -1363,11 +1375,64 @@ export const fotos = {
     tema: "festa",
     alt: "Crianças numa corrida de sacos em frente à igreja, na festa da freguesia.",
   },
+  saoJoaoAVela: {
+    src: saoJoaoAVela,
+    tema: "vela",
+    alt: "O bote São João à vela junto à costa do Pico, com uma ave vermelha pintada na vela grande e a cruz de Cristo na giba.",
+    legenda: "O São João (LP-39-B) à vela.",
+    credito: {
+      autor: "Magda Oliveira",
+      licenca: "Direitos reservados à autora",
+    },
+  },
+  saoMiguelAVela: {
+    src: saoMiguelAVela,
+    tema: "vela",
+    alt: "O bote São Miguel à vela, adornado pelo vento junto à costa do Pico, com a âncora e a cruz pintadas na vela grande.",
+    legenda: "O São Miguel (LP-51-B) à vela.",
+    credito: {
+      autor: "Magda Oliveira",
+      licenca: "Direitos reservados à autora",
+    },
+  },
+  mariaDaBoaViagemAVela: {
+    src: mariaDaBoaViagemAVela,
+    tema: "vela",
+    ano: 2015,
+    alt: "O bote Maria da Boa Viagem à vela junto à costa, com uma rosa dos ventos pintada na vela grande e a companha sentada na borda.",
+    legenda: "O Maria da Boa Viagem (LP-53-B) à vela, em 2015.",
+    credito: {
+      autor: "José Macedo",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boavistaAVela: {
+    src: boavistaAVela,
+    tema: "vela",
+    alt: "O bote Boavista à vela em mar aberto, com a cruz de Cristo vermelha na vela grande e a companha deitada a bordo.",
+    legenda: "O Boavista (LP-59-B) à vela, na Semana do Mar, na Horta.",
+    credito: {
+      autor: "Semana do Mar (Horta)",
+      licenca: "Direitos reservados à organização",
+    },
+  },
+  pescaEmProvaCanal: {
+    src: pescaEmProvaCanal,
+    tema: "pesca",
+    ano: 2024,
+    alt: "Um pescador em prova, de colete e boné do clube, de pé na rocha de lava junto à placa do pesqueiro B.03, com o canal e a ilha do Faial ao fundo.",
+  },
+  pescaEmProvaRocha: {
+    src: pescaEmProvaRocha,
+    tema: "pesca",
+    ano: 2024,
+    alt: "Um pescador em prova, de cana na mão, na rocha de lava junto à placa do pesqueiro A.03, com o mar aberto atrás.",
+  },
 } as const satisfies Record<string, Foto>;
 
 export type NomeFoto = keyof typeof fotos;
 
-/** Fotos que precisam de atribuição. Hoje nenhuma: são todas do clube. */
+/** Fotos que precisam de atribuição: as que não são do clube. */
 const todas: readonly Foto[] = Object.values(fotos);
 
 export const fotosComCredito = todas.filter(

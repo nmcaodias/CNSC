@@ -1,6 +1,6 @@
 import { ButtonLink, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
-import { fotos } from "@/content/fotos";
+import { fotos, type Foto as TipoFoto } from "@/content/fotos";
 import { botesConhecidos, lanchasConhecidas } from "@/content/botes";
 import { epocaAtual, obras2026 } from "@/content/competicao";
 
@@ -10,6 +10,16 @@ const regrasABordo = [
   "Menores só saem com autorização escrita do encarregado de educação.",
   "O mar e as indicações da Capitania mandam: uma saída pode ser cancelada no próprio dia.",
 ];
+
+/** Quem fez a fotografia, quando não é do clube. */
+function Autoria({ foto }: { foto: TipoFoto }) {
+  if (!foto.credito) return null;
+  return (
+    <figcaption className="mt-3 text-[0.8125rem] text-tinta-500">
+      Fotografia: {foto.credito.autor}
+    </figcaption>
+  );
+}
 
 /**
  * A frota do clube: cada bote com a sua fotografia, a alternar de lado, a
@@ -34,12 +44,14 @@ export function Frota() {
               >
                 <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
                   {b.foto && (
-                    <Foto
-                      foto={fotos[b.foto]}
-                      proporcao="paisagem"
-                      sizes="(min-width: 1024px) 34rem, 100vw"
-                      className={i % 2 === 1 ? "lg:order-2" : undefined}
-                    />
+                    <figure className={i % 2 === 1 ? "lg:order-2" : undefined}>
+                      <Foto
+                        foto={fotos[b.foto]}
+                        proporcao="paisagem"
+                        sizes="(min-width: 1024px) 34rem, 100vw"
+                      />
+                      <Autoria foto={fotos[b.foto]} />
+                    </figure>
                   )}
 
                   <div>

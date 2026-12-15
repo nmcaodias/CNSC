@@ -16,16 +16,17 @@ export default function Creditos() {
       <PageHeader
         sobretitulo="Créditos"
         titulo="As imagens deste site"
-        descricao="As fotografias do site são do clube e dos seus sócios, tiradas nas Ribeiras e ao largo da costa sul do Pico."
+        descricao="Quase todas as fotografias do site são do clube e dos seus sócios, tiradas nas Ribeiras e ao largo da costa sul do Pico. As que são de outros autores estão identificadas."
       />
 
       <Section>
         <div className="max-w-2xl space-y-6 leading-relaxed text-tinta-700">
           <p>
-            Todas as fotografias publicadas neste site pertencem ao Clube
-            Náutico de Santa Cruz das Ribeiras. Foram tiradas em regatas, na
-            Semana dos Baleeiros e no dia a dia do porto, e cedidas ao clube
-            por sócios e amigos. Podem ser vistas reunidas na{" "}
+            As fotografias publicadas neste site pertencem ao Clube Náutico de
+            Santa Cruz das Ribeiras, salvo as que têm o nome do autor, listadas
+            no fim desta página. Foram tiradas em regatas, na Semana dos
+            Baleeiros e no dia a dia do porto, e cedidas ao clube por sócios e
+            amigos. Podem ser vistas reunidas na{" "}
             <a
               href="/galeria"
               className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
@@ -80,19 +81,21 @@ export default function Creditos() {
                       <dt className="w-20 shrink-0 text-tinta-500">Licença</dt>
                       <dd className="text-tinta-900">{f.credito.licenca}</dd>
                     </div>
-                    <div className="flex gap-3">
-                      <dt className="w-20 shrink-0 text-tinta-500">Origem</dt>
-                      <dd>
-                        <a
-                          href={f.credito.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="break-all text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
-                        >
-                          Ver origem
-                        </a>
-                      </dd>
-                    </div>
+                    {f.credito.url && (
+                      <div className="flex gap-3">
+                        <dt className="w-20 shrink-0 text-tinta-500">Origem</dt>
+                        <dd>
+                          <a
+                            href={f.credito.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="break-all text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
+                          >
+                            Ver origem
+                          </a>
+                        </dd>
+                      </div>
+                    )}
                   </dl>
                 </div>
               </li>

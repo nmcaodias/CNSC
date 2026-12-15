@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
 import { IconeAtividade } from "@/components/icones";
+import { Foto } from "@/components/foto";
+import { fotos } from "@/content/fotos";
 import { clube } from "@/content/clube";
 import { pesca } from "@/content/competicao";
 
@@ -93,6 +95,28 @@ export default function Pesca() {
             ))}
           </ul>
         </div>
+      </Section>
+
+      {/* Em prova */}
+      <Section className="border-t border-tinta-200">
+        <figure>
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+            <Foto
+              foto={fotos.pescaEmProvaCanal}
+              proporcao="quadrada"
+              sizes="(min-width: 640px) 50vw, 100vw"
+            />
+            <Foto
+              foto={fotos.pescaEmProvaRocha}
+              proporcao="quadrada"
+              sizes="(min-width: 640px) 50vw, 100vw"
+            />
+          </div>
+          <figcaption className="mt-5 text-[0.9375rem] leading-relaxed text-tinta-500">
+            Em prova, em setembro de 2024. Cada pescador tem o seu pesqueiro,
+            marcado com uma placa.
+          </figcaption>
+        </figure>
       </Section>
 
       <section className="border-t border-tinta-200">
