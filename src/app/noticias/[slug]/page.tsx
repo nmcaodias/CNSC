@@ -35,17 +35,34 @@ export async function generateStaticParams() {
 /**
  * A fotografia de capa, para a partilha nas redes e para os motores de
  * busca. Sem capa, a notícia partilha-se com a imagem geral do site.
+ *
+ * Vai pelo otimizador de imagens do Next, a 1200 px de largura: uma
+ * fotografia posta no Drive tal como saiu do telemóvel pesa vários MB, e
+ * o WhatsApp não mostra pré-visualizações desse tamanho.
  */
+const LARGURA_PARTILHA = 1200;
+
 function imagemDePartilha(noticia: Noticia) {
-  if (noticia.imagem) {
-    const { src, alt } = fotos[noticia.imagem];
-    return { url: src.src, width: src.width, height: src.height, alt };
-  }
-  if (noticia.capa) {
-    const { src, alt, largura, altura } = noticia.capa;
-    return { url: src, width: largura, height: altura, alt };
-  }
-  return null;
+  const capa = noticia.imagem
+    ? {
+        src: fotos[noticia.imagem].src.src,
+        alt: fotos[noticia.imagem].alt,
+        largura: fotos[noticia.imagem].src.width,
+        altura: fotos[noticia.imagem].src.height,
+      }
+    : noticia.capa;
+  if (!capa) return null;
+
+  const largura = Math.min(LARGURA_PARTILHA, capa.largura);
+  return {
+    url:
+      capa.largura > LARGURA_PARTILHA
+        ? `/_next/image?url=${encodeURIComponent(capa.src)}&w=${LARGURA_PARTILHA}&q=75`
+        : capa.src,
+    width: largura,
+    height: Math.round((capa.altura * largura) / capa.largura),
+    alt: capa.alt,
+  };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
