@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { JsonLdClube } from "@/components/json-ld";
 import { clube, SITE_URL } from "@/content/clube";
 
 const interTight = Inter_Tight({
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     template: `%s · ${clube.nomeCurto}`,
   },
   description:
-    "Clube Náutico de Santa Cruz das Ribeiras: vela e remo de botes baleeiros, formação náutica e pesca desportiva nas Lajes do Pico, Açores. Torne-se sócio e pague as quotas online.",
+    "Clube Náutico de Santa Cruz das Ribeiras: vela e remo de botes baleeiros, formação náutica e pesca desportiva nas Lajes do Pico, Açores. Peça a adesão online.",
   keywords: [
     "clube náutico",
     "Santa Cruz das Ribeiras",
@@ -45,7 +46,16 @@ export const metadata: Metadata = {
       "Vela e remo de botes baleeiros, formação náutica e pesca desportiva na ilha do Pico. Torne-se sócio online.",
     url: SITE_URL,
   },
+  twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
+};
+
+// A cor da barra do browser no telemóvel acompanha o tema do site.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e0d" },
+  ],
 };
 
 export default function RootLayout({
@@ -65,6 +75,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <JsonLdClube />
       </body>
     </html>
   );

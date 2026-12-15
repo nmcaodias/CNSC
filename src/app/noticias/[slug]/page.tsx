@@ -3,6 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { obterNoticia, obterNoticias } from "@/lib/noticias";
 import { formatarData } from "@/lib/format";
+import { fotos } from "@/content/fotos";
+import { clube, SITE_URL } from "@/content/clube";
+import type { Noticia } from "@/content/noticias";
+import { JsonLdNoticia } from "@/components/json-ld";
 import { Section, Seta } from "@/components/ui";
 import {
   CapaDeFundo,
@@ -28,10 +32,27 @@ export async function generateStaticParams() {
   return noticias.map((n) => ({ slug: n.slug }));
 }
 
+/**
+ * A fotografia de capa, para a partilha nas redes e para os motores de
+ * busca. Sem capa, a notícia partilha-se com a imagem geral do site.
+ */
+function imagemDePartilha(noticia: Noticia) {
+  if (noticia.imagem) {
+    const { src, alt } = fotos[noticia.imagem];
+    return { url: src.src, width: src.width, height: src.height, alt };
+  }
+  if (noticia.capa) {
+    const { src, alt, largura, altura } = noticia.capa;
+    return { url: src, width: largura, height: altura, alt };
+  }
+  return null;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { noticia } = await obterNoticia(slug);
   if (!noticia) return { title: "Notícia não encontrada" };
+  const imagem = imagemDePartilha(noticia);
 
   return {
     title: noticia.titulo,
@@ -42,6 +63,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: noticia.titulo,
       description: noticia.resumo,
       publishedTime: noticia.data,
+      url: `/noticias/${noticia.slug}`,
+      locale: "pt_PT",
+      siteName: clube.nome,
+      ...(imagem && { images: [imagem] }),
     },
   };
 }
@@ -60,6 +85,7 @@ export default async function NoticiaPagina({ params }: Props) {
     .slice(0, 3);
 
   const comFoto = temCapa(noticia);
+  const imagem = imagemDePartilha(noticia);
   const data = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
       <span className={`rotulo ${comFoto ? "!text-white/75" : ""}`}>
@@ -76,6 +102,10 @@ export default async function NoticiaPagina({ params }: Props) {
 
   return (
     <>
+      <JsonLdNoticia
+        noticia={noticia}
+        imagem={imagem ? new URL(imagem.url, SITE_URL).href : undefined}
+      />
       {comFoto ? (
         /* Abertura com a fotografia de capa e o título por cima */
         <header className="relative isolate flex min-h-[34rem] items-end overflow-hidden bg-noite-950 text-white sm:min-h-[40rem] lg:min-h-[78vh]">

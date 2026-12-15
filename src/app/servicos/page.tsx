@@ -3,7 +3,6 @@ import { IconeServico } from "@/components/icones";
 import Image from "next/image";
 import Link from "next/link";
 import { resumoServicos, servicos } from "@/content/servicos";
-import { clube } from "@/content/clube";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
