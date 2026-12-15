@@ -197,6 +197,10 @@ import boavistaAVela from "@/fotos/boavista-a-vela.jpg";
 // A lancha Açoreana, enviada pela Direção.
 import acoreanaComGenteABordo from "@/fotos/acoreana-com-gente-a-bordo.jpg";
 
+// A Casa dos Botes em dia de dominó, enviada pela Direção. Recortada para
+// não mostrar as crianças que estavam em primeiro plano.
+import dominoAPortaDaCasaDosBotes from "@/fotos/domino-a-porta-da-casa-dos-botes.jpg";
+
 // Pesca desportiva: fotografias de prova, enviadas pela Direção.
 import pescaEmProvaCanal from "@/fotos/pesca-em-prova-canal.jpg";
 import pescaEmProvaRocha from "@/fotos/pesca-em-prova-rocha.jpg";
@@ -1424,6 +1428,12 @@ export const fotos = {
     tema: "lanchas",
     alt: "A lancha baleeira Açoreana, LP-73-B, com gente a bordo e as boias cor de laranja do percurso, junto à costa de lava.",
     legenda: "A Açoreana (LP-73-B), a lancha de apoio do clube.",
+  },
+  dominoAPortaDaCasaDosBotes: {
+    src: dominoAPortaDaCasaDosBotes,
+    tema: "cais",
+    alt: 'Um grupo de sócios a jogar dominó numa mesa à porta da Casa dos Botes, um edifício branco de portões azuis com as letras "Clube Náutico de Santa Cruz" na fachada.',
+    legenda: "Dominó à porta da Casa dos Botes.",
   },
   pescaEmProvaCanal: {
     src: pescaEmProvaCanal,

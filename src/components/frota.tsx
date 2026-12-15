@@ -136,6 +136,33 @@ export function Frota() {
         </Section>
       ))}
 
+      {/* A casa */}
+      <Section className="border-t border-tinta-200">
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+          <Foto
+            foto={fotos.dominoAPortaDaCasaDosBotes}
+            proporcao="cartao"
+            sizes="(min-width: 1024px) 34rem, 100vw"
+            className="lg:order-2"
+          />
+          <div id="casa-dos-botes" className="scroll-mt-24">
+            <p className="rotulo">A casa</p>
+            <h3 className="mt-4 text-3xl sm:text-[2.5rem] sm:leading-[1.1]">
+              Casa dos Botes
+            </h3>
+            <p className="mt-6 leading-relaxed text-tinta-700">
+              É aqui que o clube guarda os botes, as velas e os remos. É daqui
+              que saem para o mar em dia de regata, e é para aqui que voltam.
+            </p>
+            <p className="mt-4 leading-relaxed text-tinta-700">
+              É também à porta da Casa dos Botes que se disputam as provas mais
+              renhidas do clube: as de dominó. Os melhores jogadores do mundo
+              são nossos. Pelo menos é o que eles dizem.
+            </p>
+          </div>
+        </div>
+      </Section>
+
       {/* Sair num bote */}
       <section className="border-t border-tinta-200">
         <div className="container-page py-16 sm:py-24">
