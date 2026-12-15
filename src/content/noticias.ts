@@ -69,6 +69,19 @@ export type Noticia = {
   capa?: ImagemRemota;
 };
 
+/**
+ * CAPAS TROCADAS
+ *
+ * Fotografia do site que toma o lugar da capa de uma notícia do Drive,
+ * pelo endereço da notícia. Serve para quando a capa que veio do Drive não
+ * mostra aquilo de que a notícia fala.
+ */
+export const capasTrocadas: Readonly<Record<string, NomeFoto>> = {
+  // Tinha uma vista do molhe; passa a ter um pescador em prova.
+  "pesca-desportiva-a-ultima-prova-do-campeonato-foi-em-santa-cruz":
+    "pescaEmProvaCanal",
+};
+
 export const noticiasLocais: readonly Noticia[] = [
   {
     slug: "assembleia-legislativa-aprova-dois-votos-de-congratulacao-pelos-25-anos-do-clube",
@@ -116,22 +129,6 @@ export const noticiasLocais: readonly Noticia[] = [
       "O clube pôs no mar dez companhas, cerca de 70 atletas: cinco de remo masculino, quatro de remo feminino e uma à vela. No remo, tanto no masculino como no feminino, o São Joaquim e o Boavista ficaram nos dois primeiros lugares.",
       "O clube voltou a convidar atletas de São Miguel para correrem nas Ribeiras, no bote São Miguel, com estadia e alimentação asseguradas. É um intercâmbio que traz gente nova a Santa Cruz e põe os nossos atletas em contacto com outras companhas.",
       "Mais de 220 pessoas sentaram-se ao almoço, e o dia acabou no Jantar da Regata, aberto a toda a comunidade.",
-    ],
-    autor: "Direção do CNSC",
-  },
-  {
-    slug: "programa-de-formacao-em-vela-e-remo-tradicional-com-o-municipio",
-    imagem: "escolaDeVelaIgreja",
-    titulo: "Programa de Formação em Vela e Remo Tradicional com o Município",
-    data: "2026-07-06",
-    categoria: "Formação",
-    resumo:
-      "O clube vai construir, com os sócios, uma embarcação tipo CAFRE para ensinar vela e remo às crianças, às escolas e às famílias.",
-    corpo: [
-      "A Direção aprovou por unanimidade, a 6 de julho, o Programa de Formação em Vela e Remo Tradicional com embarcação tipo CAFRE, definido com o Município das Lajes do Pico. Decorre de agosto de 2026 a agosto de 2027.",
-      "A Associação Cultural Terra Baleeira cede o kit de construção e a embarcação fica do clube, para fins formativos, desportivos, educativos e culturais. A construção é feita em voluntariado pelos sócios.",
-      "O objetivo é pôr a embarcação no mar em junho de 2027 e abrir as sessões às crianças, às escolas, às famílias e a instituições como a Santa Casa da Misericórdia. É a pensar em quem vai levar o bote ao mar daqui a vinte anos.",
-      "No Open Day de 27 de junho já houve sessões de formação com o CAFRE cedido pelo Município.",
     ],
     autor: "Direção do CNSC",
   },

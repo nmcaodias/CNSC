@@ -29,7 +29,7 @@ export const servicos: readonly Servico[] = [
     descricao:
       "Processo de adesão simples e transparente. Quota anual para acesso a tudo.",
     detalhe:
-      "O pedido de adesão faz-se online, nesta página, e a quota paga-se por transferência bancária.",
+      "O pedido de adesão faz-se online, neste site, e a quota paga-se por transferência bancária.",
     acao: { texto: "Pedido de adesão", href: "/socios/adesao" },
   },
   {
@@ -56,8 +56,7 @@ export const servicos: readonly Servico[] = [
   {
     slug: "contacto",
     nome: "Contacto e Esclarecimentos",
-    descricao:
-      "A secretaria responde por email, e cada área tem o seu endereço.",
+    descricao: "A secretaria responde por email, no endereço geral do clube.",
     acao: { texto: "Ver contactos", href: "/contactos" },
   },
 ] as const;

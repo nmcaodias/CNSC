@@ -10,14 +10,14 @@ import { clube } from "@/content/clube";
  * por transferência bancária, com a referência no descritivo.
  */
 
-const naoFoiPossivel = `Não foi possível enviar o pedido. Tente novamente ou escreva para ${clube.contactos.emailSocios}.`;
+const naoFoiPossivel = `Não foi possível enviar o pedido. Tente novamente ou escreva para ${clube.contactos.email}.`;
 
 export async function POST(request: Request) {
   if (!dentroDoLimite(quemPede(request))) {
     return NextResponse.json(
       {
         ok: false,
-        mensagem: `Recebemos vários pedidos seguidos deste endereço. Espere uns minutos e tente de novo, ou escreva para ${clube.contactos.emailSocios}.`,
+        mensagem: `Recebemos vários pedidos seguidos deste endereço. Espere uns minutos e tente de novo, ou escreva para ${clube.contactos.email}.`,
       },
       { status: 429 },
     );
@@ -75,10 +75,12 @@ export async function POST(request: Request) {
   }
 
   const referencia = gerarReferencia("AD");
-  await registarPedidoAdesao({ ...dados, referencia });
+  // `entregue` diz ao formulário se o pedido seguiu por email para o clube.
+  const entregue = await registarPedidoAdesao({ ...dados, referencia });
 
   return NextResponse.json({
     ok: true,
+    entregue,
     referencia,
     totalCentimos: categoria.joiaCentimos + categoria.quotaAnualCentimos,
   });

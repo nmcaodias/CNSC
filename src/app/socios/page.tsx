@@ -43,11 +43,11 @@ const perguntas = [
   },
   {
     q: "Como pago a quota?",
-    r: `Por transferência bancária para o IBAN ${clube.identificacao.iban}, com o seu nome e o ano da quota no descritivo. Depois envie o comprovativo para ${clube.contactos.emailSocios}. O clube responde com o recibo.`,
+    r: `Por transferência bancária para o IBAN ${clube.identificacao.iban}, com o seu nome e o ano da quota no descritivo. Depois envie o comprovativo para ${clube.contactos.email}. O clube responde com o recibo.`,
   },
   {
     q: "Como cancelo a minha inscrição?",
-    r: `Envie um email para ${clube.contactos.emailSocios} a pedir a exoneração. Não há fidelização; as quotas já pagas não são reembolsadas.`,
+    r: `Envie um email para ${clube.contactos.email} a pedir a exoneração. Não há fidelização; as quotas já pagas não são reembolsadas.`,
   },
 ];
 
@@ -94,10 +94,10 @@ export default function Socios() {
               Paga-se por transferência bancária para o IBAN do clube. Qualquer
               dúvida:{" "}
               <a
-                href={`mailto:${clube.contactos.emailSocios}`}
+                href={`mailto:${clube.contactos.email}`}
                 className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
               >
-                {clube.contactos.emailSocios}
+                {clube.contactos.email}
               </a>
               .
             </p>

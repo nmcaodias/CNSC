@@ -3,10 +3,11 @@ import { clube } from "@/content/clube";
 import { PageHeader, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
+import { CaixaDeSugestoes } from "@/components/caixa-de-sugestoes";
 
 export const metadata: Metadata = {
   title: "Contactos",
-  description: `Emails por área e morada do Clube Náutico de Santa Cruz das Ribeiras, ${clube.morada.linha1}, ${clube.concelho}.`,
+  description: `Email, morada e caixa de sugestões do Clube Náutico de Santa Cruz das Ribeiras, ${clube.morada.linha1}, ${clube.concelho}.`,
   alternates: { canonical: "/contactos" },
 };
 
@@ -24,20 +25,6 @@ export default function Contactos() {
   const largura = (altura * 1.6) / Math.cos((lat * Math.PI) / 180);
   const mapa = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - largura}%2C${lat - altura}%2C${lng + largura}%2C${lat + altura}&layer=mapnik&marker=${lat}%2C${lng}`;
 
-  const enderecos = [
-    {
-      nome: "Sócios e quotas",
-      email: clube.contactos.emailSocios,
-      para: "Inscrição, quotas e comprovativos de pagamento",
-    },
-    ...clube.departamentos,
-    {
-      nome: "Presidência",
-      email: clube.contactos.emailPresidente,
-      para: "Assuntos institucionais e parcerias",
-    },
-  ];
-
   // Enquanto o número estiver por confirmar, a linha do telefone não aparece.
   const numero: string = clube.contactos.telefone;
   const telefone = numero === "A CONFIRMAR" ? "" : numero;
@@ -47,7 +34,7 @@ export default function Contactos() {
       <PageHeader
         sobretitulo="Contactos"
         titulo="Fale connosco"
-        descricao="O clube responde por email. Escreva para o endereço geral ou, se o assunto for de uma área, diretamente para quem trata dele."
+        descricao="O clube responde por email, num endereço só. E tem uma caixa de sugestões aberta a todos, sócios ou não."
       />
 
       <Section>
@@ -63,7 +50,8 @@ export default function Contactos() {
                 {clube.contactos.email}
               </a>
               <p className="mt-3 leading-relaxed text-tinta-700">
-                Para dúvidas, pedidos e tudo o que não saiba a quem enviar.
+                Sócios e quotas, regatas, pesca, eventos, faturas e tudo o
+                resto: é este o endereço. Diga no assunto do que se trata.
               </p>
               {telefone && (
                 <p className="mt-6 text-lg text-tinta-900">
@@ -120,37 +108,16 @@ export default function Contactos() {
             </div>
           </div>
 
-          {/* Endereços por área */}
-          <div>
+          {/* Caixa de sugestões */}
+          <div id="sugestoes" className="scroll-mt-24">
             <h2 className="text-2xl font-medium tracking-tight text-tinta-950">
-              Para quem escrever
+              Caixa de sugestões
             </h2>
-            <p className="mt-3 leading-relaxed text-tinta-700">
-              Cada área tem o seu endereço. Escrever diretamente poupa um
-              reencaminhamento.
+            <p className="mt-3 mb-8 leading-relaxed text-tinta-700">
+              Uma ideia para o clube, uma crítica, um reparo a este site. Não
+              precisa de ser sócio nem de dizer quem é. A Direção lê todas.
             </p>
-            <dl className="mt-8 divide-y divide-tinta-200 border-y border-tinta-200">
-              {enderecos.map((e) => (
-                <div
-                  key={e.email}
-                  className="grid gap-x-8 gap-y-1.5 py-5 sm:grid-cols-[1fr_auto] sm:items-baseline"
-                >
-                  <dt>
-                    <span className="block font-medium text-tinta-950">
-                      {e.nome}
-                    </span>
-                    <span className="mt-0.5 block text-[0.9375rem] text-tinta-500">
-                      {e.para}
-                    </span>
-                  </dt>
-                  <dd className="text-[0.9375rem]">
-                    <a href={`mailto:${e.email}`} className={ligacao}>
-                      {e.email}
-                    </a>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <CaixaDeSugestoes />
           </div>
         </div>
       </Section>

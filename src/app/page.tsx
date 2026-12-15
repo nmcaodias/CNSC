@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { clube } from "@/content/clube";
 import { atividades } from "@/content/atividades";
 import { IconeAtividade } from "@/components/icones";
@@ -10,8 +11,9 @@ import { Capa } from "@/components/capa";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 
-// Os dois últimos são da época de 2026 (relatório de atividades da Direção):
-// atualize-os no fim de cada época.
+// O terceiro é da época de 2026 (relatório de atividades da Direção):
+// atualize-o no fim de cada época. O quarto lugar da faixa é o convite
+// "Junta-te ao clube", mais abaixo.
 const numeros = [
   { valor: "04", rotulo: "botes baleeiros classificados" },
   {
@@ -22,7 +24,6 @@ const numeros = [
     rotulo: `anos de clube, desde ${clube.anoFundacao}`,
   },
   { valor: "02", rotulo: "títulos da Rota dos Baleeiros em 2026" },
-  { valor: "14", rotulo: "vitórias em 16 provas com classificação, em 2026" },
 ];
 
 // Linhas entre os números: uma coluna no telemóvel, duas no tablet,
@@ -98,6 +99,30 @@ export default async function Home() {
               </dd>
             </div>
           ))}
+          {/* O quarto lugar: o convite */}
+          <div className={`border-tinta-200 py-8 ${separadores[3]}`}>
+            <dt className="sr-only">Ser sócio</dt>
+            <dd>
+              <Link
+                href="/socios/adesao"
+                className="group block rounded-lg focus-visible:outline-offset-4"
+              >
+                <span className="flex h-10 items-center gap-2.5 text-[1.75rem] font-medium tracking-tight whitespace-nowrap text-tinta-950 transition-colors group-hover:text-mar-600">
+                  Junta-te ao clube
+                  <span
+                    aria-hidden="true"
+                    className="text-2xl transition-transform group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </span>
+                <span className="mt-2 block text-[0.9375rem] leading-snug text-tinta-500">
+                  {formatarEuros(categoriaPadrao.quotaAnualCentimos)} por ano,
+                  sem joia de inscrição
+                </span>
+              </Link>
+            </dd>
+          </div>
         </dl>
       </div>
 
@@ -124,7 +149,7 @@ export default async function Home() {
               </p>
             </div>
             <div className="mt-9">
-              <Seta href="/o-clube">Conhecer a história</Seta>
+              <Seta href="/o-clube/historia">Conhecer a história</Seta>
             </div>
           </div>
         </div>
@@ -139,7 +164,7 @@ export default async function Home() {
           </div>
           <div>
             <Foto
-              foto={fotos.pontaDaVila}
+              foto={fotos.aMeterNaAgua}
               proporcao="paisagem"
               sizes="(min-width: 1024px) 30rem, (min-width: 640px) 40vw, 100vw"
             />

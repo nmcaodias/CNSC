@@ -3,14 +3,20 @@ import Link from "next/link";
 import { apoios, clube, ligacoesMenu } from "@/content/clube";
 
 // A Galeria saiu do menu do cabeçalho e fica só aqui, a seguir às Notícias.
+// No rodapé não há submenus: "Quem somos" volta a chamar-se "O Clube".
 const navegacaoRodape = ligacoesMenu.flatMap((l) =>
-  l.href === "/noticias" ? [l, { href: "/galeria", label: "Galeria" }] : [l],
+  l.href === "/noticias"
+    ? [l, { href: "/galeria", label: "Galeria" }]
+    : l.href === "/o-clube"
+      ? [{ ...l, label: "O Clube" }]
+      : [l],
 );
 
 const socios = [
   { href: "/socios/adesao", label: "Pedido de adesão" },
   { href: "/socios/quotas", label: "Pagar quotas" },
   { href: "/socios", label: "Benefícios" },
+  { href: "/apoiar", label: "Donativos e patrocínios" },
 ];
 
 const documentos = [
@@ -104,6 +110,14 @@ export function SiteFooter() {
               >
                 {clube.contactos.email}
               </a>
+            </p>
+            <p>
+              <Link
+                href="/contactos#sugestoes"
+                className="transition-colors hover:text-tinta-950"
+              >
+                Caixa de sugestões
+              </Link>
             </p>
             <p>
               <a

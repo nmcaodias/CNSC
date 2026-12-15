@@ -13,9 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/competicao/pesca" },
 };
 
-const emailPesca =
-  clube.departamentos.find((d) => d.nome === "Pesca")?.email ??
-  clube.contactos.email;
+const emailPesca = clube.contactos.email;
 
 export default function Pesca() {
   const numeros = [

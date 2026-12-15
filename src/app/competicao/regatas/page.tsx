@@ -171,7 +171,7 @@ export default function Regatas() {
                         {c.bote}
                       </span>
                       <span className="block font-mono text-[0.8125rem] text-tinta-500">
-                        {c.registo ?? "bote particular"}
+                        {c.registo ?? "associado ao clube"}
                       </span>
                     </th>
                     {colunas.map((col) => (
@@ -191,9 +191,9 @@ export default function Regatas() {
             </table>
           </div>
           <p className="mt-5 max-w-2xl text-[0.9375rem] leading-relaxed text-tinta-500">
-            O São Joaquim é um bote particular que corre com as companhas do
-            clube. Os outros quatro são os botes classificados que o clube
-            guarda;{" "}
+            O São Joaquim é propriedade privada do senhor José Soares, associado
+            ao clube, e corre em representação do clube. Os outros quatro são os
+            botes classificados que o clube guarda;{" "}
             <Link
               href="/o-clube#botes"
               className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
@@ -333,7 +333,8 @@ export default function Regatas() {
               Para marcar na agenda
             </SectionTitle>
             <p className="mt-6 leading-relaxed text-tinta-700">
-              Datas provisórias. Cada prova é confirmada em Notícias, com o
+              O calendário de 2027 está por definir: para já, só o festival tem
+              fim de semana previsto. Cada prova é anunciada em Notícias, com o
               programa e as inscrições.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

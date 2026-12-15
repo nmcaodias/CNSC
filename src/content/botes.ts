@@ -5,6 +5,10 @@
  * Açores, por ordem de matrícula, e a lancha baleeira Açoreana, que é do
  * clube mas não é um bote.
  *
+ * ⚠️ O clube tem QUATRO botes. O São Joaquim e a Soriana não são do
+ * clube: estão em `associadas`, mais abaixo, cada um com o seu dono. Em
+ * nenhuma página se somam aos do clube nem se diz "cinco botes".
+ *
  * Enquanto o `nome` de uma embarcação for "A CONFIRMAR", ela não aparece
  * na página. Os outros campos aparecem um a um, à medida que se souberem:
  * mais vale mostrar menos do que anunciar o que falta.
@@ -49,7 +53,7 @@ export const frota: readonly Embarcacao[] = [
     registo: "LP-53-B",
     ano: "A CONFIRMAR",
     classificado: true,
-    foto: "mariaDaBoaViagemAVela",
+    foto: "mariaDaBoaViagemCaisAgosto",
   },
   {
     nome: "Boavista",
@@ -74,3 +78,30 @@ export const botesConhecidos = comNome.filter((e) => e.classificado);
 
 /** O que é do clube mas não é bote: a lancha, num bloco à parte. */
 export const lanchasConhecidas = comNome.filter((e) => !e.classificado);
+
+/**
+ * EMBARCAÇÕES ASSOCIADAS
+ *
+ * Andam com o clube, mas têm dono próprio. `de` diz de quem são, com as
+ * palavras que a Direção indicou.
+ */
+export type Associada = {
+  nome: string;
+  tipo: string;
+  de: string;
+  texto?: string;
+};
+
+export const associadas: readonly Associada[] = [
+  {
+    nome: "São Joaquim",
+    tipo: "Bote baleeiro",
+    de: "Propriedade privada do senhor José Soares, associado ao clube.",
+    texto: "Corre na Rota dos Baleeiros em representação do clube.",
+  },
+  {
+    nome: "Soriana",
+    tipo: "Lancha",
+    de: "Lancha da Junta de Freguesia das Ribeiras, associada ao clube.",
+  },
+];

@@ -28,37 +28,13 @@ export const clube = {
     pais: "Portugal",
   },
 
+  // Um endereço só. Os endereços por área do site anterior (sócios,
+  // tesouraria, eventos, pesca, regatas, presidência) deixaram de funcionar:
+  // não os volte a pôr sem confirmar que alguém os lê.
   contactos: {
     email: "geral@clubenauticosantacruz.pt",
-    emailSocios: "socios@clubenauticosantacruz.pt",
-    emailPresidente: "presidente@clubenauticosantacruz.pt",
     telefone: "A CONFIRMAR",
   },
-
-  /** Endereços por área, como no site anterior. `para` diz, na página de
-   *  contactos, que assuntos vão para cada endereço. */
-  departamentos: [
-    {
-      nome: "Tesouraria",
-      email: "tesouraria@clubenauticosantacruz.pt",
-      para: "Faturas, recibos e pagamentos",
-    },
-    {
-      nome: "Eventos",
-      email: "eventos@clubenauticosantacruz.pt",
-      para: "Festival, festas e outros eventos do clube",
-    },
-    {
-      nome: "Pesca",
-      email: "pesca@clubenauticosantacruz.pt",
-      para: "Secção de Pesca e provas de pesca desportiva",
-    },
-    {
-      nome: "Regatas",
-      email: "regatas@clubenauticosantacruz.pt",
-      para: "Regatas de botes baleeiros e companhas",
-    },
-  ],
 
   identificacao: {
     nif: "512 060 231", // NIPC da associação
@@ -107,7 +83,13 @@ export type ItemMenu =
 
 /** Menu do cabeçalho. Um item com `filhos` abre um submenu. */
 export const navegacao: readonly ItemMenu[] = [
-  { href: "/o-clube", label: "O Clube" },
+  {
+    label: "O Clube",
+    filhos: [
+      { href: "/o-clube", label: "Quem somos" },
+      { href: "/o-clube/historia", label: "História" },
+    ],
+  },
   { href: "/atividades", label: "Atividades" },
   {
     label: "Competição",
@@ -142,7 +124,8 @@ export type Apoio = {
 
 export const apoios: readonly Apoio[] = [
   // Apoio à Salvaguarda do Património Baleeiro: obras nos botes e formação.
-  // Falta o logótipo oficial (duas versões, como os outros) em `public/apoios/`.
+  // Falta o logótipo oficial (duas versões, como os outros) em `public/apoios/`:
+  // tem de ser o ficheiro das normas gráficas do Governo, não um redesenho.
   { nome: "Governo dos Açores", detalhe: "Direção Regional da Cultura" },
   {
     nome: "Município das Lajes do Pico",

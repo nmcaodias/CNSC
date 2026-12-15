@@ -100,9 +100,9 @@ export default function Servicos() {
             </SectionTitle>
             <div>
               <p className="text-lg leading-relaxed text-white/80">
-                A secretaria responde por email. Para assuntos de tesouraria,
-                eventos, pesca ou regatas há endereços próprios, na página de
-                contactos.
+                A secretaria responde por email, no endereço geral do clube.
+                Diga no assunto do que se trata, para chegar mais depressa a
+                quem responde.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <ButtonLink href="/contactos" variante="claro">

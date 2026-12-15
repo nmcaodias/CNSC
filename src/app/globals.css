@@ -17,12 +17,13 @@
 
   /*
    * As duas séries dos gráficos de contas (Portal da transparência):
-   * receitas a azul, despesas a laranja. Validadas para daltonismo nos dois
-   * temas; no claro o laranja fica abaixo de 3:1, por isso os gráficos
+   * dois azuis da família do emblema, receitas no escuro e despesas no
+   * claro. Validadas para daltonismo nos dois temas; no tema claro o azul
+   * das despesas fica abaixo de 3:1 contra o fundo, por isso os gráficos
    * levam sempre o valor escrito e uma tabela.
    */
-  --color-receita: #257de0;
-  --color-despesa: #f47230;
+  --color-receita: #16609e;
+  --color-despesa: #5fc0e0;
 
   /* Noite: escuro fixo, igual nos dois temas. */
   --color-noite-900: #171716;
@@ -72,8 +73,8 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --color-papel: #0e0e0d;
-    --color-receita: #338ced;
-    --color-despesa: #e76624;
+    --color-receita: #2b66b8;
+    --color-despesa: #35a8d6;
 
     --color-tinta-50: #151514;
     --color-tinta-100: #1b1b19;

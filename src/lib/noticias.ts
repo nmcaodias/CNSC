@@ -29,7 +29,12 @@
 
 import "server-only";
 import { artigosDoClube } from "@/content/artigos";
-import { noticiasLocais, type Bloco, type Noticia } from "@/content/noticias";
+import {
+  capasTrocadas,
+  noticiasLocais,
+  type Bloco,
+  type Noticia,
+} from "@/content/noticias";
 import {
   DOCUMENTO_GOOGLE,
   driveConfigurado,
@@ -203,7 +208,8 @@ async function lerPasta(pasta: string): Promise<Noticias> {
     let slug = base;
     for (let i = 2; usados.has(slug); i++) slug = `${base}-${i}`;
     usados.add(slug);
-    return { ...n, slug };
+    const imagem = capasTrocadas[slug] ?? n.imagem;
+    return { ...n, slug, imagem };
   });
 
   return { noticias: comSlug.reverse(), doDrive: true };

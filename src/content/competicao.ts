@@ -3,8 +3,9 @@
  *
  * Os resultados e o calendário das páginas Regatas, Botes e Pesca. Os
  * números de 2026 vêm do Relatório de Atividades de 2026 (classificações
- * oficiais da Rota dos Baleeiros) e as datas de 2027 do Plano de 2027,
- * que são provisórias até cada edição ser anunciada.
+ * oficiais da Rota dos Baleeiros). O calendário de 2027 está por definir:
+ * só o festival tem fim de semana previsto. As outras datas entram quando
+ * forem anunciadas.
  *
  * A cada época nova: acrescentar o ano em `epocas`, sem apagar o
  * anterior. A página mostra a época mais recente.
@@ -12,7 +13,7 @@
 
 export type Classificacao = {
   bote: string;
-  /** Registo, para os botes do clube; vazio no São Joaquim, que é particular. */
+  /** Registo, para os botes do clube; vazio no São Joaquim, que não é do clube. */
   registo?: string;
   vela: string;
   remoMasculino: string;
@@ -58,10 +59,7 @@ export const epocas: readonly Epoca[] = [
       { valor: "60", legenda: "participações de companhas do clube" },
       { valor: "14/16", legenda: "vitórias nas provas com classificação" },
       { valor: "02", legenda: "títulos: remo masculino e feminino" },
-      {
-        valor: "05",
-        legenda: "botes em prova: os quatro do clube e o São Joaquim",
-      },
+      { valor: "04", legenda: "botes do clube em prova, à vela e a remo" },
     ],
     classificacoes: [
       {
@@ -118,7 +116,7 @@ export const epocas: readonly Epoca[] = [
       {
         titulo: "Vela",
         texto:
-          "O São Miguel venceu em São João e em São Mateus e terminou em 3.º. Quatro botes do clube ficaram entre os oito primeiros.",
+          "O São Miguel venceu em São João e em São Mateus e terminou em 3.º. Quatro companhas do clube ficaram entre os oito primeiros.",
       },
     ],
     provaAProva: [
@@ -252,17 +250,17 @@ export const epocas: readonly Epoca[] = [
 
 export const epocaAtual = epocas[0];
 
-/** O que o clube organiza. As datas de 2027 são provisórias. */
+/** O que o clube organiza. */
 export const provasDoClube = [
   {
     nome: "Regata João Baptista Medina",
-    quando: "15 de agosto",
+    quando: "Em agosto, no festival Santa Cruz, Terra do Mar",
     texto:
       "A regata do clube, no Porto das Ribeiras, conta para a Rota dos Baleeiros. Em 2026 o clube pôs no mar 10 companhas, cerca de 70 atletas, e mais de 220 pessoas sentaram-se ao almoço. É autorizada pela Capitania do Porto da Horta e foi declarada de interesse público.",
   },
   {
     nome: "CNSC Open Regatta",
-    quando: "2027: 5 de junho, 24 de julho e 25 de setembro",
+    quando: "2027: de junho a setembro, datas a anunciar",
     texto:
       "Regata aberta e recreativa na baía de Santa Cruz, nos botes do clube. A inscrição é individual e gratuita; a organização forma as companhas no dia, mistas no remo, com um oficial e seis tripulantes. Não há prémios: acaba em convívio. Na primeira edição, em 2026, foram 40 pessoas ao mar.",
   },
@@ -286,33 +284,15 @@ export type EntradaCalendario = {
 export const datasProvisorias = true;
 
 export const calendario: readonly EntradaCalendario[] = [
-  {
-    quando: "5 de junho",
-    nome: "Porto Aberto e Open Regatta",
-    inicio: "2027-06-05",
-  },
+  { quando: "Junho a setembro", nome: "Encontros Porto Aberto e Open Regatta" },
   { quando: "Junho a agosto", nome: "Rota dos Baleeiros" },
-  {
-    quando: "24 de julho",
-    nome: "Porto Aberto e Open Regatta",
-    inicio: "2027-07-24",
-  },
   {
     quando: "13 a 15 de agosto",
     nome: "Festival Santa Cruz, Terra do Mar",
     inicio: "2027-08-13",
     fim: "2027-08-15",
   },
-  {
-    quando: "15 de agosto",
-    nome: "Regata João Baptista Medina",
-    inicio: "2027-08-15",
-  },
-  {
-    quando: "25 de setembro",
-    nome: "Porto Aberto e Open Regatta",
-    inicio: "2027-09-25",
-  },
+  { quando: "Agosto, no festival", nome: "Regata João Baptista Medina" },
 ];
 
 /** Obras de conservação de 2026, com o apoio da Direção Regional da Cultura. */

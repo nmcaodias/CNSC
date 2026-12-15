@@ -1,30 +1,67 @@
 import type { AdesaoInput } from "@/lib/schemas";
+import { entregarAoClube } from "@/lib/entrega";
 
 /**
  * Registo dos pedidos de adesão.
  *
- * ⚠️ POR LIGAR: nesta versão o pedido é apenas escrito no log do servidor,
- * para que o site funcione sem infraestrutura adicional. Antes de entrar em
- * produção, ligue aqui o destino definitivo — por exemplo:
+ * O pedido segue por email para o endereço geral do clube
+ * (`src/lib/entrega.ts`). Devolve `true` se o email saiu.
  *
- *   • enviar email para `clube.contactos.emailSocios` (Resend, Postmark, SMTP);
- *   • gravar numa base de dados (Postgres/Neon, Supabase);
- *   • acrescentar uma linha a uma folha de cálculo do clube.
+ * ⚠️ Sem serviço de email configurado, o pedido é apenas escrito no log
+ * do servidor e a função devolve `false`.
  *
- * A função é chamada depois da validação. O pagamento é por transferência:
- * a referência do pedido vai no descritivo, para o tesoureiro a encontrar
- * no extrato.
+ * O pagamento é por transferência: a referência do pedido vai no
+ * descritivo, para o tesoureiro a encontrar no extrato.
  */
 export async function registarPedidoAdesao(
   pedido: AdesaoInput & { referencia: string },
-): Promise<void> {
+): Promise<boolean> {
   console.info("[adesao] novo pedido de adesão", {
     referencia: pedido.referencia,
-    nome: pedido.nome,
-    email: pedido.email,
     categoria: pedido.categoria,
-    modalidades: pedido.modalidades,
     recebidoEm: new Date().toISOString(),
+  });
+
+  const linhas = [
+    `Referência: ${pedido.referencia}`,
+    `Nome: ${pedido.nome}`,
+    `Data de nascimento: ${pedido.dataNascimento}`,
+    `Email: ${pedido.email}`,
+    `Telefone: ${pedido.telefone}`,
+    pedido.nif ? `NIF: ${pedido.nif}` : null,
+    `Morada: ${pedido.morada}, ${pedido.codigoPostal} ${pedido.localidade}`,
+    `Categoria: ${pedido.categoria}`,
+    pedido.modalidades.length
+      ? `Modalidades: ${pedido.modalidades.join(", ")}`
+      : null,
+    pedido.responsavel
+      ? `Encarregado de educação: ${pedido.responsavel}`
+      : null,
+    pedido.mensagem ? `\nMensagem:\n${pedido.mensagem}` : null,
+  ].filter(Boolean);
+
+  return entregarAoClube({
+    assunto: `Pedido de adesão ${pedido.referencia}: ${pedido.nome}`,
+    texto: linhas.join("\n"),
+    responderA: pedido.email,
+  });
+}
+
+/** Regista uma sugestão. Devolve `true` se o email saiu. */
+export async function registarSugestao(sugestao: {
+  texto: string;
+  nome?: string;
+  email?: string;
+}): Promise<boolean> {
+  return entregarAoClube({
+    assunto: "Caixa de sugestões do site",
+    texto: [
+      sugestao.texto,
+      "",
+      sugestao.nome ? `Nome: ${sugestao.nome}` : "Sem nome.",
+      sugestao.email ? `Email: ${sugestao.email}` : "Sem email para resposta.",
+    ].join("\n"),
+    responderA: sugestao.email || undefined,
   });
 }
 

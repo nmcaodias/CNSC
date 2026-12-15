@@ -231,7 +231,7 @@ export const artigosDoClube: readonly Artigo[] = [
   },
   {
     titulo:
-      "Vela: quatro botes do Clube entre os oito primeiros da Rota dos Baleeiros",
+      "Vela: quatro companhas do Clube entre os oito primeiros da Rota dos Baleeiros",
     data: "2026-08-30",
     categoria: "Resultados",
     capa: foto(
@@ -240,9 +240,9 @@ export const artigosDoClube: readonly Artigo[] = [
       "Bote do Clube à vela na Rota dos Baleeiros 2026.",
     ),
     resumo:
-      "No campeonato de vela da Rota dos Baleeiros 2026, o Clube Náutico de Santa Cruz levou cinco botes à água e somou 27 participações.",
+      "No campeonato de vela da Rota dos Baleeiros 2026, o Clube Náutico de Santa Cruz levou cinco companhas à água e somou 27 participações.",
     corpo: [
-      "O São Miguel venceu as provas de São João e de São Mateus e terminou no 3.º lugar. O São Joaquim foi 4.º, o Boavista 6.º e o São João 8.º: quatro botes do Clube entre os oito primeiros. O Maria da Boa Viagem completou a frota.",
+      "O São Miguel venceu as provas de São João e de São Mateus e terminou no 3.º lugar. O São Joaquim foi 4.º, o Boavista 6.º e o São João 8.º: quatro companhas do Clube entre os oito primeiros. O Maria da Boa Viagem completou a participação do Clube.",
       "A vela é a forma mais exigente de navegar o bote baleeiro: lê-se o vento, o mar e a companha ao mesmo tempo. Uma época de grande nível, que prepara a de 2027.",
       {
         tipo: "tabela",
@@ -442,6 +442,25 @@ export const artigosDoClube: readonly Artigo[] = [
       apoioDoMunicipio,
     ],
   },
+  // A notícia de 6 de julho, com o texto corrigido: quem cede o kit é a
+  // Associação Cultural Terra Baleeira, não o Município. Fica aqui para
+  // tomar o lugar do documento do Drive com o mesmo título, que tem o erro.
+  {
+    imagem: "escolaDeVelaIgreja",
+    titulo: "Programa de Formação em Vela e Remo Tradicional com o Município",
+    data: "2026-07-06",
+    categoria: "Formação",
+    resumo:
+      "O clube vai construir, com os sócios, uma embarcação tipo CAFRE para ensinar vela e remo às crianças, às escolas e às famílias.",
+    corpo: [
+      "A Direção aprovou por unanimidade, a 6 de julho, o Programa de Formação em Vela e Remo Tradicional com embarcação tipo CAFRE, definido com o Município das Lajes do Pico. Decorre de agosto de 2026 a agosto de 2027.",
+      "A Associação Cultural Terra Baleeira cede o kit de construção e a embarcação fica do clube, para fins formativos, desportivos, educativos e culturais. A construção é feita em voluntariado pelos sócios.",
+      "O objetivo é pôr a embarcação no mar em junho de 2027 e abrir as sessões às crianças, às escolas, às famílias e a instituições como a Santa Casa da Misericórdia. É a pensar em quem vai levar o bote ao mar daqui a vinte anos.",
+      "No Open Day de 27 de junho já houve sessões de formação com o CAFRE cedido pelo Município.",
+    ],
+    autor: "Direção do CNSC",
+  },
+  // Este texto é também a página História (`/o-clube/historia`).
   {
     titulo:
       "25 Anos do Clube Náutico de Santa Cruz: um legado de mar, memória e futuro",
@@ -462,3 +481,8 @@ export const artigosDoClube: readonly Artigo[] = [
     ],
   },
 ];
+
+/** O texto dos 25 anos, de Mário Tomé: é ele que abre a página História. */
+export const artigoDaHistoria = artigosDoClube.find((a) =>
+  a.titulo.startsWith("25 Anos do Clube"),
+)!;

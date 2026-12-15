@@ -24,7 +24,6 @@ import remoEquipa from "@/fotos/remo-equipa.jpg";
 import remoEsforco from "@/fotos/remo-esforco.jpg";
 import boteCauda from "@/fotos/bote-cauda-de-baleia.jpg";
 import velaPintada from "@/fotos/vela-pintada.jpg";
-import lanchaAcoreana from "@/fotos/lancha-acoreana.jpg";
 import mergulhoNoCais from "@/fotos/mergulho-no-cais.jpg";
 import companhaFeminina from "@/fotos/companha-feminina.jpg";
 import botesNaRampa from "@/fotos/botes-na-rampa.jpg";
@@ -192,6 +191,7 @@ import corridaDeSacos from "@/fotos/corrida-de-sacos.jpg";
 import saoJoaoAVela from "@/fotos/sao-joao-a-vela.jpg";
 import saoMiguelAVela from "@/fotos/sao-miguel-a-vela.jpg";
 import mariaDaBoaViagemAVela from "@/fotos/maria-da-boa-viagem-a-vela.jpg";
+import mariaDaBoaViagemCaisAgosto from "@/fotos/maria-da-boa-viagem-cais-agosto.jpg";
 import boavistaAVela from "@/fotos/boavista-a-vela.jpg";
 
 // A lancha Açoreana, enviada pela Direção.
@@ -431,12 +431,6 @@ export const fotos = {
     tema: "vela",
     ano: 2026,
     alt: "Pormenor de uma vela de bote baleeiro com uma ave pintada a encarnado, e o mastro de madeira ao lado.",
-  },
-  lanchaAcoreana: {
-    src: lanchaAcoreana,
-    tema: "lanchas",
-    ano: 2026,
-    alt: 'A lancha baleeira "Açoreana", LP-73-B, com pessoas a bordo junto à costa de lava.',
   },
   mergulhoNoCais: {
     src: mergulhoNoCais,
@@ -1410,6 +1404,20 @@ export const fotos = {
     legenda: "O Maria da Boa Viagem (LP-53-B) à vela, em 2015.",
     credito: {
       autor: "José Macedo",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  // Enviada pela Direção para a ficha do bote. Traz o logótipo do festival
+  // Cais Agosto 2024, que não se corta: é o crédito de quem a fez. Na vela
+  // de proa lê-se LP-39-B e no casco 53.
+  mariaDaBoaViagemCaisAgosto: {
+    src: mariaDaBoaViagemCaisAgosto,
+    tema: "vela",
+    ano: 2024,
+    alt: "O bote Maria da Boa Viagem à vela em mar azul, com uma rosa dos ventos na vela grande, a companha deitada a bordo e o molhe do porto ao fundo.",
+    legenda: "O Maria da Boa Viagem à vela, no Cais Agosto de 2024.",
+    credito: {
+      autor: "Cais Agosto 2024",
       licenca: "Direitos reservados ao autor",
     },
   },

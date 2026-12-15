@@ -2,8 +2,8 @@
  * Atividades e eventos do clube.
  *
  * Os factos e números vêm do relatório de atividades de 2026 e do plano de
- * atividades para 2027 da Direção. As datas de 2027 são as que o clube
- * entregou ao Município e podem ainda mudar: confirme-as a cada edição.
+ * atividades para 2027 da Direção. O calendário de 2027 está por definir:
+ * as datas entram aqui quando forem anunciadas.
  */
 
 import type { NomeFoto } from "./fotos";
@@ -83,15 +83,15 @@ export const atividades: readonly Atividade[] = [
 ] as const;
 
 /**
- * Eventos do clube. As datas de 2027 são as do plano entregue ao Município;
- * as marcadas "provisório" podem mudar.
+ * Eventos do clube. Para 2027 só o festival tem fim de semana previsto; as
+ * outras datas entram aqui quando forem anunciadas.
  */
 export const eventos = [
   {
     nome: "Regata João Baptista Medina",
     detalhe:
       "A prova do clube, no Porto das Ribeiras. Conta para a Rota dos Baleeiros e foi declarada de interesse público pelo Governo Regional.",
-    quando: "15 de agosto",
+    quando: "Agosto, no festival",
   },
   {
     nome: "Santa Cruz, Terra do Mar",
@@ -103,7 +103,7 @@ export const eventos = [
     nome: "Porto Aberto e Open Regatta",
     detalhe:
       "Regata aberta e gratuita, com companhas mistas, nos botes do clube. É o dia de quem nunca entrou num bote.",
-    quando: "2027: 5 jun, 24 jul e 25 set (provisório)",
+    quando: "2027: de junho a setembro, datas a anunciar",
   },
   {
     nome: "Rota dos Baleeiros",

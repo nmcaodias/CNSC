@@ -1,7 +1,11 @@
 import { ButtonLink, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
 import { fotos, type Foto as TipoFoto } from "@/content/fotos";
-import { botesConhecidos, lanchasConhecidas } from "@/content/botes";
+import {
+  associadas,
+  botesConhecidos,
+  lanchasConhecidas,
+} from "@/content/botes";
 import { epocaAtual, obras2026 } from "@/content/competicao";
 
 const regrasABordo = [
@@ -135,6 +139,39 @@ export function Frota() {
           </div>
         </Section>
       ))}
+
+      {/* Associadas: andam com o clube, mas não são do clube */}
+      <Section className="border-t border-tinta-200 !py-14 sm:!py-16">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <div>
+            <p className="rotulo">Associadas ao clube</p>
+            <p className="mt-4 max-w-sm leading-relaxed text-tinta-700">
+              Duas embarcações que andam com o clube e têm dono próprio.
+            </p>
+          </div>
+          <dl className="divide-y divide-tinta-200 border-y border-tinta-200">
+            {associadas.map((a) => (
+              <div
+                key={a.nome}
+                className="grid gap-2 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8"
+              >
+                <dt>
+                  <span className="block text-xl font-medium tracking-tight text-tinta-950">
+                    {a.nome}
+                  </span>
+                  <span className="mt-1 block text-[0.9375rem] text-tinta-500">
+                    {a.tipo}
+                  </span>
+                </dt>
+                <dd className="leading-relaxed text-tinta-700">
+                  {a.de}
+                  {a.texto && <span className="block">{a.texto}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Section>
 
       {/* A casa */}
       <Section className="border-t border-tinta-200">

@@ -16,7 +16,10 @@ const dominio = clube.contactos.email.split("@")[1];
 
 /** Vírgulas, pontos e vírgulas e barras têm de ir escapados no texto. */
 const texto = (s: string) =>
-  s.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n");
+  s
+    .replace(/\\/g, "\\\\")
+    .replace(/([,;])/g, "\\$1")
+    .replace(/\n/g, "\\n");
 
 /** As linhas não podem passar de 75 octetos: o resto continua na seguinte. */
 function dobrar(linha: string): string {

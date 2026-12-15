@@ -42,10 +42,10 @@ export function DadosTransferencia({
       <p className="mt-6 border-t border-tinta-200 pt-5 text-sm leading-relaxed text-tinta-700">
         Depois de pagar, envie o comprovativo para{" "}
         <a
-          href={`mailto:${clube.contactos.emailSocios}`}
+          href={`mailto:${clube.contactos.email}`}
           className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
         >
-          {clube.contactos.emailSocios}
+          {clube.contactos.email}
         </a>
         . O clube responde com o recibo.
       </p>
