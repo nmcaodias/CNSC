@@ -11,7 +11,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Notícias",
   description:
-    "Resultados de regatas, avisos aos sócios, convocatórias e novidades do Clube Náutico de Santa Cruz das Ribeiras.",
+    "O diário de bordo do Clube Náutico de Santa Cruz das Ribeiras: regatas e resultados, festas, obras nos botes, formação, avisos aos sócios e convocatórias.",
   alternates: { canonical: "/noticias" },
 };
 
@@ -32,8 +32,8 @@ export default async function Noticias() {
     <>
       <PageHeader
         sobretitulo="Notícias"
-        titulo="O que vai acontecendo"
-        descricao="Resultados das provas, avisos aos sócios e convocatórias para as Assembleias Gerais."
+        titulo="Diário de bordo"
+        descricao="As regatas e os resultados, as festas e os dias abertos, as obras nos botes e a formação dos mais novos: a vida do clube, contada mês a mês. É também aqui que saem os avisos aos sócios e as convocatórias das Assembleias Gerais."
       />
 
       <Section>

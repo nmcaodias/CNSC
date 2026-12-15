@@ -10,7 +10,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Galeria",
   description:
-    "As fotografias do Clube Náutico de Santa Cruz das Ribeiras, por ano e por tema: os botes à vela e a remos, o porto, as festas e a costa das Ribeiras.",
+    "Memórias e momentos do Clube Náutico de Santa Cruz das Ribeiras: os botes à vela e a remos, as companhas, o porto, as festas e a gente das Ribeiras.",
   alternates: { canonical: "/galeria" },
 };
 
@@ -34,8 +34,8 @@ export default async function GaleriaPagina() {
     <>
       <PageHeader
         sobretitulo="Galeria"
-        titulo="O arquivo do clube"
-        descricao="O arquivo fotográfico do clube, por ano e por tema: os botes à vela e a remos, as companhas, o porto, as festas e a costa das Ribeiras. Clique numa fotografia para a ver em grande."
+        titulo="Memórias e momentos do nosso clube"
+        descricao="Dias de regata, de festa e de trabalho no cais: os botes, as companhas e a gente das Ribeiras, ano após ano. Toque numa fotografia para a ver em grande."
       />
 
       <Section className="!pt-10">

@@ -72,7 +72,9 @@ export default function Pesca() {
               className="w-14 text-tinta-400"
             />
             <div className="mt-8">
-              <SectionTitle rotulo="A época">Do Pico a São Jorge</SectionTitle>
+              <SectionTitle rotulo="A época">
+                Do Pico a Santa Maria
+              </SectionTitle>
             </div>
             <p className="mt-6 leading-relaxed text-tinta-700">
               Para 2027 o objetivo é estar em todas as provas do campeonato.

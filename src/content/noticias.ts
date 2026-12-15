@@ -76,11 +76,7 @@ export type Noticia = {
  * pelo endereço da notícia. Serve para quando a capa que veio do Drive não
  * mostra aquilo de que a notícia fala.
  */
-export const capasTrocadas: Readonly<Record<string, NomeFoto>> = {
-  // Tinha uma vista do molhe; passa a ter um pescador em prova.
-  "pesca-desportiva-a-ultima-prova-do-campeonato-foi-em-santa-cruz":
-    "pescaEmProvaCanal",
-};
+export const capasTrocadas: Readonly<Record<string, NomeFoto>> = {};
 
 export const noticiasLocais: readonly Noticia[] = [
   {
@@ -101,15 +97,15 @@ export const noticiasLocais: readonly Noticia[] = [
     autor: "Direção do CNSC",
   },
   {
-    slug: "pesca-desportiva-a-ultima-prova-do-campeonato-foi-em-santa-cruz",
-    imagem: "molheDeCima",
-    titulo: "Pesca desportiva: a última prova do campeonato foi em Santa Cruz",
+    slug: "pesca-desportiva-a-8-prova-do-campeonato-foi-em-santa-cruz",
+    imagem: "pescaEmProvaCanal",
+    titulo: "Pesca desportiva: a 8.ª prova do campeonato foi em Santa Cruz",
     data: "2026-09-20",
     categoria: "Pesca",
     resumo:
-      "O clube organizou no Porto de Santa Cruz a 8.ª e última prova do campeonato da Associação de Pesca Desportiva da Ilha do Pico.",
+      "O clube organizou no Porto de Santa Cruz a 8.ª prova do campeonato da Associação de Pesca Desportiva da Ilha do Pico.",
     corpo: [
-      "A 20 de setembro, o clube organizou no Porto de Santa Cruz a 8.ª e última prova do campeonato da Associação de Pesca Desportiva da Ilha do Pico. A prova foi aberta à comunidade, com alojamento para os participantes de fora, almoço convívio e entrega de taças.",
+      "A 20 de setembro, o clube organizou no Porto de Santa Cruz a 8.ª prova do campeonato da Associação de Pesca Desportiva da Ilha do Pico. A prova foi aberta à comunidade, com pesagem, almoço convívio e entrega de taças.",
       "O clube é filiado na Federação Portuguesa de Pesca Desportiva e teve 11 pescadores inscritos em 2026. Correu o campeonato da ilha, de abril a setembro, e esteve no Festival de Julho, na Calheta de São Jorge.",
       "Para 2027 o objetivo é estar em todas as provas do campeonato e ter mais pescadores inscritos. Quem se quiser juntar pode falar com o clube.",
     ],

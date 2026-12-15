@@ -48,7 +48,7 @@ export const clube = {
 
   redes: {
     instagram: "https://www.instagram.com/clubenauticodesantacruz/",
-    facebook: "", // A CONFIRMAR — deixar vazio esconde o link
+    facebook: "https://www.facebook.com/clubenauticosantacruz",
   },
 
   /**

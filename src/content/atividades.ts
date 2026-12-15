@@ -69,7 +69,7 @@ export const atividades: readonly Atividade[] = [
     resumo:
       "Equipa federada no campeonato da Associação de Pesca Desportiva da Ilha do Pico. Uma modalidade aberta a todas as idades.",
     descricao:
-      "O clube é filiado na Federação Portuguesa de Pesca Desportiva e compete no campeonato da Associação de Pesca Desportiva da Ilha do Pico, de abril a setembro. Em 2026 teve 11 pescadores inscritos e organizou no Porto de Santa Cruz a última prova do campeonato. É das atividades mais abertas do clube, para todas as idades, com ou sem experiência de competição.",
+      "O clube é filiado na Federação Portuguesa de Pesca Desportiva e compete no campeonato da Associação de Pesca Desportiva da Ilha do Pico, de abril a setembro. Em 2026 teve 11 pescadores inscritos e organizou no Porto de Santa Cruz a 8.ª prova do campeonato. Em novembro, a equipa foi também a Santa Maria. É das atividades mais abertas do clube, para todas as idades, com ou sem experiência de competição.",
   },
   {
     slug: "eventos",

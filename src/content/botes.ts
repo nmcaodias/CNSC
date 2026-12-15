@@ -57,7 +57,7 @@ export const frota: readonly Embarcacao[] = [
     registo: "LP-53-B",
     ano: "A CONFIRMAR",
     classificado: true,
-    foto: "mariaDaBoaViagemCaisAgosto",
+    foto: "mariaDaBoaViagemAVela",
   },
   {
     nome: "Boavista",
@@ -88,21 +88,28 @@ export const lanchasConhecidas = comNome.filter((e) => !e.classificado);
  * BOTES ASSOCIADOS
  *
  * Andam com o clube, mas têm dono próprio (a lancha associada, a Açoreana,
- * está em `frota`, por ter fotografia e registo). `de` diz de quem são, com as
- * palavras que a Direção indicou.
+ * está em `frota`, por ter registo). Aparecem com a mesma apresentação dos
+ * botes do clube, a seguir a eles, e sempre com `de` à vista: diz de quem
+ * são, com as palavras que a Direção indicou. Nunca se somam aos quatro.
  */
 export type Associada = {
+  /** Âncora na página, como o registo nos botes do clube. */
+  id: string;
   nome: string;
+  /** O que se lê onde os botes do clube têm o registo. */
   tipo: string;
   de: string;
   texto?: string;
+  foto: NomeFoto | null;
 };
 
 export const associadas: readonly Associada[] = [
   {
+    id: "sao-joaquim",
     nome: "São Joaquim",
-    tipo: "Bote baleeiro",
-    de: "Propriedade privada do senhor José Soares, associado ao clube.",
+    tipo: "Bote associado ao clube",
+    de: "Do senhor José Soares, sócio e colaborador do clube.",
     texto: "Corre na Rota dos Baleeiros em representação do clube.",
+    foto: "saoJoaquimAVela",
   },
 ];

@@ -96,7 +96,7 @@ export const orgaosSociais: readonly Orgao[] = [
   {
     nome: "Direção",
     membros: [
-      { cargo: "Presidente", nome: "Rodrigo Quadros" },
+      { cargo: "Presidente", nome: "Rodrigo Tavares Quadros" },
       { cargo: "Vice-presidente", nome: "Rafael Francisco Fontes Costa" },
       { cargo: "Vice-presidente", nome: "Daniel Silva Goulart" },
       { cargo: "Tesoureiro", nome: "Gustavo Fontes Xavier Jorge" },

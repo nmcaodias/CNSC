@@ -460,6 +460,27 @@ export const artigosDoClube: readonly Artigo[] = [
     ],
     autor: "Direção do CNSC",
   },
+  // Toma o lugar do documento do Drive que lhe chamava «a última prova do
+  // campeonato»: a Direção diz que não foi a última. É a 8.ª do calendário
+  // da Associação (Campeonato APDIP 2026), e é só isso que aqui se afirma.
+  {
+    imagem: "pescaEmProvaCanal",
+    titulo: "Pesca desportiva: a 8.ª prova do campeonato foi em Santa Cruz",
+    data: "2026-09-20",
+    categoria: "Pesca",
+    substitui: [
+      "pesca-desportiva-a-ultima-prova-do-campeonato-foi-em-santa-cruz",
+    ],
+    resumo:
+      "O clube organizou no Porto de Santa Cruz a 8.ª prova do campeonato da Associação de Pesca Desportiva da Ilha do Pico.",
+    corpo: [
+      "A 20 de setembro, o clube organizou no Porto de Santa Cruz a 8.ª prova do campeonato da Associação de Pesca Desportiva da Ilha do Pico. A prova foi aberta à comunidade, com pesagem, almoço convívio e entrega de taças.",
+      "O calendário de 2026 teve oito provas, cada uma organizada por um clube: as Lajes do Pico abriram a 12 de abril, seguiram-se São João, o Cais do Galego, o Cais do Mourato e a ilha do Faial, e Santa Cruz das Ribeiras recebeu a oitava.",
+      "O clube é filiado na Federação Portuguesa de Pesca Desportiva e teve 11 pescadores inscritos em 2026. Além do campeonato da ilha, esteve no Festival de Julho, na Calheta de São Jorge, e em novembro foi a Santa Maria.",
+      "Para 2027 o objetivo é estar em todas as provas do campeonato e ter mais pescadores inscritos. Quem se quiser juntar pode falar com o clube.",
+    ],
+    autor: "Direção do CNSC",
+  },
   // Este texto é também a página História (`/o-clube/historia`).
   {
     titulo:

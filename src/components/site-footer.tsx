@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { apoios, clube, ligacoesMenu } from "@/content/clube";
+import { Redes } from "@/components/redes";
 
 // A Galeria saiu do menu do cabeçalho e fica só aqui, a seguir às Notícias.
 // No rodapé não há submenus: "Quem somos" volta a chamar-se "O Clube".
@@ -119,18 +120,8 @@ export function SiteFooter() {
                 Caixa de sugestões
               </Link>
             </p>
-            <p>
-              <a
-                href={clube.redes.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-tinta-950"
-              >
-                Instagram
-                <span className="sr-only"> (abre noutro separador)</span>
-              </a>
-            </p>
           </address>
+          <Redes className="mt-5" />
         </div>
       </div>
 

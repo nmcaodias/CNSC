@@ -63,6 +63,7 @@ export default function Socios() {
         sobretitulo="Sócios"
         titulo="O clube vive dos seus sócios"
         descricao={introSocios}
+        retrato="baleeiroNationalGeographic"
       />
 
       {/* Quota */}

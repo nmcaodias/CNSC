@@ -4,6 +4,7 @@ import { PageHeader, Section, SectionTitle } from "@/components/ui";
 import { Foto } from "@/components/foto";
 import { fotos } from "@/content/fotos";
 import { CaixaDeSugestoes } from "@/components/caixa-de-sugestoes";
+import { Redes } from "@/components/redes";
 
 export const metadata: Metadata = {
   title: "Contactos",
@@ -13,9 +14,6 @@ export const metadata: Metadata = {
 
 const ligacao =
   "break-all text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950";
-
-const botaoRede =
-  "inline-flex min-h-11 items-center rounded-full border border-tinta-300 px-5 text-[0.9375rem] font-medium text-tinta-950 transition-colors hover:border-tinta-950";
 
 export default function Contactos() {
   const { lat, lng } = clube.coordenadas;
@@ -83,28 +81,7 @@ export default function Contactos() {
 
             <div>
               <p className="rotulo">Redes</p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <a
-                  href={clube.redes.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={botaoRede}
-                >
-                  Instagram
-                  <span className="sr-only">(abre noutro separador)</span>
-                </a>
-                {clube.redes.facebook && (
-                  <a
-                    href={clube.redes.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={botaoRede}
-                  >
-                    Facebook
-                    <span className="sr-only">(abre noutro separador)</span>
-                  </a>
-                )}
-              </div>
+              <Redes className="mt-4" />
             </div>
           </div>
 

@@ -193,9 +193,11 @@ import saoMiguelAVela from "@/fotos/sao-miguel-a-vela.jpg";
 import mariaDaBoaViagemAVela from "@/fotos/maria-da-boa-viagem-a-vela.jpg";
 import mariaDaBoaViagemCaisAgosto from "@/fotos/maria-da-boa-viagem-cais-agosto.jpg";
 import boavistaAVela from "@/fotos/boavista-a-vela.jpg";
+import saoJoaquimAVela from "@/fotos/sao-joaquim-a-vela.jpg";
 
 // A lancha Açoreana, enviada pela Direção.
 import acoreanaComGenteABordo from "@/fotos/acoreana-com-gente-a-bordo.jpg";
+import baleeiroNationalGeographic from "@/fotos/baleeiro-national-geographic.jpg";
 
 // A Casa dos Botes em dia de dominó, enviada pela Direção. Recortada para
 // não mostrar as crianças que estavam em primeiro plano.
@@ -640,7 +642,9 @@ export const fotos = {
     src: fabricaDaBaleia,
     tema: "vila",
     ano: 2016,
-    alt: "As casas brancas e a rampa da antiga fábrica da baleia, à beira-mar.",
+    // São as casas dos botes das Lajes do Pico, não as de Santa Cruz: não
+    // serve para ilustrar o clube, só as idas às regatas das Lajes.
+    alt: "As casas dos botes e a rampa das Lajes do Pico, vistas do mar.",
   },
   doisBotesMarAberto: {
     src: doisBotesMarAberto,
@@ -1430,6 +1434,33 @@ export const fotos = {
     credito: {
       autor: "Semana do Mar (Horta)",
       licenca: "Direitos reservados à organização",
+    },
+  },
+  // Enviada pela Direção a 15 de dezembro de 2026. A marca do fotógrafo
+  // fica na imagem, sem cortes: é dele, com direitos reservados.
+  saoJoaquimAVela: {
+    src: saoJoaquimAVela,
+    tema: "vela",
+    ano: 2026,
+    alt: "O bote São Joaquim à vela, adornado e a levantar espuma, com as iniciais SJ numa rosa dos ventos pintada na vela grande e quatro homens a bordo.",
+    legenda: "O São Joaquim à vela, em 2026.",
+    credito: {
+      autor: "Pedro Silva",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  // Enviada pela Direção, com autorização para a usar (confirmada pela
+  // Direção). O logótipo e o título da National Geographic não se cortam:
+  // são o crédito de quem a publicou.
+  baleeiroNationalGeographic: {
+    src: baleeiroNationalGeographic,
+    tema: "cais",
+    alt: "Um antigo baleeiro de cabelo grisalho, óculos e camisola azul segura um arpão, com um rolo de cabo atrás. No canto, o logótipo da National Geographic e o título «Pictures of Azorean Whalers: The Last of Their Kind».",
+    legenda:
+      "Na National Geographic: «Pictures of Azorean Whalers: The Last of Their Kind».",
+    credito: {
+      autor: "National Geographic",
+      licenca: "Direitos reservados; usada com autorização",
     },
   },
   acoreanaComGenteABordo: {

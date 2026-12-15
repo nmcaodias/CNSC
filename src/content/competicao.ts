@@ -313,16 +313,17 @@ export const pesca = {
     {
       titulo: "Campeonato da ilha",
       texto:
-        "O campeonato da Associação de Pesca Desportiva da Ilha do Pico tem oito provas, de abril a setembro. O clube participa com a sua equipa.",
+        "O campeonato da Associação de Pesca Desportiva da Ilha do Pico teve oito provas no calendário de 2026, de 12 de abril, nas Lajes do Pico, a 20 de setembro, em Santa Cruz das Ribeiras. O clube participa com a sua equipa.",
     },
     {
       titulo: "A prova de Santa Cruz",
       texto:
-        "Em 2026 o clube organizou a 8.ª e última prova do campeonato, a 20 de setembro, no Porto de Santa Cruz: aberta à comunidade, com alojamento para quem veio de fora, almoço convívio e entrega de taças.",
+        "Em 2026 o clube organizou a 8.ª prova do campeonato, a 20 de setembro, no Porto de Santa Cruz: aberta à comunidade, com pesagem, almoço convívio e entrega de taças.",
     },
     {
       titulo: "Fora do Pico",
-      texto: "A equipa esteve no Festival de Julho, na Calheta de São Jorge.",
+      texto:
+        "A equipa esteve no Festival de Julho, na Calheta de São Jorge. Em novembro, uma comitiva do clube foi a Santa Maria, de onde o atleta Francisco Brum trouxe o prémio do maior exemplar.",
     },
   ],
 } as const;

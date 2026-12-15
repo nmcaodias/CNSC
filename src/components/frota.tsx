@@ -25,9 +25,113 @@ function Autoria({ foto }: { foto: TipoFoto }) {
   );
 }
 
+type Resultado = (typeof epocaAtual.classificacoes)[number];
+
+/** As linhas de um bote: construção, resultados da época e obra do ano. */
+function Ficha({
+  dono,
+  ano,
+  construtor,
+  resultado,
+  obra,
+}: {
+  dono?: string;
+  ano?: string;
+  construtor?: string;
+  resultado?: Resultado;
+  obra?: string;
+}) {
+  const linha = "grid grid-cols-[9rem_1fr] gap-4 py-4";
+  return (
+    <dl className="mt-8 divide-y divide-tinta-200 border-y border-tinta-200">
+      {dono && (
+        <div className={linha}>
+          <dt className="text-tinta-500">De quem é</dt>
+          <dd className="leading-relaxed text-tinta-900">{dono}</dd>
+        </div>
+      )}
+      {ano && ano !== "A CONFIRMAR" && (
+        <div className={linha}>
+          <dt className="text-tinta-500">Construído</dt>
+          <dd className="text-tinta-900">{ano}</dd>
+        </div>
+      )}
+      {construtor && (
+        <div className={linha}>
+          <dt className="text-tinta-500">Mestre</dt>
+          <dd className="text-tinta-900">{construtor}</dd>
+        </div>
+      )}
+      {resultado && (
+        <div className={linha}>
+          <dt className="text-tinta-500">Rota {epocaAtual.ano}</dt>
+          <dd className="leading-relaxed text-tinta-900">
+            Vela {resultado.vela} · Remo masculino {resultado.remoMasculino}
+            {resultado.remoFeminino !== "—" &&
+              ` · Remo feminino ${resultado.remoFeminino}`}
+            <span className="block text-tinta-500">
+              {resultado.participacoes} participações
+            </span>
+          </dd>
+        </div>
+      )}
+      {obra && (
+        <div className={linha}>
+          <dt className="text-tinta-500">Obra em 2026</dt>
+          <dd className="leading-relaxed text-tinta-900">{obra}</dd>
+        </div>
+      )}
+    </dl>
+  );
+}
+
+/** Um bote: a fotografia de um lado, o nome e a ficha do outro. */
+function Bote({
+  id,
+  sobre,
+  nome,
+  foto,
+  aoContrario,
+  children,
+}: {
+  id: string;
+  /** O registo, ou o que o bote é quando não é do clube. */
+  sobre: string;
+  nome: string;
+  foto: TipoFoto | null;
+  aoContrario: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <li id={id} className="scroll-mt-24 py-12 first:pt-0 sm:py-16">
+      <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+        {foto && (
+          <figure className={aoContrario ? "lg:order-2" : undefined}>
+            <Foto
+              foto={foto}
+              proporcao="paisagem"
+              sizes="(min-width: 1024px) 34rem, 100vw"
+            />
+            <Autoria foto={foto} />
+          </figure>
+        )}
+        <div>
+          <p className="font-mono text-[0.875rem] text-tinta-500">{sobre}</p>
+          <h3 className="mt-2 text-3xl sm:text-[2.5rem] sm:leading-[1.1]">
+            {nome}
+          </h3>
+          {children}
+        </div>
+      </div>
+    </li>
+  );
+}
+
 /**
- * A frota: cada bote do clube com a sua fotografia, a alternar de lado, a
- * lancha Açoreana e o São Joaquim (associados) e as regras para sair num bote. Vive na página O Clube.
+ * A frota: cada bote do clube com a sua fotografia, a alternar de lado; a
+ * seguir, com a mesma apresentação, o São Joaquim, que tem dono próprio
+ * (dito logo na ficha); depois a lancha Açoreana, a Casa dos Botes e as
+ * regras para sair num bote. Vive na página O Clube.
  */
 export function Frota() {
   return (
@@ -35,80 +139,47 @@ export function Frota() {
       {/* Um bote de cada vez, a alternar de lado */}
       <Section className="!pt-0">
         <ul className="divide-y divide-tinta-200 border-b border-tinta-200">
-          {botesConhecidos.map((b, i) => {
-            const resultado = epocaAtual.classificacoes.find(
-              (c) => c.registo === b.registo,
-            );
-            const obra = obras2026[b.registo];
-            return (
-              <li
-                key={b.registo}
-                id={b.registo.toLowerCase()}
-                className="scroll-mt-24 py-12 first:pt-0 sm:py-16"
-              >
-                <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-                  {b.foto && (
-                    <figure className={i % 2 === 1 ? "lg:order-2" : undefined}>
-                      <Foto
-                        foto={fotos[b.foto]}
-                        proporcao="paisagem"
-                        sizes="(min-width: 1024px) 34rem, 100vw"
-                      />
-                      <Autoria foto={fotos[b.foto]} />
-                    </figure>
-                  )}
+          {botesConhecidos.map((b, i) => (
+            <Bote
+              key={b.registo}
+              id={b.registo.toLowerCase()}
+              sobre={b.registo}
+              nome={b.nome}
+              foto={b.foto && fotos[b.foto]}
+              aoContrario={i % 2 === 1}
+            >
+              <Ficha
+                ano={b.ano}
+                construtor={b.construtor}
+                resultado={epocaAtual.classificacoes.find(
+                  (c) => c.registo === b.registo,
+                )}
+                obra={obras2026[b.registo]}
+              />
+            </Bote>
+          ))}
 
-                  <div>
-                    <p className="font-mono text-[0.875rem] text-tinta-500">
-                      {b.registo}
-                    </p>
-                    <h3 className="mt-2 text-3xl sm:text-[2.5rem] sm:leading-[1.1]">
-                      {b.nome}
-                    </h3>
-
-                    <dl className="mt-8 divide-y divide-tinta-200 border-y border-tinta-200">
-                      {b.ano !== "A CONFIRMAR" && (
-                        <div className="grid grid-cols-[9rem_1fr] gap-4 py-4">
-                          <dt className="text-tinta-500">Construído</dt>
-                          <dd className="text-tinta-900">{b.ano}</dd>
-                        </div>
-                      )}
-                      {b.construtor && (
-                        <div className="grid grid-cols-[9rem_1fr] gap-4 py-4">
-                          <dt className="text-tinta-500">Mestre</dt>
-                          <dd className="text-tinta-900">{b.construtor}</dd>
-                        </div>
-                      )}
-                      {resultado && (
-                        <div className="grid grid-cols-[9rem_1fr] gap-4 py-4">
-                          <dt className="text-tinta-500">
-                            Rota {epocaAtual.ano}
-                          </dt>
-                          <dd className="leading-relaxed text-tinta-900">
-                            Vela {resultado.vela} · Remo masculino{" "}
-                            {resultado.remoMasculino}
-                            {resultado.remoFeminino !== "—" &&
-                              ` · Remo feminino ${resultado.remoFeminino}`}
-                            <span className="block text-tinta-500">
-                              {resultado.participacoes} participações
-                            </span>
-                          </dd>
-                        </div>
-                      )}
-                      {obra && (
-                        <div className="grid grid-cols-[9rem_1fr] gap-4 py-4">
-                          <dt className="text-tinta-500">Obra em 2026</dt>
-                          <dd className="leading-relaxed text-tinta-900">
-                            {obra}
-                          </dd>
-                        </div>
-                      )}
-                    </dl>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
+          {/* Associados: a mesma ficha, com o dono à cabeça */}
+          {associadas.map((a, i) => (
+            <Bote
+              key={a.nome}
+              id={a.id}
+              sobre={a.tipo}
+              nome={a.nome}
+              foto={a.foto && fotos[a.foto]}
+              aoContrario={(botesConhecidos.length + i) % 2 === 1}
+            >
+              <Ficha
+                dono={a.de}
+                resultado={epocaAtual.classificacoes.find(
+                  (c) => c.bote === a.nome && !c.registo,
+                )}
+              />
+              {a.texto && (
+                <p className="mt-5 leading-relaxed text-tinta-700">{a.texto}</p>
+              )}
+            </Bote>
+          ))}
         </ul>
       </Section>
 
@@ -142,39 +213,6 @@ export function Frota() {
           </div>
         </Section>
       ))}
-
-      {/* Associados: andam com o clube, mas não são do clube */}
-      <Section className="border-t border-tinta-200 !py-14 sm:!py-16">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <div>
-            <p className="rotulo">Associado ao clube</p>
-            <p className="mt-4 max-w-sm leading-relaxed text-tinta-700">
-              Um bote que corre com o clube e tem dono próprio.
-            </p>
-          </div>
-          <dl className="divide-y divide-tinta-200 border-y border-tinta-200">
-            {associadas.map((a) => (
-              <div
-                key={a.nome}
-                className="grid gap-2 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8"
-              >
-                <dt>
-                  <span className="block text-xl font-medium tracking-tight text-tinta-950">
-                    {a.nome}
-                  </span>
-                  <span className="mt-1 block text-[0.9375rem] text-tinta-500">
-                    {a.tipo}
-                  </span>
-                </dt>
-                <dd className="leading-relaxed text-tinta-700">
-                  {a.de}
-                  {a.texto && <span className="block">{a.texto}</span>}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </Section>
 
       {/* A casa */}
       <Section className="border-t border-tinta-200">

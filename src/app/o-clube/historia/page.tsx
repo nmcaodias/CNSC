@@ -23,7 +23,7 @@ export default function Historia() {
         sobretitulo="História"
         titulo="Um legado de mar, memória e futuro"
         descricao={`O clube nasceu a ${clube.fundacao}, pela mão de quem vinha do tempo das armações baleeiras e não quis deixar perder o que sabia.`}
-        foto="fabricaDaBaleia"
+        foto="botesNaRampaAlinhados"
       />
 
       {/* O texto dos 25 anos */}
