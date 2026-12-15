@@ -15,7 +15,7 @@ import {
   SectionTitle,
   Seta,
 } from "@/components/ui";
-import { Foto } from "@/components/foto";
+import { Carrossel } from "@/components/carrossel";
 import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
@@ -23,6 +23,12 @@ export const metadata: Metadata = {
   description: `${introSocios} Quota anual de ${formatarEuros(categoriaPadrao.quotaAnualCentimos)}, com adesão e pagamento online.`,
   alternates: { canonical: "/socios" },
 };
+
+// Só as fotografias ao baixo (o carrossel recorta-as todas a 4:3) e só as
+// da vida do clube: as vistas da vila ficam para a galeria.
+const paraOCarrossel = Object.values(fotos)
+  .filter((f) => f.src.width >= f.src.height && f.tema !== "vila")
+  .map((f) => ({ src: f.src.src, alt: f.alt }));
 
 const perguntas = [
   {
@@ -158,27 +164,26 @@ export default function Socios() {
         </div>
       </Section>
 
-      {/* Deveres */}
+      {/* A vida do clube, em fotografias tiradas à sorte da galeria. */}
       <Section className="border-t border-tinta-200 !pt-16">
-        <SectionTitle rotulo="Imagens">O que a quota sustenta</SectionTitle>
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {[
-            fotos.aLevarOBote,
-            fotos.remoEquipa,
-            fotos.companhaDeColete,
-            fotos.botesEmTerra,
-          ].map((f) => (
-            <li key={f.src.src}>
-              <Foto
-                foto={f}
-                proporcao="quadrada"
-                sizes="(min-width: 1024px) 18rem, 45vw"
-              />
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+          <div>
+            <SectionTitle rotulo="Vida do clube">
+              É disto que se faz parte
+            </SectionTitle>
+            <p className="mt-5 max-w-xl leading-relaxed text-tinta-700">
+              Regatas, festas, obras nos botes e dias de cais. As fotografias
+              mudam a cada visita.
+            </p>
+          </div>
+          <Seta href="/galeria">Ver a galeria</Seta>
+        </div>
+        <div className="mt-12">
+          <Carrossel fotos={paraOCarrossel} />
+        </div>
       </Section>
 
+      {/* Deveres */}
       <section className="bg-tinta-50">
         <div className="container-page py-16 sm:py-24">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">

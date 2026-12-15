@@ -41,6 +41,27 @@
     if (alvo) alvo.scrollIntoView({ behavior: 'instant', block: 'start' }); else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }
 
+  // Carrossel de fotografias: na pré-visualização baralha as que lá estão.
+  function andar(caixa, sentido) {
+    var pista = caixa.querySelector('[data-carrossel-pista]');
+    if (!pista || !pista.firstElementChild) return;
+    var passo = pista.firstElementChild.offsetWidth + (parseFloat(getComputedStyle(pista).columnGap) || 0);
+    var noFim = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 8;
+    if (sentido === 1 && noFim) pista.scrollTo({ left: 0, behavior: 'smooth' });
+    else if (sentido === -1 && pista.scrollLeft <= 8) pista.scrollTo({ left: pista.scrollWidth, behavior: 'smooth' });
+    else pista.scrollBy({ left: sentido * passo, behavior: 'smooth' });
+  }
+  function baralharCarrosseis() {
+    document.querySelectorAll('[data-carrossel-pista]').forEach(function (pista) {
+      for (var i = pista.children.length; i > 0; i--) pista.appendChild(pista.children[Math.floor(Math.random() * i)]);
+      pista.scrollLeft = 0;
+    });
+  }
+  setInterval(function () {
+    if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('[data-carrossel]').forEach(function (c) { if (!c.matches(':hover')) andar(c, 1); });
+  }, 4500);
+
   function mostrar() {
     var r = decodeURIComponent(location.hash.slice(1)) || 'inicio';
     if (ROTAS.indexOf(r) === -1) r = 'inicio';
@@ -53,6 +74,7 @@
       app.innerHTML = doc.body.innerHTML;
       document.title = doc.title + ' (pré-visualização)';
       atual = r;
+      baralharCarrosseis();
       assentar();
     }).catch(function () {
       app.innerHTML = '<p style="padding:3rem 1.5rem;text-align:center">Não foi possível abrir esta página da pré-visualização.</p>';
@@ -70,6 +92,9 @@
       botaoMenu.setAttribute('aria-expanded', aberto ? 'false' : 'true');
       return;
     }
+
+    var passo = el.closest('[data-carrossel-passo]');
+    if (passo) return andar(passo.closest('[data-carrossel]'), Number(passo.getAttribute('data-carrossel-passo')));
 
     var botaoSub = el.closest('button[aria-controls^="submenu-"]');
     document.querySelectorAll('button[aria-controls^="submenu-"]').forEach(function (b) {

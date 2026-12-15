@@ -77,6 +77,14 @@ function transformar({ rotas, rotaAtual }) {
 const carregarTudo = async (p) => {
   await p.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); }
+    // Os carrosséis só carregam as fotografias que passam pelo ecrã.
+    for (const pista of document.querySelectorAll('[data-carrossel-pista]')) {
+      pista.scrollIntoView({ block: 'center' });
+      pista.style.scrollSnapType = 'none';
+      for (let x = 0; x <= pista.scrollWidth; x += 300) { pista.scrollLeft = x; await new Promise((r) => setTimeout(r, 120)); }
+      pista.scrollLeft = 0;
+      pista.style.scrollSnapType = '';
+    }
     window.scrollTo(0, 0);
   });
   await p.waitForLoadState('networkidle');
