@@ -358,7 +358,7 @@ export function FormularioAdesao() {
             <dl className="mt-4 space-y-1.5 border-t border-tinta-200 pt-4 text-sm">
               {escolhida.joiaCentimos > 0 && (
                 <div className="flex justify-between gap-4">
-                  <dt className="text-tinta-700">Joia de inscrição</dt>
+                  <dt className="text-tinta-700">Inscrição</dt>
                   <dd className="font-medium text-tinta-900">
                     {formatarEuros(escolhida.joiaCentimos)}
                   </dd>

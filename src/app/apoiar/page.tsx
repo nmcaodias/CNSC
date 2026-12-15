@@ -49,9 +49,9 @@ export default function Apoiar() {
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-tinta-700">
               É a forma mais simples e a que mais conta:{" "}
-              {formatarEuros(categoriaPadrao.quotaAnualCentimos)} por ano, sem
-              joia de inscrição. Cada sócio é mais uma voz na Assembleia Geral e
-              mais um ano garantido para os botes.
+              {formatarEuros(categoriaPadrao.quotaAnualCentimos)} por ano, com
+              inscrição gratuita. Cada sócio é mais uma voz na Assembleia Geral
+              e mais um ano garantido para os botes.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/socios/adesao">Tornar-me sócio</ButtonLink>

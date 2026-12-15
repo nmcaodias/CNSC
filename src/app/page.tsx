@@ -248,7 +248,7 @@ export default async function Home() {
                 {formatarEuros(categoriaPadrao.quotaAnualCentimos)}
               </p>
               <p className="mt-3 text-[0.9375rem] text-white/60">
-                por ano, sem joia de inscrição
+                por ano, com inscrição gratuita
               </p>
             </div>
 

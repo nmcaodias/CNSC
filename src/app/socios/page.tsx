@@ -37,15 +37,15 @@ const perguntas = [
   },
   {
     q: "É preciso viver em Santa Cruz das Ribeiras?",
-    r: "Não. Há sócios noutras freguesias do Pico, noutras ilhas e no continente, que apoiam o clube à distância. E quem viver fora do Pico há mais de um ano pode pedir à Direção, por escrito, a dispensa da quota, como preveem os estatutos.",
+    r: "Não. Há sócios noutras freguesias do Pico, noutras ilhas, no continente e emigrados por todo o mundo, que apoiam o clube à distância. E quem viver fora do Pico há mais de um ano pode pedir à Direção, por escrito, a dispensa da quota, como preveem os estatutos.",
   },
   {
     q: "Quanto custa e com que frequência se paga?",
-    r: `A quota é de ${formatarEuros(categoriaPadrao.quotaAnualCentimos)} por ano, sem joia de inscrição. Paga-se uma vez por ano civil.`,
+    r: `A quota é de ${formatarEuros(categoriaPadrao.quotaAnualCentimos)} por ano, paga uma vez por ano civil. A inscrição é gratuita.`,
   },
   {
     q: "O que acontece se tiver quotas em atraso?",
-    r: "Pode pagar vários anos de uma só vez, numa única transferência. Segundo os estatutos, quem fica mais de um ano sem pagar perde a qualidade de sócio, mas pode pedir à Direção para ser readmitido, sem joia. Se pagar as quotas em atraso, mantém a antiguidade.",
+    r: "Pode pagar vários anos de uma só vez, numa única transferência. Segundo os estatutos, quem fica mais de um ano sem pagar perde a qualidade de sócio, mas pode pedir à Direção para ser readmitido, sem pagar nova inscrição. Se pagar as quotas em atraso, mantém a antiguidade.",
   },
   {
     q: "Como pago a quota?",
@@ -81,7 +81,7 @@ export default function Socios() {
               {formatarEuros(categoriaPadrao.quotaAnualCentimos)}
             </p>
             <p className="mt-5 text-tinta-500">
-              Por ano civil, sem joia de inscrição.
+              Por ano civil. A inscrição é gratuita.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <ButtonLink href="/socios/adesao">Tornar-me sócio</ButtonLink>
