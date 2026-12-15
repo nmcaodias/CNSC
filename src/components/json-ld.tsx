@@ -42,7 +42,7 @@ export function JsonLdClube() {
         sport: ["Vela", "Remo", "Pesca desportiva"],
         address: {
           "@type": "PostalAddress",
-          streetAddress: `${clube.morada.linha1}, ${clube.morada.linha2}`,
+          streetAddress: clube.morada.linha1,
           postalCode: clube.morada.codigoPostal,
           addressLocality: clube.morada.localidade,
           addressRegion: clube.regiao,

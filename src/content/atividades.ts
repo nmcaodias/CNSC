@@ -37,7 +37,7 @@ export const atividades: readonly Atividade[] = [
   },
   {
     slug: "vela",
-    foto: "velaAncora",
+    foto: "botesAVelaEmRegata",
     nome: "Vela",
     resumo:
       "Os botes do Clube à vela na Rota dos Baleeiros, com companhas que aprendem com quem tem muita experiência no bote.",

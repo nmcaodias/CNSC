@@ -68,7 +68,7 @@ export default function OClube() {
               <strong className="font-medium text-tinta-950">
                 {clube.fundacao}
               </strong>
-              , com sede no {clube.morada.linha1}, em {clube.localidade}.
+              , com sede em {clube.morada.linha1}, {clube.localidade}.
             </p>
             <p>
               É guardião de quatro botes baleeiros classificados como Património
@@ -156,7 +156,7 @@ export default function OClube() {
       </Section>
 
       {/* Cronologia — faixa escura, sobre a casa dos botes (não é a sede:
-          a sede é no Largo do Ramal) */}
+          a sede é em Cima da Ponte) */}
       <section className="relative isolate overflow-hidden bg-noite-950 text-white">
         <Image
           src={fotos.casaDosBotes.src}

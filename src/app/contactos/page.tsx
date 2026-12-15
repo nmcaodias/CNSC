@@ -69,7 +69,7 @@ export default function Contactos() {
               <address className="mt-4 text-lg leading-relaxed text-tinta-900 not-italic">
                 {clube.nome}
                 <br />
-                {clube.morada.linha1}, {clube.morada.linha2}
+                {clube.morada.linha1}
                 <br />
                 {clube.morada.codigoPostal} {clube.morada.localidade}
                 <br />
@@ -108,7 +108,7 @@ export default function Contactos() {
             </SectionTitle>
             <p className="mt-6 leading-relaxed text-tinta-700">
               Santa Cruz das Ribeiras fica na costa sul da ilha do Pico, na
-              freguesia das Ribeiras, concelho das Lajes do Pico. A sede é no{" "}
+              freguesia das Ribeiras, concelho das Lajes do Pico. A sede é em{" "}
               {clube.morada.linha1}.
             </p>
             <p className="mt-6 text-sm text-tinta-500">

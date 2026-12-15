@@ -194,6 +194,7 @@ import mariaDaBoaViagemAVela from "@/fotos/maria-da-boa-viagem-a-vela.jpg";
 import mariaDaBoaViagemCaisAgosto from "@/fotos/maria-da-boa-viagem-cais-agosto.jpg";
 import boavistaAVela from "@/fotos/boavista-a-vela.jpg";
 import saoJoaquimAVela from "@/fotos/sao-joaquim-a-vela.jpg";
+import botesAVelaEmRegata from "@/fotos/botes-a-vela-em-regata.jpg";
 import cafreEsperancaNaFesta from "@/fotos/cafre-esperanca-a-embarcar.jpg";
 import festaDoClubeANoite from "@/fotos/festa-do-clube-a-noite.jpg";
 
@@ -1691,6 +1692,18 @@ export const fotos = {
     legenda: "O São Joaquim à vela, em 2026.",
     credito: {
       autor: "Pedro Silva",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  // Enviada pela Direção a 15 de dezembro de 2026, para a secção da Vela.
+  // A marca do fotógrafo fica na imagem, sem cortes.
+  botesAVelaEmRegata: {
+    src: botesAVelaEmRegata,
+    tema: "vela",
+    alt: "Mais de uma dezena de botes baleeiros à vela em regata, com o São João em primeiro plano e bandeirinhas de festa desfocadas à frente.",
+    legenda: "A frota à vela em regata, com o São João à frente.",
+    credito: {
+      autor: "Helder Silveira",
       licenca: "Direitos reservados ao autor",
     },
   },

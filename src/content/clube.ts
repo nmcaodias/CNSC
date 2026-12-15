@@ -21,10 +21,9 @@ export const clube = {
   regiao: "Açores",
 
   morada: {
-    linha1: "Largo do Ramal",
-    linha2: "Santa Cruz das Ribeiras",
+    linha1: "Cima da Ponte",
     codigoPostal: "9930-309",
-    localidade: "Lajes do Pico",
+    localidade: "Santa Cruz, Lajes do Pico",
     pais: "Portugal",
   },
 
@@ -53,7 +52,7 @@ export const clube = {
 
   /**
    * Coordenadas aproximadas de Santa Cruz das Ribeiras (código postal
-   * 9930-309). ⚠️ A CONFIRMAR: ajustar ao ponto exato do Largo do Ramal.
+   * 9930-309). ⚠️ A CONFIRMAR: ajustar ao ponto exato de Cima da Ponte.
    */
   coordenadas: { lat: 38.406, lng: -28.1897 },
 } as const;
