@@ -71,7 +71,10 @@ export default async function Transparencia() {
       </Section>
 
       {/* Relatórios por ano */}
-      <Section className="border-t border-tinta-200 !pt-16">
+      <Section
+        id="relatorios"
+        className="scroll-mt-16 border-t border-tinta-200 !pt-16"
+      >
         <SectionTitle rotulo="Por ano">
           Relatórios de atividades e contas
         </SectionTitle>
@@ -158,7 +161,10 @@ export default async function Transparencia() {
       </Section>
 
       {/* Documentos institucionais */}
-      <Section className="border-t border-tinta-200 !pt-16">
+      <Section
+        id="documentos"
+        className="scroll-mt-16 border-t border-tinta-200 !pt-16"
+      >
         <SectionTitle rotulo="Documentos">As regras do clube</SectionTitle>
 
         <dl className="mt-12 divide-y divide-tinta-200 border-y border-tinta-200">
