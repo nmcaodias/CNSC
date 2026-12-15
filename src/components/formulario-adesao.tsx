@@ -61,6 +61,7 @@ export function FormularioAdesao() {
       responsavel: dados.get("responsavel") ?? "",
       rgpd: dados.get("rgpd") === "on",
       estatutos: dados.get("estatutos") === "on",
+      sitio: dados.get("sitio") ?? "",
     };
 
     try {
@@ -136,6 +137,15 @@ export function FormularioAdesao() {
           {mensagem}
         </Aviso>
       )}
+
+      {/* Armadilha para spam: escondido de quem vê e de quem usa leitor de
+          ecrã. Só um programa o preenche, e o servidor recusa esse pedido. */}
+      <div aria-hidden="true" className="hidden">
+        <label>
+          Não preencha este campo
+          <input type="text" name="sitio" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
 
       <Fieldset
         legenda="Dados pessoais"

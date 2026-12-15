@@ -2,6 +2,32 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Não anunciar a tecnologia do servidor a quem anda à procura de alvos.
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          // O browser não adivinha tipos de ficheiro.
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // O site não pode ser metido dentro de outra página (clickjacking).
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Uma vez visto em HTTPS, o browser não volta a tentar HTTP.
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains",
+          },
+          // O site não usa câmara, microfone nem localização.
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+    ];
+  },
   // A página dos relatórios passou a ser o Portal da transparência.
   async redirects() {
     return [
