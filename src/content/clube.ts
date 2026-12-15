@@ -83,6 +83,7 @@ export const navegacao: readonly ItemMenu[] = [
     label: "O Clube",
     filhos: [
       { href: "/o-clube", label: "Quem somos" },
+      { href: "/o-clube/botes", label: "Os botes" },
       { href: "/o-clube/historia", label: "História" },
     ],
   },

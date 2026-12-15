@@ -195,7 +195,7 @@ export default function Regatas() {
             ao clube, e corre em representação do clube. Os outros quatro são os
             botes classificados que o clube guarda;{" "}
             <Link
-              href="/o-clube#botes"
+              href="/o-clube/botes"
               className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
             >
               conheça-os um a um
