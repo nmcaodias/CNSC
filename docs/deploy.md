@@ -66,10 +66,27 @@ sozinho com o seu adaptador de Next.js; não é preciso instalar nada.
    - `DRIVE_PASTA_NOTICIAS`
    - `DRIVE_FOLHA_CONTAS`
    - `DRIVE_PASTA_GALERIA`
+   - `SENHA_DO_SITE` (só enquanto o site não for público; ver abaixo)
 5. Em **Site configuration → Build & deploy → Branches and deploy
    contexts**: _Production branch_ `producao`, _Branch deploys_ **None**,
    _Deploy previews_ **None**. Poupa créditos e garante que só o que passou
    nos testes vai para o ar.
+
+## Site privado (antes de abrir ao público)
+
+Enquanto a variável **`SENHA_DO_SITE`** existir no Netlify, o site pede
+utilizador e palavra-passe em todas as páginas e diz aos motores de busca
+para não o indexar (`src/proxy.ts`).
+
+- Utilizador: `clube`
+- Palavra-passe: o valor de `SENHA_DO_SITE`
+
+Para **fechar**: _Project configuration → Environment variables → Add a
+variable_, `SENHA_DO_SITE`, marcada como _Contains secret values_, e depois
+_Deploys → Trigger deploy → Deploy project_.
+
+Para **abrir ao público**: apagar a variável e fazer _Trigger deploy_ outra
+vez.
 
 ## Ligar o domínio (uma vez)
 
