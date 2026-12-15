@@ -1,0 +1,81 @@
+# Pipeline do site.
+#
+# - Em cada pull request para o main: verifica (lint, tipos, testes,
+#   construção e páginas). O merge só deve acontecer com isto verde.
+# - Em cada push para o main (ou seja, cada merge): verifica outra vez e,
+#   se tudo passar, publica — atualiza o branch `producao`, que é o branch
+#   que o Hostinger está ligado a publicar.
+#
+# Ver docs/deploy.md.
+
+name: Pipeline
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verificar:
+    name: Verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tipos
+        run: npm run typecheck
+
+      - name: Testes
+        run: npm test
+
+      - name: Construir o site
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Verificar as páginas
+        run: npm run verificar
+
+  publicar:
+    name: Publicar
+    needs: verificar
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: producao
+      url: https://clubenauticosantacruz.pt
+    permissions:
+      contents: write
+    concurrency:
+      group: publicar
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # O Hostinger publica sozinho quando o branch `producao` muda.
+      - name: Atualizar o branch producao
+        run: git push --force origin HEAD:refs/heads/producao

@@ -61,6 +61,16 @@ dados. Há um sítio marcado com `POR LIGAR`:
 A página de contactos não tem formulário: mostra os endereços de email, que
 abrem o programa de email de quem visita.
 
+## Testes e publicação
+
+```
+npm run lint && npm run typecheck && npm test
+npm run build && npm run verificar
+```
+
+Cada merge para o `main` passa por estes passos no GitHub Actions e, se
+passarem, é publicado no Hostinger. Ver [`docs/deploy.md`](docs/deploy.md).
+
 ## Editar conteúdos
 
 Todo o conteúdo editorial está em `src/content/`, em ficheiros TypeScript
