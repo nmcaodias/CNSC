@@ -223,8 +223,8 @@ alojamento.
 
 ### 3. As variáveis no alojamento
 
-No painel do alojamento (Vercel: _Settings_ → _Environment Variables_;
-Hostinger: nas definições da aplicação Node.js), acrescente:
+No painel do alojamento (Netlify: _Site configuration_ → _Environment
+variables_), acrescente:
 
 | Variável                 | Valor                           |
 | ------------------------ | ------------------------------- |
@@ -269,9 +269,8 @@ pena criar lá uma chave nova e trocar `GOOGLE_API_KEY`.
   (conversão do Documento Google em blocos).
 - As páginas que usam o Drive exportam `revalidate = 60`: são servidas da
   cache e refeitas em segundo plano, no máximo uma vez por minuto. Precisam
-  de um alojamento que corra Next.js no servidor (Vercel, ou na Hostinger os
-  planos com aplicações Node.js — Business ou Cloud). Alojamento só de
-  ficheiros estáticos não serve.
+  de um alojamento que corra Next.js no servidor (o site está no Netlify).
+  Alojamento só de ficheiros estáticos não serve.
 - Se o Drive falhar durante o `npm run build`, a construção não pára: as
   páginas saem vazias e corrigem-se sozinhas na leitura seguinte. Com o site
   no ar, uma falha mantém a última versão boa da página.

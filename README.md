@@ -61,6 +61,16 @@ dados. Há um sítio marcado com `POR LIGAR`:
 A página de contactos não tem formulário: mostra os endereços de email, que
 abrem o programa de email de quem visita.
 
+## Testes e publicação
+
+```
+npm run lint && npm run typecheck && npm test
+npm run build && npm run verificar
+```
+
+Cada merge para o `main` passa por estes passos no GitHub Actions e, se
+passarem, é publicado no Netlify. Ver [`docs/deploy.md`](docs/deploy.md).
+
 ## Editar conteúdos
 
 Todo o conteúdo editorial está em `src/content/`, em ficheiros TypeScript
@@ -211,12 +221,14 @@ logótipo, gere-o outra vez a partir do novo ficheiro.
 
 ## Publicar
 
-O projeto é um Next.js normal e corre em qualquer alojamento com Node 20+.
-Na [Vercel](https://vercel.com), basta ligar o repositório e definir as
-variáveis de ambiente do `.env.example`. Na Hostinger, só os planos com
-aplicações Node.js (Business ou Cloud) servem: os relatórios e as notícias
-vêm do Drive e precisam de um servidor Next.js a correr, não de ficheiros
-estáticos.
+O site está alojado no [Netlify](https://www.netlify.com) (plano gratuito),
+que publica o branch `producao` depois de a pipeline passar no `main`. O
+domínio e os emails continuam no Hostinger. Os passos estão em
+[`docs/deploy.md`](docs/deploy.md).
+
+O projeto é um Next.js normal e corre em qualquer alojamento com Node 20+ e
+servidor Next.js (os relatórios, as notícias e a galeria vêm do Drive no
+servidor). Alojamento só de ficheiros estáticos não serve.
 
 Depois do primeiro deploy, acertar `NEXT_PUBLIC_SITE_URL` para o domínio real:
 é essa variável que define os endereços de retorno do pagamento e o conteúdo
