@@ -143,8 +143,8 @@ export default async function Home() {
               </p>
               <p>
                 Os quatro botes estão classificados como Património Regional dos
-                Açores — e continuam a sair ao mar, à vela e a remo, nas provas
-                do circuito regional. A manutenção é feita pelos sócios:
+                Açores e continuam a sair ao mar, à vela e a remo, nas provas do
+                circuito regional. A manutenção é feita pelos sócios:
                 carpintaria, pintura, cabos e aparelho.
               </p>
             </div>
@@ -250,9 +250,9 @@ export default async function Home() {
                 O clube vive dos seus sócios
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-white/80">
-                Ser sócio é mais do que pagar uma quota — é fazer parte de uma
-                comunidade com raízes no mar. A quota sustenta a frota e a
-                formação dos mais novos, e dá acesso a todas as atividades.
+                Ser sócio é fazer parte de uma comunidade com raízes no mar. A
+                quota sustenta os nossos botes e a formação dos mais novos, e dá
+                acesso a todas as atividades.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <ButtonLink

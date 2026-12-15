@@ -14,7 +14,7 @@ import { clube } from "@/content/clube";
  * Se a capa do site mudar, recorte-o outra vez.
  */
 
-export const alt = `${clube.nome} — botes baleeiros à vela, à vista das Ribeiras`;
+export const alt = `${clube.nome}: botes baleeiros à vela, à vista das Ribeiras`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/jpeg";
 

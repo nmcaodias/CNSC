@@ -338,7 +338,7 @@ export function FormularioAdesao() {
                 >
                   {categorias.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.nome} — {formatarEuros(c.quotaAnualCentimos)}/ano
+                      {c.nome}: {formatarEuros(c.quotaAnualCentimos)}/ano
                     </option>
                   ))}
                 </Select>

@@ -87,9 +87,9 @@ export default function Socios() {
 
           <div className="lg:pt-10">
             <p className="text-xl leading-relaxed text-tinta-700">
-              É pouco, e é o que mantém quatro botes baleeiros no mar. A quota
-              paga tinta, madeira, cabo e pano — e o trabalho de quem os leva às
-              regatas.
+              É pouco, e é o que mantém vivos os nossos botes, as nossas
+              atividades e as tradições da comunidade. A quota paga tinta,
+              madeira, cabo e pano, e ajuda quem leva os botes ao mar.
             </p>
             <p className="mt-6 leading-relaxed text-tinta-500">
               Paga-se por transferência bancária para o IBAN do clube. Qualquer

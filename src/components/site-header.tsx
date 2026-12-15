@@ -68,7 +68,7 @@ export function SiteHeader() {
         <Link
           href="/"
           className="flex items-center gap-2.5"
-          aria-label={`${clube.nome} — página inicial`}
+          aria-label={`${clube.nome}, página inicial`}
         >
           <Logo className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" />
           <span className="text-[0.9375rem] leading-none font-medium tracking-tight text-tinta-950">

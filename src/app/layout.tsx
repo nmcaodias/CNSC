@@ -22,7 +22,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${clube.nome} — ${clube.localidade}, ilha do ${clube.ilha}`,
+    default: `${clube.nome} · ${clube.localidade}, ilha do ${clube.ilha}`,
     template: `%s · ${clube.nomeCurto}`,
   },
   description:
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_PT",
     siteName: clube.nome,
-    title: `${clube.nome} — ${clube.localidade}`,
+    title: `${clube.nome} · ${clube.localidade}`,
     description:
       "Vela e remo de botes baleeiros, formação náutica e pesca desportiva na ilha do Pico. Torne-se sócio online.",
     url: SITE_URL,

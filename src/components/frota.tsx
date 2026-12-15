@@ -206,8 +206,9 @@ export function Frota() {
                 <p className="mt-6 leading-relaxed text-tinta-900">{e.de}</p>
               )}
               <p className="mt-3 leading-relaxed text-tinta-700">
-                Nas regatas é a embarcação de apoio: leva as boias do percurso e
-                acompanha os botes.
+                É a embarcação de apoio do clube. Transporta e acompanha as
+                companhas, reboca os botes, leva as boias do percurso e garante
+                a segurança das tripulações, nos treinos e nas regatas.
               </p>
             </div>
           </div>

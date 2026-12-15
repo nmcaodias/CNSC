@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: clube.nome,
     short_name: clube.nomeCurto,
-    description: `${clube.nome} — ${clube.concelho}, ilha do ${clube.ilha}, ${clube.regiao}.`,
+    description: `${clube.nome}, ${clube.concelho}, ilha do ${clube.ilha}, ${clube.regiao}.`,
     lang: "pt-PT",
     start_url: "/",
     display: "standalone",

@@ -34,8 +34,8 @@ export default function Botes() {
 
           <div>
             <p className="text-xl leading-relaxed text-tinta-950">
-              Preservar os botes é a razão pela qual o clube existe — e a razão
-              pela qual a quota anual importa.
+              Preservar os botes é a razão de ser do clube, e é por isso que a
+              quota anual importa.
             </p>
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-tinta-700">
               <p>
