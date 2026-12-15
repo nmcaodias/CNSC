@@ -133,14 +133,52 @@ export const provasDoClube = [
   },
 ] as const;
 
-export const calendario = [
-  { quando: "5 de junho", nome: "Porto Aberto e Open Regatta" },
+/**
+ * O calendário da página das regatas. `quando` é o texto que se lê na
+ * página; `inicio` e `fim` (AAAA-MM-DD) são as mesmas datas para o
+ * calendário que se subscreve no telemóvel (`/calendario.ics`). Uma entrada
+ * sem `inicio` aparece na página mas não vai para esse calendário.
+ */
+export type EntradaCalendario = {
+  quando: string;
+  nome: string;
+  inicio?: string;
+  /** Último dia, se durar mais de um. */
+  fim?: string;
+};
+
+/** Enquanto for `true`, o calendário subscrito marca as datas como por confirmar. */
+export const datasProvisorias = true;
+
+export const calendario: readonly EntradaCalendario[] = [
+  {
+    quando: "5 de junho",
+    nome: "Porto Aberto e Open Regatta",
+    inicio: "2027-06-05",
+  },
   { quando: "Junho a agosto", nome: "Rota dos Baleeiros" },
-  { quando: "24 de julho", nome: "Porto Aberto e Open Regatta" },
-  { quando: "13 a 15 de agosto", nome: "Festival Santa Cruz, Terra do Mar" },
-  { quando: "15 de agosto", nome: "Regata João Baptista Medina" },
-  { quando: "25 de setembro", nome: "Porto Aberto e Open Regatta" },
-] as const;
+  {
+    quando: "24 de julho",
+    nome: "Porto Aberto e Open Regatta",
+    inicio: "2027-07-24",
+  },
+  {
+    quando: "13 a 15 de agosto",
+    nome: "Festival Santa Cruz, Terra do Mar",
+    inicio: "2027-08-13",
+    fim: "2027-08-15",
+  },
+  {
+    quando: "15 de agosto",
+    nome: "Regata João Baptista Medina",
+    inicio: "2027-08-15",
+  },
+  {
+    quando: "25 de setembro",
+    nome: "Porto Aberto e Open Regatta",
+    inicio: "2027-09-25",
+  },
+];
 
 /** Obras de conservação de 2026, com o apoio da Direção Regional da Cultura. */
 export const obras2026: Record<string, string> = {

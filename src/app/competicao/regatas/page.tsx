@@ -9,7 +9,7 @@ import {
   provasDoClube,
   type Classificacao,
 } from "@/content/competicao";
-import { clube } from "@/content/clube";
+import { clube, SITE_URL } from "@/content/clube";
 
 export const metadata: Metadata = {
   title: "Regatas",
@@ -24,6 +24,12 @@ const separadores = [
   "border-t sm:pr-8 lg:border-t-0 lg:border-l lg:pl-8",
   "border-t sm:border-l sm:pl-8 lg:border-t-0",
 ];
+
+// webcal:// faz o telemóvel propor a subscrição do calendário, em vez de
+// descarregar o ficheiro.
+const calendarioWebcal = `${SITE_URL.replace(/^https?:/, "webcal:")}/calendario.ics`;
+const ligacao =
+  "text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950";
 
 const colunas: { chave: keyof Classificacao; titulo: string }[] = [
   { chave: "vela", titulo: "Vela" },
@@ -257,6 +263,17 @@ export default function Regatas() {
                 Quero entrar numa companha
               </ButtonLink>
             </div>
+            <p className="mt-8 text-[0.9375rem] leading-relaxed text-tinta-500">
+              <a href={calendarioWebcal} className={ligacao}>
+                Subscreva o calendário
+              </a>{" "}
+              no telemóvel: as datas acertam-se sozinhas quando forem
+              confirmadas. Também pode{" "}
+              <a href="/calendario.ics" className={ligacao}>
+                descarregar o ficheiro
+              </a>
+              .
+            </p>
           </div>
 
           <ol className="divide-y divide-tinta-200 border-y border-tinta-200">
