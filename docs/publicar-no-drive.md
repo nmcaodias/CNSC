@@ -4,6 +4,10 @@ O site lê três pastas e uma folha de cálculo do Google Drive do clube. O que 
 no site **sozinho, em cerca de um minuto**, sem ser preciso publicar o site de
 novo.
 
+Estão todas na pasta **CNSC → CNSC - Site** do Drive do clube. Não as tire
+de lá nem lhes mude a partilha («Qualquer pessoa com o link»: Leitor), ou o
+site deixa de as ver.
+
 - **Relatórios e contas** — PDFs, arrumados por ano. No site, abrem no
   Google Drive só para ver.
 - **Notícias** — cada Documento Google é uma notícia.
