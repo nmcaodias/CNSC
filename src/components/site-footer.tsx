@@ -151,9 +151,16 @@ export function SiteFooter() {
                     />
                   </>
                 ) : (
-                  <span className="block max-w-40 text-lg leading-tight font-medium text-tinta-950">
-                    {a.nome}
-                  </span>
+                  <p className="max-w-48 text-center sm:text-left">
+                    <span className="block text-lg leading-tight font-medium text-tinta-950">
+                      {a.nome}
+                    </span>
+                    {a.detalhe && (
+                      <span className="mt-1 block text-sm leading-snug text-tinta-500">
+                        {a.detalhe}
+                      </span>
+                    )}
+                  </p>
                 )}
               </li>
             ))}

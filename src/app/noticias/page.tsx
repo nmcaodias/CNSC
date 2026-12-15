@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { obterNoticias } from "@/lib/noticias";
-import { formatarData } from "@/lib/format";
+import { formatarData, formatarMes } from "@/lib/format";
 import { PageHeader, Section } from "@/components/ui";
 import { CapaNoticia, temCapa } from "@/components/noticia";
 
@@ -18,6 +18,15 @@ export const metadata: Metadata = {
 export default async function Noticias() {
   const { noticias } = await obterNoticias();
   const [destaque, ...restantes] = noticias;
+
+  // O arquivo lê-se como um diário: mês a mês, do mais recente para trás.
+  const meses: { mes: string; noticias: typeof restantes }[] = [];
+  for (const n of restantes) {
+    const mes = n.data.slice(0, 7);
+    const ultimo = meses.at(-1);
+    if (ultimo?.mes === mes) ultimo.noticias.push(n);
+    else meses.push({ mes, noticias: [n] });
+  }
 
   return (
     <>
@@ -36,7 +45,7 @@ export default async function Noticias() {
 
         {/* Destaque */}
         {destaque && (
-          <article className="border-b border-tinta-200 pb-14">
+          <article className="pb-2">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span className="rotulo">{destaque.categoria}</span>
               <time dateTime={destaque.data} className="numeral">
@@ -71,42 +80,52 @@ export default async function Noticias() {
           </article>
         )}
 
-        {/* Arquivo */}
-        <ul className="divide-y divide-tinta-200">
-          {restantes.map((n) => (
-            <li key={n.slug}>
-              <Link
-                href={`/noticias/${n.slug}`}
-                className="group grid gap-3 py-8 sm:grid-cols-[11rem_1fr_11rem] sm:gap-10"
-              >
-                <div className="flex flex-col gap-1">
-                  <time dateTime={n.data} className="numeral">
-                    {formatarData(n.data)}
-                  </time>
-                  <span className="rotulo">{n.categoria}</span>
-                </div>
-                <div>
-                  <h2 className="text-xl font-medium tracking-tight text-tinta-950 transition-colors group-hover:text-mar-600 sm:text-2xl">
-                    {n.titulo}
-                  </h2>
-                  <p className="mt-2 max-w-2xl leading-relaxed text-tinta-500">
-                    {n.resumo}
-                  </p>
-                </div>
-                {temCapa(n) ? (
-                  <CapaNoticia
-                    noticia={n}
-                    proporcao="cartao"
-                    sizes="11rem"
-                    className="hidden sm:block"
-                  />
-                ) : (
-                  <span aria-hidden="true" className="hidden sm:block" />
-                )}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {/* Arquivo, mês a mês */}
+        {meses.map(({ mes, noticias: doMes }) => (
+          <section key={mes} aria-labelledby={`mes-${mes}`} className="pt-12">
+            <h2
+              id={`mes-${mes}`}
+              className="rotulo border-b border-tinta-200 pb-4"
+            >
+              {formatarMes(mes)}
+            </h2>
+            <ul className="divide-y divide-tinta-200">
+              {doMes.map((n) => (
+                <li key={n.slug}>
+                  <Link
+                    href={`/noticias/${n.slug}`}
+                    className="group grid gap-3 py-8 sm:grid-cols-[11rem_1fr_11rem] sm:gap-10"
+                  >
+                    <div className="flex flex-col gap-1">
+                      <time dateTime={n.data} className="numeral">
+                        {formatarData(n.data)}
+                      </time>
+                      <span className="rotulo">{n.categoria}</span>
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-medium tracking-tight text-tinta-950 transition-colors group-hover:text-mar-600 sm:text-2xl">
+                        {n.titulo}
+                      </h3>
+                      <p className="mt-2 max-w-2xl leading-relaxed text-tinta-500">
+                        {n.resumo}
+                      </p>
+                    </div>
+                    {temCapa(n) ? (
+                      <CapaNoticia
+                        noticia={n}
+                        proporcao="cartao"
+                        sizes="11rem"
+                        className="hidden sm:block"
+                      />
+                    ) : (
+                      <span aria-hidden="true" className="hidden sm:block" />
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </Section>
     </>
   );

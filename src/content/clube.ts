@@ -131,14 +131,19 @@ export const ligacoesMenu: readonly LigacaoMenu[] = navegacao.flatMap((i) =>
  * Entidades que apoiam o clube, na faixa "Com o apoio de" do rodapé.
  * Cada logótipo tem duas versões de fundo transparente, em `public/apoios/`:
  * `-claro` (tinta escura, para o tema claro) e `-escuro` (branco, para o
- * tema escuro). Sem `logo`, aparece o nome por extenso.
+ * tema escuro). Sem `logo`, aparece o nome por extenso, com o serviço
+ * (`detalhe`) por baixo.
  */
 export type Apoio = {
   nome: string;
+  detalhe?: string;
   logo?: { claro: string; escuro: string; largura: number; altura: number };
 };
 
 export const apoios: readonly Apoio[] = [
+  // Apoio à Salvaguarda do Património Baleeiro: obras nos botes e formação.
+  // Falta o logótipo oficial (duas versões, como os outros) em `public/apoios/`.
+  { nome: "Governo dos Açores", detalhe: "Direção Regional da Cultura" },
   {
     nome: "Município das Lajes do Pico",
     logo: {

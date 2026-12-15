@@ -53,6 +53,96 @@ export type Noticia = {
 
 export const noticiasLocais: readonly Noticia[] = [
   {
+    slug: "cafre-contrato-assinado-para-construir-nas-ribeiras-a-embarcacao-de-formacao-do",
+    imagem: "escolaDeVelaIgreja",
+    titulo:
+      "CAFRE: contrato assinado para construir nas Ribeiras a embarcação de formação do Clube",
+    data: "2026-12-10",
+    categoria: "Formação",
+    resumo:
+      "O Município das Lajes do Pico, o Clube Náutico de Santa Cruz e a Associação Cultural Terra Baleeira assinaram a 10 de dezembro de 2026 o contrato-programa que permite construir nas Ribeiras a embarcação CAFRE para a formação em vela e remo.",
+    corpo: [
+      "A 10 de dezembro de 2026, o Município das Lajes do Pico, o Clube Náutico de Santa Cruz e a Associação Cultural Terra Baleeira assinaram um Contrato-Programa de Desenvolvimento Desportivo para promover a vela e o remo, ligando a formação desportiva à preservação do património marítimo e cultural açoriano.",
+      { tipo: "titulo", texto: "O que prevê o contrato" },
+      "A Associação Cultural Terra Baleeira cede gratuitamente ao Clube um kit de construção de uma embarcação do tipo CAFRE, inspirada no bote baleeiro açoriano. A construção fica a cargo do Clube, tendo como referência o modelo «CAFRE Esperança». Depois de pronta, a embarcação será usada em atividades de iniciação e formação em vela e remo.",
+      { tipo: "titulo", texto: "Porque é importante para as Ribeiras" },
+      "É o passo que faltava ao Programa de Formação em Vela e Remo Tradicional, aprovado pela Direção a 6 de julho de 2026. Em 2026, cerca de 40 participantes experimentaram o mar nas atividades com o CAFRE cedido pelo Município. Agora o Clube vai ter a sua própria embarcação, construída aqui, para que cada criança e cada jovem das Ribeiras possa ter o primeiro contacto com o mar e com o bote baleeiro.",
+      "O saber do bote passou sempre de mão em mão, no porto e no mar. O CAFRE é a forma de o continuar a passar às novas gerações, com quem tem muita experiência no remo e na vela do bote baleeiro a ensinar os mais novos.",
+      { tipo: "titulo", texto: "Os próximos passos" },
+      {
+        tipo: "lista",
+        ordenada: false,
+        itens: [
+          [
+            { texto: "Construir", negrito: true },
+            {
+              texto:
+                " (a partir de agora): construção da embarcação nas Ribeiras, com o kit cedido e o trabalho voluntário dos sócios; o material que o kit não inclui fica por conta do Clube, com receitas próprias e patrocinadores.",
+            },
+          ],
+          [
+            { texto: "Lançar", negrito: true },
+            {
+              texto:
+                " (2027): pôr a embarcação na água e apresentá-la à freguesia.",
+            },
+          ],
+          [
+            { texto: "Ensinar", negrito: true },
+            {
+              texto:
+                " (a partir do verão de 2027): sessões de iniciação e formação em vela e remo para crianças, jovens e comunidade.",
+            },
+          ],
+        ],
+      },
+      "O Clube agradece ao Município das Lajes do Pico e à Associação Cultural Terra Baleeira a confiança e o apoio a este projeto.",
+      { tipo: "titulo", texto: "Como ajudar" },
+      "Pode ajudar na construção, apoiar o projeto como patrocinador ou inscrever uma criança ou um jovem nas sessões de 2027. Escreva para geral@clubenauticosantacruz.pt.",
+      {
+        tipo: "paragrafo",
+        trechos: [
+          {
+            texto: "Com o apoio da Câmara Municipal das Lajes do Pico.",
+            italico: true,
+          },
+        ],
+      },
+    ],
+    autor: "Direção do CNSC",
+  },
+  {
+    slug: "assembleia-municipal-aprova-por-unanimidade-voto-de-congratulacao-pelos-25-anos",
+    titulo:
+      "Assembleia Municipal aprova por unanimidade voto de congratulação pelos 25 anos do Clube",
+    data: "2026-09-28",
+    categoria: "Clube",
+    resumo:
+      "A Assembleia Municipal das Lajes do Pico aprovou por unanimidade, na sessão ordinária de 28 de setembro de 2026, um voto de congratulação pelos 25 anos do Clube Náutico de Santa Cruz, assinalados a 7 de junho.",
+    corpo: [
+      "O voto foi apresentado pelo Grupo Municipal da Coligação PSD/CDS-PP e teve o voto favorável de todos os membros da Assembleia e dos presidentes de junta de freguesia. O Presidente da Assembleia Municipal, António Carrilho Simas Santos, comunicou-o ao Clube por ofício de 29 de setembro.",
+      {
+        tipo: "paragrafo",
+        trechos: [
+          {
+            texto:
+              "«Uma data que evoca o extraordinário contributo que esta instituição tem prestado à preservação da memória baleeira e à valorização de um dos mais marcantes legados culturais da ilha do Pico.»",
+            italico: true,
+          },
+          {
+            texto:
+              " (Voto de congratulação, Assembleia Municipal das Lajes do Pico)",
+          },
+        ],
+      },
+      "O texto lembra as Ribeiras como terra moldada pelo mar e pelo trabalho de gerações, evoca o baleeiro açoriano retratado por Dias de Melo e Vitorino Nemésio, e recorda o passo dado há 25 anos pelos sócios das armações baleeiras das Ribeiras, que criaram a comissão instaladora do Clube para proteger as embarcações, os equipamentos, os saberes e as memórias da baleação.",
+      { tipo: "titulo", texto: "Um reconhecimento de todos" },
+      "O Clube agradece à Assembleia Municipal e a todos os eleitos este reconhecimento. Ele pertence a quem fundou o Clube, às famílias que lhe confiaram os botes, aos sócios, às companhas e a toda a comunidade das Ribeiras que, ano após ano, mantém o património baleeiro no mar.",
+      "É também um compromisso: continuar a cuidar dos botes, a abrir o Clube à comunidade e a passar este saber às novas gerações.",
+    ],
+    autor: "Direção do CNSC",
+  },
+  {
     slug: "assembleia-legislativa-aprova-dois-votos-de-congratulacao-pelos-25-anos-do-clube",
     imagem: "remoDoClube",
     titulo:

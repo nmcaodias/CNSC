@@ -18,3 +18,14 @@ const dataLonga = new Intl.DateTimeFormat("pt-PT", {
 export function formatarData(iso: string): string {
   return dataLonga.format(new Date(`${iso}T12:00:00Z`));
 }
+
+const mesEAno = new Intl.DateTimeFormat("pt-PT", {
+  month: "long",
+  year: "numeric",
+});
+
+/** O mês de uma data ISO, por extenso: "Setembro de 2026". */
+export function formatarMes(iso: string): string {
+  const texto = mesEAno.format(new Date(`${iso.slice(0, 7)}-15T12:00:00Z`));
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
