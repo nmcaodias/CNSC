@@ -2,6 +2,7 @@
 
 import Link from "@/components/ligacao";
 import { useState } from "react";
+import { useTokenFormulario } from "@/components/token-formulario";
 import { categoriaPadrao } from "@/content/quotas";
 import { clube } from "@/content/clube";
 import { formatarEuros } from "@/lib/format";
@@ -16,8 +17,21 @@ import {
 } from "@/components/form";
 
 type Resposta =
-  | { ok: true; entregue: boolean; referencia: string; totalCentimos: number }
-  | { ok: false; erros?: Record<string, string>; mensagem?: string };
+  | {
+      ok: true;
+      entregue: boolean;
+      /** O mesmo pedido já tinha chegado: esta é a referência dele. */
+      repetido?: boolean;
+      referencia: string;
+      totalCentimos: number;
+    }
+  | {
+      ok: false;
+      erros?: Record<string, string>;
+      mensagem?: string;
+      /** O token com a hora não serviu: pede-se outro. */
+      novoToken?: boolean;
+    };
 
 /**
  * "Já paguei": o sócio diz que quotas pagou por transferência. O aviso vai
@@ -38,9 +52,11 @@ export function FormularioQuota({
   const [enviado, setEnviado] = useState<{
     referencia: string;
     totalCentimos: number;
+    repetido: boolean;
     /** `null` se o aviso chegou ao clube; senão, a ligação para o enviar. */
     porEmail: string | null;
   } | null>(null);
+  const { token, renovar } = useTokenFormulario("quotas");
 
   const total = escolhidos.length * categoriaPadrao.quotaAnualCentimos;
 
@@ -85,6 +101,7 @@ export function FormularioQuota({
           "(Junte o comprovativo a este email.)",
         ].filter((l) => l !== null);
         setEnviado({
+          repetido: Boolean(json.repetido),
           referencia: json.referencia,
           totalCentimos: json.totalCentimos,
           porEmail: json.entregue
@@ -95,6 +112,7 @@ export function FormularioQuota({
         return;
       }
 
+      if (json.novoToken) void renovar();
       if (json.erros) {
         setErros(json.erros);
         document
@@ -118,9 +136,20 @@ export function FormularioQuota({
     return (
       <div className="rounded-xl border border-mar-200 bg-mar-50 p-8">
         <h2 className="text-2xl font-medium tracking-tight text-tinta-950">
-          {enviado.porEmail ? "Falta só enviar o aviso" : "Obrigado!"}
+          {enviado.repetido
+            ? "Já tínhamos este aviso"
+            : enviado.porEmail
+              ? "Falta só enviar o aviso"
+              : "Obrigado!"}
         </h2>
-        {enviado.porEmail ? (
+        {enviado.repetido ? (
+          <p className="mt-3 leading-relaxed text-tinta-700">
+            Hoje já recebemos um aviso deste email para os mesmos anos, por isso
+            não o registámos outra vez. A tesouraria vai conferir e mandar-lhe o
+            recibo. Se faltar alguma coisa, escreva para {clube.contactos.email}
+            .
+          </p>
+        ) : enviado.porEmail ? (
           <>
             <p className="mt-3 leading-relaxed text-tinta-700">
               O aviso está preenchido, mas ainda não chegou ao clube. Envie-o
@@ -167,6 +196,8 @@ export function FormularioQuota({
           {mensagem}
         </Aviso>
       )}
+
+      <input type="hidden" name="token" value={token} />
 
       {/* Armadilha para spam, como no pedido de adesão. */}
       <div aria-hidden="true" className="hidden">

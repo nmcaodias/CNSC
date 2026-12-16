@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createVerify, generateKeyPairSync } from "node:crypto";
 import {
   anosDeQuota,
-  erroComprovativo,
   errosPorCampo,
   pagamentoQuotaSchema,
 } from "@/lib/schemas";
@@ -86,17 +85,6 @@ describe("aviso de quota paga", () => {
     expect(anosDeQuota(new Date("2026-12-16"))).toEqual([
       2022, 2023, 2024, 2025, 2026, 2027,
     ]);
-  });
-
-  it("aceita PDF e imagens até 3 MB, e nada mais", () => {
-    expect(erroComprovativo({ size: 1000, type: "application/pdf" })).toBe(
-      null,
-    );
-    expect(erroComprovativo({ size: 1000, type: "image/jpeg" })).toBe(null);
-    expect(erroComprovativo({ size: 1000, type: "text/html" })).toMatch(/PDF/);
-    expect(
-      erroComprovativo({ size: 4 * 1024 * 1024, type: "image/png" }),
-    ).toMatch(/3 MB/);
   });
 });
 

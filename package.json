@@ -13,6 +13,7 @@
     "verificar": "node scripts/verificar-paginas.mjs"
   },
   "dependencies": {
+    "@netlify/blobs": "11.1.13",
     "next": "16.5.1",
     "node-html-parser": "9.0.22",
     "react": "19.3.1",
