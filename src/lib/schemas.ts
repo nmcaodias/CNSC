@@ -76,6 +76,102 @@ export const adesaoSchema = z.object({
 
 export type AdesaoInput = z.infer<typeof adesaoSchema>;
 
+/**
+ * Os anos que se podem indicar no aviso de quota paga: os quatro anteriores
+ * (para pôr quotas em atraso em dia), o corrente e o seguinte (quem paga em
+ * dezembro já costuma pagar o ano que vem).
+ */
+export function anosDeQuota(agora = new Date()): number[] {
+  const ano = agora.getFullYear();
+  return Array.from({ length: 6 }, (_, i) => ano - 4 + i);
+}
+
+/** Aviso de quota paga por transferência. */
+export const pagamentoQuotaSchema = z.object({
+  nome: texto("Indique o nome do sócio.")
+    .trim()
+    .min(3, "Indique o nome completo do sócio.")
+    .max(120, "Nome demasiado longo."),
+  email: texto("Indique um email válido.")
+    .trim()
+    .toLowerCase()
+    .pipe(z.email("Indique um email válido.")),
+  telefone: z
+    .string()
+    .trim()
+    .max(20, "Número de telefone demasiado longo.")
+    .regex(
+      /^[+\d\s()-]*$/,
+      "O telefone só pode conter dígitos, espaços, +, - e ().",
+    )
+    .optional()
+    .or(z.literal("")),
+  nif: z
+    .string()
+    .trim()
+    .transform((v) => v.replace(/\s/g, ""))
+    .refine((v) => v === "" || nifValido(v), "O NIF indicado não é válido.")
+    .optional()
+    .or(z.literal("")),
+  numeroSocio: z
+    .string()
+    .trim()
+    .max(10, "Número de sócio demasiado longo.")
+    .optional()
+    .or(z.literal("")),
+  anos: z
+    .array(z.coerce.number().int(), {
+      error: "Escolha o ano ou os anos que pagou.",
+    })
+    .min(1, "Escolha o ano ou os anos que pagou.")
+    .max(10)
+    .refine(
+      (anos) => {
+        const validos = anosDeQuota();
+        return anos.every((a) => validos.includes(a));
+      },
+      { error: "Escolha o ano ou os anos que pagou." },
+    )
+    .transform((anos) => [...new Set(anos)].sort()),
+  dataPagamento: texto("Indique a data da transferência.")
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Indique a data da transferência.")
+    .refine((v) => {
+      const d = new Date(`${v}T00:00:00Z`);
+      return !Number.isNaN(d.getTime()) && d.getTime() <= Date.now() + 864e5;
+    }, "A data da transferência não pode ser no futuro."),
+  mensagem: z.string().trim().max(1000).optional().or(z.literal("")),
+  rgpd: z
+    .boolean({ error: "É necessário aceitar o tratamento dos dados pessoais." })
+    .refine((v) => v, "É necessário aceitar o tratamento dos dados pessoais."),
+});
+
+export type PagamentoQuotaInput = z.infer<typeof pagamentoQuotaSchema>;
+
+/** O comprovativo: opcional, PDF ou imagem, até 3 MB. */
+export const COMPROVATIVO_MAX_BYTES = 3 * 1024 * 1024;
+export const COMPROVATIVO_TIPOS = [
+  "application/pdf",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+] as const;
+
+/** Devolve a mensagem de erro do comprovativo, ou `null` se estiver bem. */
+export function erroComprovativo(ficheiro: {
+  size: number;
+  type: string;
+}): string | null {
+  if (ficheiro.size > COMPROVATIVO_MAX_BYTES) {
+    return "O comprovativo tem de ter menos de 3 MB.";
+  }
+  if (!(COMPROVATIVO_TIPOS as readonly string[]).includes(ficheiro.type)) {
+    return "O comprovativo tem de ser um PDF ou uma imagem (JPG, PNG).";
+  }
+  return null;
+}
+
 /** Caixa de sugestões: só o texto é obrigatório. */
 export const sugestaoSchema = z.object({
   texto: texto("Escreva a sua sugestão.")

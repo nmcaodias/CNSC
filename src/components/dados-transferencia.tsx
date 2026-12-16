@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { clube } from "@/content/clube";
 
 /**
@@ -12,10 +12,13 @@ export function DadosTransferencia({
   valor,
   descritivo,
   titulo = "Dados para transferência",
+  depois,
 }: {
   valor?: string;
   descritivo: string;
   titulo?: string;
+  /** O que fazer depois de pagar. Por omissão, mandar o comprovativo por email. */
+  depois?: ReactNode;
 }) {
   const { iban, bic, banco, titular } = clube.identificacao;
 
@@ -40,14 +43,18 @@ export function DadosTransferencia({
         <Linha rotulo="Descritivo" valor={descritivo} mono />
       </dl>
       <p className="mt-6 border-t border-tinta-200 pt-5 text-sm leading-relaxed text-tinta-700">
-        Depois de pagar, envie o comprovativo para{" "}
-        <a
-          href={`mailto:${clube.contactos.email}`}
-          className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
-        >
-          {clube.contactos.email}
-        </a>
-        . O clube responde com o recibo.
+        {depois ?? (
+          <>
+            Depois de pagar, envie o comprovativo para{" "}
+            <a
+              href={`mailto:${clube.contactos.email}`}
+              className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
+            >
+              {clube.contactos.email}
+            </a>
+            . O clube responde com o recibo.
+          </>
+        )}
       </p>
     </div>
   );
