@@ -20,6 +20,7 @@
 <body class="__BODY_CLASS__">
 <div class="pv-barra">Pré-visualização do site · atualizada a __QUANDO__ <span>· formulário e filtros da galeria só no site publicado</span></div>
 <div id="pv-app"></div>
+__PAINEL__
 <script>
 (function () {
   var ROTAS = __ROTAS__;
@@ -78,6 +79,7 @@
       document.title = doc.title + ' (pré-visualização)';
       atual = r;
       baralharCarrosseis();
+      if (window.PVMontarPainel) window.PVMontarPainel(app, r);
       assentar();
     }).catch(function () {
       app.innerHTML = '<p style="padding:3rem 1.5rem;text-align:center">Não foi possível abrir esta página da pré-visualização.</p>';

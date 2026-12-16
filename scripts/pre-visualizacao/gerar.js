@@ -121,6 +121,7 @@ const carregarTudo = async (p) => {
   const paginas = [];
   let casca = null;
   let css = '';
+  let painelAnos = null;
 
   for (const c of caminhos) {
     const res = await p.goto(B + c, { waitUntil: 'networkidle' });
@@ -130,6 +131,30 @@ const carregarTudo = async (p) => {
       casca = await p.evaluate(() => ({ html: document.documentElement.className, body: document.body.className, folhas: [...document.querySelectorAll('link[rel=stylesheet]')].map((l) => l.getAttribute('href')) }));
     }
     const titulo = await p.title();
+    // O painel das contas em pormenor: guarda os dados que o componente
+    // recebeu e marca onde ele está, para a pré-visualização o montar a sério.
+    const anos = await p.evaluate(() => {
+      for (const el of document.querySelectorAll('main *')) {
+        const chave = Object.keys(el).find((k) => k.startsWith('__reactFiber$'));
+        if (!chave) continue;
+        for (let f = el[chave]; f; f = f.return) {
+          const props = f.memoizedProps;
+          if (typeof f.type !== 'function' || !props || !Array.isArray(props.anos) || !props.anos[0] || !props.anos[0].movimentos) continue;
+          const nos = [];
+          const apanhar = (g) => { for (let h = g; h; h = h.sibling) { if (h.stateNode instanceof Node) nos.push(h.stateNode); else apanhar(h.child); } };
+          apanhar(f.child);
+          if (!nos.length) return null;
+          const caixa = document.createElement('div');
+          caixa.setAttribute('data-pv-painel', '');
+          caixa.style.display = 'contents';
+          nos[0].before(caixa);
+          nos.forEach((n) => caixa.appendChild(n));
+          return props.anos;
+        }
+      }
+      return null;
+    });
+    if (anos) painelAnos = anos;
     const r = await p.evaluate(transformar, { rotas, rotaAtual: rota(c) });
     Object.assign(imagens, r.imagens);
     paginas.push({ rota: rota(c), titulo, corpo: await p.evaluate(() => document.body.innerHTML) });
@@ -190,9 +215,32 @@ const carregarTudo = async (p) => {
       `<!DOCTYPE html>\n<html lang="pt-PT"><head><meta charset="utf-8"><title>${pg.titulo.replace(/</g, '&lt;')}</title></head><body>${comImagens(pg.corpo)}</body></html>\n`);
   }
 
+  // O componente verdadeiro do painel, empacotado para correr na casca.
+  let painel = '';
+  if (painelAnos) {
+    const raiz = path.join(__dirname, '..', '..');
+    const { build } = await import('vite');
+    const saida = await build({
+      configFile: false,
+      root: raiz,
+      logLevel: 'error',
+      resolve: { alias: { '@': path.join(raiz, 'src') } },
+      define: { 'process.env.NODE_ENV': '"production"' },
+      oxc: { jsx: { runtime: 'automatic' } },
+      build: { write: false, minify: true, lib: { entry: path.join(__dirname, 'painel.tsx'), formats: ['iife'], name: 'PVPainel' } },
+    });
+    const codigo = (Array.isArray(saida) ? saida[0] : saida).output[0].code;
+    const seguro = (s) => s.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
+    painel = '<script>window.PV_ANOS = ' + seguro(JSON.stringify(painelAnos)) + ';</script>\n<script>' + seguro(codigo) + '</script>';
+    // A única imagem que os desenhos pedem pelo endereço do site.
+    fs.mkdirSync(path.join(OUT, 'apoios'), { recursive: true });
+    fs.copyFileSync(path.join(raiz, 'public/apoios/municipio-lajes-do-pico-claro.png'), path.join(OUT, 'apoios/municipio-lajes-do-pico-claro.png'));
+  }
+
   const agora = new Intl.DateTimeFormat('pt-PT', { timeZone: 'Atlantic/Azores', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date());
   const modelo = fs.readFileSync(path.join(__dirname, 'casca.html'), 'utf8');
   fs.writeFileSync(path.join(OUT, 'index.html'), modelo
+    .replace('__PAINEL__', () => painel)
     .replace('__HTML_CLASS__', casca.html)
     .replace('__BODY_CLASS__', casca.body)
     .replace('__QUANDO__', agora + (VERSAO ? ' · versão ' + VERSAO : ''))
