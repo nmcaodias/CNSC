@@ -25,6 +25,8 @@
 const PASTA_CONTAS = "13AbA8jJanNz7WpzdgvxKifCQvcYiQoAD";
 const PASTA_FATURAS = "Faturas e recibos";
 const PASTA_PAGAMENTOS = "Comprovativos de pagamento";
+/** Só contam as pastas que estão dentro desta, no Drive do clube. */
+const PASTA_DO_CLUBE = "CNSC";
 
 /* ---------- Regras (sem Google: testadas no repositório) ---------- */
 
@@ -155,11 +157,32 @@ function mudancasDaLinha(linha, faturas, pagamentos) {
 
 /* ---------- Google: só corre no Apps Script ---------- */
 
+/** Está dentro da pasta "CNSC"? Assim não apanha pastas de outras contas. */
+function doClube(pasta) {
+  let nivel = [pasta];
+  for (let i = 0; i < 6 && nivel.length; i++) {
+    const acima = [];
+    for (const p of nivel) {
+      const pais = p.getParents();
+      while (pais.hasNext()) {
+        const pai = pais.next();
+        if (pai.getName().trim().toUpperCase() === PASTA_DO_CLUBE) return true;
+        acima.push(pai);
+      }
+    }
+    nivel = acima;
+  }
+  return false;
+}
+
+/** Os ficheiros de todas as pastas com este nome dentro de "CNSC" (2025, 2026…). */
 function ficheirosDaPasta(nome) {
   const pastas = DriveApp.getFoldersByName(nome);
   const lista = [];
   while (pastas.hasNext()) {
-    const ficheiros = pastas.next().getFiles();
+    const pasta = pastas.next();
+    if (!doClube(pasta)) continue;
+    const ficheiros = pasta.getFiles();
     while (ficheiros.hasNext()) {
       const f = ficheiros.next();
       lista.push({ id: f.getId(), nome: f.getName() });
