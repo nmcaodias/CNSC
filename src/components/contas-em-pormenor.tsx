@@ -1,0 +1,1038 @@
+"use client";
+
+/**
+ * As contas de um ano em pormenor, no Portal da transparência.
+ *
+ * Pela ordem em que se leem as contas de uma associação: o resultado do
+ * ano e o balanço (pelo acréscimo), o que falta receber e pagar, a caixa
+ * (à parte: só o dinheiro que entrou e saiu), para que serviu o dinheiro,
+ * os apoios públicos um a um e o livro de despesas, pagamento a pagamento.
+ *
+ * As contas fazem-se em `src/lib/apuramento.ts`; aqui só se mostram.
+ * Receitas a azul-escuro e despesas a azul-claro, como no painel dos
+ * totais; a parte de uma despesa ainda sem documento vai a cinzento. Cada
+ * barra tem o valor escrito ao lado, por isso a cor nunca diz nada sozinha.
+ */
+
+import { useState, type ReactNode } from "react";
+import {
+  apurar,
+  fazerCaixa,
+  filtrarLivro,
+  porAtividade,
+  porFinalidade,
+  POR_CLASSIFICAR,
+  receitaPorOrigem,
+  SEM_FILTRO,
+  type ContasEmPormenor,
+  type FiltroDoLivro,
+  type Grupo,
+  type Movimento,
+} from "@/lib/apuramento";
+import type { Estado } from "@/lib/contas";
+import { formatarData, formatarEuros } from "@/lib/format";
+
+const notaDoEstado: Record<Estado, string> = {
+  Aprovado: "Contas aprovadas em Assembleia Geral.",
+  Provisório:
+    "Contas provisórias: podem mudar até serem aprovadas em Assembleia Geral.",
+  Orçamento:
+    "Orçamento: o que o clube prevê receber e gastar, não o que já aconteceu.",
+};
+
+const percentagem = new Intl.NumberFormat("pt-PT", {
+  style: "percent",
+  maximumFractionDigits: 0,
+});
+
+/** Euros com o sinal de menos tipográfico nos negativos. */
+const euros = (centimos: number) =>
+  `${centimos < 0 ? "−" : ""}${formatarEuros(Math.abs(centimos))}`;
+
+/** "2026-12-14" → "14-12-2026", para as colunas estreitas. */
+const dia = (iso: string) =>
+  iso ? `${iso.slice(8, 10)}-${iso.slice(5, 7)}-${iso.slice(0, 4)}` : "";
+
+const plural = (n: number, um: string, varios: string) =>
+  `${n} ${n === 1 ? um : varios}`;
+
+const seccoes = [
+  ["resultado", "Resultado e balanço"],
+  ["por-receber-e-pagar", "Por receber e pagar"],
+  ["caixa", "A caixa"],
+  ["dinheiro", "Para que serviu o dinheiro"],
+  ["atividades", "Atividade a atividade"],
+  ["apoios", "Apoios públicos"],
+  ["livro", "Livro de despesas"],
+] as const;
+
+const corDoEstado: Record<string, string> = {
+  Documentado: "bg-mar-500",
+  "Documentado em parte": "bg-tinta-400",
+  "Documento em falta": "bg-alerta-600",
+};
+
+export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
+  const [anoEscolhido, setAnoEscolhido] = useState(anos[0].ano);
+  const [atividadeEscolhida, setAtividadeEscolhida] = useState("");
+  const [filtro, setFiltro] = useState<FiltroDoLivro>(SEM_FILTRO);
+
+  const contas = anos.find((a) => a.ano === anoEscolhido) ?? anos[0];
+  const { ano, estado } = contas;
+  const a = apurar(contas);
+  const caixa = fazerCaixa(contas);
+  const finalidades = porFinalidade(contas.movimentos);
+  const atividades = porAtividade(contas.movimentos);
+  const receitas = receitaPorOrigem(contas.movimentos);
+  const provisorio = estado !== "Aprovado";
+  const naData = caixa.data ? `a ${formatarData(caixa.data)}` : "hoje";
+
+  const mudarDeAno = (novo: number) => {
+    setAnoEscolhido(novo);
+    setAtividadeEscolhida("");
+    setFiltro(SEM_FILTRO);
+  };
+
+  /** Filtra o livro e leva o visitante até ele. */
+  const verNoLivro = (f: Partial<FiltroDoLivro>) => {
+    setFiltro({ ...SEM_FILTRO, ...f });
+    document.getElementById("livro")?.scrollIntoView({ block: "start" });
+  };
+
+  const totais = [
+    {
+      rotulo: `Rendimentos de ${ano}`,
+      valor: euros(a.rendimentos),
+      nota: "O que é do ano, já recebido ou ainda por receber",
+    },
+    {
+      rotulo: `Gastos de ${ano}`,
+      valor: euros(a.gastos),
+      nota: "O que é do ano, já pago ou ainda por pagar",
+    },
+    {
+      rotulo: "Resultado do ano",
+      valor: euros(a.resultado),
+      nota: "Rendimentos menos gastos",
+    },
+    {
+      rotulo: `Dinheiro do clube, ${naData}`,
+      valor: euros(a.dinheiro),
+      nota: "Contas no banco e caixa em numerário",
+    },
+  ];
+
+  return (
+    <div>
+      {/* Ano e estado: por cima de tudo o que muda com eles */}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+        {anos.length > 1 && (
+          <div
+            role="radiogroup"
+            aria-label="Ano"
+            className="inline-flex rounded-full border border-tinta-200 p-1"
+          >
+            {anos.map((x) => (
+              <button
+                key={x.ano}
+                type="button"
+                role="radio"
+                aria-checked={x.ano === ano}
+                onClick={() => mudarDeAno(x.ano)}
+                className={`rounded-full px-4 py-1.5 text-[0.9375rem] tabular-nums transition-colors ${
+                  x.ano === ano
+                    ? "bg-tinta-950 text-papel"
+                    : "text-tinta-500 hover:text-tinta-950"
+                }`}
+              >
+                {x.ano}
+              </button>
+            ))}
+          </div>
+        )}
+        <p className="flex flex-wrap items-center gap-3 text-[0.9375rem] text-tinta-500">
+          <span className="rounded-full border border-tinta-300 px-2.5 py-0.5 font-mono text-[0.75rem] tracking-wider text-tinta-900 uppercase">
+            {ano} · {estado}
+          </span>
+          {notaDoEstado[estado]}
+        </p>
+      </div>
+
+      <p className="mt-6 max-w-3xl text-lg leading-relaxed text-tinta-700">
+        Em {ano} o clube teve {euros(a.rendimentos)} de rendimentos e{" "}
+        {euros(a.gastos)} de gastos: um resultado de {euros(a.resultado)}.
+        {caixa.data && ` Contas até ${formatarData(caixa.data)}.`}
+      </p>
+
+      <nav aria-label="Secções das contas" className="mt-6">
+        <ul className="flex flex-wrap gap-2">
+          {seccoes.map(([id, nome]) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                className="inline-block rounded-full border border-tinta-200 px-3.5 py-1 text-[0.875rem] text-tinta-700 hover:border-tinta-950 hover:text-tinta-950"
+              >
+                {nome}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* Os quatro números do ano */}
+      <dl className="mt-10 grid border-y border-tinta-200 sm:grid-cols-2 lg:grid-cols-4">
+        {totais.map((t, i) => (
+          <div
+            key={t.rotulo}
+            className={`border-tinta-200 py-7 ${
+              i > 0 ? "border-t sm:border-t-0" : ""
+            } ${i % 2 === 1 ? "sm:border-l sm:pl-8" : "sm:pr-8"} ${
+              i >= 2 ? "sm:border-t lg:border-t-0" : ""
+            } ${i >= 1 ? "lg:border-l lg:pl-8" : ""}`}
+          >
+            <dt className="text-[0.9375rem] leading-snug text-tinta-500">
+              {t.rotulo}
+            </dt>
+            <dd className="mt-2 text-3xl font-medium tracking-tight whitespace-nowrap tabular-nums">
+              {t.valor}
+            </dd>
+            <dd className="mt-2 text-[0.875rem] leading-snug text-tinta-500">
+              {t.nota}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      {/* 1 e 2. Resultado e balanço, pelo acréscimo */}
+      <Bloco
+        id="resultado"
+        titulo="As contas do ano"
+        texto={`O resultado conta o que é de ${ano}: o que foi faturado ou é devido, recebido ou não, pago ou não, e cada apoio no ano da despesa que paga. O balanço diz o que o clube tem e o que deve. A caixa é outra conta, mais abaixo: só o dinheiro que entrou e saiu.`}
+      >
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <Subtitulo>
+              Resultado de {ano}
+              {provisorio && ", provisório"}
+            </Subtitulo>
+            <Ponte
+              linhas={[
+                [`Recebido em ${ano}`, euros(a.recebido)],
+                [
+                  `Mais: faturado ou devido ao clube em ${ano}, ainda por receber`,
+                  euros(a.aReceber),
+                ],
+                [
+                  `Mais: apoio recebido em anos anteriores, para despesa de ${ano}`,
+                  euros(a.deAntes),
+                ],
+                [
+                  `Menos: apoio recebido em ${ano}, para despesa de anos seguintes`,
+                  euros(a.paraDepois),
+                ],
+                ["Mais: juros dos depósitos", euros(a.juros)],
+                [`Rendimentos de ${ano}`, euros(a.rendimentos), "soma"],
+                [
+                  `Pago em ${ano}, sem as contas de ${ano - 1}`,
+                  euros(a.pagoDoAno),
+                ],
+                [
+                  "Mais: faturado ao clube ou devido, ainda por pagar",
+                  euros(a.aPagar),
+                ],
+                [`Gastos de ${ano}`, euros(a.gastos), "soma"],
+                [
+                  "Resultado do ano: rendimentos menos gastos",
+                  euros(a.resultado),
+                  "total",
+                ],
+              ]}
+            />
+            <Nota>
+              Ficam de fora {euros(a.doAnoAnterior)} de contas de {ano - 1}{" "}
+              pagas este ano. Cada apoio conta no ano da despesa que paga, e não
+              no ano em que o dinheiro entra. Dos apoios já recebidos há{" "}
+              {euros(a.porAplicar)} ainda por gastar.
+            </Nota>
+          </div>
+
+          <div id="balanco" className="scroll-mt-24">
+            <Subtitulo>
+              Balanço de {ano}
+              {provisorio && ", provisório"}: o que o clube tem e o que deve
+            </Subtitulo>
+            <Ponte
+              linhas={[
+                ...contas.dinheiro.map((d): LinhaDaPonte => [
+                  d.onde,
+                  euros(d.fim),
+                ]),
+                ...contas.compromissos
+                  .filter((c) => c.sentido === "A receber")
+                  .map((c): LinhaDaPonte => [
+                    `A receber: ${c.quem}`,
+                    euros(c.centimos),
+                  ]),
+                ["Botes, velas e equipamento", "ainda sem valor no balanço"],
+                ["O que o clube tem", euros(a.ativo), "soma"],
+                ...contas.compromissos
+                  .filter((c) => c.sentido === "A pagar")
+                  .map((c): LinhaDaPonte => [
+                    `A pagar: ${c.quem}`,
+                    euros(c.centimos),
+                  ]),
+                ...contas.apoios
+                  .filter((x) => x.recebido > 0 && x.porJustificar > 0)
+                  .map((x): LinhaDaPonte => [
+                    `Apoio recebido e por gastar: ${x.apoio}`,
+                    euros(x.porJustificar),
+                  ]),
+                ["O que o clube deve", euros(a.passivo), "soma"],
+                [
+                  "Fundos do clube: o que tem menos o que deve",
+                  euros(a.fundos),
+                  "soma",
+                ],
+                ["Fundos a 1 de janeiro", euros(a.fundosNoInicio)],
+                ["Mais: resultado do ano", euros(a.resultado)],
+                ...(a.acerto !== 0
+                  ? [
+                      [
+                        "Mais: acerto de saldos iniciais, por confirmar",
+                        euros(a.acerto),
+                      ] as LinhaDaPonte,
+                    ]
+                  : []),
+                ["Fundos do clube, conferidos", euros(a.fundos), "total"],
+              ]}
+            />
+            <Nota>
+              Conta tudo o que está faturado e os apoios contratados do ano, que
+              são um crédito mesmo sem terem entrado. Um apoio já recebido e
+              ainda por gastar é uma dívida: ou se gasta naquilo para que foi
+              dado, ou se devolve.
+            </Nota>
+          </div>
+        </div>
+      </Bloco>
+
+      {/* 3. O que falta receber e pagar */}
+      <Bloco
+        id="por-receber-e-pagar"
+        titulo="O que falta receber e pagar"
+        texto={`O que é de ${ano} e ainda não passou pelo banco nem pela caixa. Entra no resultado e no balanço, não entra na caixa.`}
+      >
+        {contas.compromissos.length === 0 ? (
+          <p className="text-tinta-500">Nada por receber nem por pagar.</p>
+        ) : (
+          <Tabela
+            legenda={`O que falta receber e pagar de ${ano}`}
+            colunas={["", "Quem", "O quê", "Valor", "Quando", "Estado"]}
+            numericas={[3]}
+            linhas={contas.compromissos.map((c) => ({
+              chave: c.id,
+              celulas: [
+                c.sentido,
+                c.quem,
+                c.descricao,
+                euros(c.centimos),
+                c.prazo,
+                c.estado,
+              ],
+            }))}
+          />
+        )}
+      </Bloco>
+
+      {/* 4. A caixa, à parte */}
+      <Bloco
+        id="caixa"
+        titulo="A caixa: o dinheiro que entrou e saiu"
+        texto={`É outra conta. Em dinheiro, o clube recebeu ${euros(caixa.recebido)} e pagou ${euros(caixa.pago)} em ${plural(caixa.pagamentos, "pagamento", "pagamentos")}: uma diferença de ${euros(caixa.recebido - caixa.pago)}. Não é o resultado do ano, porque aqui entram contas de anos anteriores pagas este ano e não entra o que ainda falta receber e pagar. Serve para provar que as contas fecham com o banco.`}
+      >
+        <div>
+          <div className="max-w-xl">
+            <Subtitulo>
+              Do dinheiro de 1 de janeiro ao de{" "}
+              {caixa.data ? formatarData(caixa.data) : "hoje"}
+            </Subtitulo>
+            <Ponte
+              linhas={[
+                ["Dinheiro a 1 de janeiro", euros(caixa.inicio)],
+                ["Mais: recebimentos do ano", euros(caixa.recebido)],
+                ["Menos: pagamentos do ano", euros(caixa.pago)],
+                ...(caixa.outros !== 0
+                  ? [
+                      [
+                        "Mais: juros e acertos, que não passam pelo livro",
+                        euros(caixa.outros),
+                      ] as LinhaDaPonte,
+                    ]
+                  : []),
+                [`Dinheiro ${naData}`, euros(caixa.fim), "total"],
+              ]}
+            />
+            <Nota>
+              Da despesa paga, {euros(caixa.documentado)} têm fatura ou recibo
+              ligado ao pagamento
+              {caixa.pago > 0 &&
+                ` (${percentagem.format(caixa.documentado / caixa.pago)})`}
+              .{" "}
+              {caixa.emFalta === 0
+                ? "Não há pagamentos sem documento."
+                : `${plural(caixa.emFalta, "pagamento ainda não tem", "pagamentos ainda não têm")} o documento todo.`}
+            </Nota>
+          </div>
+
+          <div className="mt-12">
+            <Subtitulo>Onde está o dinheiro</Subtitulo>
+            <Tabela
+              legenda="Onde está o dinheiro do clube"
+              colunas={["Onde", "A 1 de janeiro", "Saldo", "Em", "Nota"]}
+              numericas={[1, 2]}
+              semQuebra={[3]}
+              linhas={contas.dinheiro.map((d) => ({
+                chave: d.id,
+                celulas: [
+                  d.onde,
+                  euros(d.inicio),
+                  euros(d.fim),
+                  dia(d.data),
+                  d.nota,
+                ],
+              }))}
+            />
+          </div>
+        </div>
+      </Bloco>
+
+      {/* 5. Para que serviu o dinheiro */}
+      <Bloco
+        id="dinheiro"
+        titulo="De onde veio o dinheiro e para que serviu"
+        texto="Cada pagamento do ano está classificado pelo que o clube comprou com ele. Escolha uma barra da despesa para ver, no livro, os pagamentos que a compõem."
+      >
+        <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.875rem] text-tinta-700">
+          <Legenda cor="bg-receita">Receita</Legenda>
+          <Legenda cor="bg-despesa">Despesa com documento</Legenda>
+          <Legenda cor="bg-tinta-300">
+            Despesa ainda sem documento ligado
+          </Legenda>
+        </ul>
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <Subtitulo>Receita por origem</Subtitulo>
+            <ul className="mt-5 space-y-4">
+              {receitas.map((r) => (
+                <li key={r.nome}>
+                  <CabecalhoDaBarra nome={r.nome} valor={euros(r.centimos)} />
+                  <Barra
+                    partes={[[r.centimos, "bg-receita"]]}
+                    largura={r.centimos / (receitas[0]?.centimos || 1)}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <Subtitulo>Para que serviu o dinheiro</Subtitulo>
+            <ListaDeFinalidades
+              grupos={finalidades}
+              escolher={(g) => verNoLivro({ finalidade: g.nome })}
+            />
+          </div>
+        </div>
+      </Bloco>
+
+      {/* 5, segunda parte. Atividade a atividade */}
+      <Bloco
+        id="atividades"
+        titulo="Atividade a atividade: o que entrou e o que custou"
+        texto="Escolha uma atividade para ver em que se gastou. Aqui só conta o dinheiro que já entrou e saiu: o que está por receber e por pagar fica de fora."
+      >
+        <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.875rem] text-tinta-700">
+          <Legenda cor="bg-receita">Recebido</Legenda>
+          <Legenda cor="bg-despesa">Pago</Legenda>
+        </ul>
+        <Atividades
+          contas={contas}
+          escolhida={atividadeEscolhida}
+          escolher={setAtividadeEscolhida}
+          verNoLivro={verNoLivro}
+        />
+      </Bloco>
+
+      {/* 6. Apoios públicos, um a um */}
+      <Bloco
+        id="apoios"
+        titulo="Apoios públicos, um a um"
+        texto="Para cada apoio: quanto foi atribuído, quanto já entrou e que parte já está justificada com despesa paga. A parte cinzenta é o que falta executar ou pagar."
+      >
+        {contas.apoios.length === 0 ? (
+          <p className="text-tinta-500">Sem apoios públicos neste ano.</p>
+        ) : (
+          <div className="grid gap-6 lg:grid-cols-2">
+            {contas.apoios.map((x) => (
+              <article
+                key={x.apoio}
+                className="rounded-xl border border-tinta-200 p-6"
+              >
+                <h4 className="text-lg">{x.apoio}</h4>
+                <p className="mt-1 text-[0.875rem] text-tinta-500">
+                  {x.entidade}
+                </p>
+                <Trio
+                  itens={[
+                    ["Atribuído", euros(x.atribuido)],
+                    ["Recebido", euros(x.recebido)],
+                    ["Justificado", euros(x.justificado)],
+                  ]}
+                />
+                <Barra
+                  partes={[
+                    [x.justificado, "bg-despesa"],
+                    [x.porJustificar, "bg-tinta-300"],
+                  ]}
+                  largura={1}
+                />
+                <p className="mt-3 text-[0.875rem] leading-relaxed text-tinta-500">
+                  {x.atribuido > 0 &&
+                    `${percentagem.format(x.justificado / x.atribuido)} justificado com despesa paga. `}
+                  {x.porJustificar > 0 &&
+                    `Falta justificar ${euros(x.porJustificar)}${x.prazo ? ` até ${formatarData(x.prazo)}` : ""}. `}
+                  {x.nota && `${x.nota}.`}
+                </p>
+              </article>
+            ))}
+          </div>
+        )}
+      </Bloco>
+
+      {/* 7. O livro de despesas */}
+      <Bloco
+        id="livro"
+        titulo="Livro de despesas"
+        texto="Todos os pagamentos do ano, um por linha, com o que se comprou e a quem."
+      >
+        <Livro
+          movimentos={contas.movimentos}
+          finalidades={finalidades.map((g) => g.nome)}
+          atividades={atividades
+            .filter((x) => x.despesa > 0)
+            .map((x) => x.nome)}
+          filtro={filtro}
+          filtrar={setFiltro}
+        />
+      </Bloco>
+
+      <details className="group mt-12 border-t border-tinta-200 pt-5">
+        <summary className="cursor-pointer list-none text-[0.9375rem] text-tinta-700 hover:text-tinta-950">
+          <span
+            aria-hidden="true"
+            className="mr-2 inline-block text-tinta-400 transition-transform group-open:rotate-90"
+          >
+            ▸
+          </span>
+          Como ler estes números
+        </summary>
+        <ul className="mt-5 max-w-3xl list-disc space-y-2 pl-5 text-[0.9375rem] leading-relaxed text-tinta-700">
+          <li>
+            Resultado do ano: rendimentos menos gastos, pelo que foi faturado ou
+            é devido, mesmo que ainda não tenha sido recebido ou pago. Um apoio
+            conta no ano da despesa que paga.
+          </li>
+          <li>
+            Balanço: o que o clube tem e o que deve. A diferença são os fundos
+            do clube. Os botes, as velas e o equipamento ainda não entram,
+            porque estão por inventariar.
+          </li>
+          <li>
+            Caixa: só o dinheiro que entrou e saiu das contas no banco e do
+            numerário. Tem de fechar com o banco.
+          </li>
+          <li>
+            Documentado: há fatura ou recibo arquivado e ligado ao pagamento.
+            Nas comissões e nos impostos do banco, basta o extrato.
+          </li>
+          <li>
+            Documentado em parte: as faturas ligadas somam menos do que o
+            pagamento.
+          </li>
+          <li>
+            Quem recebe do clube aparece pelo nome. O NIF, o IBAN e a morada
+            nunca são publicados.
+          </li>
+          <li>
+            As contas de um ano são provisórias até a Assembleia Geral as
+            aprovar.
+          </li>
+        </ul>
+      </details>
+    </div>
+  );
+}
+
+function Bloco({
+  id,
+  titulo,
+  texto,
+  children,
+}: {
+  id: string;
+  titulo: string;
+  texto: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-titulo`}
+      className="mt-16 scroll-mt-24 border-t border-tinta-200 pt-12"
+    >
+      <h3 id={`${id}-titulo`} className="text-2xl sm:text-[1.75rem]">
+        {titulo}
+      </h3>
+      <p className="mt-4 max-w-3xl leading-relaxed text-tinta-700">{texto}</p>
+      <div className="mt-10">{children}</div>
+    </section>
+  );
+}
+
+function Subtitulo({ children }: { children: ReactNode }) {
+  return <h4 className="text-lg">{children}</h4>;
+}
+
+function Nota({ children }: { children: ReactNode }) {
+  return (
+    <p className="mt-4 text-[0.875rem] leading-relaxed text-tinta-500">
+      {children}
+    </p>
+  );
+}
+
+function Legenda({ cor, children }: { cor: string; children: ReactNode }) {
+  return (
+    <li className="flex items-center gap-2">
+      <span aria-hidden="true" className={`size-2.5 rounded-[3px] ${cor}`} />
+      {children}
+    </li>
+  );
+}
+
+type LinhaDaPonte = [rotulo: string, valor: string, tipo?: "soma" | "total"];
+
+/** Uma conta de somar e subtrair, linha a linha, até ao total. */
+function Ponte({ linhas }: { linhas: LinhaDaPonte[] }) {
+  return (
+    <dl className="mt-5">
+      {linhas.map(([rotulo, valor, tipo], i) => (
+        <div
+          key={`${i}-${rotulo}`}
+          className={`flex items-baseline justify-between gap-6 py-2.5 ${
+            tipo === "total"
+              ? "font-medium text-tinta-950"
+              : tipo === "soma"
+                ? "border-b-2 border-tinta-300 font-medium text-tinta-950"
+                : "border-b border-tinta-200 text-tinta-700"
+          }`}
+        >
+          <dt className="text-[0.9375rem] leading-snug">{rotulo}</dt>
+          <dd className="text-[0.9375rem] whitespace-nowrap tabular-nums">
+            {valor}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Trio({ itens }: { itens: [rotulo: string, valor: string][] }) {
+  return (
+    <dl className="mt-5 mb-4 grid gap-4 sm:grid-cols-3">
+      {itens.map(([rotulo, valor]) => (
+        <div key={rotulo}>
+          <dt className="text-[0.875rem] text-tinta-500">{rotulo}</dt>
+          <dd className="mt-1 text-xl font-medium tracking-tight whitespace-nowrap tabular-nums">
+            {valor}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function CabecalhoDaBarra({ nome, valor }: { nome: string; valor: string }) {
+  return (
+    <span className="flex items-baseline justify-between gap-4 text-[0.9375rem]">
+      <span className="leading-snug text-tinta-900">{nome}</span>
+      <span className="whitespace-nowrap text-tinta-700 tabular-nums">
+        {valor}
+      </span>
+    </span>
+  );
+}
+
+/** Uma barra de uma ou mais partes; `largura` de 0 a 1, da coluna toda. */
+function Barra({
+  partes,
+  largura,
+}: {
+  partes: [centimos: number, cor: string][];
+  largura: number;
+}) {
+  const visiveis = partes.filter(([c]) => c > 0);
+  return (
+    <span
+      aria-hidden="true"
+      className="mt-1.5 flex h-3 gap-0.5"
+      style={{ width: `${Math.max(largura * 100, 1)}%` }}
+    >
+      {visiveis.map(([centimos, cor], i) => (
+        <span
+          key={cor}
+          className={`h-full min-w-0.5 ${cor} ${
+            i === visiveis.length - 1 ? "rounded-r-[4px]" : ""
+          }`}
+          style={{ flexGrow: centimos, flexBasis: 0 }}
+        />
+      ))}
+    </span>
+  );
+}
+
+const classeDoBotao =
+  "-mx-2 block w-[calc(100%+1rem)] rounded-md px-2 py-2 text-left outline-none hover:bg-tinta-50 focus-visible:ring-2 focus-visible:ring-tinta-950";
+
+/** A despesa por finalidade; cada barra leva ao livro, já filtrado. */
+function ListaDeFinalidades({
+  grupos,
+  escolher,
+  total,
+}: {
+  grupos: Grupo[];
+  escolher: (g: Grupo) => void;
+  /** Com um total, a legenda de cada barra diz a parte que lhe cabe. */
+  total?: number;
+}) {
+  const maior = grupos[0]?.despesa || 1;
+  if (grupos.length === 0)
+    return <p className="mt-5 text-tinta-500">Sem pagamentos.</p>;
+  return (
+    <ul className="mt-3">
+      {grupos.map((g) => (
+        <li key={g.nome}>
+          <button
+            type="button"
+            onClick={() => escolher(g)}
+            aria-label={`${g.nome}: ${euros(g.despesa)}, dos quais ${euros(g.documentado)} com documento. Ver os pagamentos no livro.`}
+            className={classeDoBotao}
+          >
+            <CabecalhoDaBarra nome={g.nome} valor={euros(g.despesa)} />
+            <Barra
+              partes={[
+                [g.documentado, "bg-despesa"],
+                [g.despesa - g.documentado, "bg-tinta-300"],
+              ]}
+              largura={g.despesa / maior}
+            />
+            <span className="mt-1.5 block text-[0.8125rem] text-tinta-500">
+              {total
+                ? `${percentagem.format(g.despesa / total)} do que esta atividade pagou`
+                : `${percentagem.format(g.despesa > 0 ? g.documentado / g.despesa : 0)} com documento`}
+              {" · "}
+              {plural(g.pagamentos, "pagamento", "pagamentos")}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Atividades({
+  contas,
+  escolhida,
+  escolher,
+  verNoLivro,
+}: {
+  contas: ContasEmPormenor;
+  escolhida: string;
+  escolher: (nome: string) => void;
+  verNoLivro: (f: Partial<FiltroDoLivro>) => void;
+}) {
+  const atividades = porAtividade(contas.movimentos);
+  const atual = atividades.find((x) => x.nome === escolhida) ?? atividades[0];
+  if (!atual) return <p className="text-tinta-500">Sem movimentos.</p>;
+
+  const maior = Math.max(
+    ...atividades.map((x) => Math.max(x.receita, x.despesa)),
+    1,
+  );
+  const gastos = porFinalidade(
+    contas.movimentos.filter(
+      (m) => (m.atividade || POR_CLASSIFICAR) === atual.nome,
+    ),
+  );
+
+  return (
+    <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <Subtitulo>Recebido e pago por atividade</Subtitulo>
+        <ul className="mt-3">
+          {atividades.map((x) => (
+            <li key={x.nome} className="border-b border-tinta-200">
+              <button
+                type="button"
+                aria-pressed={x.nome === atual.nome}
+                onClick={() => escolher(x.nome)}
+                className={`${classeDoBotao} ${
+                  x.nome === atual.nome ? "bg-tinta-100" : ""
+                }`}
+              >
+                <CabecalhoDaBarra
+                  nome={x.nome}
+                  valor={`${x.resultado > 0 ? "+" : ""}${euros(x.resultado)}`}
+                />
+                <Barra
+                  partes={[[x.receita, "bg-receita"]]}
+                  largura={x.receita / maior}
+                />
+                <Barra
+                  partes={[[x.despesa, "bg-despesa"]]}
+                  largura={x.despesa / maior}
+                />
+                <span className="mt-1.5 block text-[0.8125rem] text-tinta-500">
+                  Recebeu {euros(x.receita)} · pagou {euros(x.despesa)}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div aria-live="polite">
+        <Subtitulo>{atual.nome}</Subtitulo>
+        <Trio
+          itens={[
+            ["Recebido", euros(atual.receita)],
+            ["Pago", euros(atual.despesa)],
+            ["Diferença", euros(atual.resultado)],
+          ]}
+        />
+        <p className="rotulo mt-6">Em que se gastou</p>
+        <ListaDeFinalidades
+          grupos={gastos}
+          total={atual.despesa}
+          escolher={(g) =>
+            verNoLivro({ finalidade: g.nome, atividade: atual.nome })
+          }
+        />
+      </div>
+    </div>
+  );
+}
+
+const classeDoCampo =
+  "min-h-11 max-w-full rounded-lg border border-tinta-300 bg-papel px-3 text-[0.9375rem] text-tinta-950";
+
+function Livro({
+  movimentos,
+  finalidades,
+  atividades,
+  filtro,
+  filtrar,
+}: {
+  movimentos: Movimento[];
+  finalidades: string[];
+  atividades: string[];
+  filtro: FiltroDoLivro;
+  filtrar: (f: FiltroDoLivro) => void;
+}) {
+  const linhas = filtrarLivro(movimentos, filtro);
+  const soma = linhas.reduce((t, m) => t + m.centimos, 0);
+  const estados = ["Documentado", "Documentado em parte", "Documento em falta"];
+  const filtrado = Object.values(filtro).some(Boolean);
+
+  const escolha = (
+    campo: keyof FiltroDoLivro,
+    rotulo: string,
+    todos: string,
+    opcoes: string[],
+  ) => (
+    <select
+      aria-label={rotulo}
+      value={filtro[campo]}
+      onChange={(e) => filtrar({ ...filtro, [campo]: e.target.value })}
+      className={classeDoCampo}
+    >
+      <option value="">{todos}</option>
+      {opcoes.map((o) => (
+        <option key={o}>{o}</option>
+      ))}
+    </select>
+  );
+
+  return (
+    <div>
+      <div className="flex flex-wrap gap-3">
+        {escolha(
+          "finalidade",
+          "Para que serviu",
+          "Todas as finalidades",
+          finalidades,
+        )}
+        {escolha("atividade", "Atividade", "Todas as atividades", atividades)}
+        {escolha("estado", "Estado do documento", "Todos os estados", estados)}
+        <input
+          type="search"
+          aria-label="Procurar no livro"
+          placeholder="Procurar no livro"
+          value={filtro.busca}
+          onChange={(e) => filtrar({ ...filtro, busca: e.target.value })}
+          className={`${classeDoCampo} min-w-[12rem] flex-1 sm:flex-none`}
+        />
+        {filtrado && (
+          <button
+            type="button"
+            onClick={() => filtrar(SEM_FILTRO)}
+            className="min-h-11 px-2 text-[0.9375rem] text-tinta-700 underline decoration-tinta-300 underline-offset-4 hover:text-tinta-950 hover:decoration-tinta-950"
+          >
+            Limpar filtros
+          </button>
+        )}
+      </div>
+
+      <p
+        aria-live="polite"
+        className="mt-4 text-[0.9375rem] text-tinta-700 tabular-nums"
+      >
+        {plural(linhas.length, "pagamento", "pagamentos")} nesta seleção, que{" "}
+        {linhas.length === 1 ? "soma" : "somam"} {euros(soma)}.
+      </p>
+
+      <div className="mt-5 max-h-[34rem] overflow-auto rounded-xl border border-tinta-200">
+        <table className="w-full min-w-[56rem] border-collapse text-left text-[0.875rem]">
+          <caption className="sr-only">Livro de despesas</caption>
+          <thead>
+            <tr>
+              {[
+                "Data",
+                "Para quê",
+                "A quem",
+                "Atividade",
+                "Valor",
+                "Estado",
+                "Documento",
+              ].map((c) => (
+                <th
+                  key={c}
+                  scope="col"
+                  className={`sticky top-0 border-b border-tinta-300 bg-papel px-3 py-2.5 font-normal whitespace-nowrap text-tinta-500 ${
+                    c === "Valor" ? "text-right" : ""
+                  }`}
+                >
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {linhas.map((m) => (
+              <tr key={m.id} className="border-b border-tinta-200 align-top">
+                <td className="px-3 py-2.5 whitespace-nowrap tabular-nums">
+                  {dia(m.data)}
+                </td>
+                <td className="px-3 py-2.5 text-tinta-900">{m.descricao}</td>
+                <td className="px-3 py-2.5">{m.quem}</td>
+                <td className="px-3 py-2.5 text-tinta-700">
+                  {m.atividade || POR_CLASSIFICAR}
+                </td>
+                <td className="px-3 py-2.5 text-right whitespace-nowrap tabular-nums">
+                  {euros(m.centimos)}
+                </td>
+                <td className="px-3 py-2.5 whitespace-nowrap">
+                  <span
+                    aria-hidden="true"
+                    className={`mr-2 inline-block size-2 rounded-full ${
+                      corDoEstado[m.estado] ?? "bg-tinta-300"
+                    }`}
+                  />
+                  {m.estado}
+                </td>
+                <td className="px-3 py-2.5 text-tinta-700">
+                  {m.documento || (m.talao ? "Talão de pagamento" : "")}
+                </td>
+              </tr>
+            ))}
+            {linhas.length === 0 && (
+              <tr>
+                <td colSpan={7} className="px-3 py-6 text-tinta-500">
+                  Nenhum pagamento com estes filtros.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function Tabela({
+  legenda,
+  colunas,
+  numericas,
+  semQuebra = [],
+  linhas,
+}: {
+  legenda: string;
+  colunas: string[];
+  /** Os índices das colunas de valores, alinhadas à direita. */
+  numericas: number[];
+  /** Os índices das colunas curtas que não devem partir, como as datas. */
+  semQuebra?: number[];
+  linhas: { chave: string; celulas: string[] }[];
+}) {
+  const alinhar = (i: number) =>
+    numericas.includes(i)
+      ? "text-right whitespace-nowrap tabular-nums"
+      : semQuebra.includes(i)
+        ? "whitespace-nowrap tabular-nums"
+        : "";
+  return (
+    <div className="mt-5 overflow-x-auto">
+      <table className="w-full min-w-[30rem] border-collapse text-left text-[0.9375rem]">
+        <caption className="sr-only">{legenda}</caption>
+        <thead>
+          <tr className="border-b border-tinta-950 text-[0.875rem] text-tinta-500">
+            {colunas.map((c, i) => (
+              <th
+                key={`${i}-${c}`}
+                scope="col"
+                className={`py-2 pr-4 font-normal ${alinhar(i)}`}
+              >
+                {c || <span className="sr-only">Sentido</span>}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {linhas.map((l) => (
+            <tr key={l.chave} className="border-b border-tinta-200 align-top">
+              {l.celulas.map((c, i) => (
+                <td
+                  key={i}
+                  className={`py-2.5 pr-4 ${alinhar(i)} ${
+                    i === 0 ? "whitespace-nowrap text-tinta-900" : ""
+                  }`}
+                >
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
