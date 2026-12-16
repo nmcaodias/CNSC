@@ -21,7 +21,7 @@ const seccoes = [
     titulo: "Que dados recolhemos",
     paragrafos: [
       "No pedido de adesão: nome, data de nascimento, email, telefone, morada, código postal, localidade, categoria de sócio pretendida e, opcionalmente, NIF, modalidades de interesse, mensagem livre e nome do encarregado de educação, no caso de menores.",
-      "No pagamento de quotas: o nome do ordenante e o descritivo da transferência, tal como aparecem no extrato bancário, e o comprovativo que nos enviar por email.",
+      "No pagamento de quotas: o nome do ordenante e o descritivo da transferência, tal como aparecem no extrato bancário, e, se nos avisar pelo site, o nome, o email e, se os indicar, o telemóvel, o NIF e o número de sócio, os anos pagos, a data da transferência e o comprovativo.",
       "Na caixa de sugestões: o texto da sugestão e, só se os quiser deixar, o nome e o email. Servem para a Direção ler a sugestão e, se for o caso, responder.",
       "Não recebemos pagamentos online nem recolhemos dados de cartão.",
     ],
@@ -55,6 +55,7 @@ const seccoes = [
     paragrafos: [
       "Com as federações e associações desportivas, quando necessário à inscrição em provas.",
       "Com entidades públicas, quando a lei o exija.",
+      "Os pedidos de adesão e os avisos de quota paga feitos no site ficam numa folha de cálculo do clube, no Google Drive, e seguem por email para o endereço geral do clube, pelo serviço Resend. A Google e a Resend tratam-nos apenas por conta do clube.",
       "Não vendemos nem cedemos dados pessoais para fins comerciais.",
     ],
   },

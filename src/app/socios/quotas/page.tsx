@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import Link from "@/components/ligacao";
 import { DadosTransferencia } from "@/components/dados-transferencia";
-import { PageHeader, Section } from "@/components/ui";
+import { FormularioQuota } from "@/components/formulario-quota";
+import { PageHeader, Section, SectionTitle } from "@/components/ui";
 import { categoriaPadrao } from "@/content/quotas";
 import { formatarEuros } from "@/lib/format";
+import { anosDeQuota } from "@/lib/schemas";
+
+// Uma vez por dia, para os anos do formulário mudarem com o ano civil.
+export const revalidate = 86400;
 
 const quota = formatarEuros(categoriaPadrao.quotaAnualCentimos);
 
@@ -24,9 +29,9 @@ const passos = [
       "Escreva «Quota», o ano e o seu nome, por exemplo «Quota 2027 Maria Silva». Se pagar por outra pessoa, ponha o nome do sócio.",
   },
   {
-    titulo: "Envie o comprovativo",
+    titulo: "Avise-nos aqui",
     texto:
-      "Por email, para a tesouraria fazer o registo e lhe mandar o recibo.",
+      "No formulário abaixo, com os anos que pagou e, se o tiver, o comprovativo. A tesouraria confere no extrato e manda-lhe o recibo por email.",
   },
 ];
 
@@ -66,6 +71,18 @@ export default function Quotas() {
             <DadosTransferencia
               valor={`${quota} por ano`}
               descritivo={`Quota ${ano} e o seu nome`}
+              depois={
+                <>
+                  Depois de pagar,{" "}
+                  <a
+                    href="#ja-paguei"
+                    className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
+                  >
+                    avise-nos no formulário
+                  </a>
+                  . O clube responde com o recibo.
+                </>
+              }
             />
 
             <div className="rounded-xl border border-tinta-200 p-7">
@@ -85,6 +102,22 @@ export default function Quotas() {
               </p>
             </div>
           </aside>
+        </div>
+      </Section>
+
+      <Section className="border-t border-tinta-200 !pt-16">
+        <div
+          id="ja-paguei"
+          className="grid scroll-mt-24 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20"
+        >
+          <div>
+            <SectionTitle rotulo="Já paguei">Avise a tesouraria</SectionTitle>
+            <p className="mt-6 max-w-md leading-relaxed text-tinta-700">
+              Dois minutos, depois de fazer a transferência. Assim sabemos de
+              quem é cada pagamento e de que anos, e mandamos o recibo.
+            </p>
+          </div>
+          <FormularioQuota anos={anosDeQuota()} anoCorrente={ano} />
         </div>
       </Section>
     </>

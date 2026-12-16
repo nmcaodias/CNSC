@@ -82,9 +82,14 @@ sozinho com o seu adaptador de Next.js; não é preciso instalar nada.
    - `DRIVE_PASTA_CONTAS` (opcional): outra pasta com as contas em
      pormenor. Sem ela, o site lê a pasta do clube, que está no código.
    - `RESEND_API_KEY` e `EMAIL_REMETENTE` (opcionais): para os pedidos de
-     adesão e a caixa de sugestões chegarem por email ao endereço geral,
-     pelo serviço Resend. Sem elas, o site não envia nada e abre o email
-     do visitante com a mensagem já escrita.
+     adesão, os avisos de quota paga e a caixa de sugestões chegarem por
+     email ao endereço geral, pelo serviço Resend.
+   - `FOLHA_SOCIOS_ID`, `GOOGLE_CONTA_SERVICO_EMAIL` e
+     `GOOGLE_CONTA_SERVICO_CHAVE` (opcionais): para os mesmos pedidos
+     ficarem escritos na folha dos sócios. Ver
+     [Folha dos sócios](#folha-dos-sócios).
+   - Sem nenhuma destas, o site não envia nada e abre o email do visitante
+     com a mensagem já escrita.
 5. Em **Site configuration → Build & deploy → Branches and deploy
    contexts**: _Production branch_ `producao`, _Branch deploys_ **None**,
    _Deploy previews_ **None**. Garante que só o que passou nos testes vai
@@ -170,3 +175,44 @@ subir, em _Usage_ vê-se o que está a pesar.
 Se uma versão publicada tiver um problema, faz-se _revert_ do merge no
 `main` (botão **Revert** no pull request, e merge desse novo pull request)
 e publica-se outra vez com _Run workflow_.
+
+## Folha dos sócios
+
+Os pedidos de adesão e os avisos de quota paga ficam escritos numa Folha
+Google só para isso, **CNSC - Pedidos do site**, em
+`07 Sócios/Gestão de sócios`, ao lado de `CNSC_Socios_Gestao.xlsx`. O site
+não mexe no ficheiro dos sócios: a Direção confere cada linha e passa-a para
+lá à mão (o separador «LEIA-ME» da folha explica como). Faz-se uma vez.
+
+1. Se a folha faltar, criar uma Folha Google com os separadores
+   **Importação Website** e **Pagamentos Website** (ou deixar o site
+   criá-los: se não existirem, cria-os com o cabeçalho).
+2. Na [Google Cloud](https://console.cloud.google.com/), no mesmo projeto da
+   `GOOGLE_API_KEY`:
+   - **APIs e serviços → Biblioteca**: ativar a **Google Sheets API**;
+   - **IAM e administração → Contas de serviço → Criar conta de serviço**,
+     com o nome `site-cnsc`, sem funções;
+   - na conta criada, **Chaves → Adicionar chave → JSON**. Descarrega um
+     ficheiro: é uma senha, não o mande por email nem o ponha no Drive.
+3. Partilhar a Folha Google com o `client_email` desse ficheiro
+   (`site-cnsc@….iam.gserviceaccount.com`), como **Editor**.
+4. No Netlify, **Environment variables**:
+   - `FOLHA_SOCIOS_ID`: a parte entre `/d/` e `/edit` no endereço da folha;
+   - `GOOGLE_CONTA_SERVICO_EMAIL`: o `client_email` do ficheiro;
+   - `GOOGLE_CONTA_SERVICO_CHAVE`: o `private_key` do ficheiro, copiado tal
+     como está (começa em `-----BEGIN PRIVATE KEY-----` e tem `\n` no meio).
+     Marcar como _secret_.
+   Depois apagar o ficheiro JSON do computador.
+5. Publicar de novo e fazer um pedido de teste.
+
+O site escreve nos separadores **Importação Website** (um pedido de adesão
+por linha, com as colunas da folha «Importação Website» do ficheiro dos
+sócios e mais Categoria,
+Modalidades, Encarregado de Educação, Mensagem e Estado) e
+**Pagamentos Website** (um aviso de quota por linha). Se um separador não
+existir, o site cria-o com o cabeçalho. Os valores entram como texto: nada
+do que um visitante escreve vira fórmula.
+
+O site só acrescenta linhas: não lê a folha, não muda o que lá está e não
+marca quotas como pagas. Isso continua a ser da Tesouraria, depois de
+conferir o extrato.

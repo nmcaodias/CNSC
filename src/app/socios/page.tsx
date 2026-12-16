@@ -49,7 +49,7 @@ const perguntas = [
   },
   {
     q: "Como pago a quota?",
-    r: `Por transferência bancária para o IBAN ${clube.identificacao.iban}, com o seu nome e o ano da quota no descritivo. Depois envie o comprovativo para ${clube.contactos.email}. O clube responde com o recibo.`,
+    r: `Por transferência bancária para o IBAN ${clube.identificacao.iban}, com o seu nome e o ano da quota no descritivo. Depois avise-nos no formulário da página «Pagar quota», onde pode juntar o comprovativo. O clube responde com o recibo.`,
   },
   {
     q: "Como cancelo a minha inscrição?",
