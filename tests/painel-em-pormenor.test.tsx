@@ -145,14 +145,14 @@ describe("PainelEmPormenor", () => {
 
   it("diz a conta do balanço de cada valor por receber e por pagar", () => {
     expect(pagina).toContain(
-      "A pagar Fornecedores Fornecedor de exemplo D Fatura de dezembro 150,25 €",
+      "Compromisso assumido Fornecedores Fornecedor de exemplo D Fatura de dezembro 150,25 €",
     );
   });
 
   it("tem os sete blocos, pela ordem das contas", () => {
     pelaOrdem(pagina, [
       "Demonstrações financeiras de 2020",
-      "Créditos a receber e dívidas a pagar",
+      "Direitos e compromissos: créditos a receber e dívidas a pagar",
       "Recebimentos e pagamentos: o regime de caixa",
       "De onde veio o dinheiro e para que serviu",
       "Atividade a atividade",

@@ -336,6 +336,31 @@ describe("apurar", () => {
     });
   });
 
+  it("colunas a mais, obras em espécie e outros destinos não mudam as contas", () => {
+    // O que a contabilidade acrescenta para os painéis dos botes: uma
+    // coluna de apoio estimado, obras de valor zero (contributos em
+    // espécie) e compromissos marcados como sendo das obras dos botes.
+    const [cabecalho, ...obras] = textos.obras.trimEnd().split("\n");
+    const emEspecie = obras[0].split(";");
+    emEspecie[2] = "Vela doada";
+    emEspecie[5] = "0.00";
+    const outras = interpretarPormenor(2020, "Provisório", {
+      ...textos,
+      obras: [
+        `${cabecalho};apoio_estimado`,
+        ...obras.map((l) => `${l};10.00`),
+        `${emEspecie.join(";")};`,
+      ].join("\n"),
+      compromissos: textos.compromissos.replace(
+        "Fatura recebida;;;Fornecedores",
+        "Fatura recebida;obras-botes;;Fornecedores",
+      ),
+    })!;
+    expect(outras.compromissos[1].para).toBe("obras-botes");
+    expect(outras.obras).toHaveLength(contas.obras.length + 1);
+    expect(apurar(outras)).toEqual(a);
+  });
+
   it("põe cada rendimento e cada gasto na sua linha do modelo", () => {
     expect(a.naturezas).toEqual({
       vendas: 75050,

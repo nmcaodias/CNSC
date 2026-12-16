@@ -93,6 +93,12 @@ const seccoes = [
   ["livro", "Livro de despesas"],
 ] as const;
 
+/** Como se diz, na tabela, o que o clube tem a haver e o que assumiu. */
+const nomeDoSentido: Record<Compromisso["sentido"], string> = {
+  "A receber": "Direito a receber",
+  "A pagar": "Compromisso assumido",
+};
+
 const corDoEstado: Record<string, string> = {
   Documentado: "bg-mar-500",
   "Documentado em parte": "bg-tinta-400",
@@ -554,7 +560,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
       {/* 3. O que falta receber e pagar */}
       <Bloco
         id="por-receber-e-pagar"
-        titulo="Créditos a receber e dívidas a pagar"
+        titulo="Direitos e compromissos: créditos a receber e dívidas a pagar"
         texto={`O que é de ${ano} e ainda não passou pelo banco nem pela caixa. Entra na demonstração dos resultados e no balanço, não entra nos recebimentos e pagamentos.`}
       >
         {contas.compromissos.length === 0 ? (
@@ -575,7 +581,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
             linhas={contas.compromissos.map((c) => ({
               chave: c.id,
               celulas: [
-                c.sentido,
+                nomeDoSentido[c.sentido],
                 c.conta,
                 c.quem,
                 c.descricao,
