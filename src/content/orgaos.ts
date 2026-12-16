@@ -21,7 +21,7 @@ export const valores = [
   {
     titulo: "Tradição",
     texto:
-      "Os quatro botes estão classificados como Património Regional dos Açores. Não são peças de museu: são armados, mantidos e levados ao mar pelos sócios.",
+      "Os quatro botes estão classificados como Património Regional dos Açores. Não são peças de museu: são armados e levados ao mar pelos sócios, e mantidos por mestres carpinteiros com a ajuda dos sócios e de voluntários.",
   },
   {
     titulo: "Formação",

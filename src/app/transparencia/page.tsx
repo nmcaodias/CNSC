@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { clube } from "@/content/clube";
 import { anosDe, obterRelatorios } from "@/lib/relatorios";
 import { obterContas } from "@/lib/contas";
+import { obterContasEmPormenor } from "@/lib/contas-em-pormenor";
 import { PainelContas } from "@/components/painel-contas";
+import { PainelEmPormenor } from "@/components/contas-em-pormenor";
 import { formatarData } from "@/lib/format";
 import {
   Aviso,
@@ -28,6 +30,17 @@ export default async function Transparencia() {
     obterRelatorios(),
     obterContas(),
   ]);
+  // As contas em pormenor (livro, balanço, caixa) vêm de uma pasta do Drive.
+  // O estado de cada ano, provisório ou aprovado, continua a ser o da folha.
+  const pormenor = await obterContasEmPormenor(
+    new Map(contas.anos.map((a) => [a.ano, a.estado])),
+  );
+  // Um ano com contas em pormenor não repete os totais da folha: são duas
+  // contas diferentes (a folha só tem o que entrou e saiu) e, lado a lado,
+  // pareceriam um erro.
+  const soNaFolha = contas.anos.filter(
+    (a) => !pormenor.some((p) => p.ano === a.ano),
+  );
   const haRelatorios = relatorios.length > 0;
   const doAno = (ano: number) => relatorios.filter((d) => d.ano === ano);
   const algumPorPublicar = institucionais.some((d) => !d.ficheiro);
@@ -40,11 +53,12 @@ export default async function Transparencia() {
         descricao="O clube vive de quotas, de apoios públicos e do trabalho dos sócios. Quem contribui tem direito a saber de onde vem cada euro e para onde vai."
       />
 
-      {/* As contas em números, da folha "Contas do clube" no Drive */}
+      {/* As contas em números: em pormenor, da pasta do Drive; nos outros
+          anos, os totais da folha "Contas do clube" */}
       <Section id="contas" className="scroll-mt-16">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionTitle rotulo="As contas">Contas à vista</SectionTitle>
-          {contas.folha && contas.anos.length > 0 && (
+          {contas.folha && soNaFolha.length > 0 && (
             <a
               href={contas.folha}
               target="_blank"
@@ -58,7 +72,21 @@ export default async function Transparencia() {
         </div>
 
         <div className="mt-12">
-          {contas.anos.length > 0 ? (
+          {pormenor.length > 0 ? (
+            <>
+              <PainelEmPormenor anos={pormenor} />
+              {soNaFolha.length > 0 && (
+                <div className="mt-16 border-t border-tinta-200 pt-12">
+                  <h3 className="text-2xl sm:text-[1.75rem]">
+                    Outros anos, por categoria
+                  </h3>
+                  <div className="mt-10">
+                    <PainelContas anos={soNaFolha} />
+                  </div>
+                </div>
+              )}
+            </>
+          ) : contas.anos.length > 0 ? (
             <PainelContas anos={contas.anos} />
           ) : (
             <p className="max-w-2xl text-lg leading-relaxed text-tinta-500">

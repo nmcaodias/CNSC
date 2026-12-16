@@ -31,9 +31,9 @@ export const atividades: readonly Atividade[] = [
     resumo:
       "A alma do clube. Com quatro botes históricos classificados, preservamos a tradição baleeira do Pico.",
     descricao:
-      "Os quatro botes do clube estão classificados como Património Regional dos Açores. Não são peças de museu: são armados, mantidos e levados ao mar pelos sócios, que asseguram a carpintaria, a pintura e o aparelho. É em torno deles que se organiza quase tudo o que o clube faz.",
+      "Os quatro botes do clube estão classificados como Património Regional dos Açores. Não são peças de museu: são armados e levados ao mar pelos sócios. A manutenção é feita por mestres carpinteiros, com a ajuda dos sócios e de voluntários. É em torno deles que se organiza quase tudo o que o clube faz.",
     detalhes:
-      "Em 2026 os quatro botes tiveram obras de conservação ou recuperação, com o apoio da Direção Regional da Cultura. A manutenção do dia a dia é trabalho voluntário dos sócios.",
+      "Em 2026 os quatro botes tiveram obras de conservação ou recuperação, com o apoio da Direção Regional da Cultura. No dia a dia, os sócios e os voluntários ajudam os mestres carpinteiros a cuidar deles.",
   },
   {
     slug: "vela",

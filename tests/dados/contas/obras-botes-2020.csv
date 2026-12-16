@@ -1,0 +1,8 @@
+bote;ano;obra;tipo;quem;valor;pago;por_pagar;apoio;apoio_valor;movimentos;zona;nota;apoio_estimado
+Bote de exemplo A;2020;Reparação do casco;Recuperação;Carpinteiro de exemplo;400.00;400.00;0.00;Apoio 2020;250.00;X06;casco;;250.00
+Bote de exemplo A;2020;Arranjo de um sinistro;Reparação;Carpinteiro de exemplo;60.00;60.00;0.00;Seguro;60.00;X08;;Reembolsado pela seguradora;60.00
+Bote de exemplo B;2021;Pintura geral;Conservação;A adjudicar;300.00;0.00;0.00;Apoio 2019;200.00;;casco;Em plano;200.00
+Bote de exemplo B;2021;Mastro novo;Recuperação;Proposta de um carpinteiro;200.00;0.00;0.00;Apoio 2021;150.00;;mastro;Candidatura por decidir;120.00
+Embarcação de exemplo C;2021;Kit de construção;Cedência em espécie;Entidade de exemplo;0.00;0.00;0.00;;0.00;;casco;Cedência gratuita;0.00
+Embarcação de exemplo C;2021;Montagem;Construção;A definir;90.00;0.00;0.00;;0.00;;borda;Estimativa;0.00
+Embarcação de exemplo C;2021;Vela;Doação em espécie;Doador de exemplo;0.00;0.00;0.00;;0.00;;vela;Doação de uma vela;0.00

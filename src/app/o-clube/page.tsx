@@ -72,9 +72,9 @@ export default function OClube() {
             </p>
             <p>
               É guardião de quatro botes baleeiros classificados como Património
-              Regional dos Açores. Não são peças de museu: são armados, mantidos
-              e levados ao mar pelos sócios, que asseguram a carpintaria, a
-              pintura e o aparelho.
+              Regional dos Açores. Não são peças de museu: são armados e levados
+              ao mar pelos sócios. A manutenção é feita por mestres
+              carpinteiros, com a ajuda dos sócios e de voluntários.
             </p>
             <p>
               A atividade divide-se entre a competição, a formação e o apoio a

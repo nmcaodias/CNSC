@@ -13,6 +13,7 @@
  *   DRIVE_PASTA_NOTICIAS       id da pasta "Notícias"
  *   DRIVE_FOLHA_CONTAS         id da folha de cálculo "Contas do clube"
  *   DRIVE_PASTA_GALERIA        id da pasta "Galeria"
+ *   DRIVE_PASTA_CONTAS         id da pasta "Contas em pormenor" (opcional)
  *
  * Sem estas variáveis o site continua a funcionar com o conteúdo de
  * `src/content/` — é o que acontece em desenvolvimento.
@@ -112,6 +113,14 @@ export async function exportarHtml(id: string): Promise<string> {
 export async function exportarCsv(id: string): Promise<string> {
   const params = new URLSearchParams({ mimeType: "text/csv" });
   return (await pedir(`${API}/files/${id}/export?${params}`)).text();
+}
+
+/**
+ * O texto de um ficheiro pequeno (um CSV, por exemplo), tal como está no
+ * Drive. Passa pela cache das leituras, como as listas das pastas.
+ */
+export async function lerTexto(id: string): Promise<string> {
+  return (await pedir(`${API}/files/${id}?alt=media`)).text();
 }
 
 /**
