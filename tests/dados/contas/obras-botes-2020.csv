@@ -1,0 +1,4 @@
+bote;ano;obra;tipo;quem;valor;pago;por_pagar;apoio;apoio_valor;movimentos;zona;nota
+Bote de exemplo A;2020;Reparação do casco;Recuperação;Carpinteiro de exemplo;400.00;400.00;0.00;Apoio 2020;250.00;X06;casco;
+Bote de exemplo A;2020;Arranjo de um sinistro;Reparação;Carpinteiro de exemplo;60.00;60.00;0.00;Seguro;60.00;X08;;Reembolsado pela seguradora
+Bote de exemplo B;2021;Pintura geral;Conservação;A adjudicar;300.00;0.00;0.00;Apoio 2019;200.00;;casco;Em plano

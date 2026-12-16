@@ -62,8 +62,11 @@ const normalizar = (s: string) =>
     .toLowerCase()
     .trim();
 
-/** CSV como o Google o exporta: vírgulas, aspas e aspas duplicadas. */
-export function lerCsv(texto: string): string[][] {
+/**
+ * CSV como o Google o exporta: vírgulas, aspas e aspas duplicadas. Com
+ * outro `separador`, lê também os ficheiros de ponto e vírgula.
+ */
+export function lerCsv(texto: string, separador = ","): string[][] {
   const linhas: string[][] = [];
   let linha: string[] = [];
   let campo = "";
@@ -78,7 +81,7 @@ export function lerCsv(texto: string): string[][] {
       } else if (c === '"') entreAspas = false;
       else campo += c;
     } else if (c === '"') entreAspas = true;
-    else if (c === ",") {
+    else if (c === separador) {
       linha.push(campo);
       campo = "";
     } else if (c === "\n" || c === "\r") {

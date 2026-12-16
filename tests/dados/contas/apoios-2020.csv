@@ -1,0 +1,4 @@
+apoio;entidade;atribuido;recebido;justificado;por_justificar;prazo;nota;ano_recebido;do_ano;botes_do_ano
+Apoio 2019;Entidade de exemplo;600.00;600.00;400.00;200.00;2021-06-30;Falta uma obra;2019;120.00;0.00
+Apoio 2020;Entidade de exemplo;800.00;0.00;500.00;300.00;2021-01-31;Apoio por receber;;800.00;250.00
+Contrato 2020;Município de exemplo;1000.00;1000.00;700.00;300.00;2021-06-30;Falta uma obra;2020;700.00;0.00

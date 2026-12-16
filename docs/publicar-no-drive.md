@@ -11,6 +11,9 @@ site deixa de as ver.
 - **Relatórios e contas** — PDFs, arrumados por ano. No site, abrem no
   Google Drive só para ver.
 - **Notícias** — cada Documento Google é uma notícia.
+- **Contas em pormenor** — cinco ficheiros por ano, gerados pela
+  contabilidade do clube: o investimento nos botes, o resultado, o balanço,
+  a caixa, os apoios e o livro de despesas do Portal da transparência.
 - **Contas do clube** — uma folha de cálculo com as receitas e as despesas
   de cada ano. No Portal da transparência viram totais e gráficos.
 - **Galeria** — fotografias, numa subpasta por ano. Aparecem na galeria do
@@ -147,6 +150,83 @@ letras) é ignorada, e as outras continuam a aparecer.
 Nunca ponha na folha dados pessoais (nomes de sócios, NIF, IBAN): é pública
 para quem tiver o link.
 
+### Publicar as contas em pormenor
+
+Além dos totais da folha, o Portal mostra as contas de um ano em pormenor:
+a conservação dos botes e o resultado da atividade corrente, a
+demonstração dos resultados e o balanço com os indicadores, o que falta
+receber e pagar, os recebimentos e pagamentos, para que
+serviu o dinheiro, os apoios públicos um a um e o livro de despesas,
+pagamento a pagamento. Essas contas não se escrevem à mão: saem da
+contabilidade do clube em cinco ficheiros CSV por ano, que se põem na
+pasta **Contas em pormenor** do Drive.
+
+| Ficheiro                     | O que tem                                         |
+| ---------------------------- | ------------------------------------------------- |
+| `livro-2026.csv`             | Uma linha por recebimento ou pagamento do ano     |
+| `por-pagar-receber-2026.csv` | O que é do ano e ainda não foi recebido nem pago  |
+| `apoios-2026.csv`            | Os apoios públicos, um por linha                  |
+| `posicao-caixa-2026.csv`     | As contas de dinheiro: a 1 de janeiro e no fim    |
+| `obras-botes-2026.csv`       | As obras dos botes, uma por linha, e quem as paga |
+
+A página abre pelo que se gastou na conservação dos botes e por quem a
+financiou: os subsídios (a coluna `botes_do_ano` do ficheiro dos apoios),
+o seguro (as obras com `Seguro` na coluna `apoio`) e os donativos (os
+valores a receber com `donativos-botes` na coluna `para`, mais as receitas
+do livro numa rubrica começada por «Donativos»). O que sobra é
+autofinanciamento do clube. O ficheiro das obras pode trazer o plano dos
+anos seguintes: só contam as linhas com o ano do ficheiro na coluna `ano`.
+
+Os termos e as linhas são os do modelo de contas das entidades do setor não
+lucrativo (Portaria n.º 220/2015). Para isso, o site conta com estas
+colunas:
+
+- Em `por-pagar-receber`: `conta`, a linha do balanço («Créditos a
+  receber», «Associados e doadores», «Fornecedores», «Estado e outros entes
+  públicos», «Outros passivos correntes»); `rotulo`, o texto curto que
+  aparece nessa linha (sem ele, aparece o nome de quem); e `dr`, a linha da
+  demonstração dos resultados (`subsidios`, `cmvmc` ou `outros-gastos`; o
+  resto conta como vendas ou como fornecimentos e serviços externos). Uma
+  linha sem `conta` recusa o ano: o valor entrava no total do balanço sem
+  aparecer em linha nenhuma.
+- No `livro`, a linha da demonstração dos resultados decide-se pela
+  `rubrica` das receitas (as começadas por «Apoios» ou «Donativos» são
+  subsídios e doações; as começadas por «Indemniza» são outros rendimentos)
+  e pela `finalidade` das despesas («Comida e bebida para vender na festa»
+  é custo das mercadorias; «Filiações, inscrições e licenças desportivas» e
+  «Licenças, taxas e policiamento de eventos» são outros gastos). As vendas
+  e os fornecimentos saem por diferença. Se a contabilidade mudar estes
+  nomes, têm de mudar também em `src/lib/apuramento.ts`.
+- No `livro`, `pdf` e `pdf_talao`: as ligações aos comprovativos no
+  arquivo do clube, no Drive. `pdf` traz uma ligação por documento, pela
+  ordem das referências da coluna `documento` (separadas por « + »), com
+  as ligações separadas por um espaço; `pdf_talao` traz a do talão de
+  pagamento. No livro de despesas do site, cada referência abre o seu PDF
+  noutro separador. O site só mostra as ligações: não guarda nem copia os
+  PDF, e cada um só abre a quem tiver acesso ao ficheiro no Drive. Uma
+  ligação que não seja do Google Drive recusa o ano. As duas colunas são
+  facultativas: sem elas, o livro aparece sem ligações.
+
+- Os ficheiros são separados por ponto e vírgula, com os decimais por
+  ponto. Não os abra no Excel para os gravar por cima: troca os decimais.
+- Para atualizar, substitua os cinco ficheiros pelos novos, com o mesmo
+  nome. Se ficarem dois com o mesmo nome, vale o mais recente.
+- O ano aparece quando lá estão os **cinco** ficheiros e todas as linhas
+  se percebem. Se faltar um ficheiro ou uma linha tiver um valor mal
+  escrito, o site não mostra esse ano em pormenor (o motivo fica no registo
+  do servidor): contas incompletas enganam mais do que contas por publicar.
+- O **estado** do ano (`Provisório` ou `Aprovado`) é o da folha **Contas do
+  clube**. Um ano que não esteja na folha aparece como provisório.
+- Um ano com contas em pormenor deixa de mostrar os totais da folha: são
+  duas contas diferentes (a folha só tem o que entrou e saiu) e lado a lado
+  pareceriam um erro. Os outros anos da folha continuam a aparecer.
+- Os outros ficheiros que estiverem na pasta são ignorados.
+
+O livro é público e traz o nome de quem recebeu do clube, mas nunca NIF,
+IBAN nem morada. O site recusa o ano inteiro se um ficheiro trouxer uma
+coluna com um desses nomes ou um IBAN em qualquer célula. Mesmo assim,
+confirme antes de pôr os ficheiros na pasta: o que lá estiver fica público.
+
 ### Pôr fotografias na galeria
 
 1. Abra a pasta **Galeria**. Lá dentro há uma subpasta por ano, com o ano
@@ -200,6 +280,9 @@ uma pessoa.
    fotografias.
 4. Copie o **id** de cada pasta: é a parte final do endereço quando a abre,
    `https://drive.google.com/drive/folders/`**`1AbC…xyz`**.
+   A pasta **Contas em pormenor** é opcional e prepara-se da mesma forma,
+   só com **Leitor**: enquanto não existir, o Portal mostra os totais da
+   folha.
 5. Crie a folha de cálculo **Contas do clube** (fora da pasta Relatórios e
    contas, para não aparecer na lista de documentos), com a linha de
    cabeçalho `Ano, Tipo, Categoria, Valor, Estado`, e partilhe-a da mesma
@@ -236,6 +319,7 @@ variables_), acrescente:
 | `DRIVE_PASTA_NOTICIAS`   | id da pasta Notícias            |
 | `DRIVE_FOLHA_CONTAS`     | id da folha Contas do clube     |
 | `DRIVE_PASTA_GALERIA`    | id da pasta Galeria             |
+| `DRIVE_PASTA_CONTAS`     | id da pasta Contas em pormenor  |
 
 E publique o site uma última vez. A partir daí, relatórios e notícias vão
 só pelo Drive.
