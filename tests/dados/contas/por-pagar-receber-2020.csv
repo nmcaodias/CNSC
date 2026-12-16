@@ -1,3 +1,4 @@
-id;sentido;quem;descricao;valor;prazo;estado
-C1;A receber;Entidade de exemplo;Apoio de 2020, contratado;800.00;Depois do relatório;Contratado, ainda não pago
-C2;A pagar;Fornecedor de exemplo D;Fatura de dezembro;150.25;Janeiro de 2021;Fatura recebida
+id;sentido;quem;descricao;valor;prazo;estado;para;bote
+C1;A receber;Entidade de exemplo;Apoio de 2020, contratado;800.00;Depois do relatório;Contratado, ainda não pago;;
+C2;A pagar;Fornecedor de exemplo D;Fatura de dezembro;150.25;Janeiro de 2021;Fatura recebida;;
+C3;A receber;Sócios de exemplo;Donativos para a reparação de um bote;50.00;Por fixar;Prometidos, por receber;donativos-botes;Bote de exemplo A

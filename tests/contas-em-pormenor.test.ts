@@ -23,6 +23,7 @@ const textos: TextosDoAno = {
   compromissos: ler("por-pagar-receber-2020.csv"),
   apoios: ler("apoios-2020.csv"),
   dinheiro: ler("posicao-caixa-2020.csv"),
+  obras: ler("obras-botes-2020.csv"),
 };
 const contas = interpretarPormenor(2020, "Provisório", textos)!;
 
@@ -34,25 +35,43 @@ describe("pecaDoFicheiro", () => {
     ["por-pagar-receber-2026.csv", "compromissos", 2026],
     ["apoios-2025.csv", "apoios", 2025],
     ["Posicao-Caixa-2026.CSV", "dinheiro", 2026],
+    ["obras-botes-2026.csv", "obras", 2026],
   ])("%s → %s de %i", (nome, peca, ano) => {
     expect(pecaDoFicheiro(nome)).toEqual({ peca, ano });
   });
 
   it("ignora os outros ficheiros da pasta", () => {
     expect(pecaDoFicheiro("botes.csv")).toBeNull();
-    expect(pecaDoFicheiro("obras-botes-2026.csv")).toBeNull();
+    expect(pecaDoFicheiro("casa-dos-botes-2027.csv")).toBeNull();
     expect(pecaDoFicheiro("livro-2026.xlsx")).toBeNull();
   });
 });
 
 describe("interpretarPormenor", () => {
-  it("lê as quatro peças do ano", () => {
+  it("lê as cinco peças do ano", () => {
     expect(contas.ano).toBe(2020);
     expect(contas.estado).toBe("Provisório");
-    expect(contas.movimentos).toHaveLength(7);
-    expect(contas.compromissos).toHaveLength(2);
+    expect(contas.movimentos).toHaveLength(9);
+    expect(contas.compromissos).toHaveLength(3);
     expect(contas.apoios).toHaveLength(3);
     expect(contas.dinheiro).toHaveLength(3);
+    expect(contas.obras).toHaveLength(2);
+  });
+
+  it("das obras, só conta as do ano e deixa de fora o plano dos seguintes", () => {
+    expect(contas.obras.map((o) => [o.obra, o.centimos, o.apoio])).toEqual([
+      ["Reparação do casco", 40000, "Apoio 2020"],
+      ["Arranjo de um sinistro", 6000, "Seguro"],
+    ]);
+  });
+
+  it("lê o destino de um valor a receber e a parte de cada apoio nos botes", () => {
+    expect(contas.compromissos.map((c) => c.para)).toEqual([
+      "",
+      "",
+      "donativos-botes",
+    ]);
+    expect(contas.apoios.map((x) => x.botesDoAno)).toEqual([0, 25000, 0]);
   });
 
   it("passa os valores a cêntimos e as datas a AAAA-MM-DD", () => {
@@ -161,6 +180,18 @@ describe("interpretarPormenor", () => {
       ).toBeNull();
     });
 
+    it("sem a parte de cada apoio que foi para os botes", () => {
+      expect(
+        recusado("apoios", textos.apoios.replace("botes_do_ano", "outra")),
+      ).toBeNull();
+    });
+
+    it("com uma obra sem ano", () => {
+      expect(
+        recusado("obras", textos.obras.replace("B;2021;", "B;em plano;")),
+      ).toBeNull();
+    });
+
     it("com o livro vazio", () => {
       expect(recusado("livro", textos.livro.split("\n")[0])).toBeNull();
     });
@@ -172,27 +203,81 @@ describe("apurar", () => {
 
   it("faz o resultado pelo acréscimo", () => {
     expect(a).toMatchObject({
-      recebido: 175050,
-      aReceber: 80000,
+      recebido: 181050,
+      aReceber: 85000,
       deAntes: 12000,
       paraDepois: 30000,
       juros: 2000,
-      rendimentos: 239050,
-      pagoDoAno: 90000,
+      rendimentos: 250050,
+      pagoDoAno: 96000,
       doAnoAnterior: 10000,
       aPagar: 15025,
-      gastos: 105025,
-      resultado: 134025,
+      gastos: 111025,
+      resultado: 139025,
     });
+  });
+
+  it("separa o investimento nos botes e quem o pagou", () => {
+    expect(a).toMatchObject({
+      investimento: 46000,
+      apoioAosBotes: 25000,
+      seguro: 6000,
+      donativos: 5000,
+      donativosPorReceber: 5000,
+      meiosProprios: 10000,
+    });
+  });
+
+  it("o excedente das atividades é o que fica sem os botes", () => {
+    expect(a).toMatchObject({
+      rendimentosDasAtividades: 214050,
+      gastosDasAtividades: 65025,
+      excedente: 149025,
+    });
+  });
+
+  it("os dois andares dão o mesmo resultado do ano", () => {
+    expect(a.excedente - a.meiosProprios).toBe(a.resultado);
+  });
+
+  it("um donativo já recebido conta como o prometido", () => {
+    const recebido = apurar({
+      ...contas,
+      compromissos: contas.compromissos.filter((c) => c.id !== "C3"),
+      movimentos: [
+        ...contas.movimentos,
+        {
+          ...contas.movimentos[1],
+          id: "X10",
+          rubrica: "Donativos para os botes",
+          centimos: 5000,
+        },
+      ],
+    });
+    expect(recebido).toMatchObject({
+      donativos: 5000,
+      donativosPorReceber: 0,
+      meiosProprios: 10000,
+      excedente: 149025,
+      resultado: 139025,
+    });
+  });
+
+  it("sem obras, o excedente é o resultado", () => {
+    const semObras = apurar({ ...contas, obras: [] });
+    expect(semObras.investimento).toBe(0);
+    expect(semObras.excedente - semObras.meiosProprios).toBe(
+      semObras.resultado,
+    );
   });
 
   it("faz o balanço, com o apoio por gastar como dívida", () => {
     expect(a).toMatchObject({
       dinheiro: 376050,
-      ativo: 456050,
+      ativo: 461050,
       porAplicar: 50000,
       passivo: 65025,
-      fundos: 391025,
+      fundos: 396025,
       fundosNoInicio: 258000,
       acerto: -1000,
     });
@@ -211,7 +296,17 @@ describe("apurar", () => {
       ...contas,
       apoios: contas.apoios.filter((x) => x.recebido > 0),
     });
-    expect(semApoioPorReceber).toEqual(a);
+    const { rendimentos, gastos, resultado, ativo, passivo, fundos, acerto } =
+      a;
+    expect(semApoioPorReceber).toMatchObject({
+      rendimentos,
+      gastos,
+      resultado,
+      ativo,
+      passivo,
+      fundos,
+      acerto,
+    });
   });
 });
 
@@ -221,8 +316,8 @@ describe("fazerCaixa", () => {
   it("vai do dinheiro de 1 de janeiro ao do fim", () => {
     expect(c).toMatchObject({
       inicio: 300000,
-      recebido: 175050,
-      pago: 100000,
+      recebido: 181050,
+      pago: 106000,
       outros: 1000,
       fim: 376050,
     });
@@ -231,8 +326,8 @@ describe("fazerCaixa", () => {
 
   it("conta os pagamentos e a despesa documentada", () => {
     expect(c).toMatchObject({
-      pagamentos: 4,
-      documentado: 55000,
+      pagamentos: 5,
+      documentado: 61000,
       emFalta: 2,
     });
   });
@@ -246,12 +341,12 @@ describe("agrupamentos", () => {
   it("a despesa por finalidade soma o que se pagou", () => {
     const grupos = porFinalidade(contas.movimentos);
     expect(grupos.map((g) => [g.nome, g.despesa, g.documentado])).toEqual([
-      ["Botes: mão-de-obra", 40000, 0],
+      ["Botes: mão-de-obra", 46000, 6000],
       ["Refeições", 30000, 30000],
       ["Troféus", 20000, 15000],
       ["Sede e funcionamento", 10000, 10000],
     ]);
-    expect(grupos.reduce((t, g) => t + g.despesa, 0)).toBe(100000);
+    expect(grupos.reduce((t, g) => t + g.despesa, 0)).toBe(106000);
   });
 
   it("cada atividade com o que recebeu e pagou", () => {
@@ -268,7 +363,7 @@ describe("agrupamentos", () => {
   it("um movimento sem atividade fica por classificar", () => {
     expect(
       porAtividade(contas.movimentos).find((x) => x.nome === "Por classificar"),
-    ).toMatchObject({ despesa: 40000, pagamentos: 1 });
+    ).toMatchObject({ receita: 6000, despesa: 46000, pagamentos: 2 });
   });
 
   it("a receita por origem, da maior para a menor", () => {
@@ -276,6 +371,7 @@ describe("agrupamentos", () => {
       { nome: "Apoios do Município", centimos: 100000 },
       { nome: "Quotas", centimos: 50000 },
       { nome: "Festa", centimos: 25050 },
+      { nome: "Seguros", centimos: 6000 },
     ]);
   });
 });
@@ -285,18 +381,18 @@ describe("filtrarLivro", () => {
     filtrarLivro(contas.movimentos, { ...SEM_FILTRO, ...f }).map((m) => m.id);
 
   it("sem filtros, mostra todos os pagamentos e nenhuma receita", () => {
-    expect(ids({})).toEqual(["X01", "X04", "X05", "X06"]);
+    expect(ids({})).toEqual(["X01", "X04", "X05", "X06", "X08"]);
   });
 
   it("filtra por finalidade, atividade e estado", () => {
     expect(ids({ finalidade: "Troféus" })).toEqual(["X05"]);
     expect(ids({ atividade: "Regata de exemplo" })).toEqual(["X04", "X05"]);
-    expect(ids({ atividade: "Por classificar" })).toEqual(["X06"]);
+    expect(ids({ atividade: "Por classificar" })).toEqual(["X06", "X08"]);
     expect(ids({ estado: "Documento em falta" })).toEqual(["X06"]);
   });
 
   it("procura sem olhar a acentos nem a maiúsculas", () => {
     expect(ids({ busca: "REPARACAO" })).toEqual(["X06"]);
-    expect(ids({ busca: "ft 2020" })).toEqual(["X04", "X05"]);
+    expect(ids({ busca: "ft 2020" })).toEqual(["X04", "X05", "X08"]);
   });
 });

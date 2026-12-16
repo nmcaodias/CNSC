@@ -1,7 +1,7 @@
 /**
  * As contas em pormenor de cada ano, lidas de uma pasta do Drive do clube.
  *
- * A pasta (DRIVE_PASTA_CONTAS) tem quatro ficheiros CSV por ano, com o ano
+ * A pasta (DRIVE_PASTA_CONTAS) tem cinco ficheiros CSV por ano, com o ano
  * no nome. São os que a contabilidade do Clube gera a partir do livro de
  * movimentos, separados por ponto e vírgula e com os decimais por ponto:
  *
@@ -9,8 +9,12 @@
  *   por-pagar-receber-2026.csv   o que é do ano e ainda não foi pago
  *   apoios-2026.csv              os apoios públicos, um por linha
  *   posicao-caixa-2026.csv       as contas de dinheiro, a 1 de janeiro e hoje
+ *   obras-botes-2026.csv         as obras dos botes, uma por linha
  *
- * Um ano só aparece com os quatro ficheiros e sem nenhuma linha por
+ * O ficheiro das obras pode trazer também o plano dos anos seguintes: só
+ * contam as linhas com o ano do nome do ficheiro na coluna "ano".
+ *
+ * Um ano só aparece com os cinco ficheiros e sem nenhuma linha por
  * perceber: contas a que falte uma linha dão totais errados com ar de
  * certos, por isso mais vale não as mostrar. O motivo fica no registo do
  * servidor.
@@ -36,6 +40,7 @@ import type {
   ContaDeDinheiro,
   ContasEmPormenor,
   Movimento,
+  Obra,
 } from "./apuramento";
 import { lerCsv, type Estado } from "./contas";
 import { driveConfigurado, lerDoDrive, lerTexto, listarPasta } from "./drive";
@@ -45,6 +50,7 @@ const FICHEIROS = {
   compromissos: "por-pagar-receber",
   apoios: "apoios",
   dinheiro: "posicao-caixa",
+  obras: "obras-botes",
 } as const;
 
 type Peca = keyof typeof FICHEIROS;
@@ -128,7 +134,7 @@ function escolher<T extends string>(
 }
 
 /**
- * Os quatro ficheiros de um ano, já em contas. Devolve nulo, e avisa no
+ * Os cinco ficheiros de um ano, já em contas. Devolve nulo, e avisa no
  * registo do servidor, se algum não se perceber por inteiro.
  */
 export function interpretarPormenor(
@@ -185,6 +191,7 @@ export function interpretarPormenor(
       centimos: valor(ler("valor"), onde),
       prazo: ler("prazo"),
       estado: ler("estado"),
+      para: ler("para"),
     }));
 
     const apoios: Apoio[] = tabela(textos.apoios, nome("apoios"), [
@@ -195,6 +202,7 @@ export function interpretarPormenor(
       "por_justificar",
       "ano_recebido",
       "do_ano",
+      "botes_do_ano",
     ]).map(({ ler, onde }) => {
       const anoRecebido = ler("ano_recebido");
       if (anoRecebido && !/^\d{4}$/.test(anoRecebido))
@@ -210,6 +218,7 @@ export function interpretarPormenor(
         nota: ler("nota"),
         anoRecebido: anoRecebido ? Number(anoRecebido) : null,
         doAno: valor(ler("do_ano"), onde),
+        botesDoAno: valor(ler("botes_do_ano"), onde),
       };
     });
 
@@ -228,7 +237,31 @@ export function interpretarPormenor(
     }));
     if (dinheiro.length === 0) throw new Recusa(`${nome("dinheiro")}: vazio`);
 
-    return { ano, estado, movimentos, compromissos, apoios, dinheiro };
+    // O ficheiro traz as obras do ano e o plano dos seguintes: só as do
+    // ano são investimento feito.
+    const obras: Obra[] = tabela(textos.obras, nome("obras"), [
+      "bote",
+      "ano",
+      "obra",
+      "valor",
+      "apoio",
+      "apoio_valor",
+    ])
+      .filter(({ ler, onde }) => {
+        if (!/^\d{4}$/.test(ler("ano")))
+          throw new Recusa(`${onde}: "${ler("ano")}" não é um ano`);
+        return Number(ler("ano")) === ano;
+      })
+      .map(({ ler, onde }) => ({
+        bote: ler("bote"),
+        obra: ler("obra"),
+        quem: ler("quem"),
+        centimos: valor(ler("valor"), onde),
+        apoio: ler("apoio"),
+        apoioCentimos: valor(ler("apoio_valor"), onde),
+      }));
+
+    return { ano, estado, movimentos, compromissos, apoios, dinheiro, obras };
   } catch (erro) {
     if (!(erro instanceof Recusa)) throw erro;
     console.warn(`[contas] ${ano} não aparece em pormenor: ${erro.message}`);

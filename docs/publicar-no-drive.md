@@ -11,9 +11,9 @@ site deixa de as ver.
 - **Relatórios e contas** — PDFs, arrumados por ano. No site, abrem no
   Google Drive só para ver.
 - **Notícias** — cada Documento Google é uma notícia.
-- **Contas em pormenor** — quatro ficheiros por ano, gerados pela
-  contabilidade do clube: o resultado, o balanço, a caixa, os apoios e o
-  livro de despesas do Portal da transparência.
+- **Contas em pormenor** — cinco ficheiros por ano, gerados pela
+  contabilidade do clube: o investimento nos botes, o resultado, o balanço,
+  a caixa, os apoios e o livro de despesas do Portal da transparência.
 - **Contas do clube** — uma folha de cálculo com as receitas e as despesas
   de cada ano. No Portal da transparência viram totais e gráficos.
 - **Galeria** — fotografias, numa subpasta por ano. Aparecem na galeria do
@@ -153,10 +153,11 @@ para quem tiver o link.
 ### Publicar as contas em pormenor
 
 Além dos totais da folha, o Portal mostra as contas de um ano em pormenor:
-o resultado e o balanço, o que falta receber e pagar, a caixa, para que
+o investimento nos botes e o excedente das atividades, o resultado e o
+balanço, o que falta receber e pagar, a caixa, para que
 serviu o dinheiro, os apoios públicos um a um e o livro de despesas,
 pagamento a pagamento. Essas contas não se escrevem à mão: saem da
-contabilidade do clube em quatro ficheiros CSV por ano, que se põem na
+contabilidade do clube em cinco ficheiros CSV por ano, que se põem na
 pasta **Contas em pormenor** do Drive.
 
 | Ficheiro                     | O que tem                                         |
@@ -165,12 +166,21 @@ pasta **Contas em pormenor** do Drive.
 | `por-pagar-receber-2026.csv` | O que é do ano e ainda não foi recebido nem pago  |
 | `apoios-2026.csv`            | Os apoios públicos, um por linha                  |
 | `posicao-caixa-2026.csv`     | As contas de dinheiro: a 1 de janeiro e no fim    |
+| `obras-botes-2026.csv`       | As obras dos botes, uma por linha, e quem as paga |
+
+A página abre pelo que se investiu nos botes e por quem pagou: os apoios
+(a coluna `botes_do_ano` do ficheiro dos apoios), o seguro (as obras com
+`Seguro` na coluna `apoio`) e os donativos (os valores a receber com
+`donativos-botes` na coluna `para`, mais as receitas do livro numa rubrica
+começada por «Donativos»). O que sobra são meios próprios do clube. O
+ficheiro das obras pode trazer o plano dos anos seguintes: só contam as
+linhas com o ano do ficheiro na coluna `ano`.
 
 - Os ficheiros são separados por ponto e vírgula, com os decimais por
   ponto. Não os abra no Excel para os gravar por cima: troca os decimais.
-- Para atualizar, substitua os quatro ficheiros pelos novos, com o mesmo
+- Para atualizar, substitua os cinco ficheiros pelos novos, com o mesmo
   nome. Se ficarem dois com o mesmo nome, vale o mais recente.
-- O ano aparece quando lá estão os **quatro** ficheiros e todas as linhas
+- O ano aparece quando lá estão os **cinco** ficheiros e todas as linhas
   se percebem. Se faltar um ficheiro ou uma linha tiver um valor mal
   escrito, o site não mostra esse ano em pormenor (o motivo fica no registo
   do servidor): contas incompletas enganam mais do que contas por publicar.

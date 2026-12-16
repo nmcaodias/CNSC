@@ -13,6 +13,12 @@
  *   paga, e um apoio recebido e ainda por gastar é dívida, não rendimento.
  * - A caixa é só o dinheiro que entrou e saiu, e tem de fechar com o banco.
  *
+ * O resultado lê-se em dois andares, que dão o mesmo número: o excedente
+ * das atividades (tudo menos as obras dos botes) e, por baixo, o
+ * investimento nos botes com quem o paga. O que os apoios, o seguro e os
+ * donativos não cobrem são meios próprios do Clube, e o excedente menos
+ * esses meios próprios é o resultado do ano.
+ *
  * Todos os valores em cêntimos, para as somas darem certo.
  */
 
@@ -49,7 +55,14 @@ export type Compromisso = {
   centimos: number;
   prazo: string;
   estado: string;
+  /** Para que é o dinheiro, quando tem destino: "donativos-botes". */
+  para: string;
 };
+
+/** Um valor a receber com este destino é um donativo para os botes. */
+export const DONATIVOS_PARA_OS_BOTES = "donativos-botes";
+/** Na coluna do apoio de uma obra, quem a paga é a seguradora. */
+export const SEGURO = "Seguro";
 
 export type Apoio = {
   apoio: string;
@@ -65,6 +78,21 @@ export type Apoio = {
   anoRecebido: number | null;
   /** A parte do apoio que paga despesa deste ano. */
   doAno: number;
+  /** Dessa parte, o que paga obras dos botes. */
+  botesDoAno: number;
+};
+
+/** Uma obra nos botes, faturada no ano. */
+export type Obra = {
+  bote: string;
+  obra: string;
+  /** Quem a fez. */
+  quem: string;
+  centimos: number;
+  /** O apoio que a paga, "Seguro", ou vazio se for só do Clube. */
+  apoio: string;
+  /** A parte que o apoio ou o seguro pagam. */
+  apoioCentimos: number;
 };
 
 /** Uma conta de dinheiro: à ordem, a prazo ou a caixa em numerário. */
@@ -89,6 +117,8 @@ export type ContasEmPormenor = {
   compromissos: Compromisso[];
   apoios: Apoio[];
   dinheiro: ContaDeDinheiro[];
+  /** As obras dos botes faturadas no ano. */
+  obras: Obra[];
 };
 
 export const PROVISORIO =
@@ -120,6 +150,24 @@ export type Apuramento = {
   aPagar: number;
   gastos: number;
   resultado: number;
+  // O mesmo resultado em dois andares: as atividades e os botes
+  /** As obras dos botes faturadas no ano. */
+  investimento: number;
+  /** A parte do investimento paga pelos apoios do ano. */
+  apoioAosBotes: number;
+  /** A parte paga pelo seguro. */
+  seguro: number;
+  /** Donativos para os botes, recebidos ou prometidos. */
+  donativos: number;
+  /** Desses, os que ainda não entraram. */
+  donativosPorReceber: number;
+  /** O que sobra do investimento: sai do excedente das atividades. */
+  meiosProprios: number;
+  /** Os rendimentos sem o que veio para pagar as obras dos botes. */
+  rendimentosDasAtividades: number;
+  /** Os gastos sem as obras dos botes. */
+  gastosDasAtividades: number;
+  excedente: number;
   // Balanço
   /** Apoios já recebidos e ainda por gastar. */
   porAplicar: number;
@@ -188,6 +236,31 @@ export function apurar(c: ContasEmPormenor): Apuramento {
   const fundos = ativo - passivo;
   const fundosNoInicio = inicio - antesPorGastar - doAnoAnterior;
 
+  // Os botes: o que se investiu e quem pagou. O resto são as atividades.
+  const investimento = somar(c.obras, (o) => o.centimos);
+  const apoioAosBotes = somar(c.apoios, (x) => x.botesDoAno);
+  const seguro = somar(
+    c.obras.filter((o) => o.apoio === SEGURO),
+    (o) => o.apoioCentimos,
+  );
+  const donativosPorReceber = somar(
+    c.compromissos.filter(
+      (x) => x.sentido === "A receber" && x.para === DONATIVOS_PARA_OS_BOTES,
+    ),
+    (x) => x.centimos,
+  );
+  const donativos =
+    donativosPorReceber +
+    somar(
+      c.movimentos.filter(
+        (m) => m.sentido === "Receita" && m.rubrica.startsWith("Donativos"),
+      ),
+      (m) => m.centimos,
+    );
+  const deFora = apoioAosBotes + seguro + donativos;
+  const rendimentosDasAtividades = rendimentos - deFora;
+  const gastosDasAtividades = gastos - investimento;
+
   return {
     recebido,
     aReceber,
@@ -200,6 +273,15 @@ export function apurar(c: ContasEmPormenor): Apuramento {
     aPagar,
     gastos,
     resultado,
+    investimento,
+    apoioAosBotes,
+    seguro,
+    donativos,
+    donativosPorReceber,
+    meiosProprios: investimento - deFora,
+    rendimentosDasAtividades,
+    gastosDasAtividades,
+    excedente: rendimentosDasAtividades - gastosDasAtividades,
     porAplicar,
     dinheiro,
     ativo,

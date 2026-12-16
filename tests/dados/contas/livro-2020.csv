@@ -6,3 +6,5 @@ X04;2020-06-20;2020-06;Despesa;Regatas e provas;Atividade desportiva;Regata de e
 X05;2020-06-21;2020-06;Despesa;Regatas e provas;Atividade desportiva;Regata de exemplo;Meios próprios;Fornecedor de exemplo C;Empresa;200.00;150.00;Documentado em parte;FT 2020/2;Sim;Troféus;Taças da regata
 X06;2020-09-05;2020-09;Despesa;Obras dos botes;Património;;Apoio de exemplo;Carpinteiro de exemplo;Pessoa singular;400.00;0.00;Documento em falta;;;Botes: mão-de-obra;"Reparação do casco; tábuas novas"
 X07;2020-11-02;2020-11;Receita;Festa;;Festa de exemplo;;Público, em numerário;;250.50;;;;;;Receita da festa
+X08;2020-07-01;2020-07;Despesa;Obras dos botes;Património;;Seguro;Carpinteiro de exemplo;Pessoa singular;60.00;60.00;Documentado;FT 2020/3;;Botes: mão-de-obra;Arranjo de um sinistro
+X09;2020-08-01;2020-08;Receita;Seguros;;;;Seguradora de exemplo;;60.00;;;;;;Reembolso do sinistro
