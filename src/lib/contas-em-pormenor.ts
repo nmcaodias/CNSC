@@ -25,6 +25,13 @@
  * Os dois últimos levam no nome o ano a que dizem respeito: aparecem nas
  * contas do ano anterior.
  *
+ * Cada peça pode ser, em vez do CSV, uma Folha de cálculo Google com o
+ * mesmo nome, com ou sem ".csv" no fim ("livro-2026"). É a forma
+ * recomendada: edita-se no Drive, à mão ou por um script, e o site lê-a como
+ * está. Na folha, os valores podem ir à portuguesa ("1 234,50") e as datas
+ * com barras ("10/03/2020"). Se houver folha e CSV para a mesma peça, vale
+ * a folha.
+ *
  * Um ano só aparece com os cinco ficheiros e sem nenhuma linha por
  * perceber, nos cinco e nos que vierem a mais: contas a que falte uma linha dão totais errados com ar de
  * certos, por isso mais vale não as mostrar. O motivo fica no registo do
@@ -63,8 +70,14 @@ import type {
   Previsto,
   Trabalho,
 } from "./apuramento";
-import { lerCsv, type Estado } from "./contas";
-import { driveConfigurado, lerDoDrive, lerTexto, listarPasta } from "./drive";
+import { lerCsv, lerValor, type Estado } from "./contas";
+import {
+  driveConfigurado,
+  exportarCsv,
+  lerDoDrive,
+  lerTexto,
+  listarPasta,
+} from "./drive";
 
 const FICHEIROS = {
   livro: "livro",
@@ -80,7 +93,19 @@ const DO_ANO_SEGUINTE = {
   agenda: "atividades",
 } as const;
 /** A frota é a mesma de ano para ano: o ficheiro não leva ano no nome. */
-const FROTA = "botes.csv";
+const FROTA = "botes";
+
+/**
+ * Cada peça pode ser um CSV ("livro-2026.csv") ou uma Folha de cálculo
+ * Google com o mesmo nome, com ou sem ".csv" ("livro-2026"). A folha é a
+ * forma recomendada: edita-se no Drive e o site lê-a como está.
+ */
+const NOME = /^(.+)-(\d{4})(?:\.csv)?$/i;
+const semCsv = (nome: string) =>
+  nome
+    .trim()
+    .replace(/\.csv$/i, "")
+    .toLowerCase();
 
 type Peca = keyof typeof FICHEIROS;
 type PecaAMais = keyof typeof DO_ANO_SEGUINTE;
@@ -94,11 +119,11 @@ const normalizar = (s: string) =>
     .toLowerCase()
     .trim();
 
-/** "livro-2026.csv" → a peça e o ano; outro nome qualquer → nada. */
+/** "livro-2026.csv" ou "livro-2026" → a peça e o ano; outro nome → nada. */
 export function pecaDoFicheiro(
   nome: string,
 ): { peca: Peca; ano: number } | null {
-  const m = /^(.+)-(\d{4})\.csv$/i.exec(nome.trim());
+  const m = NOME.exec(nome.trim());
   if (!m) return null;
   const peca = (Object.keys(FICHEIROS) as Peca[]).find(
     (p) => FICHEIROS[p] === m[1].toLowerCase(),
@@ -110,7 +135,7 @@ export function pecaDoFicheiro(
 export function pecaAMais(
   nome: string,
 ): { peca: PecaAMais; ano: number } | null {
-  const m = /^(.+)-(\d{4})\.csv$/i.exec(nome.trim());
+  const m = NOME.exec(nome.trim());
   if (!m) return null;
   const peca = (Object.keys(DO_ANO_SEGUINTE) as PecaAMais[]).find(
     (p) => DO_ANO_SEGUINTE[p] === m[1].toLowerCase(),
@@ -129,7 +154,12 @@ type Linha = (...nomes: string[]) => string;
 
 /** Lê uma tabela e entrega cada linha como função: nome da coluna → valor. */
 function tabela(texto: string, ficheiro: string, obrigatorias: string[]) {
-  const [cabecalho, ...linhas] = lerCsv(texto.replace(/^﻿/, ""), ";");
+  const limpo = texto.replace(/^﻿/, "");
+  // Os CSV do clube usam ponto e vírgula; uma Folha do Google exporta com
+  // vírgulas. Decide o cabeçalho, que não tem nenhum dos dois por engano.
+  const primeira = limpo.slice(0, limpo.search(/\r?\n|$/));
+  const separador = primeira.includes(";") ? ";" : ",";
+  const [cabecalho, ...linhas] = lerCsv(limpo, separador);
   if (!cabecalho) throw new Recusa(`${ficheiro}: está vazio`);
 
   const nomes = cabecalho.map(normalizar);
@@ -161,20 +191,29 @@ function ligacoes(texto: string, onde: string): string[] {
   return partes;
 }
 
-/** "1234.50" → 123450 cêntimos. Vazio é zero. */
+/**
+ * "1234.50" → 123450 cêntimos. Numa folha escreve-se à portuguesa, e também
+ * passa: "1234,50", "1 234,50 €". Vazio é zero.
+ */
 function valor(texto: string, onde: string): number {
   if (!texto) return 0;
-  if (!/^-?\d+(\.\d+)?$/.test(texto))
-    throw new Recusa(`${onde}: "${texto}" não é um valor`);
-  return Math.round(Number(texto) * 100);
+  if (/^-?\d+(\.\d+)?$/.test(texto)) return Math.round(Number(texto) * 100);
+  const centimos = lerValor(texto);
+  if (centimos === null) throw new Recusa(`${onde}: "${texto}" não é um valor`);
+  return centimos;
 }
 
-/** "14-12-2026" ou "2026-12-14" → "2026-12-14". Outra coisa → vazio. */
+/**
+ * "14-12-2026", "14/12/2026" ou "2026-12-14" → "2026-12-14". Uma folha em
+ * português mostra as datas com barras. Outra coisa → vazio.
+ */
 function dataIso(texto: string): string {
   const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(texto);
   if (iso) return texto;
-  const pt = /^(\d{2})-(\d{2})-(\d{4})$/.exec(texto);
-  return pt ? `${pt[3]}-${pt[2]}-${pt[1]}` : "";
+  const pt = /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/.exec(texto);
+  return pt
+    ? `${pt[3]}-${pt[2].padStart(2, "0")}-${pt[1].padStart(2, "0")}`
+    : "";
 }
 
 function escolher<T extends string>(
@@ -406,6 +445,8 @@ type Origem = {
   nome: string;
   /** Para escolher o mais recente de dois ficheiros com o mesmo nome. */
   modificado: string;
+  /** Uma Folha de cálculo Google, que vale sempre mais do que um CSV. */
+  folha?: boolean;
   ler: () => Promise<string>;
 };
 
@@ -417,11 +458,18 @@ async function juntar(
   const porAno = new Map<number, Partial<Record<Peca, Origem>>>();
   const aMaisPorAno = new Map<number, Partial<Record<PecaAMais, Origem>>>();
   let frota: Origem | undefined;
-  /** De dois ficheiros com o mesmo nome, vale o mais recente. */
-  const maisRecente = (novo: Origem, outro?: Origem) =>
-    !outro || novo.modificado > outro.modificado ? novo : outro;
+  /**
+   * De dois ficheiros para a mesma peça vale a Folha; entre iguais, o mais
+   * recente. Assim, passar de CSV para Folha não obriga a apagar o CSV.
+   */
+  const maisRecente = (novo: Origem, outro?: Origem) => {
+    if (!outro) return novo;
+    if (Boolean(novo.folha) !== Boolean(outro.folha))
+      return novo.folha ? novo : outro;
+    return novo.modificado > outro.modificado ? novo : outro;
+  };
   for (const f of ficheiros) {
-    if (f.nome.trim().toLowerCase() === FROTA) {
+    if (semCsv(f.nome) === FROTA) {
       frota = maisRecente(f, frota);
       continue;
     }
@@ -482,6 +530,8 @@ async function juntar(
  */
 const PASTA_DO_CLUBE = "13AbA8jJanNz7WpzdgvxKifCQvcYiQoAD";
 
+const FOLHA_GOOGLE = "application/vnd.google-apps.spreadsheet";
+
 /**
  * As contas em pormenor, do ano mais recente para o mais antigo. O estado
  * de cada ano vem de quem chama (da folha "Contas do clube"); um ano que
@@ -512,11 +562,15 @@ export async function obterContasEmPormenor(
   return lerDoDrive(
     async () =>
       juntar(
-        (await listarPasta(pasta)).map((f) => ({
-          nome: f.name,
-          modificado: f.modifiedTime,
-          ler: () => lerTexto(f.id),
-        })),
+        (await listarPasta(pasta)).map((f) => {
+          const folha = f.mimeType === FOLHA_GOOGLE;
+          return {
+            nome: f.name,
+            modificado: f.modifiedTime,
+            folha,
+            ler: () => (folha ? exportarCsv(f.id) : lerTexto(f.id)),
+          };
+        }),
         estadoDe,
       ),
     [],
