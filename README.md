@@ -43,20 +43,28 @@ npm run lint       # ESLint
 npm run typecheck  # TypeScript sem emitir ficheiros
 ```
 
-## Pagamentos
+## Pagamentos e folha dos sócios
 
 Não há pagamento online. A adesão e as quotas pagam-se por transferência
 bancária para o IBAN do clube, em `src/content/clube.ts` (`identificacao`).
-O pedido de adesão gera uma referência (`AD-…`) que o sócio põe no descritivo;
-o sócio envia o comprovativo por email e a Tesouraria confere com o extrato.
 
-### O que falta ligar
+- **Adesão** (`/socios/adesao`): o pedido gera uma referência (`AD-…`) que o
+  sócio põe no descritivo.
+- **Quotas** (`/socios/quotas`): depois de pagar, o sócio preenche o
+  formulário «Já paguei» (anos pagos, data, comprovativo opcional). O aviso
+  gera uma referência `QT-…`.
 
-O código está pronto mas deliberadamente não escolhe por si onde guardar os
-dados. Há um sítio marcado com `POR LIGAR`:
+Os dois vão por dois caminhos independentes (`src/lib/pedidos.ts`):
 
-- `src/lib/pedidos.ts` — o que fazer com um pedido de adesão (hoje só escreve
-  no log). Ligar a envio de email, base de dados ou folha de cálculo.
+1. uma linha na folha de gestão de sócios, nos separadores
+   «Importação Website» e «Pagamentos Website» (`src/lib/folha-socios.ts`);
+2. um email para o endereço geral, com o comprovativo em anexo
+   (`src/lib/entrega.ts`).
+
+Se nenhum dos dois funcionar, o visitante vê um botão que abre o email dele
+com a mensagem já escrita. O site nunca marca uma quota como paga: a
+Tesouraria confere no extrato, marca na folha e manda o recibo. Como ligar a
+folha: [`docs/deploy.md`](docs/deploy.md#folha-dos-sócios).
 
 A página de contactos não tem formulário: mostra os endereços de email, que
 abrem o programa de email de quem visita.

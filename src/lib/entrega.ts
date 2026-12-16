@@ -5,7 +5,7 @@ import { clube } from "@/content/clube";
  * ENTREGA AO CLUBE
  *
  * Manda para o email geral do clube o que chega pelos formulários do site
- * (pedidos de adesão e caixa de sugestões).
+ * (pedidos de adesão, avisos de quota paga e caixa de sugestões).
  *
  * Usa o serviço Resend, com duas variáveis de ambiente:
  *
@@ -20,11 +20,14 @@ export async function entregarAoClube({
   assunto,
   texto,
   responderA,
+  anexos,
 }: {
   assunto: string;
   texto: string;
   /** Email de quem escreveu, para o clube responder com um clique. */
   responderA?: string;
+  /** Ficheiros a juntar ao email, com o conteúdo em Base64. */
+  anexos?: { nome: string; base64: string }[];
 }): Promise<boolean> {
   const chave = process.env.RESEND_API_KEY;
   const remetente = process.env.EMAIL_REMETENTE;
@@ -43,8 +46,16 @@ export async function entregarAoClube({
         subject: assunto,
         text: texto,
         ...(responderA ? { reply_to: responderA } : {}),
+        ...(anexos?.length
+          ? {
+              attachments: anexos.map((a) => ({
+                filename: a.nome,
+                content: a.base64,
+              })),
+            }
+          : {}),
       }),
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(20_000),
     });
     if (!resposta.ok) {
       console.error("[entrega] o serviço de email recusou", resposta.status);
