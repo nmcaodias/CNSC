@@ -9,6 +9,7 @@ import {
   verificarTetoDoDia,
 } from "@/lib/limites";
 import { clube } from "@/content/clube";
+import { emailConfirmacaoAdesao, enviarConfirmacao } from "@/lib/confirmacoes";
 
 /**
  * Pedido de adesão. Regista o pedido e devolve a referência; o pagamento é
@@ -91,12 +92,21 @@ export async function POST(request: Request) {
   const referencia = gerarReferencia("AD");
   // `entregue` diz ao formulário se o pedido chegou ao clube.
   const entregue = await registarPedidoAdesao({ ...dados, referencia });
-  // Só se guarda o que chegou: se falhou, a pessoa pode tentar outra vez.
-  if (entregue) await guardarAdesao(dados.email, referencia);
+  // Só se guarda e só se confirma o que chegou: se falhou, a pessoa pode
+  // tentar outra vez.
+  let confirmacao = false;
+  if (entregue) {
+    await guardarAdesao(dados.email, referencia);
+    confirmacao = await enviarConfirmacao(
+      dados.email,
+      emailConfirmacaoAdesao(dados, referencia, totalCentimos),
+    );
+  }
 
   return NextResponse.json({
     ok: true,
     entregue,
+    confirmacao,
     referencia,
     totalCentimos,
   });

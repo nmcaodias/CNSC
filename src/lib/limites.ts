@@ -27,8 +27,12 @@ export const LIMITES = {
   porIpPorDia: 30,
   /** Avisos de quota com o mesmo email, por dia. */
   avisosPorEmailPorDia: 3,
-  /** Pedidos registados (folha e email) por dia, em todo o site. */
-  registosPorDia: 100,
+  /**
+   * Pedidos registados por dia, em todo o site. Cada um gasta dois emails
+   * (o do clube e a confirmação), e o plano gratuito do Resend dá 100 por
+   * dia: 50 pedidos cabem lá. Com um plano pago, pode subir.
+   */
+  registosPorDia: 50,
   /** Um segundo pedido de adesão com o mesmo email devolve o primeiro. */
   diasAdesaoRepetida: 30,
 } as const;

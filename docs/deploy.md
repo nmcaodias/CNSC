@@ -202,7 +202,7 @@ lá à mão (o separador «LEIA-ME» da folha explica como). Faz-se uma vez.
    - `GOOGLE_CONTA_SERVICO_CHAVE`: o `private_key` do ficheiro, copiado tal
      como está (começa em `-----BEGIN PRIVATE KEY-----` e tem `\n` no meio).
      Marcar como _secret_.
-   Depois apagar o ficheiro JSON do computador.
+     Depois apagar o ficheiro JSON do computador.
 5. Publicar de novo e fazer um pedido de teste.
 
 O site escreve nos separadores **Importação Website** (um pedido de adesão
@@ -216,3 +216,20 @@ do que um visitante escreve vira fórmula.
 O site só acrescenta linhas: não lê a folha, não muda o que lá está e não
 marca quotas como pagas. Isso continua a ser da Tesouraria, depois de
 conferir o extrato.
+
+## Emails de confirmação e limites dos formulários
+
+Quando um pedido de adesão ou um aviso de quota chega ao clube, quem o fez
+recebe um email de confirmação pela Resend, com o mesmo `EMAIL_REMETENTE` e
+com resposta para o endereço geral. Cada pedido gasta, portanto, dois emails.
+O plano gratuito da Resend manda 100 por dia e 3000 por mês: por isso o site
+aceita no máximo 50 registos por dia (`LIMITES.registosPorDia` em
+`src/lib/limites.ts`). Acima disso, o visitante vê uma mensagem a dizer que
+o site volta a aceitar pedidos no dia seguinte e a pedir que escreva para o
+clube.
+
+As contagens dos limites ficam no **Netlify Blobs** (loja
+`limites-formularios`), que o Netlify liga sozinho: não há nada a configurar.
+Só guardam impressões HMAC dos IPs e dos emails, e o próprio site apaga as de
+dias anteriores. A variável `FORMULARIOS_SEGREDO` é opcional: sem ela, o site
+gera um segredo e guarda-o na mesma loja.

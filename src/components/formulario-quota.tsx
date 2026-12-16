@@ -22,6 +22,8 @@ type Resposta =
       entregue: boolean;
       /** O mesmo pedido já tinha chegado: esta é a referência dele. */
       repetido?: boolean;
+      /** Saiu o email de confirmação para quem preencheu. */
+      confirmacao?: boolean;
       referencia: string;
       totalCentimos: number;
     }
@@ -53,6 +55,8 @@ export function FormularioQuota({
     referencia: string;
     totalCentimos: number;
     repetido: boolean;
+    /** O email para onde foi a confirmação, ou `null` se não foi. */
+    confirmadoPara: string | null;
     /** `null` se o aviso chegou ao clube; senão, a ligação para o enviar. */
     porEmail: string | null;
   } | null>(null);
@@ -102,6 +106,7 @@ export function FormularioQuota({
         ].filter((l) => l !== null);
         setEnviado({
           repetido: Boolean(json.repetido),
+          confirmadoPara: json.confirmacao ? String(dados.get("email")) : null,
           referencia: json.referencia,
           totalCentimos: json.totalCentimos,
           porEmail: json.entregue
@@ -170,6 +175,13 @@ export function FormularioQuota({
             Recebemos o aviso de pagamento de{" "}
             {formatarEuros(enviado.totalCentimos)}. A tesouraria confere a
             transferência no extrato e envia-lhe o recibo por email.
+          </p>
+        )}
+        {enviado.confirmadoPara && (
+          <p className="mt-4 text-sm leading-relaxed text-tinta-700">
+            Enviámos um resumo para{" "}
+            <strong className="text-tinta-950">{enviado.confirmadoPara}</strong>
+            , com os próximos passos. Se não o encontrar, veja na pasta de spam.
           </p>
         )}
         <p className="mt-4 text-sm text-tinta-700">

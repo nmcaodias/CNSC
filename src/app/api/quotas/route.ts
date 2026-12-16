@@ -18,6 +18,7 @@ import {
   type ComprovativoPreparado,
 } from "@/lib/comprovativo";
 import { clube } from "@/content/clube";
+import { emailConfirmacaoQuota, enviarConfirmacao } from "@/lib/confirmacoes";
 
 /**
  * Aviso de quota paga. O sócio paga por transferência e diz aqui o que
@@ -129,7 +130,25 @@ export async function POST(request: Request) {
         }
       : undefined,
   });
-  if (entregue) await guardarAviso(aviso.email, aviso.anos, referencia);
+  let confirmacao = false;
+  if (entregue) {
+    await guardarAviso(aviso.email, aviso.anos, referencia);
+    confirmacao = await enviarConfirmacao(
+      aviso.email,
+      emailConfirmacaoQuota(
+        aviso,
+        referencia,
+        totalCentimos,
+        Boolean(comprovativo?.ok),
+      ),
+    );
+  }
 
-  return NextResponse.json({ ok: true, entregue, referencia, totalCentimos });
+  return NextResponse.json({
+    ok: true,
+    entregue,
+    confirmacao,
+    referencia,
+    totalCentimos,
+  });
 }

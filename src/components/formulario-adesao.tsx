@@ -29,6 +29,8 @@ type Resposta =
       entregue: boolean;
       /** O mesmo pedido já tinha chegado: esta é a referência dele. */
       repetido?: boolean;
+      /** Saiu o email de confirmação para quem preencheu. */
+      confirmacao?: boolean;
       referencia: string;
       totalCentimos: number;
     }
@@ -49,6 +51,8 @@ export function FormularioAdesao() {
     referencia: string;
     totalCentimos: number;
     repetido: boolean;
+    /** O email para onde foi a confirmação, ou `null` se não foi. */
+    confirmadoPara: string | null;
     /** `null` se o pedido seguiu por email; senão, a ligação para o enviar. */
     porEmail: string | null;
   } | null>(null);
@@ -116,6 +120,7 @@ export function FormularioAdesao() {
         ].filter((l) => l !== null);
         setEnviado({
           repetido: Boolean(json.repetido),
+          confirmadoPara: json.confirmacao ? String(corpo.email) : null,
           referencia: json.referencia,
           totalCentimos: json.totalCentimos,
           porEmail: json.entregue
@@ -186,6 +191,16 @@ export function FormularioAdesao() {
               Recebemos o seu pedido de adesão. Para o concluir, pague a
               primeira quota por transferência bancária, com a referência do
               pedido no descritivo. A Direção confirma a inscrição por email.
+            </p>
+          )}
+          {enviado.confirmadoPara && (
+            <p className="mt-4 text-sm leading-relaxed text-tinta-700">
+              Enviámos um resumo para{" "}
+              <strong className="text-tinta-950">
+                {enviado.confirmadoPara}
+              </strong>
+              , com os próximos passos. Se não o encontrar, veja na pasta de
+              spam.
             </p>
           )}
           <p className="mt-4 text-sm text-tinta-700">

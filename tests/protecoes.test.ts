@@ -22,6 +22,12 @@ import {
 } from "@/lib/limites";
 import { emitirToken, mesmaOrigem, verificarToken } from "@/lib/protecao";
 import { adesaoSchema, errosPorCampo } from "@/lib/schemas";
+import {
+  emailConfirmacaoAdesao,
+  emailConfirmacaoQuota,
+} from "@/lib/confirmacoes";
+import * as pedidos from "@/lib/pedidos";
+import { clube } from "@/content/clube";
 
 // Os pedidos chegam ao clube (folha e email) sem sair do teste.
 vi.mock("@/lib/pedidos", async (original) => ({
@@ -591,5 +597,115 @@ describe("rota /api/adesao, de ponta a ponta", () => {
     expect(link.status).toBe(422);
     const armadilha = await enviar({ sitio: "http://spam" });
     expect(armadilha.status).toBe(400);
+  });
+});
+
+// ---------------------------------------------------------------------------
+
+describe("email de confirmação", () => {
+  it("o da adesão diz o que falta fazer, com o IBAN e a referência", () => {
+    const { assunto, texto } = emailConfirmacaoAdesao(
+      {
+        nome: "Maria da Silva",
+        dataNascimento: "1990-05-12",
+        email: "maria@exemplo.pt",
+        telefone: "912345678",
+        nif: "",
+        morada: "Rua de Baixo, 1",
+        codigoPostal: "9930-309",
+        localidade: "Lajes do Pico",
+        categoria: "socio",
+        modalidades: [],
+        rgpd: true,
+        estatutos: true,
+      },
+      "AD-261216-ABCD",
+      1000,
+    );
+    expect(assunto).toBe("Recebemos o seu pedido de adesão (AD-261216-ABCD)");
+    expect(texto).toMatch(/^Olá Maria,/);
+    expect(texto).toContain(clube.identificacao.iban);
+    expect(texto).toMatch(/Descritivo: AD-261216-ABCD/);
+    expect(texto).toMatch(/10,00\s€/);
+    expect(texto).toMatch(/A Direção confere o pagamento/);
+  });
+
+  it("o da quota diz os anos, o valor e que ainda não é o recibo", () => {
+    const { texto } = emailConfirmacaoQuota(
+      {
+        nome: "João Goulart",
+        email: "joao@exemplo.pt",
+        anos: [2025, 2026],
+        dataPagamento: "2026-12-10",
+        rgpd: true,
+      },
+      "QT-1",
+      2000,
+      false,
+    );
+    expect(texto).toMatch(/as quotas de 2025 e 2026, 20,00\s€/);
+    expect(texto).toContain("ainda não é o recibo");
+    expect(texto).toMatch(/Não juntou o comprovativo/);
+  });
+
+  it("vai para quem preencheu, só quando o pedido chegou e nunca repetido", async () => {
+    vi.stubEnv("RESEND_API_KEY", "re_teste");
+    vi.stubEnv("EMAIL_REMETENTE", "Site <site@clubenauticosantacruz.pt>");
+    const enviados: { to: string[]; subject: string; reply_to?: string }[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        enviados.push(JSON.parse(String(init?.body)));
+        return new Response("{}", { status: 200 });
+      }),
+    );
+    const enviar = async (email: string) =>
+      (
+        await postAdesao(
+          new Request("http://localhost/api/adesao", {
+            method: "POST",
+            headers: {
+              origin: "http://localhost",
+              "content-type": "application/json",
+              "x-forwarded-for": "10.2.0.1",
+            },
+            body: JSON.stringify({
+              nome: "Rita Costa",
+              dataNascimento: "1995-03-03",
+              email,
+              telefone: "912345678",
+              morada: "Rua do Porto, 3",
+              codigoPostal: "9930-309",
+              localidade: "Santa Cruz das Ribeiras",
+              categoria: "socio",
+              modalidades: [],
+              rgpd: true,
+              estatutos: true,
+              token: await emitirToken("adesao", Date.now() - 5_000),
+            }),
+          }),
+        )
+      ).json();
+
+    const primeiro = await enviar("rita@exemplo.pt");
+    expect(primeiro).toMatchObject({ ok: true, confirmacao: true });
+    expect(enviados).toHaveLength(1);
+    expect(enviados[0].to).toEqual(["rita@exemplo.pt"]);
+    expect(enviados[0].subject).toContain(primeiro.referencia);
+    expect(enviados[0].reply_to).toBe(clube.contactos.email);
+
+    // Repetido: não manda outro.
+    expect(await enviar("rita@exemplo.pt")).toMatchObject({ repetido: true });
+    expect(enviados).toHaveLength(1);
+
+    // O pedido não chegou ao clube: não se diz "recebemos".
+    vi.mocked(pedidos.registarPedidoAdesao).mockResolvedValueOnce(false);
+    expect(await enviar("outra@exemplo.pt")).toMatchObject({
+      entregue: false,
+      confirmacao: false,
+    });
+    expect(enviados).toHaveLength(1);
+
+    vi.unstubAllGlobals();
   });
 });

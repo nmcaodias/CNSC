@@ -32,6 +32,8 @@ const seccoes = [
       "Gerir a inscrição e o registo de sócios, cobrar quotas e emitir os respetivos comprovativos.",
       "Comunicar convocatórias de Assembleia Geral, avisos sobre atividades e informações relevantes para a vida do clube.",
       "Cumprir obrigações legais e contabilísticas aplicáveis às associações.",
+      "Confirmar, por email, que recebemos o seu pedido de adesão ou o seu aviso de quota paga, com a referência e os passos seguintes.",
+      "Proteger os formulários do site contra abusos: guardamos durante dois dias, de forma cifrada e sem o próprio endereço, o número de pedidos feitos de cada ligação à internet e de cada email; e, durante 30 dias, uma marca cifrada de cada pedido de adesão, para não o registar duas vezes. Não servem para identificar ninguém.",
     ],
   },
   {
@@ -55,7 +57,7 @@ const seccoes = [
     paragrafos: [
       "Com as federações e associações desportivas, quando necessário à inscrição em provas.",
       "Com entidades públicas, quando a lei o exija.",
-      "Os pedidos de adesão e os avisos de quota paga feitos no site ficam numa folha de cálculo do clube, no Google Drive, e seguem por email para o endereço geral do clube, pelo serviço Resend. A Google e a Resend tratam-nos apenas por conta do clube.",
+      "Os pedidos de adesão e os avisos de quota paga feitos no site ficam numa folha de cálculo do clube, no Google Drive, e seguem por email para o endereço geral do clube, pelo serviço Resend, que também envia a confirmação para o seu email. As marcas contra abusos ficam no Netlify, onde o site está alojado. A Google, a Resend e o Netlify tratam-nos apenas por conta do clube.",
       "Não vendemos nem cedemos dados pessoais para fins comerciais.",
     ],
   },
