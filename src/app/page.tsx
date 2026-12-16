@@ -170,8 +170,8 @@ export default async function Home() {
               <p>
                 Os quatro botes estão classificados como Património Regional dos
                 Açores e continuam a sair ao mar, à vela e a remo, nas provas do
-                circuito regional. A manutenção é feita pelos sócios:
-                carpintaria, pintura, cabos e aparelho.
+                circuito regional. A manutenção é feita por mestres
+                carpinteiros, com a ajuda dos sócios e de voluntários.
               </p>
             </div>
             <div className="mt-9">
