@@ -19,7 +19,11 @@
  */
 
 import { useState, type ReactNode } from "react";
-import type { ContasEmPormenor } from "@/lib/apuramento";
+import {
+  nomePublico,
+  nomesReservados,
+  type ContasEmPormenor,
+} from "@/lib/apuramento";
 import {
   agendaDe,
   CASA_DOS_BOTES,
@@ -399,6 +403,7 @@ function Embarcacao({
   const { embarcacao: e } = conta;
   const cafre = e.tipo === "cafre";
   const realce = useZona();
+  const reservados = nomesReservados(contas);
 
   const doAno: Linha[] = conta.obras.map((o) => ({
     titulo: o.obra,
@@ -407,7 +412,7 @@ function Embarcacao({
     texto: [
       o.estado,
       o.tipo,
-      o.quem,
+      nomePublico(reservados, o.quem),
       o.centimos === 0
         ? ""
         : o.apoio
@@ -431,7 +436,7 @@ function Embarcacao({
             ? "Investimento previsto, candidatura por decidir"
             : "Investimento previsto, por estimativa",
       o.tipo,
-      o.quem,
+      nomePublico(reservados, o.quem),
       o.centimos === 0 || !o.apoio
         ? ""
         : o.apoioRecebido

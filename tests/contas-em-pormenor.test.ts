@@ -3,9 +3,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   apurar,
   creditos,
+  detalheDosResultados,
   dividas,
+  documentacao,
   fazerCaixa,
   filtrarLivro,
+  NOME_RESERVADO,
+  nomesReservados,
   porAtividade,
   porFinalidade,
   receitaPorOrigem,
@@ -641,5 +645,33 @@ describe("filtrarLivro", () => {
   it("procura sem olhar a acentos nem a maiúsculas", () => {
     expect(ids({ busca: "REPARACAO" })).toEqual(["X06"]);
     expect(ids({ busca: "ft 2020" })).toEqual(["X04", "X05", "X08"]);
+  });
+});
+
+describe("contas em conferência", () => {
+  it("conta as despesas em cada estado do documento", () => {
+    expect(documentacao(contas)).toEqual({
+      total: 5,
+      documentado: 3,
+      emParte: 1,
+      emFalta: 1,
+    });
+  });
+
+  it("num ano provisório não põe o nome de uma pessoa singular em título", () => {
+    expect([...nomesReservados(contas)]).toEqual(["Carpinteiro de exemplo"]);
+    const textos = JSON.stringify(detalheDosResultados(contas));
+    expect(textos).not.toContain("Carpinteiro de exemplo");
+    expect(textos).toContain(NOME_RESERVADO);
+    // Empresas e rótulos como "Sócio" ficam como estão.
+    expect(textos).toContain("Fornecedor de exemplo");
+  });
+
+  it("num ano aprovado mostra os nomes", () => {
+    const aprovado = { ...contas, estado: "Aprovado" as const };
+    expect(nomesReservados(aprovado).size).toBe(0);
+    expect(JSON.stringify(detalheDosResultados(aprovado))).toContain(
+      "Carpinteiro de exemplo",
+    );
   });
 });
