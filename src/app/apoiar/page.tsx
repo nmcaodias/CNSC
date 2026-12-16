@@ -129,22 +129,13 @@ export default function Apoiar() {
                 const conteudo = (
                   <>
                     {p.logo ? (
-                      <>
-                        <Image
-                          src={p.logo.claro}
-                          alt={p.nome}
-                          width={p.logo.largura}
-                          height={p.logo.altura}
-                          className="h-14 w-auto dark:hidden"
-                        />
-                        <Image
-                          src={p.logo.escuro}
-                          alt={p.nome}
-                          width={p.logo.largura}
-                          height={p.logo.altura}
-                          className="hidden h-14 w-auto dark:block"
-                        />
-                      </>
+                      <Image
+                        src={p.logo.escuro}
+                        alt={p.nome}
+                        width={p.logo.largura}
+                        height={p.logo.altura}
+                        className="h-14 w-auto"
+                      />
                     ) : (
                       <span className="text-xl font-medium tracking-tight text-tinta-950">
                         {p.nome}
