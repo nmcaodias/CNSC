@@ -161,7 +161,12 @@ usam `gap-px` sobre `bg-tinta-200` — é o fundo que faz os filetes, por isso
 quando o número de itens não fecha a última linha é preciso acrescentar
 células vazias (ver `src/app/socios/page.tsx`).
 
-Os fundos escuros (`bg-tinta-950`) estão reservados a um bloco por página, no
+O site é sempre escuro, seja qual for o tema do aparelho de quem o abre: os
+valores estão no bloco "TEMA ESCURO, SEMPRE" de `src/app/globals.css`, que
+substitui a escala clara do `@theme`. Como a escala `tinta` fica invertida,
+`bg-tinta-950` é o bloco mais claro da página.
+
+Os blocos em destaque (`bg-tinta-950`) estão reservados a um bloco por página, no
 máximo: a faixa de sócios na página inicial e a dos botes em "O Clube".
 
 O logótipo (`src/components/logo.tsx`) e o favicon (`src/app/icon.svg`) são

@@ -18,9 +18,8 @@ const pagina = (titulo: string, texto: string) =>
     `<!doctype html><html lang="pt"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>${titulo}</title>
-<style>body{font:17px/1.6 system-ui,sans-serif;max-width:34rem;margin:15vh auto;padding:0 1.5rem;color:#171716}
-h1{font-size:1.6rem;letter-spacing:-.02em;margin:0 0 .5rem}a{color:inherit}ul{padding-left:1.2rem}
-@media (prefers-color-scheme:dark){body{background:#0e0e0d;color:#f7f7f5}}</style></head>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:34rem;margin:15vh auto;padding:0 1.5rem;background:#0e0e0d;color:#f7f7f5;color-scheme:dark}
+h1{font-size:1.6rem;letter-spacing:-.02em;margin:0 0 .5rem}a{color:inherit}ul{padding-left:1.2rem}</style></head>
 <body><h1>${titulo}</h1><p>${texto}</p>
 <ul><li><a href="/noticias">Notícias</a></li><li><a href="/transparencia">Portal da transparência</a></li><li><a href="/">Página inicial</a></li></ul>
 </body></html>`,

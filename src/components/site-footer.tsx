@@ -139,22 +139,13 @@ export function SiteFooter() {
             {apoios.map((a) => (
               <li key={a.nome}>
                 {a.logo ? (
-                  <>
-                    <Image
-                      src={a.logo.claro}
-                      alt={a.detalhe ? `${a.nome}, ${a.detalhe}` : a.nome}
-                      width={a.logo.largura}
-                      height={a.logo.altura}
-                      className="h-14 w-auto sm:h-16 dark:hidden"
-                    />
-                    <Image
-                      src={a.logo.escuro}
-                      alt={a.detalhe ? `${a.nome}, ${a.detalhe}` : a.nome}
-                      width={a.logo.largura}
-                      height={a.logo.altura}
-                      className="hidden h-14 w-auto sm:h-16 dark:block"
-                    />
-                  </>
+                  <Image
+                    src={a.logo.escuro}
+                    alt={a.detalhe ? `${a.nome}, ${a.detalhe}` : a.nome}
+                    width={a.logo.largura}
+                    height={a.logo.altura}
+                    className="h-14 w-auto sm:h-16"
+                  />
                 ) : (
                   <p className="max-w-48 text-center sm:text-left">
                     <span className="block text-lg leading-tight font-medium text-tinta-950">
