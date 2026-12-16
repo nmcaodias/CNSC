@@ -68,8 +68,10 @@ npm run lint && npm run typecheck && npm test
 npm run build && npm run verificar
 ```
 
-Cada merge para o `main` passa por estes passos no GitHub Actions e, se
-passarem, é publicado no Netlify. Ver [`docs/deploy.md`](docs/deploy.md).
+Cada pull request para o `main` passa por estes passos no GitHub Actions.
+O merge não publica: publica-se à mão, em **Actions → Pipeline → Run
+workflow** no `main`, que volta a verificar e, se passar, envia para o
+Netlify. Ver [`docs/deploy.md`](docs/deploy.md).
 
 ## Editar conteúdos
 
@@ -261,7 +263,8 @@ logótipo, gere-o outra vez a partir do novo ficheiro.
 ## Publicar
 
 O site está alojado no [Netlify](https://www.netlify.com) (plano gratuito),
-que publica o branch `producao` depois de a pipeline passar no `main`. O
+que publica o branch `producao`. Esse branch só é atualizado quando se
+corre a pipeline à mão no `main` e ela passa. O
 domínio e os emails continuam no Hostinger. Os passos estão em
 [`docs/deploy.md`](docs/deploy.md).
 

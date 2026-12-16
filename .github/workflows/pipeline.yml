@@ -2,25 +2,36 @@
 #
 # - Em cada pull request para o main: verifica (lint, tipos, testes,
 #   construção e páginas). O merge só deve acontecer com isto verde.
-# - Em cada push para o main (ou seja, cada merge): verifica outra vez e,
-#   se tudo passar, publica — atualiza o branch `producao`, que é o branch
-#   que o Netlify está ligado a publicar.
-# - Cada publicação gasta 15 dos 300 créditos mensais do Netlify. Por isso,
-#   se o merge só mexeu no que não vai para o site (documentação, testes,
-#   esta pipeline, scripts de apoio), não se publica: o `producao` fica
-#   onde está e apanha essas alterações na publicação seguinte.
-# - "Run workflow" no separador Actions, no main, publica sempre.
+# - O merge para o main NÃO publica. Publica-se à mão, quando se quiser:
+#   GitHub → Actions → Pipeline → Run workflow, no branch main. Verifica o
+#   main outra vez e, se tudo passar, atualiza o branch `producao`, que é o
+#   branch que o Netlify está ligado a publicar.
+# - Cada publicação gasta 15 dos 300 créditos mensais do Netlify. Se desde a
+#   última publicação só mudou o que não vai para o site (documentação,
+#   testes, esta pipeline, scripts de apoio), não se publica, a não ser que
+#   se marque "Publicar mesmo assim".
+# - Run workflow noutro branch só verifica; nunca publica.
 #
 # Ver docs/deploy.md.
 
 name: Pipeline
 
+# Nome de cada execução no separador Actions: o título do pull request, ou
+# "Publicar no Netlify" quando se corre à mão no main.
+run-name: >-
+  ${{ github.event_name == 'pull_request' && github.event.pull_request.title
+  || (github.ref == 'refs/heads/main' && 'Publicar no Netlify'
+  || format('Verificar {0}', github.ref_name)) }}
+
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      forcar:
+        description: "Publicar mesmo assim (mesmo que só tenham mudado documentação ou testes)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -65,7 +76,7 @@ jobs:
   publicar:
     name: Publicar
     needs: verificar
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment:
@@ -84,10 +95,10 @@ jobs:
       - name: Ver se há alterações ao site
         id: alteracoes
         env:
-          EVENTO: ${{ github.event_name }}
+          FORCAR: ${{ inputs.forcar }}
         run: |
-          if [ "$EVENTO" = "workflow_dispatch" ]; then
-            echo "Publicação pedida à mão."
+          if [ "$FORCAR" = "true" ]; then
+            echo "Publicar mesmo assim: sim."
             echo "publicar=sim" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -110,9 +121,20 @@ jobs:
           else
             echo "Só mudou documentação, testes ou ferramentas: não se publica (poupa 15 créditos)."
             echo "publicar=nao" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Não foi publicado"
+              echo "Desde a última publicação só mudou documentação, testes ou ferramentas."
+              echo "Para publicar mesmo assim, corra outra vez com **Publicar mesmo assim** marcado."
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
 
       # O Netlify publica sozinho quando o branch `producao` muda.
       - name: Atualizar o branch producao
         if: steps.alteracoes.outputs.publicar == 'sim'
-        run: git push --force origin HEAD:refs/heads/producao
+        run: |
+          git push --force origin HEAD:refs/heads/producao
+          {
+            echo "### Enviado para o Netlify"
+            echo "O branch \`producao\` está agora em \`$(git rev-parse --short HEAD)\`: $(git log -1 --format=%s)."
+            echo "O Netlify constrói e põe no ar em poucos minutos."
+          } >> "$GITHUB_STEP_SUMMARY"
