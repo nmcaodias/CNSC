@@ -41,10 +41,12 @@
  *
  * As outras colunas e os outros ficheiros da pasta são ignorados.
  *
- * Sem DRIVE_PASTA_CONTAS não há contas em pormenor: o Portal fica como
- * estava, só com os totais da folha "Contas do clube". Não há números de
- * exemplo. Para ver os painéis no computador antes de partilhar a pasta,
- * CONTAS_PASTA_LOCAL aponta para uma pasta com os mesmos ficheiros.
+ * A pasta é a "Contas em pormenor" do Drive do clube (PASTA_DO_CLUBE); só
+ * é preciso DRIVE_PASTA_CONTAS para ler de outra. Sem chave da Google, ou
+ * com a pasta vazia, não há contas em pormenor: o Portal fica só com os
+ * totais da folha "Contas do clube". Não há números de exemplo. Para ver
+ * os painéis no computador sem Drive, CONTAS_PASTA_LOCAL aponta para uma
+ * pasta com os mesmos ficheiros.
  */
 
 import "server-only";
@@ -472,6 +474,15 @@ async function juntar(
 }
 
 /**
+ * A pasta "Contas em pormenor", em "CNSC - Site", no Drive do clube. Não é
+ * segredo: está partilhada como "Qualquer pessoa com o link: Leitor" e é
+ * dela que o Portal lê as contas que mostra a toda a gente. Fica aqui, e
+ * não só no alojamento, para o site publicado e o computador de quem
+ * desenvolve lerem a mesma pasta sem mais configuração.
+ */
+const PASTA_DO_CLUBE = "13AbA8jJanNz7WpzdgvxKifCQvcYiQoAD";
+
+/**
  * As contas em pormenor, do ano mais recente para o mais antigo. O estado
  * de cada ano vem de quem chama (da folha "Contas do clube"); um ano que
  * lá não esteja é provisório.
@@ -495,7 +506,7 @@ export async function obterContasEmPormenor(
     );
   }
 
-  const pasta = process.env.DRIVE_PASTA_CONTAS;
+  const pasta = process.env.DRIVE_PASTA_CONTAS || PASTA_DO_CLUBE;
   if (!driveConfigurado(pasta)) return [];
 
   return lerDoDrive(

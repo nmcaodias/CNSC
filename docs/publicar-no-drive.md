@@ -371,10 +371,13 @@ variables_), acrescente:
 | `DRIVE_PASTA_NOTICIAS`   | id da pasta Notícias            |
 | `DRIVE_FOLHA_CONTAS`     | id da folha Contas do clube     |
 | `DRIVE_PASTA_GALERIA`    | id da pasta Galeria             |
-| `DRIVE_PASTA_CONTAS`     | id da pasta Contas em pormenor  |
 
 E publique o site uma última vez. A partir daí, relatórios e notícias vão
 só pelo Drive.
+
+A pasta **Contas em pormenor** não precisa de variável: o id dela está no
+código (`src/lib/contas-em-pormenor.ts`). `DRIVE_PASTA_CONTAS` só serve
+para ler de outra pasta.
 
 Enquanto estas variáveis não existirem, o site mostra as notícias de
 recurso de `src/content/noticias.ts` e a página de relatórios vazia — é o

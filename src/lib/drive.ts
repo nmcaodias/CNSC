@@ -13,7 +13,8 @@
  *   DRIVE_PASTA_NOTICIAS       id da pasta "Notícias"
  *   DRIVE_FOLHA_CONTAS         id da folha de cálculo "Contas do clube"
  *   DRIVE_PASTA_GALERIA        id da pasta "Galeria"
- *   DRIVE_PASTA_CONTAS         id da pasta "Contas em pormenor" (opcional)
+ *   DRIVE_PASTA_CONTAS         id de outra pasta "Contas em pormenor"
+ *                              (opcional: a do clube já está no código)
  *
  * Sem estas variáveis o site continua a funcionar com o conteúdo de
  * `src/content/` — é o que acontece em desenvolvimento.
