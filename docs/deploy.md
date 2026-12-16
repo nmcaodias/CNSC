@@ -1,24 +1,37 @@
 # Publicar o site (deploy)
 
-O site publica-se sozinho a partir do branch `main`, depois de passar nos
-testes. Ninguém precisa de copiar ficheiros para o servidor.
+O site publica-se a partir do branch `main`, **à mão e quando se quiser**,
+depois de passar nos testes. O merge de um pull request não põe nada no
+ar. Ninguém precisa de copiar ficheiros para o servidor.
 
 ```
-feature/… ──pull request──▶ main ──testes ✓──▶ producao ──▶ Netlify
+feature/… ──pull request──▶ main ··· Run workflow ──testes ✓──▶ producao ──▶ Netlify
 ```
 
 1. O trabalho faz-se num branch próprio (`feature/nunodias`,
    `feature/rodrigoquadros`, …).
 2. Abre-se um pull request para o `main`. A pipeline **Verificar** corre
    sozinha e o merge só deve ser feito com ela verde.
-3. No merge, a pipeline corre outra vez no `main`. Se passar, o passo
-   **Publicar** atualiza o branch `producao`.
-4. O Netlify está ligado ao branch `producao`: quando ele muda, constrói o
-   site e põe a nova versão no ar. Os outros branches e os pull requests
-   ele ignora (`netlify.toml`).
+3. Faz-se o merge. O `main` muda, mas o site no ar não. Podem juntar-se
+   vários merges antes de publicar.
+4. Para publicar: GitHub → **Actions** → **Pipeline** → **Run workflow**,
+   escolher o branch **`main`** e carregar em **Run workflow**. A pipeline
+   verifica o `main` outra vez e, se passar, o passo **Publicar** atualiza
+   o branch `producao`. No fim da execução, o resumo diz o que foi
+   publicado.
+5. O Netlify está ligado ao branch `producao`: quando ele muda, constrói o
+   site e põe a nova versão no ar em poucos minutos. Os outros branches e
+   os pull requests ele ignora (`netlify.toml`).
 
 Se os testes falharem, o `producao` não muda e o site no ar continua como
-estava.
+estava. Correr o _Run workflow_ noutro branch só verifica: nunca publica.
+
+Se desde a última publicação só mudou documentação, testes ou ferramentas,
+a pipeline não publica (cada publicação gasta 15 créditos do Netlify). Para
+publicar mesmo assim, marca-se **Publicar mesmo assim** no _Run workflow_.
+
+O que vai para o ar fica sempre registado: cada execução de **Publicar no
+Netlify** no separador Actions diz que versão do `main` foi enviada.
 
 ## O que a pipeline verifica
 
@@ -97,9 +110,8 @@ sozinho com o seu adaptador de Next.js; não é preciso instalar nada.
 Os valores exatos que o Netlify pede aparecem no painel em _Pending DNS
 verification_; se diferirem destes, seguir os do painel.
 
-O branch `producao` só existe depois do primeiro merge para o `main` com a
-pipeline verde. Para o criar logo, em GitHub → **Actions → Pipeline → Run
-workflow** no `main`.
+O branch `producao` é criado na primeira publicação: GitHub → **Actions →
+Pipeline → Run workflow** no `main`.
 
 ## Proteger o `main` (uma vez)
 
@@ -128,10 +140,11 @@ Publicações que falham e voltar a uma publicação anterior não gastam.
 
 **O que o site faz para gastar pouco**
 
-- **Só publica quando o site muda.** Um merge que só mexe em
-  documentação, testes ou na pipeline não publica (ver
-  `.github/workflows/pipeline.yml`). Vale a pena juntar várias alterações
-  num só pull request: cada merge que muda o site são 15 créditos.
+- **Só publica quando se pede, e quando o site mudou.** O merge não
+  publica: junta-se o que se quiser no `main` e publica-se de uma vez com
+  _Run workflow_, e cada publicação são 15 créditos. Se só mudou
+  documentação, testes ou a pipeline, nem com _Run workflow_ se publica
+  (ver `.github/workflows/pipeline.yml`).
 - **Não pede páginas às cegas.** As ligações só preparam a página de
   destino quando o visitante passa o rato, toca ou chega lá com o teclado
   (`src/components/ligacao.tsx`). Antes, cada página vista fazia 30 a 50
@@ -155,5 +168,5 @@ subir, em _Usage_ vê-se o que está a pesar.
 ## Voltar atrás
 
 Se uma versão publicada tiver um problema, faz-se _revert_ do merge no
-`main` (botão **Revert** no pull request). A pipeline corre e publica a
-versão anterior.
+`main` (botão **Revert** no pull request, e merge desse novo pull request)
+e publica-se outra vez com _Run workflow_.
