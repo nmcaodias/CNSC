@@ -352,13 +352,13 @@ describe("detalheDosResultados", () => {
           {
             data: "",
             descricao: "Reparação do casco",
-            quem: "Carpinteiro de exemplo",
+            quem: "Fornecedor em nome individual",
             centimos: -40000,
           },
           {
             data: "",
             descricao: "Arranjo de um sinistro",
-            quem: "Carpinteiro de exemplo",
+            quem: "Fornecedor em nome individual",
             centimos: -6000,
           },
         ],

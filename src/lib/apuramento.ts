@@ -562,6 +562,54 @@ export type DetalheDosResultados = {
 const ROTULOS_DE_PESSOAS = ["Sócio", "Sócios", "Pescador", "Pescadores"];
 const PESSOA_SINGULAR = "Pessoa singular";
 
+/** O que aparece em vez do nome de uma pessoa singular, ver nomesReservados. */
+export const NOME_RESERVADO = "Fornecedor em nome individual";
+
+/**
+ * Os nomes de pessoas singulares que, enquanto as contas estão em
+ * conferência ("Provisório"), não se destacam nos títulos nem nos gráficos.
+ * Continuam nas tabelas (livro de despesas, créditos e dívidas): o que se
+ * evita é pôr uma pessoa em título antes de as contas serem aprovadas. Num
+ * ano aprovado ou num orçamento a lista vem vazia.
+ */
+export function nomesReservados(c: ContasEmPormenor): ReadonlySet<string> {
+  if (c.estado !== "Provisório") return new Set();
+  return new Set(
+    c.movimentos
+      .filter(
+        (m) =>
+          m.natureza === PESSOA_SINGULAR &&
+          !ROTULOS_DE_PESSOAS.includes(m.quem),
+      )
+      .map((m) => m.quem),
+  );
+}
+
+/** O nome a mostrar num título ou gráfico. */
+export const nomePublico = (reservados: ReadonlySet<string>, quem: string) =>
+  reservados.has(quem) ? NOME_RESERVADO : quem;
+
+/**
+ * Quantas despesas há em cada estado do documento: o contador do topo das
+ * contas. Conta os pagamentos do livro, não os valores.
+ */
+export function documentacao(c: ContasEmPormenor): {
+  total: number;
+  documentado: number;
+  emParte: number;
+  emFalta: number;
+} {
+  const despesas = c.movimentos.filter((m) => m.sentido === "Despesa");
+  const com = (estado: string) =>
+    despesas.filter((m) => m.estado === estado).length;
+  return {
+    total: despesas.length,
+    documentado: com("Documentado"),
+    emParte: com("Documentado em parte"),
+    emFalta: com("Documento em falta"),
+  };
+}
+
 /** Um recebimento que traz o nome de uma pessoa, e não um rótulo. */
 export const temNomeDePessoa = (m: Movimento) =>
   m.sentido === "Receita" &&
@@ -585,6 +633,8 @@ export function detalheDosResultados(
   const doPeriodo = c.movimentos.filter((m) => m.rubrica !== anterior);
   const receitas = doPeriodo.filter((m) => m.sentido === "Receita");
   const despesas = doPeriodo.filter((m) => m.sentido === "Despesa");
+  const reservados = nomesReservados(c);
+  const publico = (quem: string) => nomePublico(reservados, quem);
 
   /** Parcelas em valor absoluto; o sinal põe-se no fim. */
   const doLivro = (
@@ -615,7 +665,7 @@ export function detalheDosResultados(
                 .map((m) => ({
                   data: m.data,
                   descricao: m.descricao,
-                  quem: comQuem ? m.quem : "",
+                  quem: comQuem ? publico(m.quem) : "",
                   centimos: m.centimos,
                 })),
         };
@@ -638,7 +688,13 @@ export function detalheDosResultados(
   const porLiquidar = (serve: (x: Compromisso) => boolean, prefixo: string) =>
     c.compromissos
       .filter(serve)
-      .flatMap((x) => uma(prefixo + (x.rotulo || x.quem), x.centimos));
+      .flatMap((x) =>
+        uma(
+          prefixo +
+            (reservados.has(x.quem) ? NOME_RESERVADO : x.rotulo || x.quem),
+          x.centimos,
+        ),
+      );
 
   const subsidio = (m: Movimento) => RUBRICA_DE_SUBSIDIO.test(m.rubrica);
   const indemnizacao = (m: Movimento) =>
@@ -650,19 +706,21 @@ export function detalheDosResultados(
   for (const o of c.obras)
     obrasPorBote.set(o.bote, [...(obrasPorBote.get(o.bote) ?? []), o]);
   const dosBotes = [...obrasPorBote]
-    .map(([bote, obras]): Parcela => ({
-      nome: bote === FROTA ? "Material comum aos botes" : bote,
-      centimos: somar(obras, (o) => o.centimos),
-      unidade: "obra",
-      contagem: obras.length,
-      reservada: false,
-      pormenor: obras.map((o) => ({
-        data: "",
-        descricao: o.obra,
-        quem: o.quem,
-        centimos: o.centimos,
-      })),
-    }))
+    .map(
+      ([bote, obras]): Parcela => ({
+        nome: bote === FROTA ? "Material comum aos botes" : bote,
+        centimos: somar(obras, (o) => o.centimos),
+        unidade: "obra",
+        contagem: obras.length,
+        reservada: false,
+        pormenor: obras.map((o) => ({
+          data: "",
+          descricao: o.obra,
+          quem: publico(o.quem),
+          centimos: o.centimos,
+        })),
+      }),
+    )
     .sort((x, y) => y.centimos - x.centimos);
 
   const linha = (
@@ -748,7 +806,11 @@ export function detalheDosResultados(
           -1,
           naturezas.mercadorias,
           [
-            ...doLivro(despesas.filter(mercadoria), (m) => m.quem, false),
+            ...doLivro(
+              despesas.filter(mercadoria),
+              (m) => publico(m.quem),
+              false,
+            ),
             ...porLiquidar((x) => x.dr === "cmvmc", "Por pagar: "),
           ],
         ),

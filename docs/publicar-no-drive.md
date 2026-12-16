@@ -158,9 +158,21 @@ demonstração dos resultados e o balanço com os indicadores, o que falta
 receber e pagar, os recebimentos e pagamentos, para que
 serviu o dinheiro, os apoios públicos um a um, os botes, o cafre e a Casa
 dos Botes com os modelos desenhados, e o livro de despesas, pagamento a
-pagamento. Essas contas não se escrevem à mão: saem da
-contabilidade do clube em cinco ficheiros CSV por ano, que se põem na
-pasta **Contas em pormenor** do Drive.
+pagamento. São cinco peças por ano, na pasta **Contas em pormenor** do
+Drive.
+
+**A forma recomendada é uma Folha de cálculo Google por peça**, com o nome
+da tabela abaixo sem o `.csv` (`livro-2026`, `obras-botes-2026`, …).
+Edita-se no Drive, no computador ou no telemóvel, e o site lê-a como está:
+uma alteração aparece no site em menos de uma hora (ou logo, abrindo
+`/api/drive/atualizar`). Os valores podem escrever-se à portuguesa
+(`1 234,50`) e as datas com barras (`10/03/2020`). Para começar um ano
+novo, faça uma cópia das folhas do ano anterior, mude o ano no nome e
+apague as linhas.
+
+Continuam a servir ficheiros CSV com estes nomes, separados por ponto e
+vírgula. Se houver folha e CSV para a mesma peça, vale a folha: pode
+apagar os CSV antigos quando quiser.
 
 | Ficheiro                     | O que tem                                         |
 | ---------------------------- | ------------------------------------------------- |
@@ -273,6 +285,29 @@ ano é recusado, como nos outros.
   nada pago) ou «Documento em falta».
 - Os desenhos são modelos esquemáticos, feitos pelo código em
   `src/lib/modelo-do-bote.ts`: não são fotografias nem ficheiros do Drive.
+
+#### Os comprovativos ligam-se sozinhos
+
+No livro, a coluna `documento` leva os documentos de cada linha
+(`FT A01/1234 + NC B02/555 + RC 2020.001.777`) e a coluna `pdf` as
+ligações aos PDFs, pela mesma ordem. Não é preciso copiar ligações à mão:
+
+1. Guarde o PDF na pasta **Faturas e recibos** com o número do documento
+   no nome, `/` trocado por `-` (`2020-03-01_FT_Fornecedor_A01-1234_material_100,00.pdf`).
+   Os talões de pagamento vão para **Comprovativos de pagamento**, com a
+   data no início e o valor no fim (`2020-03-10_PG_Fornecedor_..._80,00.pdf`).
+2. Escreva o número na coluna `documento` da linha do livro.
+
+O script `scripts/drive/ligar-comprovativos.gs` corre de hora a hora na
+conta do clube e preenche `pdf` e `pdf_talao`. Quando encontra todos os
+documentos de uma linha «Documento em falta», passa-a a «Documentado».
+Só escreve em células vazias e, se houver dois ficheiros possíveis, não
+escolhe: fica para ligar à mão. Documentos sem número (`OU`) ligam-se à mão.
+
+Instala-se uma vez, por quem é dono das pastas: em
+[script.google.com](https://script.google.com), _Novo projeto_, colar o
+ficheiro, escolher a função `instalar` e _Executar_, e autorizar. A função
+`ligarAgora` corre uma vez, para ver logo o resultado.
 
 O livro é público e traz o nome de quem recebeu do clube, mas nunca NIF,
 IBAN nem morada. O site recusa o ano inteiro se um ficheiro trouxer uma

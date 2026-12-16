@@ -91,7 +91,7 @@ describe("PainelEmPormenor", () => {
       "Fornecedor de exemplo B · 1 movimento −300,00 €",
       "Fornecimentos e serviços externos: conservação e reparação dos botes −460,00 €",
       "Bote de exemplo A · 2 obras −460,00 €",
-      "Reparação do casco · Carpinteiro de exemplo −400,00 €",
+      "Reparação do casco · Fornecedor em nome individual −400,00 €",
       "Fornecimentos e serviços externos: restantes −150,25 €",
       "Por pagar: Fornecedor de exemplo D −150,25 €",
       "Outros gastos −200,00 €",
@@ -390,8 +390,8 @@ describe("os botes, o cafre e a Casa dos Botes", () => {
       "Investimento assumido em 2020 460,00 €",
       "Meios próprios do clube 100,00 €",
       "Fontes de financiamento Apoio Apoio 2020: 250,00 € Indemnização de seguro: 60,00 € Donativos de sócios e simpatizantes, prometidos: 50,00 € Meios próprios do clube: 100,00 € Obras de 2020",
-      "Reparação do casco 400,00 € Documento em falta · Recuperação · Carpinteiro de exemplo · Apoio Apoio 2020: 250,00 €",
-      "Arranjo de um sinistro 60,00 € Fatura no arquivo · Reparação · Carpinteiro de exemplo · Indemnização de seguro: 60,00 € Reembolsado pela seguradora",
+      "Reparação do casco 400,00 € Documento em falta · Recuperação · Fornecedor em nome individual · Apoio Apoio 2020: 250,00 €",
+      "Arranjo de um sinistro 60,00 € Fatura no arquivo · Reparação · Fornecedor em nome individual · Indemnização de seguro: 60,00 € Reembolsado pela seguradora",
     ]);
   });
 

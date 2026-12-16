@@ -3,9 +3,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   apurar,
   creditos,
+  detalheDosResultados,
   dividas,
+  documentacao,
   fazerCaixa,
   filtrarLivro,
+  NOME_RESERVADO,
+  nomesReservados,
   porAtividade,
   porFinalidade,
   receitaPorOrigem,
@@ -16,6 +20,7 @@ import {
   pecaDoFicheiro,
   type TextosDoAno,
 } from "@/lib/contas-em-pormenor";
+import { lerCsv } from "@/lib/contas";
 
 // Contas inventadas (ver tests/dados/contas/LEIA-ME.md, com as somas à mão).
 const ler = (nome: string) =>
@@ -38,6 +43,9 @@ describe("pecaDoFicheiro", () => {
     ["apoios-2025.csv", "apoios", 2025],
     ["Posicao-Caixa-2026.CSV", "dinheiro", 2026],
     ["obras-botes-2026.csv", "obras", 2026],
+    // Uma Folha de cálculo Google tem o nome sem ".csv".
+    ["livro-2026", "livro", 2026],
+    ["obras-botes-2026", "obras", 2026],
   ])("%s → %s de %i", (nome, peca, ano) => {
     expect(pecaDoFicheiro(nome)).toEqual({ peca, ano });
   });
@@ -46,6 +54,44 @@ describe("pecaDoFicheiro", () => {
     expect(pecaDoFicheiro("botes.csv")).toBeNull();
     expect(pecaDoFicheiro("casa-dos-botes-2027.csv")).toBeNull();
     expect(pecaDoFicheiro("livro-2026.xlsx")).toBeNull();
+  });
+});
+
+/**
+ * Os mesmos ficheiros como uma Folha do Google os exporta quando foram
+ * escritos à portuguesa: vírgulas a separar, vírgula decimal, datas com
+ * barras.
+ */
+function comoFolha(texto: string): string {
+  const linhas = lerCsv(texto.replace(/^\ufeff/, ""), ";");
+  const campo = (c: string) => {
+    const v = /^-?\d+\.\d+$/.test(c)
+      ? c.replace(".", ",")
+      : c.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3/$2/$1");
+    return /[",\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v;
+  };
+  return linhas.map((l) => l.map(campo).join(",")).join("\r\n");
+}
+
+describe("uma Folha de cálculo Google em vez do CSV", () => {
+  it("dá exatamente as mesmas contas", () => {
+    const folhas = Object.fromEntries(
+      Object.entries(textos).map(([peca, texto]) => [peca, comoFolha(texto)]),
+    ) as TextosDoAno;
+    expect(folhas.livro).not.toBe(textos.livro);
+    expect(folhas.livro).toMatch(/\d,\d{2}/);
+    expect(interpretarPormenor(2020, "Provisório", folhas)).toEqual(contas);
+  });
+
+  it("aceita valores com espaço nos milhares e o símbolo do euro", () => {
+    const livro = textos.livro.replace(/;(\d+)\.(\d{2});/, (_, e, c) => {
+      const inteiro = Number(e).toLocaleString("pt-PT").replace(/\s/g, " ");
+      return `;${inteiro},${c} €;`;
+    });
+    expect(livro).not.toBe(textos.livro);
+    expect(
+      interpretarPormenor(2020, "Provisório", { ...textos, livro }),
+    ).toEqual(contas);
   });
 });
 
@@ -188,7 +234,10 @@ describe("interpretarPormenor", () => {
 
     it("com um valor que não se percebe", () => {
       expect(
-        recusado("livro", textos.livro.replace("300.00;300.00", "300,00;300")),
+        recusado(
+          "livro",
+          textos.livro.replace("300.00;300.00", "trezentos;300"),
+        ),
       ).toBeNull();
     });
 
@@ -596,5 +645,33 @@ describe("filtrarLivro", () => {
   it("procura sem olhar a acentos nem a maiúsculas", () => {
     expect(ids({ busca: "REPARACAO" })).toEqual(["X06"]);
     expect(ids({ busca: "ft 2020" })).toEqual(["X04", "X05", "X08"]);
+  });
+});
+
+describe("contas em conferência", () => {
+  it("conta as despesas em cada estado do documento", () => {
+    expect(documentacao(contas)).toEqual({
+      total: 5,
+      documentado: 3,
+      emParte: 1,
+      emFalta: 1,
+    });
+  });
+
+  it("num ano provisório não põe o nome de uma pessoa singular em título", () => {
+    expect([...nomesReservados(contas)]).toEqual(["Carpinteiro de exemplo"]);
+    const textos = JSON.stringify(detalheDosResultados(contas));
+    expect(textos).not.toContain("Carpinteiro de exemplo");
+    expect(textos).toContain(NOME_RESERVADO);
+    // Empresas e rótulos como "Sócio" ficam como estão.
+    expect(textos).toContain("Fornecedor de exemplo");
+  });
+
+  it("num ano aprovado mostra os nomes", () => {
+    const aprovado = { ...contas, estado: "Aprovado" as const };
+    expect(nomesReservados(aprovado).size).toBe(0);
+    expect(JSON.stringify(detalheDosResultados(aprovado))).toContain(
+      "Carpinteiro de exemplo",
+    );
   });
 });
