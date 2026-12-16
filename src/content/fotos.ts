@@ -275,6 +275,70 @@ import trilhoNaLava2026 from "@/fotos/trilho-na-lava.jpg";
 import pescaEmProvaCanal from "@/fotos/pesca-em-prova-canal.jpg";
 import pescaEmProvaRocha from "@/fotos/pesca-em-prova-rocha.jpg";
 
+// Da pasta "Galeria / 2026" do Drive do clube, postas pela Direção a 16 de
+// dezembro de 2026: a época de 2026 do Boavista e fotografias de arquivo.
+// Ficaram de fora as repetidas, as muito pequenas e as que mostram crianças.
+// Só têm ano as que o trazem escrito na imagem ou no nome do ficheiro.
+import boavista2026SeisRemadoras from "@/fotos/boavista-2026-seis-remadoras.jpg";
+import boavista2026PasNaAgua from "@/fotos/boavista-2026-pas-na-agua.jpg";
+import boavista2026EAsLanchas from "@/fotos/boavista-2026-e-as-lanchas.jpg";
+import boavista2026Pagaias from "@/fotos/boavista-2026-pagaias.jpg";
+import boavista2026EmProva from "@/fotos/boavista-2026-em-prova.jpg";
+import boavista2026TresTripulantes from "@/fotos/boavista-2026-tres-tripulantes.jpg";
+import boavista2026AoLargo from "@/fotos/boavista-2026-ao-largo.jpg";
+import boavista2026APar from "@/fotos/boavista-2026-a-par.jpg";
+import boavista2026ESaoPedro from "@/fotos/boavista-2026-e-sao-pedro.jpg";
+import boavista2026CeuAberto from "@/fotos/boavista-2026-ceu-aberto.jpg";
+import boavista2026Horizonte from "@/fotos/boavista-2026-horizonte.jpg";
+import boavista2026RemosNoAr from "@/fotos/boavista-2026-remos-no-ar.jpg";
+import boavista2026ABordo from "@/fotos/boavista-2026-a-bordo.jpg";
+import boavista2026Trofeu from "@/fotos/boavista-2026-trofeu.jpg";
+import saoJoaquim2025NaBoia from "@/fotos/sao-joaquim-2025-na-boia.jpg";
+import boavista2025EALancha from "@/fotos/boavista-2025-e-a-lancha.jpg";
+import remo2019NoPorto from "@/fotos/remo-2019-no-porto.jpg";
+import remo2017PelaPopa from "@/fotos/remo-2017-pela-popa.jpg";
+import remo2015DeCima from "@/fotos/remo-2015-de-cima.jpg";
+import mariaDaBoaViagem2015JuntoACosta from "@/fotos/maria-da-boa-viagem-2015-junto-a-costa.jpg";
+import remo2015Festejo from "@/fotos/remo-2015-festejo.jpg";
+import saoJoaquim2016ARemos from "@/fotos/sao-joaquim-2016-a-remos.jpg";
+import entregaDePremiosNaHorta from "@/fotos/entrega-de-premios-na-horta.jpg";
+import remo2009AoFimDaTarde from "@/fotos/remo-2009-ao-fim-da-tarde.jpg";
+import mariaDaBoaViagemSemanaDosBaleeiros from "@/fotos/maria-da-boa-viagem-semana-dos-baleeiros.jpg";
+import saoJoaquimAVelaAoLargo from "@/fotos/sao-joaquim-a-vela-ao-largo.jpg";
+import velaDaAncoraCeuAzul from "@/fotos/vela-da-ancora-ceu-azul.jpg";
+import velaRosaDosVentosMarCalmo from "@/fotos/vela-rosa-dos-ventos-mar-calmo.jpg";
+import oficialAoRemoDeEsparrela from "@/fotos/oficial-ao-remo-de-esparrela.jpg";
+import caisBotesAtracados from "@/fotos/cais-botes-atracados.jpg";
+import caisBoloNaProa from "@/fotos/cais-bolo-na-proa.jpg";
+import arquivoTacaNasEscadas from "@/fotos/arquivo-taca-nas-escadas.jpg";
+import companhaNoCaisDePedra from "@/fotos/companha-no-cais-de-pedra.jpg";
+import botesAPrepararNoPorto from "@/fotos/botes-a-preparar-no-porto.jpg";
+import arquivoBrindeNaFesta from "@/fotos/arquivo-brinde-na-festa.jpg";
+import arquivoBrindeNoBar from "@/fotos/arquivo-brinde-no-bar.jpg";
+import boavistaFemininoDeAzul from "@/fotos/boavista-feminino-de-azul.jpg";
+import companhaFemininaPosicoes from "@/fotos/companha-feminina-posicoes.jpg";
+import boavistaComPagaias from "@/fotos/boavista-com-pagaias.jpg";
+import remadoraDePagaia from "@/fotos/remadora-de-pagaia.jpg";
+import arquivoPretoEBrancoNoBote from "@/fotos/arquivo-preto-e-branco-no-bote.jpg";
+import casaDosBotesGrupoESaoJoao from "@/fotos/casa-dos-botes-grupo-e-sao-joao.jpg";
+import saoJoaquimCompanhaAoPorDoSol from "@/fotos/sao-joaquim-companha-ao-por-do-sol.jpg";
+import arquivoRemadoresEmTroncoNu from "@/fotos/arquivo-remadores-em-tronco-nu.jpg";
+import saoJoaquimCompanhaNoCais from "@/fotos/sao-joaquim-companha-no-cais.jpg";
+import aBordoCincoSocios from "@/fotos/a-bordo-cinco-socios.jpg";
+import arquivoClubeDesportivoRibeirense from "@/fotos/arquivo-clube-desportivo-ribeirense.jpg";
+import aPrepararOsBotesPretoEBranco from "@/fotos/a-preparar-os-botes-preto-e-branco.jpg";
+import companhaJuntoAoPorto from "@/fotos/companha-junto-ao-porto.jpg";
+import entregaDeTacaSaoJoaquim from "@/fotos/entrega-de-taca-sao-joaquim.jpg";
+import companhaDeVerde from "@/fotos/companha-de-verde.jpg";
+import tacaAoAnoitecer from "@/fotos/taca-ao-anoitecer.jpg";
+import tacasNasMaos from "@/fotos/tacas-nas-maos.jpg";
+import companhaFemininaDeRosa from "@/fotos/companha-feminina-de-rosa.jpg";
+import remoEGaivotas from "@/fotos/remo-e-gaivotas.jpg";
+import duasTacasNaMesa from "@/fotos/duas-tacas-na-mesa.jpg";
+import companhaJuntoAoMariaDaBoaViagem from "@/fotos/companha-junto-ao-maria-da-boa-viagem.jpg";
+import companhaDePeAFestejar from "@/fotos/companha-de-pe-a-festejar.jpg";
+import saoJoaquimCompanhaEBandeira from "@/fotos/sao-joaquim-companha-e-bandeira.jpg";
+
 /**
  * FOTOGRAFIAS DO CLUBE
  *
@@ -2013,6 +2077,423 @@ export const fotos = {
     tema: "pesca",
     ano: 2024,
     alt: "Um pescador em prova, de cana na mão, na rocha de lava junto à placa do pesqueiro A.03, com o mar aberto atrás.",
+  },
+  // Pasta "Galeria / 2026" do Drive, 16 de dezembro de 2026 (ver os imports).
+  boavista2026SeisRemadoras: {
+    src: boavista2026SeisRemadoras,
+    tema: "remo",
+    ano: 2026,
+    alt: "A companha feminina do Boavista a remar ao largo, com a oficial de pé à popa e o nome do bote na borda.",
+    legenda: "O Boavista com a companha feminina, em 2026.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boavista2026PasNaAgua: {
+    src: boavista2026PasNaAgua,
+    tema: "remo",
+    ano: 2026,
+    alt: "O Boavista a remos, com a oficial inclinada sobre o remo de esparrela e a água a saltar das pás.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boavista2026EAsLanchas: {
+    src: boavista2026EAsLanchas,
+    tema: "remo",
+    ano: 2026,
+    alt: "O Boavista a passar a boia amarela, com as lanchas Açoreana e Medina cheias de público atrás.",
+    legenda: "O Boavista junto à boia, com as lanchas atrás.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boavista2026Pagaias: {
+    src: boavista2026Pagaias,
+    tema: "remo",
+    ano: 2026,
+    alt: "Quatro tripulantes do Boavista de camisola azul-clara: três com pagaias azuis e a oficial ao remo de esparrela.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boavista2026EmProva: {
+    src: boavista2026EmProva,
+    tema: "remo",
+    ano: 2026,
+    alt: "O Boavista em prova, com a companha feminina a remar, e dois botes de outros clubes atrás.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boavista2026TresTripulantes: {
+    src: boavista2026TresTripulantes,
+    tema: "remo",
+    ano: 2026,
+    alt: "Três tripulantes do Boavista de perto: duas com pagaias e a oficial ao remo de esparrela, junto à bandeira encarnada.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boavista2026AoLargo: {
+    src: boavista2026AoLargo,
+    tema: "remo",
+    ano: 2026,
+    alt: "O Boavista a remos ao largo, visto pela popa, em mar azul.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boavista2026APar: {
+    src: boavista2026APar,
+    tema: "remo",
+    ano: 2026,
+    alt: "A companha feminina do Boavista a remar a sorrir, com a oficial de pé, e a proa de outro bote ao lado.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boavista2026ESaoPedro: {
+    src: boavista2026ESaoPedro,
+    tema: "remo",
+    ano: 2026,
+    alt: "A popa do Boavista em primeiro plano e o bote S. Pedro, de outro clube, a remar ao lado.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boavista2026CeuAberto: {
+    src: boavista2026CeuAberto,
+    tema: "remo",
+    ano: 2026,
+    alt: "O Boavista parado ao largo com a companha feminina, sob um céu azul sem nuvens.",
+  },
+  boavista2026Horizonte: {
+    src: boavista2026Horizonte,
+    tema: "remo",
+    ano: 2026,
+    alt: "O Boavista a remos ao largo, com uma faixa de nuvens no horizonte.",
+  },
+  boavista2026RemosNoAr: {
+    src: boavista2026RemosNoAr,
+    tema: "remo",
+    ano: 2026,
+    alt: "A companha feminina do Boavista a remar ao largo, com os remos levantados e nuvens altas no céu.",
+  },
+  boavista2026ABordo: {
+    src: boavista2026ABordo,
+    tema: "remo",
+    ano: 2026,
+    alt: "A bordo do Boavista: o interior rosa e azul do bote, a bandeira encarnada à proa e as remadoras a olhar a costa.",
+  },
+  boavista2026Trofeu: {
+    src: boavista2026Trofeu,
+    tema: "festa",
+    ano: 2026,
+    alt: "A companha feminina do Boavista, de camisola azul-clara com a matrícula LP-59-B, a segurar um troféu de madeira em forma de cauda de baleia, junto a uma adega de pedra negra.",
+    legenda: "A companha feminina do Boavista com o troféu da Regata Terra do Bom Jesus.",
+  },
+  saoJoaquim2025NaBoia: {
+    src: saoJoaquim2025NaBoia,
+    tema: "vela",
+    ano: 2025,
+    alt: "O São Joaquim à vela a rondar a boia amarela, com a companha de colete cor de laranja.",
+    legenda: "O São Joaquim a rondar a boia, em 2025.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boavista2025EALancha: {
+    src: boavista2025EALancha,
+    tema: "remo",
+    ano: 2025,
+    alt: "O bote LP-59-B a remos com a companha feminina e, atrás, uma lancha baleeira cheia de público.",
+    legenda: "O Boavista (LP-59-B) em prova, em 2025.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  remo2019NoPorto: {
+    src: remo2019NoPorto,
+    tema: "remo",
+    ano: 2019,
+    alt: "Uma companha masculina a remar num bote dentro do porto, com o oficial de pé à popa e outras embarcações ao fundo.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  remo2017PelaPopa: {
+    src: remo2017PelaPopa,
+    tema: "remo",
+    ano: 2017,
+    alt: "Um bote a remos visto pela popa, com o oficial de chapéu de palha e a companha a descansar.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  remo2015DeCima: {
+    src: remo2015DeCima,
+    tema: "remo",
+    ano: 2015,
+    alt: "Uma companha masculina a remar, vista de cima pela popa, com o interior rosa e azul do bote.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  mariaDaBoaViagem2015JuntoACosta: {
+    src: mariaDaBoaViagem2015JuntoACosta,
+    tema: "vela",
+    ano: 2015,
+    alt: "O bote LP-53-B à vela junto à costa de lava, com a rosa dos ventos na vela e a companha sentada à borda.",
+    legenda: "O Maria da Boa Viagem (LP-53-B) à vela, em 2015.",
+    credito: {
+      autor: "José Macedo",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  remo2015Festejo: {
+    src: remo2015Festejo,
+    tema: "remo",
+    ano: 2015,
+    alt: "A companha de um bote de borda encarnada a festejar de remos ao alto, com o oficial de braços no ar junto à bandeira.",
+    credito: {
+      autor: "José Macedo",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  saoJoaquim2016ARemos: {
+    src: saoJoaquim2016ARemos,
+    tema: "remo",
+    ano: 2016,
+    alt: "A companha do S. Joaquim, de camisola encarnada, parada aos remos, com o nome do bote pintado na borda.",
+    legenda: "O São Joaquim a remos, em 2016.",
+    credito: {
+      autor: "José Macedo",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  entregaDePremiosNaHorta: {
+    src: entregaDePremiosNaHorta,
+    tema: "festa",
+    alt: "Entrega de prémios num palco com velas ao fundo: um grupo de homens, um deles com uma placa na mão.",
+    credito: {
+      autor: "José Macedo, Clube Naval da Horta",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  remo2009AoFimDaTarde: {
+    src: remo2009AoFimDaTarde,
+    tema: "remo",
+    ano: 2009,
+    alt: "Um bote a remos ao fim da tarde, com a companha em tronco nu e um tripulante de pé à proa.",
+    credito: {
+      autor: "Artur Dutra",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  mariaDaBoaViagemSemanaDosBaleeiros: {
+    src: mariaDaBoaViagemSemanaDosBaleeiros,
+    tema: "remo",
+    alt: "O bote LP-53-B a remos junto a uma falésia de basalto, visto por trás de uma boia cor de laranja.",
+    legenda: "O Maria da Boa Viagem (LP-53-B) na Semana dos Baleeiros.",
+    credito: {
+      autor: "Semana dos Baleeiros",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  saoJoaquimAVelaAoLargo: {
+    src: saoJoaquimAVelaAoLargo,
+    tema: "vela",
+    alt: "O São Joaquim à vela ao largo, com a companha sentada à borda, e outro bote ao fundo junto à ponta da ilha.",
+    legenda: "O São Joaquim à vela.",
+  },
+  velaDaAncoraCeuAzul: {
+    src: velaDaAncoraCeuAzul,
+    tema: "vela",
+    alt: "Um bote à vela ao largo, sozinho, com uma âncora pintada na vela e uma nuvem branca atrás.",
+  },
+  velaRosaDosVentosMarCalmo: {
+    src: velaRosaDosVentosMarCalmo,
+    tema: "vela",
+    alt: "Um bote à vela em mar calmo, com a rosa dos ventos na vela e o casario na costa.",
+  },
+  oficialAoRemoDeEsparrela: {
+    src: oficialAoRemoDeEsparrela,
+    tema: "remo",
+    alt: "O oficial de um bote, de boné azul-claro, de pé à popa com o remo de esparrela na mão.",
+  },
+  caisBotesAtracados: {
+    src: caisBotesAtracados,
+    tema: "cais",
+    alt: "Um sócio sentado à popa de um bote, no meio de vários botes atracados: o São João Baptista, o Liberdade e o LP-30-B.",
+  },
+  caisBoloNaProa: {
+    src: caisBoloNaProa,
+    tema: "cais",
+    alt: "Sete rapazes a sorrir à volta da proa de um bote, na rampa, com um bolo de chocolate em cima do bote.",
+  },
+  arquivoTacaNasEscadas: {
+    src: arquivoTacaNasEscadas,
+    tema: "festa",
+    alt: "Fotografia antiga: duas mulheres sentadas numas escadas a segurar uma taça dourada.",
+  },
+  companhaNoCaisDePedra: {
+    src: companhaNoCaisDePedra,
+    tema: "cais",
+    alt: "Uma companha masculina, quase toda em tronco nu, abraçada num cais de pedra ao lado de um bote, com as gruas de um porto ao fundo.",
+  },
+  botesAPrepararNoPorto: {
+    src: botesAPrepararNoPorto,
+    tema: "cais",
+    alt: "Três botes no porto com as companhas a prepará-los: mastros e velas deitados dentro dos cascos e pagaias na mão.",
+  },
+  arquivoBrindeNaFesta: {
+    src: arquivoBrindeNaFesta,
+    tema: "festa",
+    alt: "Fotografia antiga: um grupo de mulheres e um homem a brindar com copos de cerveja, numa barraca de festa.",
+  },
+  arquivoBrindeNoBar: {
+    src: arquivoBrindeNoBar,
+    tema: "festa",
+    alt: "Fotografia antiga: um grupo de mulheres a brindar à mesa de um bar, com um cartaz da Semana dos Baleeiros na parede.",
+  },
+  boavistaFemininoDeAzul: {
+    src: boavistaFemininoDeAzul,
+    tema: "remo",
+    alt: "A companha feminina do Boavista, de t-shirt azul, a remar com pagaias junto à rocha.",
+  },
+  companhaFemininaPosicoes: {
+    src: companhaFemininaPosicoes,
+    tema: "festa",
+    alt: "Cinco mulheres de costas, ao balcão, com t-shirts azuis que dizem a posição de cada uma no bote: antaré, boga, oficial, antavante e mastro.",
+    legenda: "Cada camisola com a sua posição no bote.",
+  },
+  boavistaComPagaias: {
+    src: boavistaComPagaias,
+    tema: "remo",
+    alt: "O bote LP-59-B a navegar com pagaias, com a vela enrolada a bordo e dois homens de pé à popa.",
+    legenda: "O Boavista (LP-59-B).",
+  },
+  remadoraDePagaia: {
+    src: remadoraDePagaia,
+    tema: "remo",
+    alt: "Uma remadora de pagaia azul e um homem sentado atrás, a bordo de um bote.",
+  },
+  arquivoPretoEBrancoNoBote: {
+    src: arquivoPretoEBrancoNoBote,
+    tema: "cais",
+    alt: "Fotografia antiga a preto e branco: seis homens de camisola interior branca dentro de um bote baleeiro encostado ao cais.",
+    legenda: "Do arquivo: uma companha no bote, junto ao cais.",
+  },
+  casaDosBotesGrupoESaoJoao: {
+    src: casaDosBotesGrupoESaoJoao,
+    tema: "cais",
+    alt: "Sete sócios dentro da Casa dos Botes, à frente do bote S. João, com as taças do clube nas prateleiras.",
+    legenda: "Na Casa dos Botes, junto ao São João.",
+  },
+  saoJoaquimCompanhaAoPorDoSol: {
+    src: saoJoaquimCompanhaAoPorDoSol,
+    tema: "cais",
+    alt: "A companha do S. Joaquim, de camisola encarnada, abraçada à frente do bote ao pôr do sol.",
+    legenda: "A companha do São Joaquim.",
+  },
+  arquivoRemadoresEmTroncoNu: {
+    src: arquivoRemadoresEmTroncoNu,
+    tema: "remo",
+    alt: "Fotografia antiga: seis remadores em tronco nu num bote de interior rosa, com o casario na costa.",
+  },
+  saoJoaquimCompanhaNoCais: {
+    src: saoJoaquimCompanhaNoCais,
+    tema: "cais",
+    alt: "A companha do S. Joaquim a festejar no cais, de camisola encarnada, com um navio de passageiros atrás.",
+  },
+  aBordoCincoSocios: {
+    src: aBordoCincoSocios,
+    tema: "remo",
+    alt: "Cinco homens a sorrir a bordo de um bote, no mar, com a costa do Pico ao fundo.",
+  },
+  arquivoClubeDesportivoRibeirense: {
+    src: arquivoClubeDesportivoRibeirense,
+    tema: "cais",
+    alt: "Fotografia antiga: sete rapazes de camisola branca do Clube Desportivo Ribeirense, abraçados entre dois botes, na rampa.",
+    legenda: "Do arquivo: a companha com a camisola do Clube Desportivo Ribeirense.",
+  },
+  aPrepararOsBotesPretoEBranco: {
+    src: aPrepararOsBotesPretoEBranco,
+    tema: "cais",
+    alt: "Fotografia a preto e branco: sócios a preparar três botes na rampa, com os remos dentro dos cascos e a Casa dos Botes ao fundo.",
+  },
+  companhaJuntoAoPorto: {
+    src: companhaJuntoAoPorto,
+    tema: "cais",
+    alt: "Sete homens abraçados atrás de um bote, com o porto e o casario branco ao fundo.",
+  },
+  entregaDeTacaSaoJoaquim: {
+    src: entregaDeTacaSaoJoaquim,
+    tema: "festa",
+    alt: "Seis homens numa entrega de prémios; o do meio, com a camisola do S. Joaquim, segura uma taça.",
+  },
+  companhaDeVerde: {
+    src: companhaDeVerde,
+    tema: "cais",
+    alt: "Uma companha de t-shirt verde com a frase \"Vento encanado com velocidade\", encostada a um bote com a vela e os remos arrumados.",
+    legenda: "Vento encanado, com velocidade.",
+  },
+  tacaAoAnoitecer: {
+    src: tacaAoAnoitecer,
+    tema: "festa",
+    alt: "Seis sócios a segurar juntos uma taça, ao anoitecer, na rua do porto.",
+  },
+  tacasNasMaos: {
+    src: tacasNasMaos,
+    tema: "festa",
+    alt: "Um homem e uma mulher de pé num salão, cada um com duas taças nas mãos.",
+  },
+  companhaFemininaDeRosa: {
+    src: companhaFemininaDeRosa,
+    tema: "cais",
+    alt: "A companha feminina, de camisola rosa-clara com o emblema do clube, atrás de um bote no cais, com o casario do porto ao fundo.",
+    legenda: "A companha feminina, com a camisola do clube.",
+  },
+  remoEGaivotas: {
+    src: remoEGaivotas,
+    tema: "remo",
+    alt: "Um bote a remos junto à costa, com o oficial de pé à popa, a bandeira encarnada e gaivotas nas rochas.",
+  },
+  duasTacasNaMesa: {
+    src: duasTacasNaMesa,
+    tema: "festa",
+    alt: "Sete homens abraçados atrás de uma mesa com duas taças.",
+  },
+  companhaJuntoAoMariaDaBoaViagem: {
+    src: companhaJuntoAoMariaDaBoaViagem,
+    tema: "cais",
+    alt: "Uma companha masculina atrás do bote LP-53-B, em terra, com o público sentado no muro por cima.",
+    legenda: "Junto ao Maria da Boa Viagem (LP-53-B).",
+  },
+  companhaDePeAFestejar: {
+    src: companhaDePeAFestejar,
+    tema: "remo",
+    alt: "Uma companha de pé dentro do bote, de remos ao alto, a festejar e a bater palmas.",
+  },
+  saoJoaquimCompanhaEBandeira: {
+    src: saoJoaquimCompanhaEBandeira,
+    tema: "cais",
+    alt: "A companha do S. Joaquim com a bandeira encarnada, à frente do bote, e o público no muro atrás.",
   },
 } as const satisfies Record<string, Foto>;
 
