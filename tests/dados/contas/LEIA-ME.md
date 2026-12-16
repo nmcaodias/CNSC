@@ -1,11 +1,12 @@
 # Contas inventadas, só para os testes
 
-Estes cinco ficheiros têm o formato dos que a contabilidade do Clube gera
+Estes ficheiros têm o formato dos que a contabilidade do Clube gera
 (ponto e vírgula, decimais com ponto), mas os números, os nomes e o ano são
 inventados. Não são as contas do Clube: essas nunca entram no repositório,
 que é público. Chegam ao site pela pasta do Drive (`DRIVE_PASTA_CONTAS`).
 
-Servem os testes (`tests/contas-em-pormenor.test.ts`) e deixam ver os
+Servem os testes (`tests/contas-em-pormenor.test.ts`,
+`tests/botes-e-casa.test.ts` e `tests/painel-em-pormenor.test.tsx`) e deixam ver os
 painéis no computador:
 
 ```
@@ -77,4 +78,24 @@ As ligações aos PDF do livro são inventadas (`exemplo-...`) e não abrem
 nada. Quatro dos cinco pagamentos têm pelo menos uma: três o documento e
 um só o talão.
 
-A obra de 2021 que vem no ficheiro das obras é plano: não conta em 2020.
+As obras de 2021 que vêm no ficheiro das obras são plano: não contam em 2020.
+
+O painel dos botes, com `botes.csv`, `casa-dos-botes-2021.csv` e
+`atividades-2021.csv` (duas embarcações e um cafre, todos inventados):
+
+| Conta                                                   |  Valor |
+| ------------------------------------------------------- | -----: |
+| Bote A, investimento de 2020 (400+60)                   | 460,00 |
+| Bote A, meios próprios (460-250-60-50)                  | 100,00 |
+| Bote B, previsto para 2021 (300+200)                    | 500,00 |
+| Bote B, apoio já recebido, conta inteiro                | 200,00 |
+| Bote B, apoio por decidir, por estimativa (máximo 150)  | 120,00 |
+| Bote B, meios próprios por estimativa (500-320)         | 180,00 |
+| Cafre, previsto para 2021 (duas linhas em espécie fora) |  90,00 |
+| Previsto na frota (500+90)                              | 590,00 |
+| Casa dos Botes, valor conhecido (uma frente de três)    | 400,00 |
+| Casa dos Botes, do apoio (o que tem por aplicar)        | 300,00 |
+| Casa dos Botes, meios próprios por estimativa (400-300) | 100,00 |
+
+Das duas obras de 2020, a do casco não tem documento no livro («Documento
+em falta») e a do sinistro tem («Fatura no arquivo»).

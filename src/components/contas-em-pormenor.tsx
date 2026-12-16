@@ -16,8 +16,14 @@
  * Depois, pela ordem em que se leem as contas de uma associação: as
  * demonstrações (pelo acréscimo) com os indicadores, o que falta receber e
  * pagar, os recebimentos e pagamentos (à parte: só o dinheiro que entrou e
- * saiu), para que serviu o dinheiro, os apoios públicos um a um e o livro
- * de despesas, pagamento a pagamento, com a ligação a cada comprovativo.
+ * saiu), para que serviu o dinheiro, os apoios públicos um a um, os botes,
+ * o cafre e a Casa dos Botes (em `botes-e-casa.tsx`) e o livro de
+ * despesas, pagamento a pagamento, com a ligação a cada comprovativo.
+ *
+ * A demonstração dos resultados abre em três níveis e começa fechada:
+ * rendimentos e gastos, as linhas do modelo, as parcelas de cada linha e,
+ * por baixo, os movimentos. Os recebimentos mostram-se com os rótulos do
+ * livro público ("Sócio", "Pescador"), nunca com nomes de pessoas.
  *
  * As contas fazem-se em `src/lib/apuramento.ts`; aqui só se mostram.
  * Receitas a azul-escuro e despesas a azul-claro, como no painel dos
@@ -29,6 +35,7 @@ import { useState, type ReactNode } from "react";
 import {
   apurar,
   creditos,
+  detalheDosResultados,
   dividas,
   fazerCaixa,
   filtrarLivro,
@@ -39,12 +46,24 @@ import {
   SEM_FILTRO,
   type Compromisso,
   type ContasEmPormenor,
+  type DetalheDosResultados,
   type FiltroDoLivro,
   type Grupo,
   type Movimento,
+  type Parcela,
 } from "@/lib/apuramento";
+import { previstoNaFrota } from "@/lib/botes-e-casa";
 import type { Estado } from "@/lib/contas";
-import { formatarData, formatarEuros } from "@/lib/format";
+import { formatarData } from "@/lib/format";
+import { BotesECasa } from "./botes-e-casa";
+import {
+  euros,
+  Nota,
+  percentagem,
+  plural,
+  Subtitulo,
+  Trio,
+} from "./pecas-das-contas";
 
 const notaDoEstado: Record<Estado, string> = {
   Aprovado: "Contas aprovadas em Assembleia Geral.",
@@ -54,34 +73,24 @@ const notaDoEstado: Record<Estado, string> = {
     "Orçamento: o que o clube prevê receber e gastar, não o que já aconteceu.",
 };
 
-const percentagem = new Intl.NumberFormat("pt-PT", {
-  style: "percent",
-  maximumFractionDigits: 0,
-});
-
 const quociente = new Intl.NumberFormat("pt-PT", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
 
-/** Euros com o sinal de menos tipográfico nos negativos. */
-const euros = (centimos: number) =>
-  `${centimos < 0 ? "−" : ""}${formatarEuros(Math.abs(centimos))}`;
-
 /** "2026-12-14" → "14-12-2026", para as colunas estreitas. */
 const dia = (iso: string) =>
   iso ? `${iso.slice(8, 10)}-${iso.slice(5, 7)}-${iso.slice(0, 4)}` : "";
 
-const plural = (n: number, um: string, varios: string) =>
-  `${n} ${n === 1 ? um : varios}`;
-
 /** ["a", "b", "c"] → "a, b e c". */
-const enumerar = (itens: string[]) =>
+const enumerar = (itens: string[], ultimo = "e") =>
   itens.length < 2
     ? itens.join("")
-    : `${itens.slice(0, -1).join(", ")} e ${itens.at(-1)}`;
+    : `${itens.slice(0, -1).join(", ")} ${ultimo} ${itens.at(-1)}`;
 
 const minuscula = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+/** "os botes e a Casa" → "Os botes e a Casa": só mexe na primeira letra. */
+const comMaiuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const seccoes = [
   ["resultado", "Resultados e balanço"],
@@ -90,6 +99,7 @@ const seccoes = [
   ["dinheiro", "Para que serviu o dinheiro"],
   ["atividades", "Atividade a atividade"],
   ["apoios", "Apoios públicos"],
+  ["botes", "Os botes e a Casa"],
   ["livro", "Livro de despesas"],
 ] as const;
 
@@ -146,6 +156,27 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
   const liquido = `Resultado líquido do período${provisorio ? ", provisório" : ""}`;
   const { naturezas, indicadores } = a;
   const aPagar = dividas(contas.compromissos);
+  const detalhe = detalheDosResultados(contas);
+
+  // O painel dos botes só aparece se a pasta trouxer a frota ou a Casa.
+  const temCafre = contas.frota.some((e) => e.tipo === "cafre");
+  const temCasa = contas.casa.length > 0;
+  const temBotes = contas.frota.length > 0 || temCasa;
+  const previsto = previstoNaFrota(contas);
+  const paraOAnoSeguinte =
+    previsto > 0
+      ? ` Para ${ano + 1} estão previstos ${euros(previsto)} nos botes${temCafre ? " e na construção do cafre" : ""}${temCasa ? ", e a obra da Casa dos Botes" : ""}.`
+      : temCasa
+        ? ` Para ${ano + 1} está prevista a obra da Casa dos Botes.`
+        : "";
+  const textoDosBotes = `Em ${ano} o clube assumiu um investimento de ${euros(a.investimento)} na conservação e reparação dos botes.${paraOAnoSeguinte} Escolha ${enumerar(
+    [
+      contas.frota.length > 0 ? "um bote" : "",
+      temCafre ? "o cafre" : "",
+      temCasa ? "a Casa dos Botes" : "",
+    ].filter(Boolean),
+    "ou",
+  )} e depois o ano, para ver cada obra, quem a faz e as fontes de financiamento: apoios e meios próprios. Em ${ano + 1} os apoios e os meios próprios são estimativas.`;
 
   const totais = [
     {
@@ -253,16 +284,18 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
 
       <nav aria-label="Secções das contas" className="mt-6">
         <ul className="flex flex-wrap gap-2">
-          {seccoes.map(([id, nome]) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                className="inline-block rounded-full border border-tinta-200 px-3.5 py-1 text-[0.875rem] text-tinta-700 hover:border-tinta-950 hover:text-tinta-950"
-              >
-                {nome}
-              </a>
-            </li>
-          ))}
+          {seccoes
+            .filter(([id]) => id !== "botes" || temBotes)
+            .map(([id, nome]) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className="inline-block rounded-full border border-tinta-200 px-3.5 py-1 text-[0.875rem] text-tinta-700 hover:border-tinta-950 hover:text-tinta-950"
+                >
+                  {nome}
+                </a>
+              </li>
+            ))}
         </ul>
       </nav>
 
@@ -302,42 +335,17 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
               Demonstração dos resultados por naturezas, {ano}
               {provisorio && " (provisória)"}
             </Subtitulo>
-            <Ponte
-              linhas={[
-                ["Vendas e serviços prestados", euros(naturezas.vendas)],
-                [
-                  "Subsídios, doações e legados à exploração",
-                  euros(naturezas.subsidios),
-                ],
-                [
-                  "Custo das mercadorias vendidas e das matérias consumidas: comida e bebida para vender",
-                  euros(-naturezas.mercadorias),
-                ],
-                [
-                  "Fornecimentos e serviços externos: conservação e reparação dos botes",
-                  euros(-naturezas.fseDosBotes),
-                ],
-                [
-                  "Fornecimentos e serviços externos: restantes",
-                  euros(-naturezas.fseRestantes),
-                ],
-                [
-                  "Outros rendimentos: indemnizações de seguro",
-                  euros(naturezas.outrosRendimentos),
-                ],
-                [
-                  "Outros gastos: filiações, taxas e licenças",
-                  euros(-naturezas.outrosGastos),
-                ],
-                [
-                  "Resultado antes de depreciações, gastos de financiamento e impostos",
-                  euros(naturezas.antesDeJuros),
-                  "soma",
-                ],
-                ["Juros e rendimentos similares obtidos", euros(a.juros)],
-                [liquido, euros(a.resultado), "total"],
-              ]}
+            <Resultados
+              detalhe={detalhe}
+              liquido={liquido}
+              resultado={a.resultado}
             />
+            <Nota>
+              Abra Rendimentos ou Gastos para ver as linhas do modelo, uma linha
+              para ver de que é feita e uma parcela para ver cada movimento.
+              Resultado antes de depreciações, gastos de financiamento e
+              impostos: {euros(naturezas.antesDeJuros)}.
+            </Nota>
             <Nota>
               Linhas do modelo das entidades do setor não lucrativo. Sem
               depreciações, porque os botes e o equipamento ainda não estão
@@ -762,7 +770,26 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
         )}
       </Bloco>
 
-      {/* 7. O livro de despesas */}
+      {/* 7. Os botes, o cafre e a Casa dos Botes */}
+      {temBotes && (
+        <Bloco
+          id="botes"
+          titulo={comMaiuscula(
+            enumerar(
+              [
+                contas.frota.length > 0 ? "os botes" : "",
+                temCafre ? "o cafre" : "",
+                temCasa ? "a Casa dos Botes" : "",
+              ].filter(Boolean),
+            ),
+          )}
+          texto={textoDosBotes}
+        >
+          <BotesECasa key={ano} contas={contas} />
+        </Bloco>
+      )}
+
+      {/* 8. O livro de despesas */}
       <Bloco
         id="livro"
         titulo="Livro de despesas"
@@ -886,18 +913,6 @@ function Bloco({
   );
 }
 
-function Subtitulo({ children }: { children: ReactNode }) {
-  return <h4 className="text-lg">{children}</h4>;
-}
-
-function Nota({ children }: { children: ReactNode }) {
-  return (
-    <p className="mt-4 text-[0.875rem] leading-relaxed text-tinta-500">
-      {children}
-    </p>
-  );
-}
-
 function Legenda({ cor, children }: { cor: string; children: ReactNode }) {
   return (
     <li className="flex items-center gap-2">
@@ -947,18 +962,154 @@ function Ponte({
   );
 }
 
-function Trio({ itens }: { itens: [rotulo: string, valor: string][] }) {
+/** Uma linha que abre: Rendimentos, uma linha do modelo ou uma parcela. */
+function Abre({
+  nivel,
+  rotulo,
+  valor,
+  children,
+}: {
+  nivel: 1 | 2 | 3;
+  rotulo: string;
+  valor: string;
+  children: ReactNode;
+}) {
   return (
-    <dl className="mt-5 mb-4 grid gap-4 sm:grid-cols-3">
-      {itens.map(([rotulo, valor]) => (
-        <div key={rotulo}>
-          <dt className="text-[0.875rem] text-tinta-500">{rotulo}</dt>
-          <dd className="mt-1 text-xl font-medium tracking-tight whitespace-nowrap tabular-nums">
-            {valor}
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <details
+      className={`[&[open]>summary_.seta]:rotate-90 ${nivel > 1 ? "ml-5" : ""}`}
+    >
+      <summary
+        className={`flex cursor-pointer list-none items-baseline justify-between gap-6 border-b border-tinta-200 py-2.5 hover:bg-tinta-50 [&::-webkit-details-marker]:hidden ${
+          nivel === 1
+            ? "font-medium text-tinta-950"
+            : nivel === 2
+              ? "text-[0.9375rem] text-tinta-700"
+              : "text-[0.875rem] text-tinta-700"
+        }`}
+      >
+        <span className="flex items-baseline leading-snug">
+          <span
+            aria-hidden="true"
+            className="seta mr-2 inline-block text-tinta-400 transition-transform"
+          >
+            ▸
+          </span>
+          <span>{rotulo}</span>
+        </span>
+        <span className="whitespace-nowrap tabular-nums">{valor}</span>
+      </summary>
+      {children}
+    </details>
+  );
+}
+
+/** Uma linha que não abre: o fim de um ramo. */
+function Folha({
+  rotulo,
+  valor,
+  apagada = false,
+}: {
+  rotulo: string;
+  valor: string;
+  /** Um movimento, por baixo de uma parcela: mais pequeno e mais claro. */
+  apagada?: boolean;
+}) {
+  return (
+    <p
+      className={`ml-5 flex items-baseline justify-between gap-6 border-b border-tinta-200 py-2 pl-5 ${
+        apagada
+          ? "text-[0.8125rem] text-tinta-500"
+          : "text-[0.875rem] text-tinta-700"
+      }`}
+    >
+      <span className="leading-snug">{rotulo}</span>
+      <span className="whitespace-nowrap tabular-nums">{valor}</span>
+    </p>
+  );
+}
+
+const nomeDaParcela = (p: Parcela) =>
+  p.contagem > 0
+    ? `${p.nome} · ${
+        p.unidade === "obra"
+          ? plural(p.contagem, "obra", "obras")
+          : plural(p.contagem, "movimento", "movimentos")
+      }`
+    : p.nome;
+
+/**
+ * A demonstração dos resultados em três níveis, fechada à partida: os
+ * rendimentos e os gastos, as linhas do modelo, as parcelas e, por baixo de
+ * cada parcela, os movimentos do livro ou as obras.
+ */
+function Resultados({
+  detalhe,
+  liquido,
+  resultado,
+}: {
+  detalhe: DetalheDosResultados;
+  liquido: string;
+  resultado: number;
+}) {
+  const lado = (nome: string, l: DetalheDosResultados["rendimentos"]) => (
+    <Abre nivel={1} rotulo={nome} valor={euros(l.centimos)}>
+      {l.linhas.map((linha) =>
+        linha.parcelas.length === 0 ? (
+          <Folha
+            key={linha.chave}
+            rotulo={linha.nome}
+            valor={euros(linha.centimos)}
+          />
+        ) : (
+          <Abre
+            key={linha.chave}
+            nivel={2}
+            rotulo={linha.nome}
+            valor={euros(linha.centimos)}
+          >
+            {linha.parcelas.map((p, i) =>
+              p.pormenor.length === 0 ? (
+                <Folha
+                  key={`${i}-${p.nome}`}
+                  rotulo={nomeDaParcela(p)}
+                  valor={euros(p.centimos)}
+                />
+              ) : (
+                <Abre
+                  key={`${i}-${p.nome}`}
+                  nivel={3}
+                  rotulo={nomeDaParcela(p)}
+                  valor={euros(p.centimos)}
+                >
+                  {p.pormenor.map((x, n) => (
+                    <Folha
+                      key={n}
+                      apagada
+                      rotulo={[dia(x.data), x.descricao, x.quem]
+                        .filter(Boolean)
+                        .join(" · ")}
+                      valor={euros(x.centimos)}
+                    />
+                  ))}
+                </Abre>
+              ),
+            )}
+          </Abre>
+        ),
+      )}
+    </Abre>
+  );
+  return (
+    <div className="mt-5">
+      {lado("Rendimentos", detalhe.rendimentos)}
+      {lado("Gastos", detalhe.gastos)}
+      <p className="flex items-baseline justify-between gap-6 py-2.5 font-medium text-tinta-950">
+        <span className="text-[0.9375rem] leading-snug">{liquido}</span>
+        <span className="text-[0.9375rem] whitespace-nowrap tabular-nums">
+          {euros(resultado)}
+        </span>
+      </p>
+    </div>
   );
 }
 

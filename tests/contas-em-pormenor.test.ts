@@ -121,6 +121,7 @@ describe("interpretarPormenor", () => {
         "estado",
         "finalidade",
         "id",
+        "natureza",
         "pdfs",
         "pdfsDoTalao",
         "quem",

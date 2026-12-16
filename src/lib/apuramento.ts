@@ -40,6 +40,8 @@ export type Movimento = {
   atividade: string;
   /** A quem se pagou ou de quem se recebeu. */
   quem: string;
+  /** "Empresa", "Entidade pública", "Pessoa singular"; pode vir vazio. */
+  natureza: string;
   centimos: number;
   /** A parte do pagamento com fatura ou recibo ligado. */
   documentado: number;
@@ -71,6 +73,8 @@ export type Compromisso = {
   estado: string;
   /** Para que é o dinheiro, quando tem destino: "donativos-botes". */
   para: string;
+  /** O bote a que o dinheiro se destina, se for só para um. */
+  bote: string;
   /** A linha do balanço: "Fornecedores", "Créditos a receber". */
   conta: string;
   /** O texto curto da linha do balanço; sem ele, vale o nome de quem. */
@@ -124,6 +128,12 @@ export function dividas(compromissos: Compromisso[]): {
  * Clube usa no livro: se mudarem lá, mudam aqui.
  */
 const MERCADORIAS = ["Comida e bebida para vender na festa"];
+/** Os pagamentos desta rubrica já estão contados nas obras dos botes. */
+const RUBRICA_DOS_BOTES = "Obras e manutenção dos botes";
+/** Um valor a pagar com este destino também já está nas obras. */
+const PARA_AS_OBRAS = "obras-botes";
+/** No ficheiro das obras, o material que serve todos os botes. */
+export const FROTA = "Frota";
 const OUTROS_GASTOS = [
   "Filiações, inscrições e licenças desportivas",
   "Licenças, taxas e policiamento de eventos",
@@ -154,17 +164,68 @@ export type Apoio = {
   botesDoAno: number;
 };
 
-/** Uma obra nos botes, faturada no ano. */
+/** Uma obra numa embarcação: faturada no ano, ou no plano do seguinte. */
 export type Obra = {
   bote: string;
+  ano: number;
   obra: string;
-  /** Quem a fez. */
+  /** "Recuperação", "Conservação", "Doação em espécie". */
+  tipo: string;
+  /** Quem a fez, ou quem a vai fazer. */
   quem: string;
+  /** Zero numa cedência ou doação em espécie, que entra sem valor. */
   centimos: number;
   /** O apoio que a paga, "Seguro", ou vazio se for só do Clube. */
   apoio: string;
-  /** A parte que o apoio ou o seguro pagam. */
+  /** A parte que o apoio ou o seguro pagam; no plano, o máximo legal. */
   apoioCentimos: number;
+  /** No plano: a estimativa do apoio que a contabilidade do Clube faz. */
+  apoioEstimado: number;
+  /**
+   * O que já saiu e o que falta sair. Só servem para saber se a fatura já
+   * passou pelo livro: nos botes, no cafre e na Casa não se mostram.
+   */
+  pago: number;
+  porPagar: number;
+  /** Os movimentos do livro que a pagaram: "X06". */
+  movimentos: string[];
+  /** As zonas do modelo que a obra toca: "cavernas popa". */
+  zona: string;
+  nota: string;
+};
+
+/** Uma embarcação do Clube: um bote baleeiro ou o cafre de formação. */
+export type Embarcacao = {
+  nome: string;
+  /** A matrícula, "LP-00-B"; vazia enquanto não houver. */
+  registo: string;
+  /** Classificado como património regional. */
+  classificado: boolean;
+  /** O emblema do pano: "aguia", "ancora", "cruz", "municipio". */
+  vela: string;
+  tipo: "bote" | "cafre";
+};
+
+/** Uma frente da obra da Casa dos Botes, no plano do ano seguinte. */
+export type Trabalho = {
+  trabalho: string;
+  /** A zona do modelo: "paredes", "janelas", "interior", "teto". */
+  zona: string;
+  /** Zero enquanto não houver orçamento. */
+  centimos: number;
+  estado: string;
+  nota: string;
+  /** O apoio que a paga, se o ficheiro o disser. */
+  apoio: string;
+};
+
+/** Uma linha do calendário do ano seguinte. */
+export type Previsto = {
+  quando: string;
+  atividade: string;
+  /** "botes", "cafre" ou "casa". */
+  onde: string;
+  estado: string;
 };
 
 /** Uma conta de dinheiro: à ordem, a prazo ou a caixa em numerário. */
@@ -191,6 +252,14 @@ export type ContasEmPormenor = {
   dinheiro: ContaDeDinheiro[];
   /** As obras dos botes faturadas no ano. */
   obras: Obra[];
+  /** As obras previstas para o ano seguinte, nos botes e no cafre. */
+  plano: Obra[];
+  /** Os botes e o cafre; vazio se a pasta não trouxer o ficheiro. */
+  frota: Embarcacao[];
+  /** A obra da Casa dos Botes prevista para o ano seguinte. */
+  casa: Trabalho[];
+  /** O calendário do ano seguinte. */
+  agenda: Previsto[];
 };
 
 export const PROVISORIO =
@@ -441,6 +510,287 @@ export function apurar(c: ContasEmPormenor): Apuramento {
     fundos,
     fundosNoInicio,
     acerto: fundos - fundosNoInicio - resultado,
+  };
+}
+
+/** Um movimento, ou uma obra, por baixo de uma parcela. */
+export type Pormenor = {
+  /** AAAA-MM-DD, ou vazio. */
+  data: string;
+  descricao: string;
+  quem: string;
+  /** Com sinal: os gastos são negativos. */
+  centimos: number;
+};
+
+/** De que é feita uma linha da demonstração dos resultados. */
+export type Parcela = {
+  nome: string;
+  /** Com sinal: os gastos são negativos. */
+  centimos: number;
+  /** O que se conta por baixo: movimentos do livro ou obras. */
+  unidade: "movimento" | "obra";
+  /** Quantos são; zero se a parcela não vem do livro nem das obras. */
+  contagem: number;
+  pormenor: Pormenor[];
+  /**
+   * Recebimentos de pessoas singulares com o nome escrito: mostra-se só o
+   * total da parcela, sem os movimentos.
+   */
+  reservada: boolean;
+};
+
+export type LinhaDosResultados = {
+  chave: string;
+  nome: string;
+  /** Com sinal: os gastos são negativos. */
+  centimos: number;
+  /** As parcelas somam sempre ao valor da linha. */
+  parcelas: Parcela[];
+};
+
+export type DetalheDosResultados = {
+  rendimentos: { centimos: number; linhas: LinhaDosResultados[] };
+  gastos: { centimos: number; linhas: LinhaDosResultados[] };
+};
+
+/**
+ * Os rótulos com que o livro público trata quem paga quotas e licenças. Um
+ * recebimento de pessoa singular com outro nome não se mostra movimento a
+ * movimento.
+ */
+const ROTULOS_DE_PESSOAS = ["Sócio", "Sócios", "Pescador", "Pescadores"];
+const PESSOA_SINGULAR = "Pessoa singular";
+
+/** Um recebimento que traz o nome de uma pessoa, e não um rótulo. */
+export const temNomeDePessoa = (m: Movimento) =>
+  m.sentido === "Receita" &&
+  m.natureza === PESSOA_SINGULAR &&
+  !ROTULOS_DE_PESSOAS.includes(m.quem);
+
+/**
+ * A demonstração dos resultados aberta em três níveis: rendimentos e
+ * gastos, as linhas do modelo, e de que é feita cada linha. As receitas
+ * vão por rubrica do livro, os valores por receber e por pagar um a um, os
+ * subsídios de outros períodos e os diferidos, as mercadorias por
+ * fornecedor, a conservação dos botes por bote e os restantes gastos pelo
+ * que o Clube comprou. Se as parcelas de uma linha não somarem ao valor da
+ * linha, aparece uma parcela de diferença: nunca se esconde.
+ */
+export function detalheDosResultados(
+  c: ContasEmPormenor,
+): DetalheDosResultados {
+  const a = apurar(c);
+  const anterior = rubricaDoAnoAnterior(c.ano);
+  const doPeriodo = c.movimentos.filter((m) => m.rubrica !== anterior);
+  const receitas = doPeriodo.filter((m) => m.sentido === "Receita");
+  const despesas = doPeriodo.filter((m) => m.sentido === "Despesa");
+
+  /** Parcelas em valor absoluto; o sinal põe-se no fim. */
+  const doLivro = (
+    movimentos: Movimento[],
+    chave: (m: Movimento) => string,
+    comQuem: boolean,
+  ): Parcela[] => {
+    const grupos = new Map<string, Movimento[]>();
+    for (const m of movimentos) {
+      const k = chave(m) || POR_CLASSIFICAR;
+      grupos.set(k, [...(grupos.get(k) ?? []), m]);
+    }
+    return [...grupos]
+      .map(([nome, ms]): Parcela => {
+        const reservada = ms.some(temNomeDePessoa);
+        return {
+          nome,
+          centimos: somar(ms, (m) => m.centimos),
+          unidade: "movimento",
+          contagem: ms.length,
+          reservada,
+          pormenor: reservada
+            ? []
+            : [...ms]
+                .sort((x, y) =>
+                  x.data < y.data ? -1 : x.data > y.data ? 1 : 0,
+                )
+                .map((m) => ({
+                  data: m.data,
+                  descricao: m.descricao,
+                  quem: comQuem ? m.quem : "",
+                  centimos: m.centimos,
+                })),
+        };
+      })
+      .sort((x, y) => y.centimos - x.centimos);
+  };
+  const uma = (nome: string, centimos: number): Parcela[] =>
+    centimos === 0
+      ? []
+      : [
+          {
+            nome,
+            centimos,
+            unidade: "movimento",
+            contagem: 0,
+            pormenor: [],
+            reservada: false,
+          },
+        ];
+  const porLiquidar = (serve: (x: Compromisso) => boolean, prefixo: string) =>
+    c.compromissos
+      .filter(serve)
+      .flatMap((x) => uma(prefixo + (x.rotulo || x.quem), x.centimos));
+
+  const subsidio = (m: Movimento) => RUBRICA_DE_SUBSIDIO.test(m.rubrica);
+  const indemnizacao = (m: Movimento) =>
+    RUBRICA_DE_INDEMNIZACAO.test(m.rubrica);
+  const mercadoria = (m: Movimento) => MERCADORIAS.includes(m.finalidade);
+  const outroGasto = (m: Movimento) => OUTROS_GASTOS.includes(m.finalidade);
+
+  const obrasPorBote = new Map<string, Obra[]>();
+  for (const o of c.obras)
+    obrasPorBote.set(o.bote, [...(obrasPorBote.get(o.bote) ?? []), o]);
+  const dosBotes = [...obrasPorBote]
+    .map(([bote, obras]): Parcela => ({
+      nome: bote === FROTA ? "Material comum aos botes" : bote,
+      centimos: somar(obras, (o) => o.centimos),
+      unidade: "obra",
+      contagem: obras.length,
+      reservada: false,
+      pormenor: obras.map((o) => ({
+        data: "",
+        descricao: o.obra,
+        quem: o.quem,
+        centimos: o.centimos,
+      })),
+    }))
+    .sort((x, y) => y.centimos - x.centimos);
+
+  const linha = (
+    chave: string,
+    nome: string,
+    sinal: 1 | -1,
+    valor: number,
+    parcelas: Parcela[],
+  ): LinhaDosResultados => {
+    const falta = valor - somar(parcelas, (p) => p.centimos);
+    const todas = [...parcelas, ...uma("Outros, por diferença", falta)];
+    return {
+      chave,
+      nome,
+      centimos: sinal * valor,
+      parcelas: todas.map((p) => ({
+        ...p,
+        centimos: sinal * p.centimos,
+        pormenor: p.pormenor.map((x) => ({
+          ...x,
+          centimos: sinal * x.centimos,
+        })),
+      })),
+    };
+  };
+  const { naturezas } = a;
+
+  return {
+    rendimentos: {
+      centimos: a.rendimentos,
+      linhas: [
+        linha("vendas", "Vendas e serviços prestados", 1, naturezas.vendas, [
+          ...doLivro(
+            receitas.filter((m) => !subsidio(m) && !indemnizacao(m)),
+            (m) => m.rubrica,
+            true,
+          ),
+          ...porLiquidar(
+            (x) => x.sentido === "A receber" && x.dr !== "subsidios",
+            "Por receber: ",
+          ),
+        ]),
+        linha(
+          "subsidios",
+          "Subsídios, doações e legados à exploração",
+          1,
+          naturezas.subsidios,
+          [
+            ...doLivro(receitas.filter(subsidio), (m) => m.rubrica, true),
+            ...porLiquidar((x) => x.dr === "subsidios", "Por receber: "),
+            ...uma(
+              `Subsídio recebido em anos anteriores, reconhecido em ${c.ano}`,
+              a.deAntes,
+            ),
+            ...uma(
+              `Subsídio recebido em ${c.ano}, diferido para gastos de anos seguintes`,
+              -a.paraDepois,
+            ),
+          ],
+        ),
+        linha(
+          "outros-rendimentos",
+          "Outros rendimentos",
+          1,
+          naturezas.outrosRendimentos,
+          doLivro(receitas.filter(indemnizacao), (m) => m.rubrica, true),
+        ),
+        linha(
+          "juros",
+          "Juros e rendimentos similares obtidos",
+          1,
+          a.juros,
+          c.dinheiro.flatMap((d) => uma(d.onde, d.juros)),
+        ),
+      ],
+    },
+    gastos: {
+      centimos: -a.gastos,
+      linhas: [
+        linha(
+          "mercadorias",
+          "Custo das mercadorias vendidas e das matérias consumidas",
+          -1,
+          naturezas.mercadorias,
+          [
+            ...doLivro(despesas.filter(mercadoria), (m) => m.quem, false),
+            ...porLiquidar((x) => x.dr === "cmvmc", "Por pagar: "),
+          ],
+        ),
+        linha(
+          "fse-botes",
+          "Fornecimentos e serviços externos: conservação e reparação dos botes",
+          -1,
+          naturezas.fseDosBotes,
+          dosBotes,
+        ),
+        linha(
+          "fse-restantes",
+          "Fornecimentos e serviços externos: restantes",
+          -1,
+          naturezas.fseRestantes,
+          [
+            ...doLivro(
+              despesas.filter(
+                (m) =>
+                  !mercadoria(m) &&
+                  !outroGasto(m) &&
+                  m.rubrica !== RUBRICA_DOS_BOTES,
+              ),
+              (m) => m.finalidade,
+              true,
+            ),
+            ...porLiquidar(
+              (x) =>
+                x.sentido === "A pagar" &&
+                x.dr !== "cmvmc" &&
+                x.dr !== "outros-gastos" &&
+                x.para !== PARA_AS_OBRAS,
+              "Por pagar: ",
+            ),
+          ],
+        ),
+        linha("outros-gastos", "Outros gastos", -1, naturezas.outrosGastos, [
+          ...doLivro(despesas.filter(outroGasto), (m) => m.finalidade, true),
+          ...porLiquidar((x) => x.dr === "outros-gastos", "Por pagar: "),
+        ]),
+      ],
+    },
   };
 }
 

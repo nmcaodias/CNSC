@@ -156,8 +156,9 @@ Além dos totais da folha, o Portal mostra as contas de um ano em pormenor:
 a conservação dos botes e o resultado da atividade corrente, a
 demonstração dos resultados e o balanço com os indicadores, o que falta
 receber e pagar, os recebimentos e pagamentos, para que
-serviu o dinheiro, os apoios públicos um a um e o livro de despesas,
-pagamento a pagamento. Essas contas não se escrevem à mão: saem da
+serviu o dinheiro, os apoios públicos um a um, os botes, o cafre e a Casa
+dos Botes com os modelos desenhados, e o livro de despesas, pagamento a
+pagamento. Essas contas não se escrevem à mão: saem da
 contabilidade do clube em cinco ficheiros CSV por ano, que se põem na
 pasta **Contas em pormenor** do Drive.
 
@@ -197,6 +198,25 @@ colunas:
   «Licenças, taxas e policiamento de eventos» são outros gastos). As vendas
   e os fornecimentos saem por diferença. Se a contabilidade mudar estes
   nomes, têm de mudar também em `src/lib/apuramento.ts`.
+- No `livro`, `natureza` diz quem está na coluna `quem` («Pessoa
+  singular», «Empresa», «Entidade pública», «Numerário»). A demonstração
+  dos resultados abre-se em três níveis (linha, parcela, movimento) e
+  mostra os recebimentos com o rótulo que o livro traz: as quotas chegam
+  como «Sócio» e as licenças como «Pescador». Se um recebimento de pessoa
+  singular trouxer outro texto em `quem`, o site trata-o como um nome:
+  mostra só o total da parcela e não lista os movimentos.
+- Em `por-pagar-receber`, `bote` (facultativa) diz a que bote se destina
+  um donativo por receber.
+- Em `obras-botes`: `bote` (o nome do bote, ou «Frota» para o material
+  comum), `ano`, `obra`, `tipo`, `quem`, `valor`, `pago`, `por_pagar`,
+  `apoio`, `apoio_valor`, `movimentos` (os `id` do livro que pagaram a
+  obra, separados por espaço), `zona`, `nota` e `apoio_estimado`. A
+  `zona` é a parte do modelo que a obra realça: `casco`, `borda`,
+  `quilha`, `cavernas`, `popa`, `proa`, `vela` ou `mastro`. Nas linhas do
+  ano seguinte, `apoio_valor` é o máximo do apoio e `apoio_estimado` o que
+  se conta receber; um apoio que já esteja recebido no ficheiro dos apoios
+  conta inteiro. Uma linha de valor zero aparece como «em espécie», sem
+  valor. Tudo o que estiver em `quem` e em `nota` fica público.
 - No `livro`, `pdf` e `pdf_talao`: as ligações aos comprovativos no
   arquivo do clube, no Drive. `pdf` traz uma ligação por documento, pela
   ordem das referências da coluna `documento` (separadas por « + »), com
@@ -221,6 +241,38 @@ colunas:
   duas contas diferentes (a folha só tem o que entrou e saiu) e lado a lado
   pareceriam um erro. Os outros anos da folha continuam a aparecer.
 - Os outros ficheiros que estiverem na pasta são ignorados.
+
+O painel **Os botes, o cafre e a Casa dos Botes** precisa de mais três
+ficheiros na mesma pasta. São facultativos: sem eles, o ano aparece na
+mesma, sem esse painel. Mas se lá estiverem e uma linha não se perceber, o
+ano é recusado, como nos outros.
+
+| Ficheiro                  | O que tem                                             |
+| ------------------------- | ----------------------------------------------------- |
+| `botes.csv`               | As embarcações: `bote`, `registo`, `classificado`,    |
+|                           | `vela` e `tipo` (`bote` ou `cafre`)                   |
+| `casa-dos-botes-2027.csv` | A obra da Casa, frente a frente: `trabalho`, `zona`,  |
+|                           | `valor`, `estado`, `nota` e, se quiser, `apoio`       |
+| `atividades-2027.csv`     | O calendário: `quando`, `atividade`, `onde`, `estado` |
+
+- Os dois ficheiros com ano são os do **ano seguinte** ao das contas: os de
+  2027 aparecem nas contas de 2026, na escolha «Investimento para 2027»,
+  ao lado das linhas de 2027 do ficheiro das obras.
+- Em `botes.csv`, `classificado` leva `sim` ou `nao` e `vela` é o emblema
+  do pano: `cruz`, `aguia`, `ancora`, `rosa-dos-ventos` ou `municipio` (o
+  logótipo do Município, que o site já tem). O cafre pinta-se como os
+  botes.
+- Na Casa, a `zona` é `paredes`, `janelas`, `interior`, `teto` ou
+  `porta`. Uma frente de valor zero aparece como «por orçamentar». O apoio
+  que paga a obra é o da coluna `apoio`; sem ela, é o apoio já recebido e
+  por aplicar que fale da Casa dos Botes no nome ou na nota.
+- No calendário, `onde` leva `botes`, `cafre` ou `casa`.
+- Neste painel não se fala do que está pago ou por pagar. Cada obra do ano
+  diz «Fatura no arquivo» (todos os pagamentos ligados em `movimentos`
+  estão documentados no livro), «Fatura de dezembro» (tem `por_pagar` e
+  nada pago) ou «Documento em falta».
+- Os desenhos são modelos esquemáticos, feitos pelo código em
+  `src/lib/modelo-do-bote.ts`: não são fotografias nem ficheiros do Drive.
 
 O livro é público e traz o nome de quem recebeu do clube, mas nunca NIF,
 IBAN nem morada. O site recusa o ano inteiro se um ficheiro trouxer uma
