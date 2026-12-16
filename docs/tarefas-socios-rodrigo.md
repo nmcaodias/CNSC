@@ -33,9 +33,10 @@
 ### 2. Netlify → Site configuration → Environment variables
 
 - [ ] `RESEND_API_KEY`: a chave do passo 1, marcada como _secret_.
-- [ ] `EMAIL_REMETENTE`: `Site do CNSC <site@clubenauticosantacruz.pt>`. Tem
-      de ser do domínio verificado na Resend, mas não precisa de existir como
-      caixa de correio.
+- [ ] `EMAIL_REMETENTE`:
+      `Clube Náutico de Santa Cruz das Ribeiras <geral@clubenauticosantacruz.pt>`.
+      Os emails do site saem do endereço geral, que tem de ser do domínio
+      verificado na Resend.
 - [ ] Confirmar que já existem `FOLHA_SOCIOS_ID`,
       `GOOGLE_CONTA_SERVICO_EMAIL` e `GOOGLE_CONTA_SERVICO_CHAVE` (esta como
       _secret_). Sem elas, os pedidos não ficam na folha.
