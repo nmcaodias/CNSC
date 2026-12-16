@@ -23,6 +23,11 @@
  * morada. Se um ficheiro trouxer uma coluna dessas, ou um IBAN em qualquer
  * célula, o ano inteiro é recusado.
  *
+ * As colunas "pdf" e "pdf_talao" do livro trazem as ligações aos
+ * comprovativos no arquivo do Clube, no Drive. O site só as mostra: não
+ * copia nem abre ficheiros, e a ligação só abre a quem tiver acesso ao
+ * arquivo. Uma ligação que não seja do Google Drive recusa o ano.
+ *
  * As outras colunas e os outros ficheiros da pasta são ignorados.
  *
  * Sem DRIVE_PASTA_CONTAS não há contas em pormenor: o Portal fica como
@@ -106,6 +111,18 @@ function tabela(texto: string, ficheiro: string, obrigatorias: string[]) {
   }));
 }
 
+/** Só passam ligações ao Google Drive: nada de outros sítios nem de código. */
+const LIGACAO = /^https:\/\/(drive|docs)\.google\.com\/\S+$/;
+
+/** "url url" → as ligações, pela ordem em que vêm. */
+function ligacoes(texto: string, onde: string): string[] {
+  const partes = texto.split(/\s+/).filter(Boolean);
+  const errada = partes.find((p) => !LIGACAO.test(p));
+  if (errada)
+    throw new Recusa(`${onde}: "${errada}" não é uma ligação ao Drive`);
+  return partes;
+}
+
 /** "1234.50" → 123450 cêntimos. Vazio é zero. */
 function valor(texto: string, onde: string): number {
   if (!texto) return 0;
@@ -172,7 +189,9 @@ export function interpretarPormenor(
         documentado,
         estado: ler("estado"),
         documento: ler("documento"),
+        pdfs: ligacoes(ler("pdf"), onde),
         talao: normalizar(ler("talao")) === "sim",
+        pdfsDoTalao: ligacoes(ler("pdf_talao"), onde),
         finalidade: ler("finalidade"),
         descricao: ler("descricao"),
       };
@@ -182,17 +201,24 @@ export function interpretarPormenor(
     const compromissos: Compromisso[] = tabela(
       textos.compromissos,
       nome("compromissos"),
-      ["id", "sentido", "quem", "valor"],
-    ).map(({ ler, onde }) => ({
-      id: ler("id"),
-      sentido: escolher(ler("sentido"), ["A receber", "A pagar"], onde),
-      quem: ler("quem"),
-      descricao: ler("descricao"),
-      centimos: valor(ler("valor"), onde),
-      prazo: ler("prazo"),
-      estado: ler("estado"),
-      para: ler("para"),
-    }));
+      ["id", "sentido", "quem", "valor", "conta"],
+    ).map(({ ler, onde }) => {
+      // Sem a linha do balanço, o valor contava no total e não aparecia.
+      if (!ler("conta")) throw new Recusa(`${onde}: falta a conta do balanço`);
+      return {
+        id: ler("id"),
+        sentido: escolher(ler("sentido"), ["A receber", "A pagar"], onde),
+        quem: ler("quem"),
+        descricao: ler("descricao"),
+        centimos: valor(ler("valor"), onde),
+        prazo: ler("prazo"),
+        estado: ler("estado"),
+        para: ler("para"),
+        conta: ler("conta"),
+        rotulo: ler("rotulo"),
+        dr: ler("dr"),
+      };
+    });
 
     const apoios: Apoio[] = tabela(textos.apoios, nome("apoios"), [
       "apoio",

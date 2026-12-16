@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   apurar,
+  creditos,
+  dividas,
   fazerCaixa,
   filtrarLivro,
   porAtividade,
@@ -119,12 +121,55 @@ describe("interpretarPormenor", () => {
         "estado",
         "finalidade",
         "id",
+        "pdfs",
+        "pdfsDoTalao",
         "quem",
         "rubrica",
         "sentido",
         "talao",
       ].sort(),
     );
+  });
+
+  it("lê a linha do balanço e a da demonstração de cada valor por liquidar", () => {
+    expect(
+      contas.compromissos.map((c) => [c.id, c.conta, c.rotulo, c.dr]),
+    ).toEqual([
+      ["C1", "Créditos a receber", "apoio de 2020, contratado", "subsidios"],
+      ["C2", "Fornecedores", "", "fse"],
+      [
+        "C3",
+        "Associados e doadores",
+        "donativos para um bote, por receber",
+        "subsidios",
+      ],
+    ]);
+  });
+
+  it("lê as ligações aos comprovativos, pela ordem dos documentos", () => {
+    const [, , , x04, x05, x06] = contas.movimentos;
+    expect(x04.pdfs).toEqual([
+      "https://drive.google.com/file/d/exemplo-ft-2020-1/view",
+      "https://drive.google.com/file/d/exemplo-rc-2020-1/view",
+    ]);
+    expect(x04.pdfsDoTalao).toEqual([]);
+    expect(x05.pdfs).toEqual([]);
+    expect(x05.pdfsDoTalao).toEqual([
+      "https://drive.google.com/file/d/exemplo-talao-x05/view",
+    ]);
+    expect([x06.pdfs, x06.pdfsDoTalao]).toEqual([[], []]);
+  });
+
+  it("um livro sem as colunas das ligações lê-se na mesma, sem ligações", () => {
+    const semLigacoes = interpretarPormenor(2020, "Provisório", {
+      ...textos,
+      livro: textos.livro
+        .split("\n")
+        .map((l) => l.split(";").slice(0, -2).join(";"))
+        .join("\n"),
+    })!;
+    expect(semLigacoes.movimentos).toHaveLength(9);
+    expect(semLigacoes.movimentos.every((m) => m.pdfs.length === 0)).toBe(true);
   });
 
   describe("recusa o ano inteiro", () => {
@@ -189,6 +234,34 @@ describe("interpretarPormenor", () => {
     it("com uma obra sem ano", () => {
       expect(
         recusado("obras", textos.obras.replace("B;2021;", "B;em plano;")),
+      ).toBeNull();
+    });
+
+    it("com uma ligação que não é ao Drive do clube", () => {
+      const doDrive = "https://drive.google.com/file/d/exemplo-ft-2019-9/view";
+      for (const outra of [
+        "javascript:alert(1)",
+        "https://exemplo.pt/fatura.pdf",
+        "http://drive.google.com/file/d/exemplo/view",
+        "https://drive.google.com.exemplo.pt/file/d/exemplo/view",
+      ])
+        expect(
+          recusado("livro", textos.livro.replace(doDrive, outra)),
+        ).toBeNull();
+    });
+
+    it("com um valor por liquidar sem linha do balanço", () => {
+      expect(
+        recusado(
+          "compromissos",
+          textos.compromissos.replace(";Fornecedores;;fse", ";;;fse"),
+        ),
+      ).toBeNull();
+      expect(
+        recusado(
+          "compromissos",
+          textos.compromissos.replace(";conta;rotulo;", ";outra;rotulo;"),
+        ),
       ).toBeNull();
     });
 
@@ -263,6 +336,73 @@ describe("apurar", () => {
     });
   });
 
+  it("põe cada rendimento e cada gasto na sua linha do modelo", () => {
+    expect(a.naturezas).toEqual({
+      vendas: 75050,
+      subsidios: 167000,
+      mercadorias: 30000,
+      fseDosBotes: 46000,
+      fseRestantes: 15025,
+      outrosRendimentos: 6000,
+      outrosGastos: 20000,
+      antesDeJuros: 137025,
+    });
+  });
+
+  it("as linhas por naturezas somam o resultado líquido", () => {
+    const n = a.naturezas;
+    const antes =
+      n.vendas +
+      n.subsidios +
+      n.outrosRendimentos -
+      n.mercadorias -
+      n.fseDosBotes -
+      n.fseRestantes -
+      n.outrosGastos;
+    expect(antes).toBe(n.antesDeJuros);
+    expect(antes + a.juros).toBe(a.resultado);
+  });
+
+  it("uma dívida de mercadorias ou de taxas vai para a sua linha", () => {
+    const outra = (dr: string) =>
+      apurar({
+        ...contas,
+        compromissos: contas.compromissos.map((c) =>
+          c.id === "C2" ? { ...c, dr } : c,
+        ),
+      }).naturezas;
+    expect(outra("cmvmc")).toMatchObject({
+      mercadorias: 45025,
+      fseRestantes: 0,
+    });
+    expect(outra("outros-gastos")).toMatchObject({
+      outrosGastos: 35025,
+      fseRestantes: 0,
+    });
+  });
+
+  it("diz o resultado sem os donativos ainda por receber", () => {
+    expect(a.semDonativosPorReceber).toBe(134025);
+  });
+
+  it("calcula os quatro indicadores", () => {
+    const i = a.indicadores;
+    expect(i.financiamentoExterno).toBeCloseTo(360 / 460, 10);
+    expect(i.autonomia).toBeCloseTo(3960.25 / 4610.5, 10);
+    expect(i.liquidez).toBeCloseTo(3760.5 / 150.25, 10);
+    expect(i.pesoDosSubsidios).toBeCloseTo(1670 / 2500.5, 10);
+  });
+
+  it("sem divisor, o indicador fica por calcular", () => {
+    const vazio = apurar({
+      ...contas,
+      compromissos: [],
+      obras: [],
+    }).indicadores;
+    expect(vazio.financiamentoExterno).toBeNull();
+    expect(vazio.liquidez).toBeNull();
+  });
+
   it("sem obras, o excedente é o resultado", () => {
     const semObras = apurar({ ...contas, obras: [] });
     expect(semObras.investimento).toBe(0);
@@ -310,6 +450,38 @@ describe("apurar", () => {
   });
 });
 
+describe("linhas do balanço", () => {
+  const linha = (
+    id: string,
+    sentido: "A receber" | "A pagar",
+    conta: string,
+  ) => ({ ...contas.compromissos[0], id, sentido, conta });
+
+  it("os créditos vêm pela ordem do modelo", () => {
+    expect(
+      creditos([
+        linha("a", "A receber", "Associados e doadores"),
+        linha("b", "A pagar", "Fornecedores"),
+        linha("c", "A receber", "Outra conta"),
+        linha("d", "A receber", "Créditos a receber"),
+        linha("e", "A receber", "Associados e doadores"),
+      ]).map((c) => c.id),
+    ).toEqual(["d", "a", "e", "c"]);
+  });
+
+  it("as dívidas separam-se pelos diferimentos, sem perder nenhuma", () => {
+    const { antes, depois } = dividas([
+      linha("a", "A pagar", "Outros passivos correntes"),
+      linha("b", "A pagar", "Estado e outros entes públicos"),
+      linha("c", "A receber", "Créditos a receber"),
+      linha("d", "A pagar", "Fornecedores"),
+      linha("e", "A pagar", "Conta nova"),
+    ]);
+    expect(antes.map((c) => c.id)).toEqual(["d", "b"]);
+    expect(depois.map((c) => c.id)).toEqual(["a", "e"]);
+  });
+});
+
 describe("fazerCaixa", () => {
   const c = fazerCaixa(contas);
 
@@ -329,6 +501,8 @@ describe("fazerCaixa", () => {
       pagamentos: 5,
       documentado: 61000,
       emFalta: 2,
+      // Quatro abrem um PDF: três o documento e um só o talão.
+      comPdf: 4,
     });
   });
 
@@ -342,8 +516,8 @@ describe("agrupamentos", () => {
     const grupos = porFinalidade(contas.movimentos);
     expect(grupos.map((g) => [g.nome, g.despesa, g.documentado])).toEqual([
       ["Botes: mão-de-obra", 46000, 6000],
-      ["Refeições", 30000, 30000],
-      ["Troféus", 20000, 15000],
+      ["Comida e bebida para vender na festa", 30000, 30000],
+      ["Filiações, inscrições e licenças desportivas", 20000, 15000],
       ["Sede e funcionamento", 10000, 10000],
     ]);
     expect(grupos.reduce((t, g) => t + g.despesa, 0)).toBe(106000);
@@ -371,7 +545,7 @@ describe("agrupamentos", () => {
       { nome: "Apoios do Município", centimos: 100000 },
       { nome: "Quotas", centimos: 50000 },
       { nome: "Festa", centimos: 25050 },
-      { nome: "Seguros", centimos: 6000 },
+      { nome: "Indemnização de seguro", centimos: 6000 },
     ]);
   });
 });
@@ -385,7 +559,9 @@ describe("filtrarLivro", () => {
   });
 
   it("filtra por finalidade, atividade e estado", () => {
-    expect(ids({ finalidade: "Troféus" })).toEqual(["X05"]);
+    expect(
+      ids({ finalidade: "Filiações, inscrições e licenças desportivas" }),
+    ).toEqual(["X05"]);
     expect(ids({ atividade: "Regata de exemplo" })).toEqual(["X04", "X05"]);
     expect(ids({ atividade: "Por classificar" })).toEqual(["X06", "X08"]);
     expect(ids({ estado: "Documento em falta" })).toEqual(["X06"]);

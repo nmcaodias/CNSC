@@ -29,24 +29,52 @@ As contas à mão, para conferir os testes:
 | Resultado                           | 1.390,25 |
 | Dinheiro a 1 de janeiro             | 3.000,00 |
 | Dinheiro no fim                     | 3.760,50 |
-| O que tem                           | 4.610,50 |
-| O que deve ou tem reservado         |   650,25 |
-| Fundos                              | 3.960,25 |
+| Total do ativo                      | 4.610,50 |
+| Total do passivo                    |   650,25 |
+| Fundos patrimoniais                 | 3.960,25 |
 | Fundos a 1 de janeiro               | 2.580,00 |
-| Acerto                              |   -10,00 |
+| Ajustamento de saldos iniciais      |   -10,00 |
 
-O mesmo resultado em dois andares, as atividades e os botes:
+O mesmo resultado pelas linhas do modelo (por naturezas):
 
-| Conta                                     |    Valor |
-| ----------------------------------------- | -------: |
-| Investido nos botes (2 obras de 2020)     |   460,00 |
-| Pago pelo apoio do ano                    |   250,00 |
-| Pago pelo seguro                          |    60,00 |
-| Donativos, prometidos e por receber       |    50,00 |
-| Meios próprios do Clube                   |   100,00 |
-| Rendimentos das atividades (2.500,50-360) | 2.140,50 |
-| Gastos das atividades (1.110,25-460)      |   650,25 |
-| Excedente das atividades                  | 1.490,25 |
-| Resultado (1.490,25-100)                  | 1.390,25 |
+| Linha                                                     |    Valor |
+| --------------------------------------------------------- | -------: |
+| Vendas e serviços prestados (500+250,50)                  |   750,50 |
+| Subsídios, doações e legados (1.000+800+50+120-300)       | 1.670,00 |
+| Custo das mercadorias vendidas e das matérias consumidas  |  -300,00 |
+| Fornecimentos e serviços externos: conservação dos botes  |  -460,00 |
+| Fornecimentos e serviços externos: restantes              |  -150,25 |
+| Outros rendimentos (indemnização de seguro)               |    60,00 |
+| Outros gastos (filiações e licenças)                      |  -200,00 |
+| Resultado antes de depreciações, financiamento e impostos | 1.370,25 |
+| Juros e rendimentos similares obtidos                     |    20,00 |
+| Resultado líquido do período                              | 1.390,25 |
+
+O mesmo resultado em dois andares, a atividade corrente e os botes:
+
+| Conta                                            |    Valor |
+| ------------------------------------------------ | -------: |
+| Conservação dos botes (2 obras de 2020)          |   460,00 |
+| Subsídio do ano                                  |   250,00 |
+| Indemnização de seguro                           |    60,00 |
+| Donativos, prometidos e por receber              |    50,00 |
+| Autofinanciamento do Clube                       |   100,00 |
+| Rendimentos da atividade corrente (2.500,50-360) | 2.140,50 |
+| Gastos da atividade corrente (1.110,25-460)      |   650,25 |
+| Resultado da atividade corrente                  | 1.490,25 |
+| Resultado líquido (1.490,25-100)                 | 1.390,25 |
+
+Os indicadores:
+
+| Indicador                                      | Valor |
+| ---------------------------------------------- | ----: |
+| Financiamento externo da conservação (360/460) |  78 % |
+| Autonomia financeira (3.960,25/4.610,50)       |  86 % |
+| Liquidez imediata (3.760,50/150,25)            | 25,03 |
+| Peso dos subsídios e doações (1.670/2.500,50)  |  67 % |
+
+As ligações aos PDF do livro são inventadas (`exemplo-...`) e não abrem
+nada. Quatro dos cinco pagamentos têm pelo menos uma: três o documento e
+um só o talão.
 
 A obra de 2021 que vem no ficheiro das obras é plano: não conta em 2020.

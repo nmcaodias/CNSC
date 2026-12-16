@@ -1,10 +1,10 @@
-id;data;mes;sentido;rubrica;tipologia;actividade;apoio;quem;natureza;valor;documentado;estado;documento;talao;finalidade;descricao
-X01;2020-01-15;2020-01;Despesa;Compromissos de 2019 pagos em 2020;Funcionamento;Exercício de 2019;Meios próprios;Fornecedor de exemplo A;Empresa;100.00;100.00;Documentado;FT 2019/9;;Sede e funcionamento;Conta de 2019 paga em janeiro
-X02;;;Receita;Quotas;;Funcionamento;;Sócio;;500.00;;;;;;Quotas do ano
-X03;2020-05-10;2020-05;Receita;Apoios do Município;;Regata de exemplo;;Município de exemplo;;1000.00;;;;;;Apoio do ano
-X04;2020-06-20;2020-06;Despesa;Regatas e provas;Atividade desportiva;Regata de exemplo;Meios próprios;Fornecedor de exemplo B;Empresa;300.00;300.00;Documentado;FT 2020/1;;Refeições;Almoço das tripulações
-X05;2020-06-21;2020-06;Despesa;Regatas e provas;Atividade desportiva;Regata de exemplo;Meios próprios;Fornecedor de exemplo C;Empresa;200.00;150.00;Documentado em parte;FT 2020/2;Sim;Troféus;Taças da regata
-X06;2020-09-05;2020-09;Despesa;Obras dos botes;Património;;Apoio de exemplo;Carpinteiro de exemplo;Pessoa singular;400.00;0.00;Documento em falta;;;Botes: mão-de-obra;"Reparação do casco; tábuas novas"
-X07;2020-11-02;2020-11;Receita;Festa;;Festa de exemplo;;Público, em numerário;;250.50;;;;;;Receita da festa
-X08;2020-07-01;2020-07;Despesa;Obras dos botes;Património;;Seguro;Carpinteiro de exemplo;Pessoa singular;60.00;60.00;Documentado;FT 2020/3;;Botes: mão-de-obra;Arranjo de um sinistro
-X09;2020-08-01;2020-08;Receita;Seguros;;;;Seguradora de exemplo;;60.00;;;;;;Reembolso do sinistro
+id;data;mes;sentido;rubrica;tipologia;actividade;apoio;quem;natureza;valor;documentado;estado;documento;talao;finalidade;descricao;pdf;pdf_talao
+X01;2020-01-15;2020-01;Despesa;Compromissos de 2019 pagos em 2020;Funcionamento;Exercício de 2019;Meios próprios;Fornecedor de exemplo A;Empresa;100.00;100.00;Documentado;FT 2019/9;;Sede e funcionamento;Conta de 2019 paga em janeiro;https://drive.google.com/file/d/exemplo-ft-2019-9/view;
+X02;;;Receita;Quotas;;Funcionamento;;Sócio;;500.00;;;;;;Quotas do ano;;
+X03;2020-05-10;2020-05;Receita;Apoios do Município;;Regata de exemplo;;Município de exemplo;;1000.00;;;;;;Apoio do ano;;
+X04;2020-06-20;2020-06;Despesa;Regatas e provas;Atividade desportiva;Regata de exemplo;Meios próprios;Fornecedor de exemplo B;Empresa;300.00;300.00;Documentado;FT 2020/1 + RC 2020/1;;Comida e bebida para vender na festa;Comida para a festa da regata;https://drive.google.com/file/d/exemplo-ft-2020-1/view https://drive.google.com/file/d/exemplo-rc-2020-1/view;
+X05;2020-06-21;2020-06;Despesa;Regatas e provas;Atividade desportiva;Regata de exemplo;Meios próprios;Fornecedor de exemplo C;Empresa;200.00;150.00;Documentado em parte;FT 2020/2;Sim;Filiações, inscrições e licenças desportivas;Licenças das tripulações;;https://drive.google.com/file/d/exemplo-talao-x05/view
+X06;2020-09-05;2020-09;Despesa;Obras dos botes;Património;;Apoio de exemplo;Carpinteiro de exemplo;Pessoa singular;400.00;0.00;Documento em falta;;;Botes: mão-de-obra;"Reparação do casco; tábuas novas";;
+X07;2020-11-02;2020-11;Receita;Festa;;Festa de exemplo;;Público, em numerário;;250.50;;;;;;Receita da festa;;
+X08;2020-07-01;2020-07;Despesa;Obras dos botes;Património;;Seguro;Carpinteiro de exemplo;Pessoa singular;60.00;60.00;Documentado;FT 2020/3;;Botes: mão-de-obra;Arranjo de um sinistro;https://drive.google.com/file/d/exemplo-ft-2020-3/view;https://drive.google.com/file/d/exemplo-talao-x08/view
+X09;2020-08-01;2020-08;Receita;Indemnização de seguro;;;;Seguradora de exemplo;;60.00;;;;;;Reembolso do sinistro;;

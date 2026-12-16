@@ -153,8 +153,9 @@ para quem tiver o link.
 ### Publicar as contas em pormenor
 
 Além dos totais da folha, o Portal mostra as contas de um ano em pormenor:
-o investimento nos botes e o excedente das atividades, o resultado e o
-balanço, o que falta receber e pagar, a caixa, para que
+a conservação dos botes e o resultado da atividade corrente, a
+demonstração dos resultados e o balanço com os indicadores, o que falta
+receber e pagar, os recebimentos e pagamentos, para que
 serviu o dinheiro, os apoios públicos um a um e o livro de despesas,
 pagamento a pagamento. Essas contas não se escrevem à mão: saem da
 contabilidade do clube em cinco ficheiros CSV por ano, que se põem na
@@ -168,13 +169,43 @@ pasta **Contas em pormenor** do Drive.
 | `posicao-caixa-2026.csv`     | As contas de dinheiro: a 1 de janeiro e no fim    |
 | `obras-botes-2026.csv`       | As obras dos botes, uma por linha, e quem as paga |
 
-A página abre pelo que se investiu nos botes e por quem pagou: os apoios
-(a coluna `botes_do_ano` do ficheiro dos apoios), o seguro (as obras com
-`Seguro` na coluna `apoio`) e os donativos (os valores a receber com
-`donativos-botes` na coluna `para`, mais as receitas do livro numa rubrica
-começada por «Donativos»). O que sobra são meios próprios do clube. O
-ficheiro das obras pode trazer o plano dos anos seguintes: só contam as
-linhas com o ano do ficheiro na coluna `ano`.
+A página abre pelo que se gastou na conservação dos botes e por quem a
+financiou: os subsídios (a coluna `botes_do_ano` do ficheiro dos apoios),
+o seguro (as obras com `Seguro` na coluna `apoio`) e os donativos (os
+valores a receber com `donativos-botes` na coluna `para`, mais as receitas
+do livro numa rubrica começada por «Donativos»). O que sobra é
+autofinanciamento do clube. O ficheiro das obras pode trazer o plano dos
+anos seguintes: só contam as linhas com o ano do ficheiro na coluna `ano`.
+
+Os termos e as linhas são os do modelo de contas das entidades do setor não
+lucrativo (Portaria n.º 220/2015). Para isso, o site conta com estas
+colunas:
+
+- Em `por-pagar-receber`: `conta`, a linha do balanço («Créditos a
+  receber», «Associados e doadores», «Fornecedores», «Estado e outros entes
+  públicos», «Outros passivos correntes»); `rotulo`, o texto curto que
+  aparece nessa linha (sem ele, aparece o nome de quem); e `dr`, a linha da
+  demonstração dos resultados (`subsidios`, `cmvmc` ou `outros-gastos`; o
+  resto conta como vendas ou como fornecimentos e serviços externos). Uma
+  linha sem `conta` recusa o ano: o valor entrava no total do balanço sem
+  aparecer em linha nenhuma.
+- No `livro`, a linha da demonstração dos resultados decide-se pela
+  `rubrica` das receitas (as começadas por «Apoios» ou «Donativos» são
+  subsídios e doações; as começadas por «Indemniza» são outros rendimentos)
+  e pela `finalidade` das despesas («Comida e bebida para vender na festa»
+  é custo das mercadorias; «Filiações, inscrições e licenças desportivas» e
+  «Licenças, taxas e policiamento de eventos» são outros gastos). As vendas
+  e os fornecimentos saem por diferença. Se a contabilidade mudar estes
+  nomes, têm de mudar também em `src/lib/apuramento.ts`.
+- No `livro`, `pdf` e `pdf_talao`: as ligações aos comprovativos no
+  arquivo do clube, no Drive. `pdf` traz uma ligação por documento, pela
+  ordem das referências da coluna `documento` (separadas por « + »), com
+  as ligações separadas por um espaço; `pdf_talao` traz a do talão de
+  pagamento. No livro de despesas do site, cada referência abre o seu PDF
+  noutro separador. O site só mostra as ligações: não guarda nem copia os
+  PDF, e cada um só abre a quem tiver acesso ao ficheiro no Drive. Uma
+  ligação que não seja do Google Drive recusa o ano. As duas colunas são
+  facultativas: sem elas, o livro aparece sem ligações.
 
 - Os ficheiros são separados por ponto e vírgula, com os decimais por
   ponto. Não os abra no Excel para os gravar por cima: troca os decimais.

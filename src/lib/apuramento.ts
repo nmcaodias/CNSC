@@ -13,11 +13,18 @@
  *   paga, e um apoio recebido e ainda por gastar é dívida, não rendimento.
  * - A caixa é só o dinheiro que entrou e saiu, e tem de fechar com o banco.
  *
- * O resultado lê-se em dois andares, que dão o mesmo número: o excedente
- * das atividades (tudo menos as obras dos botes) e, por baixo, o
- * investimento nos botes com quem o paga. O que os apoios, o seguro e os
- * donativos não cobrem são meios próprios do Clube, e o excedente menos
- * esses meios próprios é o resultado do ano.
+ * O resultado mostra-se de duas maneiras, que dão o mesmo número:
+ *
+ * - Pelas linhas do modelo das entidades do setor não lucrativo (Portaria
+ *   n.º 220/2015, demonstração dos resultados por naturezas). A linha de
+ *   cada movimento decide-se pela rubrica (receitas) e pela finalidade
+ *   (despesas); as vendas e os fornecimentos saem por diferença, para a
+ *   soma das linhas dar sempre o resultado.
+ * - Em dois andares: o resultado da atividade corrente (tudo menos a
+ *   conservação dos botes) e, por baixo, a conservação dos botes com quem
+ *   a financia. O que os subsídios, o seguro e os donativos não cobrem é
+ *   autofinanciamento do Clube, e o resultado corrente menos esse
+ *   autofinanciamento é o resultado líquido do período.
  *
  * Todos os valores em cêntimos, para as somas darem certo.
  */
@@ -40,8 +47,15 @@ export type Movimento = {
   estado: string;
   /** A referência dos documentos ligados: "FT 2026/12 + RC 2026/7". */
   documento: string;
+  /**
+   * As ligações aos PDF dos documentos, uma por referência e pela mesma
+   * ordem. Abrem no arquivo do Clube, a quem lá tiver acesso.
+   */
+  pdfs: string[];
   /** Há talão do pagamento no arquivo. */
   talao: boolean;
+  /** As ligações aos PDF dos talões de pagamento. */
+  pdfsDoTalao: string[];
   /** Para que serviu o dinheiro. */
   finalidade: string;
   descricao: string;
@@ -57,7 +71,65 @@ export type Compromisso = {
   estado: string;
   /** Para que é o dinheiro, quando tem destino: "donativos-botes". */
   para: string;
+  /** A linha do balanço: "Fornecedores", "Créditos a receber". */
+  conta: string;
+  /** O texto curto da linha do balanço; sem ele, vale o nome de quem. */
+  rotulo: string;
+  /**
+   * A linha da demonstração dos resultados: "subsidios", "cmvmc" ou
+   * "outros-gastos". Qualquer outra coisa cai nas vendas (a receber) ou
+   * nos fornecimentos e serviços externos (a pagar).
+   */
+  dr: string;
 };
+
+/** As contas do balanço pela ordem do modelo; as outras vêm a seguir. */
+const CONTAS_DO_ATIVO = ["Créditos a receber", "Associados e doadores"];
+/** No passivo, estas vêm antes dos diferimentos; as outras, depois. */
+const CONTAS_ANTES_DOS_DIFERIMENTOS = [
+  "Fornecedores",
+  "Estado e outros entes públicos",
+];
+
+/** Os valores a receber, pela ordem das linhas do balanço. */
+export function creditos(compromissos: Compromisso[]): Compromisso[] {
+  const lugar = (c: Compromisso) => {
+    const i = CONTAS_DO_ATIVO.indexOf(c.conta);
+    return i < 0 ? CONTAS_DO_ATIVO.length : i;
+  };
+  return compromissos
+    .filter((c) => c.sentido === "A receber")
+    .sort((a, b) => lugar(a) - lugar(b));
+}
+
+/** Os valores a pagar: os que vêm antes e depois dos diferimentos. */
+export function dividas(compromissos: Compromisso[]): {
+  antes: Compromisso[];
+  depois: Compromisso[];
+} {
+  const aPagar = compromissos.filter((c) => c.sentido === "A pagar");
+  const primeiro = (c: Compromisso) =>
+    CONTAS_ANTES_DOS_DIFERIMENTOS.includes(c.conta);
+  return {
+    antes: CONTAS_ANTES_DOS_DIFERIMENTOS.flatMap((conta) =>
+      aPagar.filter((c) => c.conta === conta),
+    ),
+    depois: aPagar.filter((c) => !primeiro(c)),
+  };
+}
+
+/**
+ * As finalidades de despesa e as rubricas de receita que decidem a linha
+ * da demonstração dos resultados. São os nomes que a contabilidade do
+ * Clube usa no livro: se mudarem lá, mudam aqui.
+ */
+const MERCADORIAS = ["Comida e bebida para vender na festa"];
+const OUTROS_GASTOS = [
+  "Filiações, inscrições e licenças desportivas",
+  "Licenças, taxas e policiamento de eventos",
+];
+const RUBRICA_DE_SUBSIDIO = /^(Apoios|Donativos)/;
+const RUBRICA_DE_INDEMNIZACAO = /^Indemniza/;
 
 /** Um valor a receber com este destino é um donativo para os botes. */
 export const DONATIVOS_PARA_OS_BOTES = "donativos-botes";
@@ -168,6 +240,36 @@ export type Apuramento = {
   /** Os gastos sem as obras dos botes. */
   gastosDasAtividades: number;
   excedente: number;
+  /** O resultado se os donativos prometidos não chegarem a entrar. */
+  semDonativosPorReceber: number;
+  /**
+   * As linhas da demonstração dos resultados por naturezas. Os gastos vêm
+   * em valor positivo; quem mostra é que lhes põe o sinal.
+   */
+  naturezas: {
+    vendas: number;
+    subsidios: number;
+    mercadorias: number;
+    /** Fornecimentos e serviços externos: conservação dos botes. */
+    fseDosBotes: number;
+    /** Fornecimentos e serviços externos: os restantes. */
+    fseRestantes: number;
+    outrosRendimentos: number;
+    outrosGastos: number;
+    /** Resultado antes de depreciações, financiamento e impostos. */
+    antesDeJuros: number;
+  };
+  /** Indicadores, de 0 a 1 (a liquidez é um quociente); nulo sem divisor. */
+  indicadores: {
+    /** Subsídio, seguro e donativos a dividir pelo gasto com os botes. */
+    financiamentoExterno: number | null;
+    /** Fundos patrimoniais a dividir pelo total do ativo. */
+    autonomia: number | null;
+    /** Caixa e depósitos a dividir pelas dívidas, sem os diferimentos. */
+    liquidez: number | null;
+    /** Subsídios e doações a dividir pelos rendimentos do período. */
+    pesoDosSubsidios: number | null;
+  };
   // Balanço
   /** Apoios já recebidos e ainda por gastar. */
   porAplicar: number;
@@ -261,6 +363,39 @@ export function apurar(c: ContasEmPormenor): Apuramento {
   const rendimentosDasAtividades = rendimentos - deFora;
   const gastosDasAtividades = gastos - investimento;
 
+  // Por naturezas: cada rubrica de receita e cada finalidade de despesa na
+  // sua linha do modelo. As contas do ano anterior ficam de fora.
+  const doPeriodo = c.movimentos.filter((m) => m.rubrica !== anterior);
+  const doLivro = (
+    sentido: Movimento["sentido"],
+    serve: (m: Movimento) => boolean,
+  ) =>
+    somar(
+      doPeriodo.filter((m) => m.sentido === sentido && serve(m)),
+      (m) => m.centimos,
+    );
+  const porLiquidar = (dr: string) =>
+    somar(
+      c.compromissos.filter((x) => x.dr === dr),
+      (x) => x.centimos,
+    );
+  const subsidios =
+    doLivro("Receita", (m) => RUBRICA_DE_SUBSIDIO.test(m.rubrica)) +
+    porLiquidar("subsidios") +
+    deAntes -
+    paraDepois;
+  const outrosRendimentos = doLivro("Receita", (m) =>
+    RUBRICA_DE_INDEMNIZACAO.test(m.rubrica),
+  );
+  const mercadorias =
+    doLivro("Despesa", (m) => MERCADORIAS.includes(m.finalidade)) +
+    porLiquidar("cmvmc");
+  const outrosGastos =
+    doLivro("Despesa", (m) => OUTROS_GASTOS.includes(m.finalidade)) +
+    porLiquidar("outros-gastos");
+  const fse = gastos - mercadorias - outrosGastos;
+  const razao = (parte: number, todo: number) => (todo ? parte / todo : null);
+
   return {
     recebido,
     aReceber,
@@ -282,6 +417,23 @@ export function apurar(c: ContasEmPormenor): Apuramento {
     rendimentosDasAtividades,
     gastosDasAtividades,
     excedente: rendimentosDasAtividades - gastosDasAtividades,
+    semDonativosPorReceber: resultado - donativosPorReceber,
+    naturezas: {
+      vendas: rendimentos - subsidios - outrosRendimentos - juros,
+      subsidios,
+      mercadorias,
+      fseDosBotes: investimento,
+      fseRestantes: fse - investimento,
+      outrosRendimentos,
+      outrosGastos,
+      antesDeJuros: resultado - juros,
+    },
+    indicadores: {
+      financiamentoExterno: razao(deFora, investimento),
+      autonomia: razao(fundos, ativo),
+      liquidez: razao(dinheiro, aPagar),
+      pesoDosSubsidios: razao(subsidios, rendimentos),
+    },
     porAplicar,
     dinheiro,
     ativo,
@@ -304,6 +456,8 @@ export type Caixa = {
   documentado: number;
   /** Pagamentos ainda sem o documento todo. */
   emFalta: number;
+  /** Pagamentos com pelo menos um PDF ligado, do documento ou do talão. */
+  comPdf: number;
   /** AAAA-MM-DD: o dia mais recente a que os saldos dizem respeito. */
   data: string;
 };
@@ -327,6 +481,9 @@ export function fazerCaixa(c: ContasEmPormenor): Caixa {
     pagamentos: despesas.length,
     documentado: somar(despesas, (m) => m.documentado),
     emFalta: despesas.filter((m) => m.estado !== "Documentado").length,
+    comPdf: despesas.filter(
+      (m) => m.pdfs.some(Boolean) || m.pdfsDoTalao.length > 0,
+    ).length,
     data: c.dinheiro.reduce((max, d) => (d.data > max ? d.data : max), ""),
   };
 }

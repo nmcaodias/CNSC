@@ -3,15 +3,21 @@
 /**
  * As contas de um ano em pormenor, no Portal da transparência.
  *
- * Abre pelo que o clube fez com o dinheiro: o investimento nos botes e o
- * excedente das atividades, e só depois o resultado do ano, que é um menos
- * o outro. Nada se esconde: o resultado continua no topo e as contas linha
- * a linha ficam recolhidas por baixo.
+ * Abre pelo que o clube fez com o dinheiro: a conservação e reparação dos
+ * botes e o resultado da atividade corrente, e só depois o resultado
+ * líquido do período, que é um menos a parte do outro que o clube financia.
  *
- * Depois, pela ordem em que se leem as contas de uma associação: o
- * resultado e o balanço (pelo acréscimo), o que falta receber e pagar, a caixa
- * (à parte: só o dinheiro que entrou e saiu), para que serviu o dinheiro,
- * os apoios públicos um a um e o livro de despesas, pagamento a pagamento.
+ * Os termos são os do modelo de contas das entidades do setor não
+ * lucrativo (Portaria n.º 220/2015): demonstração dos resultados por
+ * naturezas, balanço por ativo, fundos patrimoniais e passivo, e mapa de
+ * recebimentos e pagamentos. Nos resultados diz-se "rendimentos e gastos";
+ * na caixa, "recebimentos e pagamentos".
+ *
+ * Depois, pela ordem em que se leem as contas de uma associação: as
+ * demonstrações (pelo acréscimo) com os indicadores, o que falta receber e
+ * pagar, os recebimentos e pagamentos (à parte: só o dinheiro que entrou e
+ * saiu), para que serviu o dinheiro, os apoios públicos um a um e o livro
+ * de despesas, pagamento a pagamento, com a ligação a cada comprovativo.
  *
  * As contas fazem-se em `src/lib/apuramento.ts`; aqui só se mostram.
  * Receitas a azul-escuro e despesas a azul-claro, como no painel dos
@@ -22,6 +28,8 @@
 import { useState, type ReactNode } from "react";
 import {
   apurar,
+  creditos,
+  dividas,
   fazerCaixa,
   filtrarLivro,
   porAtividade,
@@ -29,6 +37,7 @@ import {
   POR_CLASSIFICAR,
   receitaPorOrigem,
   SEM_FILTRO,
+  type Compromisso,
   type ContasEmPormenor,
   type FiltroDoLivro,
   type Grupo,
@@ -50,6 +59,11 @@ const percentagem = new Intl.NumberFormat("pt-PT", {
   maximumFractionDigits: 0,
 });
 
+const quociente = new Intl.NumberFormat("pt-PT", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
 /** Euros com o sinal de menos tipográfico nos negativos. */
 const euros = (centimos: number) =>
   `${centimos < 0 ? "−" : ""}${formatarEuros(Math.abs(centimos))}`;
@@ -67,12 +81,12 @@ const enumerar = (itens: string[]) =>
     ? itens.join("")
     : `${itens.slice(0, -1).join(", ")} e ${itens.at(-1)}`;
 
-const maiuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const minuscula = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 const seccoes = [
-  ["resultado", "Resultado e balanço"],
+  ["resultado", "Resultados e balanço"],
   ["por-receber-e-pagar", "Por receber e pagar"],
-  ["caixa", "A caixa"],
+  ["caixa", "Recebimentos e pagamentos"],
   ["dinheiro", "Para que serviu o dinheiro"],
   ["atividades", "Atividade a atividade"],
   ["apoios", "Apoios públicos"],
@@ -112,51 +126,77 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
     document.getElementById("livro")?.scrollIntoView({ block: "start" });
   };
 
-  // Quem pagou as obras dos botes: só entra quem pôs dinheiro.
+  // Quem financia a conservação dos botes: só entra quem pôs dinheiro.
   const deFora = a.investimento - a.meiosProprios;
-  const quemPagou: [nome: string, centimos: number][] = [
-    ["apoios públicos", a.apoioAosBotes],
-    ["seguro", a.seguro],
+  const quemFinancia: [nome: string, centimos: number][] = [
+    ["subsídios", a.apoioAosBotes],
+    ["indemnização de seguro", a.seguro],
     ["donativos", a.donativos],
   ];
-  const fontes = quemPagou.filter(([, centimos]) => centimos > 0);
+  const fontes = quemFinancia.filter(([, centimos]) => centimos > 0);
   const apoiosAosBotes = contas.apoios
     .filter((x) => x.botesDoAno > 0)
     .map((x) => x.apoio);
-  const reservado = `reservados para obras de ${ano + 1}`;
+  const liquido = `Resultado líquido do período${provisorio ? ", provisório" : ""}`;
+  const { naturezas, indicadores } = a;
+  const aPagar = dividas(contas.compromissos);
 
   const totais = [
     {
-      rotulo: `Investido nos botes em ${ano}`,
+      rotulo: `Conservação e reparação dos botes, ${ano}`,
       valor: euros(a.investimento),
       nota:
         a.investimento > 0
-          ? maiuscula(
-              enumerar(
-                [
-                  ...fontes,
-                  ["meios próprios do clube", a.meiosProprios] as const,
-                ].map(([nome, centimos]) => `${nome} ${euros(centimos)}`),
-              ),
-            )
-          : "Sem obras faturadas neste ano",
+          ? `Financiamento: ${enumerar(
+              [
+                ...fontes,
+                ["autofinanciamento do clube", a.meiosProprios] as const,
+              ].map(([nome, centimos]) => `${nome} ${euros(centimos)}`),
+            )}`
+          : "Sem obras faturadas neste período",
     },
     {
-      rotulo: "Excedente das atividades",
+      rotulo: "Resultado da atividade corrente",
       valor: euros(a.excedente),
-      nota: `Tudo menos as obras dos botes: rendimentos de ${euros(a.rendimentosDasAtividades)} e gastos de ${euros(a.gastosDasAtividades)}`,
+      nota: `Antes da conservação dos botes: rendimentos de ${euros(a.rendimentosDasAtividades)} e gastos de ${euros(a.gastosDasAtividades)}`,
     },
     {
-      rotulo: "Resultado do ano",
+      rotulo: liquido,
       valor: euros(a.resultado),
-      nota: `${a.meiosProprios > 0 ? "Depois de o clube pôr meios próprios nos botes. " : ""}No total: rendimentos de ${euros(a.rendimentos)} e gastos de ${euros(a.gastos)}`,
+      nota: `Rendimentos de ${euros(a.rendimentos)} e gastos de ${euros(a.gastos)}${a.donativosPorReceber > 0 ? `. Inclui ${euros(a.donativosPorReceber)} de donativos ainda por receber` : ""}`,
     },
     {
-      rotulo: `Dinheiro do clube, ${naData}`,
+      rotulo: `Caixa e depósitos bancários, ${naData}`,
       valor: euros(a.dinheiro),
-      nota: `Contas no banco e caixa em numerário${a.porAplicar > 0 ? `. Inclui ${euros(a.porAplicar)} de apoios já recebidos, ${reservado}` : ""}`,
+      nota: `Contas no banco e numerário${a.porAplicar > 0 ? `. Inclui ${euros(a.porAplicar)} de subsídios recebidos e ainda por reconhecer, afetos a obras por fazer` : ""}`,
     },
   ];
+
+  const osIndicadores: [rotulo: string, valor: string, conta: string][] = [];
+  if (indicadores.financiamentoExterno !== null)
+    osIndicadores.push([
+      "Financiamento externo da conservação dos botes",
+      percentagem.format(indicadores.financiamentoExterno),
+      "Subsídios, seguro e donativos a dividir pelo gasto com os botes",
+    ]);
+  if (indicadores.autonomia !== null)
+    osIndicadores.push([
+      "Autonomia financeira",
+      percentagem.format(indicadores.autonomia),
+      "Fundos patrimoniais a dividir pelo total do ativo",
+    ]);
+  if (indicadores.liquidez !== null)
+    osIndicadores.push([
+      "Liquidez imediata",
+      quociente.format(indicadores.liquidez),
+      "Caixa e depósitos a dividir pelas dívidas a pagar, sem os diferimentos",
+    ]);
+  if (indicadores.pesoDosSubsidios !== null)
+    osIndicadores.push([
+      "Peso dos subsídios e doações",
+      percentagem.format(indicadores.pesoDosSubsidios),
+      "Subsídios, doações e legados a dividir pelos rendimentos do período",
+    ]);
 
   return (
     <div>
@@ -198,10 +238,10 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
         {a.investimento > 0
           ? `Em ${ano} o clube investiu ${euros(a.investimento)} na conservação e reparação dos botes baleeiros${
               deFora > 0
-                ? `, ${percentagem.format(deFora / a.investimento)} com ${enumerar(fontes.map(([nome]) => nome))}`
+                ? `, ${percentagem.format(deFora / a.investimento)} com financiamento externo: ${enumerar(fontes.map(([nome]) => nome))}`
                 : ""
-            }. As atividades deram um excedente de ${euros(a.excedente)} e o ano fecha com um resultado de ${euros(a.resultado)}.`
-          : `Em ${ano} o clube teve ${euros(a.rendimentos)} de rendimentos e ${euros(a.gastos)} de gastos: um resultado de ${euros(a.resultado)}.`}
+            }. A atividade corrente deu um resultado de ${euros(a.excedente)} e o resultado líquido do período${provisorio ? ", provisório," : ""} é de ${euros(a.resultado)}.`
+          : `Em ${ano} o clube teve ${euros(a.rendimentos)} de rendimentos e ${euros(a.gastos)} de gastos: um resultado líquido${provisorio ? ", provisório," : ""} de ${euros(a.resultado)}.`}
         {caixa.data && ` Contas até ${formatarData(caixa.data)}.`}
       </p>
 
@@ -244,46 +284,97 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
         ))}
       </dl>
 
-      {/* 1 e 2. Resultado e balanço, pelo acréscimo */}
+      {/* 1 e 2. Resultados e balanço, pelo acréscimo */}
       <Bloco
         id="resultado"
-        titulo="As contas do ano"
-        texto={`O resultado conta o que é de ${ano}: o que foi faturado ou é devido, recebido ou não, pago ou não, e cada apoio no ano da despesa que paga. O balanço diz o que o clube tem e o que deve. A caixa é outra conta, mais abaixo: só o dinheiro que entrou e saiu.`}
+        titulo={`Demonstrações financeiras de ${ano}`}
+        texto="Em regime de acréscimo: os rendimentos e os gastos contam no período a que respeitam, recebidos ou não, pagos ou não, e cada subsídio é reconhecido no período do gasto que financia. O balanço mostra o ativo, o passivo e os fundos patrimoniais. Os recebimentos e pagamentos estão à parte, mais abaixo."
       >
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <Subtitulo>
-              Resultado de {ano}
-              {provisorio && ", provisório"}: as atividades e o investimento nos
-              botes
+              Demonstração dos resultados por naturezas, {ano}
+              {provisorio && " (provisória)"}
             </Subtitulo>
             <Ponte
               linhas={[
+                ["Vendas e serviços prestados", euros(naturezas.vendas)],
                 [
-                  "Rendimentos das atividades e do funcionamento",
+                  "Subsídios, doações e legados à exploração",
+                  euros(naturezas.subsidios),
+                ],
+                [
+                  "Custo das mercadorias vendidas e das matérias consumidas: comida e bebida para vender",
+                  euros(-naturezas.mercadorias),
+                ],
+                [
+                  "Fornecimentos e serviços externos: conservação e reparação dos botes",
+                  euros(-naturezas.fseDosBotes),
+                ],
+                [
+                  "Fornecimentos e serviços externos: restantes",
+                  euros(-naturezas.fseRestantes),
+                ],
+                [
+                  "Outros rendimentos: indemnizações de seguro",
+                  euros(naturezas.outrosRendimentos),
+                ],
+                [
+                  "Outros gastos: filiações, taxas e licenças",
+                  euros(-naturezas.outrosGastos),
+                ],
+                [
+                  "Resultado antes de depreciações, gastos de financiamento e impostos",
+                  euros(naturezas.antesDeJuros),
+                  "soma",
+                ],
+                ["Juros e rendimentos similares obtidos", euros(a.juros)],
+                [liquido, euros(a.resultado), "total"],
+              ]}
+            />
+            <Nota>
+              Linhas do modelo das entidades do setor não lucrativo. Sem
+              depreciações, porque os botes e o equipamento ainda não estão
+              inventariados
+              {provisorio &&
+                ", e antes do apuramento do imposto sobre o rendimento"}
+              .
+              {a.donativosPorReceber > 0 &&
+                ` Os subsídios e doações incluem ${euros(a.donativosPorReceber)} de donativos prometidos e ainda por receber; sem eles, o resultado seria de ${euros(a.semDonativosPorReceber)}.`}
+            </Nota>
+
+            <div className="mt-10">
+              <Subtitulo>
+                Leitura do resultado: atividade corrente e conservação dos botes
+              </Subtitulo>
+            </div>
+            <Ponte
+              linhas={[
+                [
+                  "Rendimentos da atividade corrente",
                   euros(a.rendimentosDasAtividades),
                 ],
                 [
-                  "Menos: gastos das atividades e do funcionamento",
+                  "Menos: gastos da atividade corrente",
                   euros(a.gastosDasAtividades),
                 ],
-                ["Excedente das atividades", euros(a.excedente), "soma"],
+                ["Resultado da atividade corrente", euros(a.excedente), "soma"],
                 [
-                  "Investimento na conservação e reparação dos botes",
+                  "Conservação e reparação dos botes, gasto do período",
                   euros(a.investimento),
                 ],
                 [
                   apoiosAosBotes.length === 1
-                    ? `Menos: pago pelo apoio ${apoiosAosBotes[0]}`
+                    ? `Menos: subsídio ${apoiosAosBotes[0]}`
                     : apoiosAosBotes.length > 1
-                      ? `Menos: pago pelos apoios ${enumerar(apoiosAosBotes)}`
-                      : "Menos: pago por apoios públicos",
+                      ? `Menos: subsídios ${enumerar(apoiosAosBotes)}`
+                      : "Menos: subsídios",
                   euros(a.apoioAosBotes),
                 ],
                 ...(a.seguro > 0
                   ? [
                       [
-                        "Menos: pago pelo seguro",
+                        "Menos: indemnização de seguro",
                         euros(a.seguro),
                       ] as LinhaDaPonte,
                     ]
@@ -291,33 +382,31 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                 ...(a.donativos > 0
                   ? [
                       [
-                        "Menos: donativos de sócios e simpatizantes para os botes",
+                        "Menos: donativos consignados aos botes",
                         euros(a.donativos),
                       ] as LinhaDaPonte,
                     ]
                   : []),
                 [
-                  "Meios próprios que o clube pôs nos botes",
+                  "Autofinanciamento do clube na conservação dos botes",
                   euros(a.meiosProprios),
                   "soma",
                 ],
                 [
-                  "Resultado do ano: excedente menos os meios próprios postos nos botes",
+                  "Resultado líquido do período: resultado corrente menos autofinanciamento",
                   euros(a.resultado),
                   "total",
                 ],
               ]}
             />
             <Nota>
-              O excedente das atividades paga a parte das obras que os apoios, o
-              seguro e os donativos não cobrem; o que sobra é o resultado do
-              ano.
-              {a.donativosPorReceber > 0 &&
-                ` Dos donativos, ${euros(a.donativosPorReceber)} estão prometidos e ainda por receber.`}
+              É o mesmo resultado, lido de outra maneira: a atividade corrente
+              financia a parte da conservação dos botes que os subsídios, o
+              seguro e os donativos não cobrem.
             </Nota>
 
             <Recolhido
-              titulo="Rendimentos e gastos do ano, linha a linha"
+              titulo="Reconciliação entre a caixa e o resultado"
               className="mt-6"
             >
               <Ponte
@@ -328,11 +417,11 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                     euros(a.aReceber),
                   ],
                   [
-                    `Mais: apoio recebido em anos anteriores, para despesa de ${ano}`,
+                    `Mais: subsídio recebido em anos anteriores, para gastos de ${ano}`,
                     euros(a.deAntes),
                   ],
                   [
-                    `Menos: apoio recebido em ${ano}, para despesa de anos seguintes`,
+                    `Menos: subsídio recebido em ${ano}, para gastos de anos seguintes`,
                     euros(a.paraDepois),
                   ],
                   ["Mais: juros dos depósitos", euros(a.juros)],
@@ -347,7 +436,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                   ],
                   [`Gastos de ${ano}`, euros(a.gastos), "soma"],
                   [
-                    "Resultado do ano: rendimentos menos gastos",
+                    "Resultado líquido do período: rendimentos menos gastos",
                     euros(a.resultado),
                     "total",
                   ],
@@ -355,97 +444,139 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
               />
               <Nota>
                 Ficam de fora {euros(a.doAnoAnterior)} de contas de {ano - 1}{" "}
-                pagas este ano. Cada apoio conta no ano da despesa que paga, e
-                não no ano em que o dinheiro entra.
+                pagas este ano. Cada subsídio é reconhecido no período do gasto
+                que financia, e não quando o dinheiro entra.
                 {a.porAplicar > 0 &&
-                  ` Dos apoios já recebidos há ${euros(a.porAplicar)} ${reservado}.`}
+                  ` Dos subsídios já recebidos há ${euros(a.porAplicar)} por reconhecer, afetos a obras por fazer.`}
               </Nota>
             </Recolhido>
           </div>
 
           <div id="balanco" className="scroll-mt-24">
             <Subtitulo>
-              Balanço de {ano}
-              {provisorio && ", provisório"}: o que o clube tem e o que deve
+              Balanço{" "}
+              {caixa.data ? `em ${formatarData(caixa.data)}` : `de ${ano}`}
+              {provisorio && " (provisório)"}
             </Subtitulo>
+            <p className="rotulo mt-6">Ativo</p>
             <Ponte
+              junto
               linhas={[
+                [
+                  "Bens do património histórico e cultural e ativos fixos tangíveis",
+                  "por inventariar",
+                ],
+                ...creditos(contas.compromissos).map((c): LinhaDaPonte => [
+                  `${c.conta}: ${c.rotulo || c.quem}`,
+                  euros(c.centimos),
+                ]),
                 ...contas.dinheiro.map((d): LinhaDaPonte => [
-                  d.onde,
+                  `Caixa e depósitos bancários: ${minuscula(d.onde)}`,
                   euros(d.fim),
                 ]),
-                ...contas.compromissos
-                  .filter((c) => c.sentido === "A receber")
-                  .map((c): LinhaDaPonte => [
-                    `A receber: ${c.quem}`,
-                    euros(c.centimos),
-                  ]),
-                ["Botes, velas e equipamento", "ainda sem valor no balanço"],
-                ["O que o clube tem", euros(a.ativo), "soma"],
-                ...contas.compromissos
-                  .filter((c) => c.sentido === "A pagar")
-                  .map((c): LinhaDaPonte => [
-                    `A pagar: ${c.quem}`,
-                    euros(c.centimos),
-                  ]),
-                ...contas.apoios
-                  .filter((x) => x.recebido > 0 && x.porJustificar > 0)
-                  .map((x): LinhaDaPonte => [
-                    `Apoio já recebido, reservado para obras de ${ano + 1}: ${x.apoio}`,
-                    euros(x.porJustificar),
-                  ]),
+                ["Total do ativo", euros(a.ativo), "soma"],
+              ]}
+            />
+            <p className="rotulo mt-8">Fundos patrimoniais</p>
+            <Ponte
+              junto
+              linhas={[
                 [
-                  "O que o clube deve ou tem reservado",
-                  euros(a.passivo),
-                  "soma",
+                  "Fundos e resultados transitados, a 1 de janeiro",
+                  euros(a.fundosNoInicio),
                 ],
-                [
-                  "Fundos do clube: o que tem menos o que deve",
-                  euros(a.fundos),
-                  "soma",
-                ],
-                ["Fundos a 1 de janeiro", euros(a.fundosNoInicio)],
-                ["Mais: resultado do ano", euros(a.resultado)],
                 ...(a.acerto !== 0
                   ? [
                       [
-                        "Mais: acerto de saldos iniciais, por confirmar",
+                        "Ajustamento de saldos iniciais, por confirmar",
                         euros(a.acerto),
                       ] as LinhaDaPonte,
                     ]
                   : []),
-                ["Fundos do clube, conferidos", euros(a.fundos), "total"],
+                ["Resultado líquido do período", euros(a.resultado)],
+                ["Total dos fundos patrimoniais", euros(a.fundos), "soma"],
+              ]}
+            />
+            <p className="rotulo mt-8">Passivo</p>
+            <Ponte
+              junto
+              linhas={[
+                ...aPagar.antes.map(linhaDoPassivo),
+                ...contas.apoios
+                  .filter((x) => x.recebido > 0 && x.porJustificar > 0)
+                  .map((x): LinhaDaPonte => [
+                    `Diferimentos: subsídio recebido por reconhecer, ${x.apoio}`,
+                    euros(x.porJustificar),
+                  ]),
+                ...aPagar.depois.map(linhaDoPassivo),
+                ["Total do passivo", euros(a.passivo), "soma"],
+                [
+                  "Total dos fundos patrimoniais e do passivo",
+                  euros(a.ativo),
+                  "total",
+                ],
               ]}
             />
             <Nota>
-              Conta tudo o que está faturado e os apoios contratados do ano, que
-              são um crédito mesmo sem terem entrado. Os apoios já recebidos e
-              ainda por gastar estão {reservado}: contam como compromisso até a
-              obra estar feita. Os botes, as velas e o equipamento ainda não têm
-              valor no balanço; quando o inventário estiver feito, somam ao que
-              o clube tem.
+              Um subsídio contratado do período é um crédito a receber, mesmo
+              sem ter entrado. Os subsídios já recebidos e ainda por aplicar
+              ficam em diferimentos: só passam a rendimento quando a obra for
+              feita. Os botes, as velas e o equipamento estão por inventariar e
+              por isso não têm valor no ativo.
+              {a.acerto !== 0 &&
+                " O ajustamento de saldos iniciais confirma-se com os extratos do ano anterior; se forem juros, passa a rendimento do período."}
             </Nota>
           </div>
         </div>
+
+        {osIndicadores.length > 0 && (
+          <div id="indicadores" className="mt-12 scroll-mt-24">
+            <Subtitulo>Indicadores</Subtitulo>
+            <dl className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+              {osIndicadores.map(([rotulo, valor, conta]) => (
+                <div key={rotulo}>
+                  <dt className="text-[0.875rem] leading-snug text-tinta-500">
+                    {rotulo}
+                  </dt>
+                  <dd className="mt-1 text-xl font-medium tracking-tight whitespace-nowrap tabular-nums">
+                    {valor}
+                  </dd>
+                  <dd className="mt-1 text-[0.8125rem] leading-snug text-tinta-500">
+                    {conta}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
       </Bloco>
 
       {/* 3. O que falta receber e pagar */}
       <Bloco
         id="por-receber-e-pagar"
-        titulo="O que falta receber e pagar"
-        texto={`O que é de ${ano} e ainda não passou pelo banco nem pela caixa. Entra no resultado e no balanço, não entra na caixa.`}
+        titulo="Créditos a receber e dívidas a pagar"
+        texto={`O que é de ${ano} e ainda não passou pelo banco nem pela caixa. Entra na demonstração dos resultados e no balanço, não entra nos recebimentos e pagamentos.`}
       >
         {contas.compromissos.length === 0 ? (
           <p className="text-tinta-500">Nada por receber nem por pagar.</p>
         ) : (
           <Tabela
-            legenda={`O que falta receber e pagar de ${ano}`}
-            colunas={["", "Quem", "O quê", "Valor", "Quando", "Estado"]}
-            numericas={[3]}
+            legenda={`Créditos a receber e dívidas a pagar de ${ano}`}
+            colunas={[
+              "",
+              "Conta do balanço",
+              "Quem",
+              "O quê",
+              "Valor",
+              "Quando",
+              "Estado",
+            ]}
+            numericas={[4]}
             linhas={contas.compromissos.map((c) => ({
               chave: c.id,
               celulas: [
                 c.sentido,
+                c.conta,
                 c.quem,
                 c.descricao,
                 euros(c.centimos),
@@ -457,37 +588,41 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
         )}
       </Bloco>
 
-      {/* 4. A caixa, à parte */}
+      {/* 4. Recebimentos e pagamentos, à parte */}
       <Bloco
         id="caixa"
-        titulo="A caixa: o dinheiro que entrou e saiu"
-        texto={`É outra conta. Em dinheiro, o clube recebeu ${euros(caixa.recebido)} e pagou ${euros(caixa.pago)} em ${plural(caixa.pagamentos, "pagamento", "pagamentos")}: uma diferença de ${euros(caixa.recebido - caixa.pago)}. Não é o resultado do ano, porque aqui entram contas de anos anteriores pagas este ano e não entra o que ainda falta receber e pagar. Serve para provar que as contas fecham com o banco.`}
+        titulo="Recebimentos e pagamentos: o regime de caixa"
+        texto={`É outra demonstração. Em dinheiro, o clube recebeu ${euros(caixa.recebido)} e pagou ${euros(caixa.pago)} em ${plural(caixa.pagamentos, "pagamento", "pagamentos")}: uma diferença de ${euros(caixa.recebido - caixa.pago)}. Não é o resultado do período, porque aqui entram contas de anos anteriores pagas este ano e não entra o que ainda falta receber e pagar. Serve para provar que as contas fecham com o banco.`}
       >
         <div>
           <div className="max-w-xl">
-            <Subtitulo>
-              Do dinheiro de 1 de janeiro ao de{" "}
-              {caixa.data ? formatarData(caixa.data) : "hoje"}
-            </Subtitulo>
+            <Subtitulo>Mapa de recebimentos e pagamentos</Subtitulo>
             <Ponte
               linhas={[
-                ["Dinheiro a 1 de janeiro", euros(caixa.inicio)],
-                ["Mais: recebimentos do ano", euros(caixa.recebido)],
-                ["Menos: pagamentos do ano", euros(caixa.pago)],
+                [
+                  "Saldo do ano anterior: caixa e depósitos a 1 de janeiro",
+                  euros(caixa.inicio),
+                ],
+                ["Mais: recebimentos do período", euros(caixa.recebido)],
+                ["Menos: pagamentos do período", euros(caixa.pago)],
                 ...(caixa.outros !== 0
                   ? [
                       [
-                        "Mais: juros e acertos, que não passam pelo livro",
+                        "Mais: juros e ajustamentos, que não passam pelo livro",
                         euros(caixa.outros),
                       ] as LinhaDaPonte,
                     ]
                   : []),
-                [`Dinheiro ${naData}`, euros(caixa.fim), "total"],
+                [
+                  `Saldo para o período seguinte: caixa e depósitos, ${naData}`,
+                  euros(caixa.fim),
+                  "total",
+                ],
               ]}
             />
             <Nota>
-              Da despesa paga, {euros(caixa.documentado)} têm fatura ou recibo
-              ligado ao pagamento
+              Dos pagamentos, {euros(caixa.documentado)} têm fatura ou recibo
+              ligado
               {caixa.pago > 0 &&
                 ` (${percentagem.format(caixa.documentado / caixa.pago)})`}
               .{" "}
@@ -498,9 +633,9 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
           </div>
 
           <div className="mt-12">
-            <Subtitulo>Onde está o dinheiro</Subtitulo>
+            <Subtitulo>Caixa e depósitos bancários, conta a conta</Subtitulo>
             <Tabela
-              legenda="Onde está o dinheiro do clube"
+              legenda="Caixa e depósitos bancários do clube"
               colunas={["Onde", "A 1 de janeiro", "Saldo", "Em", "Nota"]}
               numericas={[1, 2]}
               semQuebra={[3]}
@@ -534,7 +669,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
         </ul>
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <Subtitulo>Receita por origem</Subtitulo>
+            <Subtitulo>Recebimentos por origem</Subtitulo>
             <ul className="mt-5 space-y-4">
               {receitas.map((r) => (
                 <li key={r.nome}>
@@ -548,7 +683,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
             </ul>
           </div>
           <div>
-            <Subtitulo>Para que serviu o dinheiro</Subtitulo>
+            <Subtitulo>Pagamentos por finalidade</Subtitulo>
             <ListaDeFinalidades
               grupos={finalidades}
               escolher={(g) => verNoLivro({ finalidade: g.nome })}
@@ -625,7 +760,11 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
       <Bloco
         id="livro"
         titulo="Livro de despesas"
-        texto="Todos os pagamentos do ano, um por linha, com o que se comprou e a quem."
+        texto={`Todos os pagamentos do ano, um por linha, com o que se comprou e a quem.${
+          caixa.comPdf > 0
+            ? ` Na coluna Documento, cada fatura, recibo ou talão abre o seu PDF no arquivo do clube: ${caixa.comPdf} dos ${plural(caixa.pagamentos, "pagamento tem", "pagamentos têm")} pelo menos um. As ligações só abrem a quem tem acesso ao arquivo.`
+            : ""
+        }`}
       >
         <Livro
           movimentos={contas.movimentos}
@@ -644,28 +783,28 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
       >
         <ul className="mt-5 max-w-3xl list-disc space-y-2 pl-5 text-[0.9375rem] leading-relaxed text-tinta-700">
           <li>
-            Resultado do ano: rendimentos menos gastos, pelo que foi faturado ou
-            é devido, mesmo que ainda não tenha sido recebido ou pago. Um apoio
-            conta no ano da despesa que paga.
+            Resultado líquido do período: rendimentos menos gastos do ano, pelo
+            que foi faturado ou é devido, mesmo que ainda não tenha sido
+            recebido ou pago. Um subsídio é reconhecido no período do gasto que
+            financia.
           </li>
           <li>
-            Investimento nos botes: as obras faturadas no ano. A parte que os
-            apoios, o seguro e os donativos não pagam são meios próprios do
-            clube.
+            Conservação e reparação dos botes: é um gasto do período, não um
+            ativo. Só passa a ativo o que for registado no inventário.
           </li>
           <li>
-            Excedente das atividades: os rendimentos menos os gastos de tudo o
-            que não é obra nos botes. Tirando-lhe os meios próprios postos nos
-            botes, dá o resultado do ano.
+            Resultado da atividade corrente: o resultado antes da conservação
+            dos botes e do seu financiamento. Autofinanciamento: a parte da
+            conservação que o clube paga com o resultado da atividade corrente.
           </li>
           <li>
-            Balanço: o que o clube tem e o que deve ou tem reservado. A
-            diferença são os fundos do clube. Os botes, as velas e o equipamento
-            ainda não entram, porque estão por inventariar.
+            Balanço: o ativo é o que o clube tem, o passivo é o que deve e os
+            fundos patrimoniais são a diferença. Diferimentos: subsídios já
+            recebidos para obras ainda por fazer.
           </li>
           <li>
-            Caixa: só o dinheiro que entrou e saiu das contas no banco e do
-            numerário. Tem de fechar com o banco.
+            Recebimentos e pagamentos: só o dinheiro que entrou e saiu das
+            contas no banco e do numerário. Tem de fechar com o banco.
           </li>
           <li>
             Documentado: há fatura ou recibo arquivado e ligado ao pagamento.
@@ -764,10 +903,23 @@ function Legenda({ cor, children }: { cor: string; children: ReactNode }) {
 
 type LinhaDaPonte = [rotulo: string, valor: string, tipo?: "soma" | "total"];
 
+/** Uma dívida na sua linha do balanço: "Fornecedores: quem". */
+const linhaDoPassivo = (c: Compromisso): LinhaDaPonte => [
+  `${c.conta}: ${c.rotulo || c.quem}`,
+  euros(c.centimos),
+];
+
 /** Uma conta de somar e subtrair, linha a linha, até ao total. */
-function Ponte({ linhas }: { linhas: LinhaDaPonte[] }) {
+function Ponte({
+  linhas,
+  junto = false,
+}: {
+  linhas: LinhaDaPonte[];
+  /** Por baixo de um rótulo de grupo, com menos espaço por cima. */
+  junto?: boolean;
+}) {
   return (
-    <dl className="mt-5">
+    <dl className={junto ? "mt-2" : "mt-5"}>
       {linhas.map(([rotulo, valor, tipo], i) => (
         <div
           key={`${i}-${rotulo}`}
@@ -1053,7 +1205,9 @@ function Livro({
         {linhas.length === 1 ? "soma" : "somam"} {euros(soma)}.
       </p>
 
-      <div className="mt-5 max-h-[34rem] overflow-auto rounded-xl border border-tinta-200">
+      {/* "relative": o texto só para leitores de ecrã das ligações fica preso
+          a esta caixa; sem isso, alargava a página nos ecrãs estreitos. */}
+      <div className="relative mt-5 max-h-[34rem] overflow-auto rounded-xl border border-tinta-200">
         <table className="w-full min-w-[56rem] border-collapse text-left text-[0.875rem]">
           <caption className="sr-only">Livro de despesas</caption>
           <thead>
@@ -1103,7 +1257,7 @@ function Livro({
                   {m.estado}
                 </td>
                 <td className="px-3 py-2.5 text-tinta-700">
-                  {m.documento || (m.talao ? "Talão de pagamento" : "")}
+                  <Documentos movimento={m} />
                 </td>
               </tr>
             ))}
@@ -1118,6 +1272,73 @@ function Livro({
         </table>
       </div>
     </div>
+  );
+}
+
+/** Abre o PDF de um comprovativo no arquivo do clube, noutro separador. */
+function Comprovativo({ href, children }: { href: string; children: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline decoration-tinta-300 underline-offset-4 hover:text-tinta-950 hover:decoration-tinta-950"
+    >
+      {children}
+      <span className="sr-only"> (abre o PDF num separador novo)</span>
+    </a>
+  );
+}
+
+/**
+ * Os documentos de um pagamento: cada referência abre o seu PDF, e o talão
+ * de pagamento tem a sua ligação. Se as ligações não forem tantas como as
+ * referências, não se sabe qual é de qual: as referências ficam em texto e
+ * os PDF vêm a seguir, numerados, para nenhum abrir o documento errado.
+ */
+function Documentos({ movimento: m }: { movimento: Movimento }) {
+  const referencias = m.documento.split(" + ").filter(Boolean);
+  const aPar = m.pdfs.length === referencias.length;
+  const partes: ReactNode[] = [
+    ...referencias.map((nome, i) =>
+      aPar ? (
+        <Comprovativo key={`d${i}`} href={m.pdfs[i]}>
+          {nome}
+        </Comprovativo>
+      ) : (
+        nome
+      ),
+    ),
+    ...(aPar ? [] : m.pdfs).map((pdf, i) => (
+      <Comprovativo key={`p${i}`} href={pdf}>
+        {m.pdfs.length > 1 ? `PDF ${i + 1}` : "PDF"}
+      </Comprovativo>
+    )),
+  ];
+  const taloes = m.pdfsDoTalao.map((pdf, i) => (
+    <Comprovativo key={`t${i}`} href={pdf}>
+      {m.pdfsDoTalao.length > 1 ? `Talão ${i + 1}` : "Talão de pagamento"}
+    </Comprovativo>
+  ));
+
+  if (partes.length === 0 && taloes.length === 0)
+    return m.talao ? "Talão de pagamento" : "";
+
+  return (
+    <>
+      {partes.map((parte, i) => (
+        <span key={`d${i}`}>
+          {i > 0 && " + "}
+          {parte}
+        </span>
+      ))}
+      {taloes.map((talao, i) => (
+        <span key={`t${i}`}>
+          {(partes.length > 0 || i > 0) && " · "}
+          {talao}
+        </span>
+      ))}
+    </>
   );
 }
 
