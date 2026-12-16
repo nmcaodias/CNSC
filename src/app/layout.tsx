@@ -50,12 +50,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-// A cor da barra do browser no telemóvel acompanha o tema do site.
+// A cor da barra do browser no telemóvel: o site é sempre escuro.
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e0e0d" },
-  ],
+  themeColor: "#0e0e0d",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({

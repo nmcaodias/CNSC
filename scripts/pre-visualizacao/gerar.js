@@ -43,6 +43,18 @@ function transformar({ rotas, rotaAtual }) {
     img.style.backgroundRepeat = '';
   });
 
+  // Imagens dentro de desenhos SVG (o emblema no pano do cafre, por exemplo).
+  document.querySelectorAll('svg image').forEach((im) => {
+    const atual = im.getAttribute('href') || im.getAttribute('xlink:href');
+    if (!atual || atual.startsWith('data:')) return;
+    const u = new URL(atual, location.href);
+    if (u.origin !== location.origin) return;
+    const chave = hash(u.pathname + u.search);
+    imagens[chave] = u.pathname + u.search;
+    im.removeAttribute('xlink:href');
+    im.setAttribute('href', 'PVIMG:' + chave + ':');
+  });
+
   document.querySelectorAll('iframe').forEach((f) => {
     const d = document.createElement('div');
     d.className = f.className;
