@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { errosPorCampo, sugestaoSchema } from "@/lib/schemas";
 import { registarSugestao } from "@/lib/pedidos";
-import { dentroDoLimite, quemPede } from "@/lib/limite";
+import { porteiro } from "@/lib/porteiro";
 
 /**
  * Caixa de sugestões. A sugestão segue por email para o endereço geral.
@@ -10,23 +10,9 @@ import { dentroDoLimite, quemPede } from "@/lib/limite";
  * fica a pensar que a sugestão chegou sem ter chegado.
  */
 export async function POST(request: Request) {
-  if (!dentroDoLimite(`sugestoes:${quemPede(request)}`)) {
-    return NextResponse.json(
-      {
-        ok: false,
-        mensagem:
-          "Recebemos várias sugestões seguidas deste endereço. Espere uns minutos e tente de novo.",
-      },
-      { status: 429 },
-    );
-  }
-
-  if (Number(request.headers.get("content-length") ?? 0) > 10_000) {
-    return NextResponse.json(
-      { ok: false, mensagem: "A sugestão é demasiado longa." },
-      { status: 413 },
-    );
-  }
+  // Origem, tamanho e limite por IP (ver `src/lib/porteiro.ts`).
+  const parado = await porteiro(request, "sugestoes", 10_000);
+  if (parado) return parado;
 
   let json: unknown;
   try {

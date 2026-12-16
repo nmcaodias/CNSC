@@ -2,6 +2,7 @@
 
 import Link from "@/components/ligacao";
 import { useState } from "react";
+import { useTokenFormulario } from "@/components/token-formulario";
 import {
   categorias,
   categoriaPadrao,
@@ -23,8 +24,23 @@ import {
 } from "@/components/form";
 
 type Resposta =
-  | { ok: true; entregue: boolean; referencia: string; totalCentimos: number }
-  | { ok: false; erros?: Record<string, string>; mensagem?: string };
+  | {
+      ok: true;
+      entregue: boolean;
+      /** O mesmo pedido já tinha chegado: esta é a referência dele. */
+      repetido?: boolean;
+      /** Saiu o email de confirmação para quem preencheu. */
+      confirmacao?: boolean;
+      referencia: string;
+      totalCentimos: number;
+    }
+  | {
+      ok: false;
+      erros?: Record<string, string>;
+      mensagem?: string;
+      /** O token com a hora não serviu: pede-se outro. */
+      novoToken?: boolean;
+    };
 
 export function FormularioAdesao() {
   const [categoria, setCategoria] = useState(categoriaPadrao.id);
@@ -34,9 +50,13 @@ export function FormularioAdesao() {
   const [enviado, setEnviado] = useState<{
     referencia: string;
     totalCentimos: number;
+    repetido: boolean;
+    /** O email para onde foi a confirmação, ou `null` se não foi. */
+    confirmadoPara: string | null;
     /** `null` se o pedido seguiu por email; senão, a ligação para o enviar. */
     porEmail: string | null;
   } | null>(null);
+  const { token, renovar } = useTokenFormulario("adesao");
 
   const escolhida = categorias.find((c) => c.id === categoria)!;
   const total = escolhida.joiaCentimos + escolhida.quotaAnualCentimos;
@@ -64,6 +84,7 @@ export function FormularioAdesao() {
       rgpd: dados.get("rgpd") === "on",
       estatutos: dados.get("estatutos") === "on",
       sitio: dados.get("sitio") ?? "",
+      token,
     };
 
     try {
@@ -98,6 +119,8 @@ export function FormularioAdesao() {
           "Aceito o tratamento dos meus dados pessoais e os estatutos do clube.",
         ].filter((l) => l !== null);
         setEnviado({
+          repetido: Boolean(json.repetido),
+          confirmadoPara: json.confirmacao ? String(corpo.email) : null,
           referencia: json.referencia,
           totalCentimos: json.totalCentimos,
           porEmail: json.entregue
@@ -108,6 +131,7 @@ export function FormularioAdesao() {
         return;
       }
 
+      if (json.novoToken) void renovar();
       if (json.erros) {
         setErros(json.erros);
         document
@@ -132,9 +156,20 @@ export function FormularioAdesao() {
       <div className="space-y-8">
         <div className="rounded-xl border border-mar-200 bg-mar-50 p-8">
           <h2 className="text-2xl font-medium tracking-tight text-tinta-950">
-            {enviado.porEmail ? "Falta só enviar o pedido" : "Pedido enviado"}
+            {enviado.repetido
+              ? "Já tínhamos o seu pedido"
+              : enviado.porEmail
+                ? "Falta só enviar o pedido"
+                : "Pedido enviado"}
           </h2>
-          {enviado.porEmail ? (
+          {enviado.repetido ? (
+            <p className="mt-3 leading-relaxed text-tinta-700">
+              Recebemos há pouco um pedido de adesão com este email, por isso
+              não o registámos outra vez. Se ainda não o fez, pague a primeira
+              quota com a referência abaixo no descritivo. Para corrigir algum
+              dado, escreva para {clube.contactos.email}.
+            </p>
+          ) : enviado.porEmail ? (
             <>
               <p className="mt-3 leading-relaxed text-tinta-700">
                 O pedido está preenchido, mas ainda não chegou ao clube. Envie-o
@@ -156,6 +191,16 @@ export function FormularioAdesao() {
               Recebemos o seu pedido de adesão. Para o concluir, pague a
               primeira quota por transferência bancária, com a referência do
               pedido no descritivo. A Direção confirma a inscrição por email.
+            </p>
+          )}
+          {enviado.confirmadoPara && (
+            <p className="mt-4 text-sm leading-relaxed text-tinta-700">
+              Enviámos um resumo para{" "}
+              <strong className="text-tinta-950">
+                {enviado.confirmadoPara}
+              </strong>
+              , com os próximos passos. Se não o encontrar, veja na pasta de
+              spam.
             </p>
           )}
           <p className="mt-4 text-sm text-tinta-700">

@@ -18,6 +18,14 @@ function nifValido(nif: string): boolean {
 /** z.string() com mensagem em português quando o campo falta ou não é texto. */
 const texto = (falta: string) => z.string({ error: falta });
 
+/**
+ * Endereços de sites: num pedido de adesão ou num aviso de quota não fazem
+ * falta, e no spam aparecem quase sempre.
+ */
+export const TEM_LIGACAO = /(https?:\/\/|www\.|<\s*a\b|\[url)/i;
+const SEM_LIGACOES = "Sem endereços de sites, por favor.";
+const semLigacoes = (v: string | undefined) => !v || !TEM_LIGACAO.test(v);
+
 const telefone = texto("Indique o telefone.")
   .trim()
   .min(9, "Indique um número de telefone válido.")
@@ -31,7 +39,8 @@ export const adesaoSchema = z.object({
   nome: texto("Indique o nome completo.")
     .trim()
     .min(3, "Indique o nome completo.")
-    .max(120, "Nome demasiado longo."),
+    .max(120, "Nome demasiado longo.")
+    .refine(semLigacoes, SEM_LIGACOES),
   dataNascimento: texto("Indique a data de nascimento.")
     .regex(/^\d{4}-\d{2}-\d{2}$/, "Indique a data de nascimento.")
     .refine((v) => {
@@ -53,19 +62,33 @@ export const adesaoSchema = z.object({
   morada: texto("Indique a morada.")
     .trim()
     .min(5, "Indique a morada.")
-    .max(200),
+    .max(200)
+    .refine(semLigacoes, SEM_LIGACOES),
   codigoPostal: texto("Indique o código postal.")
     .trim()
     .regex(/^\d{4}-\d{3}$/, "Código postal no formato 0000-000."),
   localidade: texto("Indique a localidade.")
     .trim()
     .min(2, "Indique a localidade.")
-    .max(100),
+    .max(100)
+    .refine(semLigacoes, SEM_LIGACOES),
   categoria: z.enum(idsCategoria, "Escolha uma categoria de sócio."),
   modalidades: z.array(z.string().max(60)).max(10).default([]),
-  mensagem: z.string().trim().max(1000).optional().or(z.literal("")),
+  mensagem: z
+    .string()
+    .trim()
+    .max(1000)
+    .refine(semLigacoes, SEM_LIGACOES)
+    .optional()
+    .or(z.literal("")),
   /** Autorização do encarregado de educação, para menores. */
-  responsavel: z.string().trim().max(120).optional().or(z.literal("")),
+  responsavel: z
+    .string()
+    .trim()
+    .max(120)
+    .refine(semLigacoes, SEM_LIGACOES)
+    .optional()
+    .or(z.literal("")),
   rgpd: z
     .boolean({ error: "É necessário aceitar o tratamento dos dados pessoais." })
     .refine((v) => v, "É necessário aceitar o tratamento dos dados pessoais."),
@@ -91,7 +114,8 @@ export const pagamentoQuotaSchema = z.object({
   nome: texto("Indique o nome do sócio.")
     .trim()
     .min(3, "Indique o nome completo do sócio.")
-    .max(120, "Nome demasiado longo."),
+    .max(120, "Nome demasiado longo.")
+    .refine(semLigacoes, SEM_LIGACOES),
   email: texto("Indique um email válido.")
     .trim()
     .toLowerCase()
@@ -117,6 +141,7 @@ export const pagamentoQuotaSchema = z.object({
     .string()
     .trim()
     .max(10, "Número de sócio demasiado longo.")
+    .refine(semLigacoes, SEM_LIGACOES)
     .optional()
     .or(z.literal("")),
   anos: z
@@ -139,38 +164,19 @@ export const pagamentoQuotaSchema = z.object({
       const d = new Date(`${v}T00:00:00Z`);
       return !Number.isNaN(d.getTime()) && d.getTime() <= Date.now() + 864e5;
     }, "A data da transferência não pode ser no futuro."),
-  mensagem: z.string().trim().max(1000).optional().or(z.literal("")),
+  mensagem: z
+    .string()
+    .trim()
+    .max(1000)
+    .refine(semLigacoes, SEM_LIGACOES)
+    .optional()
+    .or(z.literal("")),
   rgpd: z
     .boolean({ error: "É necessário aceitar o tratamento dos dados pessoais." })
     .refine((v) => v, "É necessário aceitar o tratamento dos dados pessoais."),
 });
 
 export type PagamentoQuotaInput = z.infer<typeof pagamentoQuotaSchema>;
-
-/** O comprovativo: opcional, PDF ou imagem, até 3 MB. */
-export const COMPROVATIVO_MAX_BYTES = 3 * 1024 * 1024;
-export const COMPROVATIVO_TIPOS = [
-  "application/pdf",
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/heic",
-  "image/heif",
-] as const;
-
-/** Devolve a mensagem de erro do comprovativo, ou `null` se estiver bem. */
-export function erroComprovativo(ficheiro: {
-  size: number;
-  type: string;
-}): string | null {
-  if (ficheiro.size > COMPROVATIVO_MAX_BYTES) {
-    return "O comprovativo tem de ter menos de 3 MB.";
-  }
-  if (!(COMPROVATIVO_TIPOS as readonly string[]).includes(ficheiro.type)) {
-    return "O comprovativo tem de ser um PDF ou uma imagem (JPG, PNG).";
-  }
-  return null;
-}
 
 /** Caixa de sugestões: só o texto é obrigatório. */
 export const sugestaoSchema = z.object({

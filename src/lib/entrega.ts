@@ -5,7 +5,8 @@ import { clube } from "@/content/clube";
  * ENTREGA AO CLUBE
  *
  * Manda para o email geral do clube o que chega pelos formulários do site
- * (pedidos de adesão, avisos de quota paga e caixa de sugestões).
+ * (pedidos de adesão, avisos de quota paga e caixa de sugestões) e, a quem
+ * os preencheu, o email de confirmação (`src/lib/confirmacoes.ts`).
  *
  * Usa o serviço Resend, com duas variáveis de ambiente:
  *
@@ -16,6 +17,9 @@ import { clube } from "@/content/clube";
  * Sem elas, nada é enviado e a função devolve `false`: quem a chama decide
  * o que dizer ao visitante. Nunca se diz "recebemos" sem ter entregado.
  */
+type Anexo = { nome: string; base64: string };
+
+/** Manda para o email geral do clube. Devolve `true` se o email saiu. */
 export async function entregarAoClube({
   assunto,
   texto,
@@ -27,7 +31,33 @@ export async function entregarAoClube({
   /** Email de quem escreveu, para o clube responder com um clique. */
   responderA?: string;
   /** Ficheiros a juntar ao email, com o conteúdo em Base64. */
-  anexos?: { nome: string; base64: string }[];
+  anexos?: Anexo[];
+}): Promise<boolean> {
+  return enviarEmail({
+    para: clube.contactos.email,
+    assunto,
+    texto,
+    responderA,
+    anexos,
+  });
+}
+
+/**
+ * Manda um email pelo Resend. Devolve `true` se o email saiu. Nunca lança:
+ * quem chama decide o que fazer quando falha.
+ */
+export async function enviarEmail({
+  para,
+  assunto,
+  texto,
+  responderA,
+  anexos,
+}: {
+  para: string;
+  assunto: string;
+  texto: string;
+  responderA?: string;
+  anexos?: Anexo[];
 }): Promise<boolean> {
   const chave = process.env.RESEND_API_KEY;
   const remetente = process.env.EMAIL_REMETENTE;
@@ -42,7 +72,7 @@ export async function entregarAoClube({
       },
       body: JSON.stringify({
         from: remetente,
-        to: [clube.contactos.email],
+        to: [para],
         subject: assunto,
         text: texto,
         ...(responderA ? { reply_to: responderA } : {}),

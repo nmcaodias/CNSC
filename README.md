@@ -62,7 +62,10 @@ Os dois vão por dois caminhos independentes (`src/lib/pedidos.ts`):
 2. um email para o endereço geral, com o comprovativo em anexo
    (`src/lib/entrega.ts`).
 
-Se nenhum dos dois funcionar, o visitante vê um botão que abre o email dele
+Quando o pedido chega ao clube por um dos caminhos, quem o fez recebe um
+email de confirmação (`src/lib/confirmacoes.ts`): a referência, o que acontece
+a seguir e, na adesão, os dados para a transferência. As respostas a esse
+email vão para o endereço geral. Se nenhum dos dois funcionar, o visitante vê um botão que abre o email dele
 com a mensagem já escrita. O site nunca marca uma quota como paga: a
 Tesouraria confere no extrato, marca na folha e manda o recibo. Como ligar a
 folha: [`docs/deploy.md`](docs/deploy.md#folha-dos-sócios).
@@ -255,8 +258,24 @@ confirmar. Quando o calendário da época fechar, ponha `false`.
 
 ## Segurança
 
-- O pedido de adesão tem um campo-armadilha contra spam e um limite de cinco
-  pedidos por endereço em cada dez minutos (`src/lib/limite.ts`).
+- Os formulários (adesão, quotas e sugestões) têm várias barreiras contra
+  abusos, todas em `src/lib/`:
+  - `porteiro.ts`: só aceita pedidos vindos do próprio site (cabeçalho
+    `Origin`), recusa corpos grandes e limita cada ligação a 5 pedidos em 10
+    minutos e 30 por dia, por formulário;
+  - `protecao.ts`: na adesão e nas quotas, um bilhete assinado
+    (`/api/formulario`) recusa envios feitos menos de 3 segundos depois de
+    abrir a página ou mais de 24 horas depois; há também um campo-armadilha;
+  - `limites.ts`: no máximo 3 avisos de quota por email por dia, 50 registos
+    por dia no total (o plano gratuito da Resend manda 100 emails por dia e
+    cada pedido gasta dois) e um pedido de adesão repetido nos 30 dias
+    seguintes não é registado outra vez. As contagens ficam no Netlify Blobs
+    (ou em memória, fora do Netlify), cifradas com HMAC: não guardam IPs nem
+    emails;
+  - `comprovativo.ts`: o comprovativo é reconhecido pelo conteúdo e não pelo
+    nome; recusa PDFs com JavaScript ou anexos e grava de novo as imagens
+    (sem metadados nem GPS);
+  - `schemas.ts`: os campos de texto não aceitam endereços de sites.
 - O site envia os cabeçalhos de segurança habituais, definidos em
   `next.config.ts`.
 
