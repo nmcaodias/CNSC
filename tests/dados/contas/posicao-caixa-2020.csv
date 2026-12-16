@@ -1,0 +1,4 @@
+id;onde;inicio;hoje;data;nota;juros
+P1;Conta à ordem;1000.00;1700.50;30-11-2020;Igual ao extrato do banco;0.00
+P2;Depósito a prazo;2000.00;2030.00;15-12-2020;Inclui os juros do ano;20.00
+P3;Caixa em numerário;0.00;30.00;10-12-2020;Por contar;0.00

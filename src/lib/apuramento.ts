@@ -1,0 +1,366 @@
+/**
+ * As contas de um ano feitas a partir do livro: resultado, balanço, caixa,
+ * despesa por finalidade e por atividade.
+ *
+ * Aqui só há contas, sem leituras: as mesmas funções servem o servidor, o
+ * painel no navegador e os testes. Os dados chegam de
+ * `contas-em-pormenor.ts`, que lê a pasta do Drive.
+ *
+ * Duas leituras, lado a lado:
+ *
+ * - O resultado e o balanço fazem-se pelo acréscimo: conta o que é do ano,
+ *   recebido ou não, pago ou não. Cada apoio conta no ano da despesa que
+ *   paga, e um apoio recebido e ainda por gastar é dívida, não rendimento.
+ * - A caixa é só o dinheiro que entrou e saiu, e tem de fechar com o banco.
+ *
+ * Todos os valores em cêntimos, para as somas darem certo.
+ */
+
+import type { Estado } from "./contas";
+
+export type Movimento = {
+  id: string;
+  /** AAAA-MM-DD; vazio no que se recebeu ao longo do ano, sem um dia certo. */
+  data: string;
+  sentido: "Receita" | "Despesa";
+  rubrica: string;
+  atividade: string;
+  /** A quem se pagou ou de quem se recebeu. */
+  quem: string;
+  centimos: number;
+  /** A parte do pagamento com fatura ou recibo ligado. */
+  documentado: number;
+  /** "Documentado", "Documentado em parte" ou "Documento em falta". */
+  estado: string;
+  /** A referência dos documentos ligados: "FT 2026/12 + RC 2026/7". */
+  documento: string;
+  /** Há talão do pagamento no arquivo. */
+  talao: boolean;
+  /** Para que serviu o dinheiro. */
+  finalidade: string;
+  descricao: string;
+};
+
+export type Compromisso = {
+  id: string;
+  sentido: "A receber" | "A pagar";
+  quem: string;
+  descricao: string;
+  centimos: number;
+  prazo: string;
+  estado: string;
+};
+
+export type Apoio = {
+  apoio: string;
+  entidade: string;
+  atribuido: number;
+  recebido: number;
+  justificado: number;
+  porJustificar: number;
+  /** AAAA-MM-DD, ou vazio. */
+  prazo: string;
+  nota: string;
+  /** O ano em que o dinheiro entrou; nulo se ainda não entrou. */
+  anoRecebido: number | null;
+  /** A parte do apoio que paga despesa deste ano. */
+  doAno: number;
+};
+
+/** Uma conta de dinheiro: à ordem, a prazo ou a caixa em numerário. */
+export type ContaDeDinheiro = {
+  id: string;
+  onde: string;
+  /** Saldo a 1 de janeiro. */
+  inicio: number;
+  /** Saldo na data das contas. */
+  fim: number;
+  /** AAAA-MM-DD: o dia a que o saldo diz respeito. */
+  data: string;
+  nota: string;
+  /** Juros do ano, que são rendimento e não passam pelo livro. */
+  juros: number;
+};
+
+export type ContasEmPormenor = {
+  ano: number;
+  estado: Estado;
+  movimentos: Movimento[];
+  compromissos: Compromisso[];
+  apoios: Apoio[];
+  dinheiro: ContaDeDinheiro[];
+};
+
+export const PROVISORIO =
+  "Contas provisórias: podem mudar até serem aprovadas em Assembleia Geral.";
+
+export const POR_CLASSIFICAR = "Por classificar";
+
+const somar = <T>(itens: T[], valor: (i: T) => number) =>
+  itens.reduce((t, i) => t + valor(i), 0);
+
+/** As contas do ano anterior pagas neste ficam numa rubrica própria. */
+export const rubricaDoAnoAnterior = (ano: number) =>
+  `Compromissos de ${ano - 1} pagos em ${ano}`;
+
+export type Apuramento = {
+  // Resultado
+  recebido: number;
+  aReceber: number;
+  /** Apoio recebido em anos anteriores, para despesa deste ano. */
+  deAntes: number;
+  /** Apoio recebido este ano, para despesa de anos seguintes. */
+  paraDepois: number;
+  juros: number;
+  rendimentos: number;
+  /** Pago este ano, sem as contas do ano anterior. */
+  pagoDoAno: number;
+  /** Contas do ano anterior pagas neste. */
+  doAnoAnterior: number;
+  aPagar: number;
+  gastos: number;
+  resultado: number;
+  // Balanço
+  /** Apoios já recebidos e ainda por gastar. */
+  porAplicar: number;
+  dinheiro: number;
+  /** O que o Clube tem: dinheiro mais valores a receber. */
+  ativo: number;
+  /** O que o Clube deve: valores a pagar mais apoios por gastar. */
+  passivo: number;
+  fundos: number;
+  fundosNoInicio: number;
+  /** O que falta para os fundos fecharem depois de somar o resultado. */
+  acerto: number;
+};
+
+/** O resultado do ano e o balanço, pelo acréscimo. */
+export function apurar(c: ContasEmPormenor): Apuramento {
+  const anterior = rubricaDoAnoAnterior(c.ano);
+  let recebido = 0;
+  let pago = 0;
+  let doAnoAnterior = 0;
+  for (const m of c.movimentos) {
+    if (m.sentido === "Receita") recebido += m.centimos;
+    else {
+      pago += m.centimos;
+      if (m.rubrica === anterior) doAnoAnterior += m.centimos;
+    }
+  }
+
+  const de = (sentido: Compromisso["sentido"]) =>
+    somar(
+      c.compromissos.filter((x) => x.sentido === sentido),
+      (x) => x.centimos,
+    );
+  const aReceber = de("A receber");
+  const aPagar = de("A pagar");
+
+  // Só os apoios cujo dinheiro já entrou mexem nestas contas: o apoio
+  // contratado e por receber está em "a receber".
+  const pagos = c.apoios.filter((a) => a.recebido > 0);
+  const deAnosAnteriores = pagos.filter(
+    (a) => a.anoRecebido !== null && a.anoRecebido < c.ano,
+  );
+  const porAplicar = somar(pagos, (a) => a.porJustificar);
+  const deAntes = somar(deAnosAnteriores, (a) => a.doAno);
+  const paraDepois = somar(
+    pagos.filter((a) => a.anoRecebido === c.ano),
+    (a) => a.recebido - a.doAno,
+  );
+
+  const juros = somar(c.dinheiro, (d) => d.juros);
+  const inicio = somar(c.dinheiro, (d) => d.inicio);
+  const dinheiro = somar(c.dinheiro, (d) => d.fim);
+
+  const rendimentos = recebido + aReceber + deAntes - paraDepois + juros;
+  const gastos = pago - doAnoAnterior + aPagar;
+  const resultado = rendimentos - gastos;
+
+  // A 1 de janeiro o Clube devia o que faltava gastar dos apoios de anos
+  // anteriores e as contas do ano anterior que só pagou neste.
+  const antesPorGastar = somar(
+    deAnosAnteriores,
+    (a) => a.doAno + a.porJustificar,
+  );
+  const ativo = dinheiro + aReceber;
+  const passivo = aPagar + porAplicar;
+  const fundos = ativo - passivo;
+  const fundosNoInicio = inicio - antesPorGastar - doAnoAnterior;
+
+  return {
+    recebido,
+    aReceber,
+    deAntes,
+    paraDepois,
+    juros,
+    rendimentos,
+    pagoDoAno: pago - doAnoAnterior,
+    doAnoAnterior,
+    aPagar,
+    gastos,
+    resultado,
+    porAplicar,
+    dinheiro,
+    ativo,
+    passivo,
+    fundos,
+    fundosNoInicio,
+    acerto: fundos - fundosNoInicio - resultado,
+  };
+}
+
+export type Caixa = {
+  inicio: number;
+  recebido: number;
+  pago: number;
+  /** Juros e acertos: o que mexeu no dinheiro sem passar pelo livro. */
+  outros: number;
+  fim: number;
+  pagamentos: number;
+  /** Despesa com fatura ou recibo ligado ao pagamento. */
+  documentado: number;
+  /** Pagamentos ainda sem o documento todo. */
+  emFalta: number;
+  /** AAAA-MM-DD: o dia mais recente a que os saldos dizem respeito. */
+  data: string;
+};
+
+/** A caixa: do dinheiro de 1 de janeiro ao da data das contas. */
+export function fazerCaixa(c: ContasEmPormenor): Caixa {
+  const despesas = c.movimentos.filter((m) => m.sentido === "Despesa");
+  const inicio = somar(c.dinheiro, (d) => d.inicio);
+  const fim = somar(c.dinheiro, (d) => d.fim);
+  const recebido = somar(
+    c.movimentos.filter((m) => m.sentido === "Receita"),
+    (m) => m.centimos,
+  );
+  const pago = somar(despesas, (m) => m.centimos);
+  return {
+    inicio,
+    recebido,
+    pago,
+    outros: fim - inicio - recebido + pago,
+    fim,
+    pagamentos: despesas.length,
+    documentado: somar(despesas, (m) => m.documentado),
+    emFalta: despesas.filter((m) => m.estado !== "Documentado").length,
+    data: c.dinheiro.reduce((max, d) => (d.data > max ? d.data : max), ""),
+  };
+}
+
+export type Grupo = {
+  nome: string;
+  despesa: number;
+  documentado: number;
+  pagamentos: number;
+};
+
+/** A despesa somada pelo que o Clube comprou, da maior para a menor. */
+export function porFinalidade(movimentos: Movimento[]): Grupo[] {
+  const grupos = new Map<string, Grupo>();
+  for (const m of movimentos) {
+    if (m.sentido !== "Despesa") continue;
+    const nome = m.finalidade || POR_CLASSIFICAR;
+    const g = grupos.get(nome) ?? {
+      nome,
+      despesa: 0,
+      documentado: 0,
+      pagamentos: 0,
+    };
+    g.despesa += m.centimos;
+    g.documentado += m.documentado;
+    g.pagamentos += 1;
+    grupos.set(nome, g);
+  }
+  return [...grupos.values()].sort((a, b) => b.despesa - a.despesa);
+}
+
+export type Atividade = {
+  nome: string;
+  receita: number;
+  despesa: number;
+  resultado: number;
+  pagamentos: number;
+};
+
+/** O que cada atividade recebeu e pagou. Só dinheiro que já mexeu. */
+export function porAtividade(movimentos: Movimento[]): Atividade[] {
+  const grupos = new Map<string, Atividade>();
+  for (const m of movimentos) {
+    const nome = m.atividade || POR_CLASSIFICAR;
+    const g = grupos.get(nome) ?? {
+      nome,
+      receita: 0,
+      despesa: 0,
+      resultado: 0,
+      pagamentos: 0,
+    };
+    if (m.sentido === "Receita") g.receita += m.centimos;
+    else {
+      g.despesa += m.centimos;
+      g.pagamentos += 1;
+    }
+    g.resultado = g.receita - g.despesa;
+    grupos.set(nome, g);
+  }
+  return [...grupos.values()].sort(
+    (a, b) => b.receita + b.despesa - (a.receita + a.despesa),
+  );
+}
+
+/** A receita somada por rubrica, da maior para a menor. */
+export function receitaPorOrigem(
+  movimentos: Movimento[],
+): { nome: string; centimos: number }[] {
+  const grupos = new Map<string, number>();
+  for (const m of movimentos) {
+    if (m.sentido !== "Receita") continue;
+    const nome = m.rubrica || POR_CLASSIFICAR;
+    grupos.set(nome, (grupos.get(nome) ?? 0) + m.centimos);
+  }
+  return [...grupos]
+    .map(([nome, centimos]) => ({ nome, centimos }))
+    .sort((a, b) => b.centimos - a.centimos);
+}
+
+export type FiltroDoLivro = {
+  finalidade: string;
+  atividade: string;
+  estado: string;
+  busca: string;
+};
+
+export const SEM_FILTRO: FiltroDoLivro = {
+  finalidade: "",
+  atividade: "",
+  estado: "",
+  busca: "",
+};
+
+const semAcentos = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase();
+
+/** Os pagamentos do livro que passam nos filtros. */
+export function filtrarLivro(
+  movimentos: Movimento[],
+  f: FiltroDoLivro,
+): Movimento[] {
+  const q = semAcentos(f.busca.trim());
+  return movimentos.filter(
+    (m) =>
+      m.sentido === "Despesa" &&
+      (!f.finalidade || (m.finalidade || POR_CLASSIFICAR) === f.finalidade) &&
+      (!f.atividade || (m.atividade || POR_CLASSIFICAR) === f.atividade) &&
+      (!f.estado || m.estado === f.estado) &&
+      (!q ||
+        semAcentos(
+          [m.descricao, m.quem, m.documento, m.finalidade, m.atividade].join(
+            " ",
+          ),
+        ).includes(q)),
+  );
+}

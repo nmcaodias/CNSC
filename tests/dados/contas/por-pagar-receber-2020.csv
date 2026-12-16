@@ -1,0 +1,3 @@
+id;sentido;quem;descricao;valor;prazo;estado
+C1;A receber;Entidade de exemplo;Apoio de 2020, contratado;800.00;Depois do relatório;Contratado, ainda não pago
+C2;A pagar;Fornecedor de exemplo D;Fatura de dezembro;150.25;Janeiro de 2021;Fatura recebida
