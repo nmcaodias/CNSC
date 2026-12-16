@@ -66,6 +66,8 @@ sozinho com o seu adaptador de Next.js; não é preciso instalar nada.
    - `DRIVE_PASTA_NOTICIAS`
    - `DRIVE_FOLHA_CONTAS`
    - `DRIVE_PASTA_GALERIA`
+   - `DRIVE_PASTA_CONTAS` (opcional): a pasta com as contas em pormenor.
+     Sem ela, o Portal da transparência mostra só os totais da folha.
    - `RESEND_API_KEY` e `EMAIL_REMETENTE` (opcionais): para os pedidos de
      adesão e a caixa de sugestões chegarem por email ao endereço geral,
      pelo serviço Resend. Sem elas, o site não envia nada e abre o email

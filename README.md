@@ -197,6 +197,13 @@ Portal da transparência, em `/transparencia`) e atualiza-se sozinho numa hora,
 no máximo (ou logo, abrindo `/api/drive/atualizar`). O guia completo — como publicar e como preparar as pastas e a
 chave — está em [`docs/publicar-no-drive.md`](docs/publicar-no-drive.md).
 
+Uma quarta pasta, opcional, leva ao Portal as contas de cada ano em pormenor:
+resultado, balanço, caixa, apoios e livro de despesas, a partir dos ficheiros
+CSV que a contabilidade do clube gera (`src/lib/contas-em-pormenor.ts` lê-os,
+`src/lib/apuramento.ts` faz as contas). O repositório é público, por isso as
+contas verdadeiras nunca entram nele: os testes usam as contas inventadas de
+`tests/dados/contas/`.
+
 A página `/galeria` junta as fotografias da pasta "Galeria" do Drive com as
 que estão em `src/content/fotos.ts`. Filtra-se por ano (abre no mais
 recente) e por tema (campo `tema`, com os nomes em `temas`); a escolha fica
