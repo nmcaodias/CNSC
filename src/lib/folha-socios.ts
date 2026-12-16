@@ -2,10 +2,12 @@ import "server-only";
 import { tokenDeAcesso } from "@/lib/google-conta-servico";
 
 /**
- * FOLHA DOS SÓCIOS
+ * FOLHA DOS PEDIDOS DO SITE
  *
- * O site acrescenta linhas à folha de gestão de sócios do clube (uma Folha
- * Google, não um .xlsx: a API só escreve em Folhas Google):
+ * O site acrescenta linhas à Folha Google "CNSC - Pedidos do site", em
+ * 07 Sócios/Gestão de sócios. É separada do ficheiro dos sócios
+ * (CNSC_Socios_Gestao.xlsx), em que o site não mexe: a Direção confere cada
+ * linha e passa-a para lá.
  *
  *   "Importação Website"  um pedido de adesão por linha, com as colunas
  *                         que a folha já tinha preparadas

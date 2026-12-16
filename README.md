@@ -56,8 +56,9 @@ bancária para o IBAN do clube, em `src/content/clube.ts` (`identificacao`).
 
 Os dois vão por dois caminhos independentes (`src/lib/pedidos.ts`):
 
-1. uma linha na folha de gestão de sócios, nos separadores
-   «Importação Website» e «Pagamentos Website» (`src/lib/folha-socios.ts`);
+1. uma linha na Folha Google «CNSC - Pedidos do site», nos separadores
+   «Importação Website» e «Pagamentos Website» (`src/lib/folha-socios.ts`).
+   A Direção confere e passa cada linha para o ficheiro dos sócios;
 2. um email para o endereço geral, com o comprovativo em anexo
    (`src/lib/entrega.ts`).
 

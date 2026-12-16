@@ -55,7 +55,7 @@ const seccoes = [
     paragrafos: [
       "Com as federações e associações desportivas, quando necessário à inscrição em provas.",
       "Com entidades públicas, quando a lei o exija.",
-      "Os pedidos de adesão e os avisos de quota paga feitos no site ficam na folha de gestão de sócios do clube, no Google Drive, e seguem por email para o endereço geral do clube, pelo serviço Resend. A Google e a Resend tratam-nos apenas por conta do clube.",
+      "Os pedidos de adesão e os avisos de quota paga feitos no site ficam numa folha de cálculo do clube, no Google Drive, e seguem por email para o endereço geral do clube, pelo serviço Resend. A Google e a Resend tratam-nos apenas por conta do clube.",
       "Não vendemos nem cedemos dados pessoais para fins comerciais.",
     ],
   },

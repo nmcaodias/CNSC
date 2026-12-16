@@ -178,15 +178,15 @@ e publica-se outra vez com _Run workflow_.
 
 ## Folha dos sócios
 
-Os pedidos de adesão e os avisos de quota paga ficam escritos na folha de
-gestão de sócios. Faz-se uma vez.
+Os pedidos de adesão e os avisos de quota paga ficam escritos numa Folha
+Google só para isso, **CNSC - Pedidos do site**, em
+`07 Sócios/Gestão de sócios`, ao lado de `CNSC_Socios_Gestao.xlsx`. O site
+não mexe no ficheiro dos sócios: a Direção confere cada linha e passa-a para
+lá à mão (o separador «LEIA-ME» da folha explica como). Faz-se uma vez.
 
-1. **A folha tem de ser uma Folha Google.** Hoje é um `.xlsx`
-   (`07 Sócios/Gestão de sócios/CNSC_Socios_Gestao.xlsx`), e a API da Google
-   não escreve em `.xlsx`. Abrir o ficheiro no Drive e fazer
-   **Ficheiro → Guardar como Google Sheets**. A partir daí a Direção passa a
-   usar a cópia nova; o `.xlsx` fica de arquivo. (Quem decide é o dono do
-   ficheiro.)
+1. Se a folha faltar, criar uma Folha Google com os separadores
+   **Importação Website** e **Pagamentos Website** (ou deixar o site
+   criá-los: se não existirem, cria-os com o cabeçalho).
 2. Na [Google Cloud](https://console.cloud.google.com/), no mesmo projeto da
    `GOOGLE_API_KEY`:
    - **APIs e serviços → Biblioteca**: ativar a **Google Sheets API**;
@@ -206,7 +206,8 @@ gestão de sócios. Faz-se uma vez.
 5. Publicar de novo e fazer um pedido de teste.
 
 O site escreve nos separadores **Importação Website** (um pedido de adesão
-por linha, com as colunas que a folha já tinha e mais Categoria,
+por linha, com as colunas da folha «Importação Website» do ficheiro dos
+sócios e mais Categoria,
 Modalidades, Encarregado de Educação, Mensagem e Estado) e
 **Pagamentos Website** (um aviso de quota por linha). Se um separador não
 existir, o site cria-o com o cabeçalho. Os valores entram como texto: nada
