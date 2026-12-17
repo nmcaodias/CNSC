@@ -248,7 +248,7 @@ const carregarTudo = async (p) => {
       configFile: false,
       root: raiz,
       logLevel: 'error',
-      resolve: { alias: { '@': path.join(raiz, 'src') } },
+      resolve: { alias: [{ find: '@/content/fotos', replacement: path.join(__dirname, 'fotos-vazias.ts') }, { find: '@', replacement: path.join(raiz, 'src') }] },
       define: { 'process.env.NODE_ENV': '"production"' },
       oxc: { jsx: { runtime: 'automatic' } },
       build: { write: false, minify: true, lib: { entry: path.join(__dirname, 'painel.tsx'), formats: ['iife'], name: 'PVPainel' } },
