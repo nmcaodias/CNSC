@@ -11,8 +11,9 @@ import { clube } from "@/content/clube";
  * Usa o serviço Resend, com duas variáveis de ambiente:
  *
  *   RESEND_API_KEY   a chave da conta do clube em resend.com
- *   EMAIL_REMETENTE  o remetente, num domínio verificado nessa conta,
- *                    por exemplo "Site do CNSC <site@clubenauticosantacruz.pt>"
+ *   EMAIL_REMETENTE  o remetente, num domínio verificado nessa conta; no
+ *                    clube, "Clube Náutico de Santa Cruz das Ribeiras
+ *                    <geral@clubenauticosantacruz.pt>"
  *
  * Sem elas, nada é enviado e a função devolve `false`: quem a chama decide
  * o que dizer ao visitante. Nunca se diz "recebemos" sem ter entregado.

@@ -2,6 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // O alojamento do Hostinger não deixa os processos da construção falarem
+    // entre si por TCP local, e o Turbopack falhava a processar o CSS
+    // ("Node.js worker processes could not connect to Turbopack"). Com
+    // worker threads tudo corre dentro do mesmo processo.
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   // Não anunciar a tecnologia do servidor a quem anda à procura de alvos.
   poweredByHeader: false,
   async headers() {
