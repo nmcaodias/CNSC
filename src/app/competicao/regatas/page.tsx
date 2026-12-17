@@ -82,7 +82,7 @@ export default function Regatas() {
         sobretitulo="Competição"
         titulo="Regatas"
         descricao="As companhas do clube correm a Rota dos Baleeiros à vela e a remos, e o clube organiza a sua regata no Porto das Ribeiras."
-        foto="aBordoEmProva"
+        foto="boavista2026APar"
       />
 
       {/* A época em números */}
