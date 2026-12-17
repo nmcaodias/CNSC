@@ -1,4 +1,9 @@
-import type { AdesaoInput, PagamentoQuotaInput } from "@/lib/schemas";
+import type {
+  AdesaoInput,
+  PagamentoQuotaInput,
+  PedidoPatrocinioInput,
+  ReservaInput,
+} from "@/lib/schemas";
 import { entregarAoClube } from "@/lib/entrega";
 import {
   COLUNAS_ADESOES,
@@ -10,6 +15,7 @@ import {
 } from "@/lib/folha-socios";
 import { categoriaPadrao, categoriaPorId } from "@/content/quotas";
 import { formatarEuros } from "@/lib/format";
+import { NOMES_DOS_ARTIGOS } from "@/content/loja";
 
 /**
  * Registo dos pedidos de adesão e dos avisos de quota paga.
@@ -176,6 +182,48 @@ export async function registarSugestao(sugestao: {
       sugestao.email ? `Email: ${sugestao.email}` : "Sem email para resposta.",
     ].join("\n"),
     responderA: sugestao.email || undefined,
+  });
+}
+
+/** O email, se o contacto for um, para o clube responder com um clique. */
+const emailDe = (contacto: string) =>
+  contacto.includes("@") ? contacto : undefined;
+
+/** Loja: uma reserva segue por email para o endereço geral. */
+export async function registarReserva(r: ReservaInput): Promise<boolean> {
+  const artigo = NOMES_DOS_ARTIGOS[r.artigo];
+  return entregarAoClube({
+    assunto: `Loja: reserva de ${artigo}`,
+    texto: [
+      `Artigo: ${artigo}`,
+      r.tamanho ? `Tamanho: ${r.tamanho}` : "",
+      `Quantidade: ${r.quantidade}`,
+      "",
+      `Nome: ${r.nome}`,
+      `Contacto: ${r.contacto}`,
+      "",
+      "Ainda sem preço: avisar quando houver preço e data.",
+    ]
+      .filter((l, i, a) => l || a[i - 1])
+      .join("\n"),
+    responderA: emailDe(r.contacto),
+  });
+}
+
+/** Patrocínio: o pedido de condições de uma empresa. */
+export async function registarPedidoPatrocinio(
+  p: PedidoPatrocinioInput,
+): Promise<boolean> {
+  return entregarAoClube({
+    assunto: `Patrocínio: pedido de condições de ${p.empresa}`,
+    texto: [
+      `Empresa: ${p.empresa}`,
+      `Pessoa de contacto: ${p.pessoa}`,
+      `Contacto: ${p.contacto}`,
+      "",
+      p.mensagem || "Sem mensagem.",
+    ].join("\n"),
+    responderA: emailDe(p.contacto),
   });
 }
 

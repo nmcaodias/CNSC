@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { categorias } from "@/content/quotas";
+import { ARTIGOS, TAMANHOS } from "@/content/loja";
 
 const idsCategoria = categorias.map((c) => c.id) as [string, ...string[]];
 
@@ -195,6 +196,63 @@ export const sugestaoSchema = z.object({
 });
 
 export type SugestaoInput = z.infer<typeof sugestaoSchema>;
+
+/** Email ou telefone, para o clube responder. */
+const contacto = texto("Indique um email ou um telefone.")
+  .trim()
+  .max(120, "O contacto é demasiado longo.")
+  .refine(
+    (v) =>
+      z.email().safeParse(v).success || v.replace(/[^\d]/g, "").length >= 9,
+    "Indique um email ou um telefone válido.",
+  );
+
+const curto = (falta: string) =>
+  texto(falta)
+    .trim()
+    .min(2, falta)
+    .max(120, "Fique pelos 120 caracteres.")
+    .refine(semLigacoes, SEM_LIGACOES);
+
+/**
+ * Loja: reserva de um artigo do clube. Ainda não há preço; a pessoa fica
+ * na lista e é avisada primeiro.
+ */
+export const reservaSchema = z
+  .object({
+    tipo: z.literal("reserva"),
+    artigo: z.enum(ARTIGOS, { error: "Escolha o artigo." }),
+    tamanho: z.enum(TAMANHOS).optional().or(z.literal("")),
+    quantidade: z.coerce
+      .number({ error: "Indique quantos quer." })
+      .int()
+      .min(1, "Pelo menos um.")
+      .max(20, "Para mais de 20, escreva ao clube."),
+    nome: curto("Indique o seu nome."),
+    contacto,
+  })
+  .refine((r) => r.artigo !== "tshirt" || !!r.tamanho, {
+    path: ["tamanho"],
+    message: "Escolha o tamanho.",
+  });
+
+/** Patrocínio: uma empresa pede as condições para estar no boné. */
+export const pedidoPatrocinioSchema = z.object({
+  tipo: z.literal("patrocinio"),
+  empresa: curto("Indique o nome da empresa."),
+  pessoa: curto("Indique a pessoa de contacto."),
+  contacto,
+  mensagem: z
+    .string()
+    .trim()
+    .max(1500, "Fique pelos 1500 caracteres.")
+    .refine(semLigacoes, SEM_LIGACOES)
+    .optional()
+    .or(z.literal("")),
+});
+
+export type ReservaInput = z.infer<typeof reservaSchema>;
+export type PedidoPatrocinioInput = z.infer<typeof pedidoPatrocinioSchema>;
 
 /** Converte os erros do Zod num mapa campo → primeira mensagem. */
 export function errosPorCampo(error: z.ZodError): Record<string, string> {
