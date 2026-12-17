@@ -255,7 +255,8 @@ const carregarTudo = async (p) => {
     });
     const codigo = (Array.isArray(saida) ? saida[0] : saida).output[0].code;
     const seguro = (s) => s.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
-    painel = '<script>window.PV_ANOS = ' + seguro(JSON.stringify(painelAnos)) + ';window.PV_RELATORIOS = ' + seguro(JSON.stringify(relatoriosDocs)) + ';</script>\n<script>' + seguro(codigo) + '</script>';
+    // Os componentes do Next (ligações, imagens) leem process.env no browser.
+    painel = '<script>window.process = window.process || { env: {} };window.PV_ANOS = ' + seguro(JSON.stringify(painelAnos)) + ';window.PV_RELATORIOS = ' + seguro(JSON.stringify(relatoriosDocs)) + ';</script>\n<script>' + seguro(codigo) + '</script>';
     // A única imagem que os desenhos pedem pelo endereço do site.
     fs.mkdirSync(path.join(OUT, 'apoios'), { recursive: true });
     fs.copyFileSync(path.join(raiz, 'public/apoios/municipio-lajes-do-pico-claro.png'), path.join(OUT, 'apoios/municipio-lajes-do-pico-claro.png'));
