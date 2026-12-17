@@ -128,13 +128,6 @@ export default function Apoiar() {
         >
           <p className="rotulo">Boné Companha</p>
           <PatrocinioBone />
-          <p className="mt-10 text-tinta-500">
-            O boné e a T-shirt do clube, sem marcas de empresas, estão na{" "}
-            <a href="/loja" className={ligacao}>
-              loja do clube
-            </a>
-            .
-          </p>
         </div>
 
         {/* A lista só aparece quando houver alguém nela. */}

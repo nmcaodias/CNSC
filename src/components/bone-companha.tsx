@@ -12,8 +12,7 @@ const VISTAS: { v: Vista; nome: string }[] = [
 
 /**
  * O Boné Companha desenhado, que roda ao arrastar. Com `logo` ou `nome`,
- * fica bordado no lado (o bloco dos patrocínios); sem eles, o lado fica
- * liso (a loja).
+ * fica bordado no lado; sem eles, o lado fica liso.
  */
 export function BoneCompanha({
   logo = null,

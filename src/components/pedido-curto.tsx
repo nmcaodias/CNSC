@@ -13,7 +13,7 @@ export type EstadoPedido =
   | null;
 
 /**
- * Envio de um formulário curto (loja, patrocínio) ao servidor, como na
+ * Envio de um formulário curto (como o pedido de patrocínio) ao servidor, como na
  * caixa de sugestões: se o email do clube não sair, oferece o envio pelo
  * programa de email do visitante, com o texto já escrito. Nunca se agradece
  * um pedido que não chegou.

@@ -130,7 +130,7 @@ function encaixar(
 export type Bone = {
   /**
    * O que fica bordado no lado: um logótipo ou, sem ele, o nome. Sem os
-   * dois, o lado fica liso (o boné da loja).
+   * dois, o lado fica liso.
    */
   lado: (logo: HTMLImageElement | null, nome: string) => void;
   vista: (v: Vista) => void;
