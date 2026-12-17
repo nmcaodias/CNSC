@@ -75,7 +75,7 @@ export const passosAdesao = [
   {
     titulo: "Preencha o pedido de adesão",
     texto:
-      "Online, nesta página. Se preferir, peça a ficha em papel à secretaria, por email.",
+      "Online, nesta página. Se preferir, peça a ficha em papel à Direção, por email.",
   },
   {
     titulo: "Regularize a quota",

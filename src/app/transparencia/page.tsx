@@ -91,7 +91,7 @@ export default async function Transparencia() {
             <p className="max-w-2xl text-lg leading-relaxed text-tinta-500">
               As contas em números aparecem aqui assim que a Direção as lançar.
               Até lá, estão nos relatórios de cada ano, mais abaixo, e podem ser
-              pedidas à secretaria.
+              pedidas à Direção.
             </p>
           )}
         </div>
@@ -113,7 +113,7 @@ export default async function Transparencia() {
             {doDrive ? (
               <p className="text-lg leading-relaxed text-tinta-500">
                 Ainda não há relatórios publicados. Enquanto não estiverem aqui,
-                podem ser consultados na sede ou pedidos por email à secretaria.
+                podem ser consultados na sede ou pedidos por email à Direção.
               </p>
             ) : (
               <Aviso tom="atencao" titulo="Ainda não há documentos publicados">
@@ -171,8 +171,8 @@ export default async function Transparencia() {
         <div className="mt-12 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <p className="text-tinta-700">
             {algumPorPublicar
-              ? "Enquanto não estiverem aqui, estes documentos podem ser consultados na sede ou pedidos por email à secretaria."
-              : "Os documentos abrem no Google Drive, só para consulta. Para outro documento do clube, peça-o à secretaria."}
+              ? "Enquanto não estiverem aqui, estes documentos podem ser consultados na sede ou pedidos por email à Direção."
+              : "Os documentos abrem no Google Drive, só para consulta. Para outro documento do clube, peça-o à Direção."}
           </p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink

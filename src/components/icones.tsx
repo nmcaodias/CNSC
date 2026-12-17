@@ -139,7 +139,7 @@ const desenhosServicos: Record<string, React.ReactNode> = {
     </>
   ),
 
-  /* Envelope: a secretaria responde por email. */
+  /* Envelope: a Direção responde por email. */
   contacto: (
     <>
       <rect x="4" y="11" width="40" height="26" rx="3" />

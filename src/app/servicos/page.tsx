@@ -78,7 +78,7 @@ export default function Servicos() {
         </div>
       </Section>
 
-      {/* Pedidos — faixa escura sobre a vila: a secretaria recebe na
+      {/* Pedidos — faixa escura sobre a vila: a Direção recebe na
           sede, e é a vila que diz onde isso é. */}
       <section className="relative isolate overflow-hidden bg-noite-950 text-white">
         <Image
@@ -96,13 +96,13 @@ export default function Servicos() {
         <div className="container-page py-20 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <SectionTitle rotulo="Pedidos" claro>
-              Falar com a secretaria
+              Falar com a Direção
             </SectionTitle>
             <div>
               <p className="text-lg leading-relaxed text-white/80">
-                A secretaria responde por email, no endereço geral do clube.
-                Diga no assunto do que se trata, para chegar mais depressa a
-                quem responde.
+                A Direção responde por email, no endereço geral do clube. Diga
+                no assunto do que se trata, para chegar mais depressa a quem
+                responde.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <ButtonLink href="/contactos" variante="claro">
