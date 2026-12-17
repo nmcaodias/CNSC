@@ -16,6 +16,7 @@ import {
   Seta,
 } from "@/components/ui";
 import { DadosTransferencia } from "@/components/dados-transferencia";
+import { PatrocinioBone } from "@/components/patrocinio-bone";
 
 export const metadata: Metadata = {
   title: "Apoiar o clube",
@@ -118,6 +119,22 @@ export default function Apoiar() {
               </div>
             ))}
           </dl>
+        </div>
+
+        {/* O Boné Companha: a empresa experimenta o logótipo e pede as condições. */}
+        <div
+          id="bone-companha"
+          className="mt-16 scroll-mt-24 border-t border-tinta-200 pt-14"
+        >
+          <p className="rotulo">Boné Companha</p>
+          <PatrocinioBone />
+          <p className="mt-10 text-tinta-500">
+            O boné e a T-shirt do clube, sem marcas de empresas, estão na{" "}
+            <a href="/loja" className={ligacao}>
+              loja do clube
+            </a>
+            .
+          </p>
         </div>
 
         {/* A lista só aparece quando houver alguém nela. */}
