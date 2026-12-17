@@ -95,6 +95,26 @@ sozinho com o seu adaptador de Next.js; não é preciso instalar nada.
    _Deploy previews_ **None**. Garante que só o que passou nos testes vai
    para o ar.
 
+## Esconder o site ("Em breve")
+
+O Hostinger não tem botão para esconder uma Web App Node.js. Quem o faz é o
+próprio site (`src/proxy.ts`), com uma variável de ambiente.
+
+- **Esconder:** hPanel → a Web App do site → **Variáveis de ambiente** →
+  acrescentar **`SITE_EM_BREVE`** com uma palavra que só vocês saibam (por
+  exemplo `espreitar-2027`) → guardar e **reimplementar**. Quem visita vê
+  só uma página "O novo site do clube está quase pronto", com o emblema, o
+  email geral e as redes sociais. Os motores de busca não indexam nada.
+- **Ver o site enquanto está escondido:** abrir
+  `https://clubenauticosantacruz.pt/?espreitar=<a palavra>`. Esse browser
+  passa a ver o site normal durante 30 dias. Não há palavra-passe para
+  escrever: basta guardar o link nos favoritos.
+- **Abrir ao público:** apagar a variável e **reimplementar**.
+
+O emblema, os ícones, as imagens e as fotografias do Drive ficam sempre
+acessíveis: a página "Em breve" usa o emblema, e o serviço de imagens vai
+buscar as fotografias sem o cookie de quem espreita.
+
 ## Ligar o domínio (uma vez)
 
 1. No Netlify: **Domain management → Add a domain** →
