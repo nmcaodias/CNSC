@@ -338,6 +338,8 @@ import duasTacasNaMesa from "@/fotos/duas-tacas-na-mesa.jpg";
 import companhaJuntoAoMariaDaBoaViagem from "@/fotos/companha-junto-ao-maria-da-boa-viagem.jpg";
 import companhaDePeAFestejar from "@/fotos/companha-de-pe-a-festejar.jpg";
 import saoJoaquimCompanhaEBandeira from "@/fotos/sao-joaquim-companha-e-bandeira.jpg";
+import timoneiroAoRemoDeGoverno from "@/fotos/timoneiro-ao-remo-de-governo.jpg";
+import companhaAoRemoDeBandeira from "@/fotos/companha-ao-remo-de-bandeira.jpg";
 
 /**
  * FOTOGRAFIAS DO CLUBE
@@ -909,6 +911,16 @@ export const fotos = {
     tema: "cais",
     ano: 2016,
     alt: "Bote a entrar pelo molhe do porto, rebocado por uma lancha.",
+  },
+  timoneiroAoRemoDeGoverno: {
+    src: timoneiroAoRemoDeGoverno,
+    tema: "vela",
+    alt: "O oficial à popa de um bote do clube, a governar com o remo de esparrela, com o pano arriado a bordo.",
+  },
+  companhaAoRemoDeBandeira: {
+    src: companhaAoRemoDeBandeira,
+    tema: "remo",
+    alt: "Companha a remar num bote do clube junto à costa, com a bandeira vermelha à proa.",
   },
   velaDaAncoraPerto: {
     src: velaDaAncoraPerto,
