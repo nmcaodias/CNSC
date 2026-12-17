@@ -18,7 +18,6 @@ const socios = [
   { href: "/socios/quotas", label: "Pagar quotas" },
   { href: "/socios", label: "Benefícios" },
   { href: "/apoiar", label: "Donativos e patrocínios" },
-  { href: "/loja", label: "Loja do clube" },
 ];
 
 const documentos = [
