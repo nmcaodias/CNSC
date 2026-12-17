@@ -95,26 +95,6 @@ sozinho com o seu adaptador de Next.js; não é preciso instalar nada.
    _Deploy previews_ **None**. Garante que só o que passou nos testes vai
    para o ar.
 
-## Site privado (antes de abrir ao público)
-
-Enquanto a variável **`SENHA_DO_SITE`** existir no alojamento, o site pede
-utilizador e palavra-passe em todas as páginas e diz aos motores de busca
-para não o indexar (`src/proxy.ts`).
-
-- Utilizador: `clube`
-- Palavra-passe: o valor de `SENHA_DO_SITE`
-
-No Hostinger:
-
-- Para **fechar**: hPanel → a Web App do site → **Variáveis de ambiente** →
-  acrescentar `SENHA_DO_SITE` com a palavra-passe → guardar e
-  **reimplementar**.
-- Para **abrir ao público**: apagar a variável e reimplementar outra vez.
-
-Os ficheiros de código, estilos, imagens e as fotografias do Drive ficam
-de fora: não mostram nada sem as páginas, e o serviço de imagens do site
-tem de os ir buscar sem palavra-passe.
-
 ## Ligar o domínio (uma vez)
 
 1. No Netlify: **Domain management → Add a domain** →
