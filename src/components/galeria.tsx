@@ -21,7 +21,18 @@ type Ano = number | "sem";
 
 const nomeDoAno = (a: Ano) => (a === "sem" ? "Outros anos" : String(a));
 
-const anoDe = (f: FotoGaleria): Ano => f.ano ?? "sem";
+/**
+ * A galeria arruma por ano só a partir de 2026, o primeiro ano com as datas
+ * confirmadas. Tudo o que é de antes, ou não tem ano, fica em "Outros anos":
+ * vale mais juntar do que pôr uma fotografia no ano errado. Daqui para a
+ * frente, cada ano novo entra sozinho.
+ */
+export const PRIMEIRO_ANO = 2026;
+
+const anoConfirmado = (f: FotoGaleria) =>
+  f.ano !== undefined && f.ano >= PRIMEIRO_ANO ? f.ano : undefined;
+
+const anoDe = (f: FotoGaleria): Ano => anoConfirmado(f) ?? "sem";
 
 const plural = (n: number) => `${n} ${n === 1 ? "fotografia" : "fotografias"}`;
 
@@ -39,11 +50,16 @@ export function Galeria({ fotos }: { fotos: readonly FotoGaleria[] }) {
   // Anos com fotografias, do mais recente para o mais antigo; sem ano no fim.
   const grupos = useMemo(() => {
     const comAno = [
-      ...new Set(fotos.flatMap((f) => (f.ano ? [f.ano] : []))),
+      ...new Set(
+        fotos.flatMap((f) => {
+          const a = anoConfirmado(f);
+          return a ? [a] : [];
+        }),
+      ),
     ].sort((a, b) => b - a);
     const anos: Ano[] = [
       ...comAno,
-      ...(fotos.some((f) => !f.ano) ? (["sem"] as const) : []),
+      ...(fotos.some((f) => !anoConfirmado(f)) ? (["sem"] as const) : []),
     ];
     return anos.map((ano) => ({
       ano,
@@ -135,8 +151,8 @@ function Grelha({
           </div>
           {g.ano === "sem" && (
             <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-tinta-500">
-              Momentos de que ainda não fixámos o ano. Se souber de quando é
-              alguma destas fotografias, diga-nos.
+              Fotografias de anos anteriores a {PRIMEIRO_ANO}, de que ainda não
+              confirmámos o ano. Se souber de quando é alguma, diga-nos.
             </p>
           )}
 
@@ -214,7 +230,7 @@ function Grelha({
                 {foto.legenda && (
                   <span className="text-white">{foto.legenda} · </span>
                 )}
-                {[foto.ano, foto.tema && temas[foto.tema]]
+                {[anoConfirmado(foto), foto.tema && temas[foto.tema]]
                   .filter(Boolean)
                   .join(" · ")}
               </span>

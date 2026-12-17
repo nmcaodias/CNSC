@@ -380,7 +380,7 @@ export type Foto = {
   legenda?: string;
   /** Só para imagens que não sejam do clube. */
   credito?: Credito;
-  /** Ano da fotografia. Agrupa a galeria; sem ele, fica em "sem data". */
+  /** Ano da fotografia. A galeria só separa por ano a partir de 2026; antes disso, ou sem ano, fica em "Outros anos". */
   ano?: number;
   /** Assunto da fotografia: é o filtro de temas da galeria. */
   tema: Tema;
