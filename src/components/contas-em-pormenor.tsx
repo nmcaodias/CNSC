@@ -76,6 +76,12 @@ const notaDoEstado: Record<Estado, string> = {
     "Orçamento: o que o clube prevê receber e gastar, não o que já aconteceu.",
 };
 
+/** Com uma casa: 99,6% não pode aparecer como 100%. */
+const percentagemFina = new Intl.NumberFormat("pt-PT", {
+  style: "percent",
+  maximumFractionDigits: 1,
+});
+
 const quociente = new Intl.NumberFormat("pt-PT", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
@@ -300,18 +306,25 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
             {docs.documentado} de {docs.total}
           </span>{" "}
           despesas com documento
+          {docs.valor > 0 && (
+            <>
+              {" "}
+              ({percentagemFina.format(docs.valorDocumentado / docs.valor)} do
+              valor)
+            </>
+          )}
           {docs.emParte > 0 && (
             <>
               {" · "}
-              <span className="tabular-nums">{docs.emParte}</span> documentadas
-              em parte
+              {docs.emParte === 1
+                ? "1 documentada em parte"
+                : `${docs.emParte} documentadas em parte`}
             </>
           )}
           {docs.emFalta > 0 && (
             <>
               {" · "}
-              <span className="tabular-nums">{docs.emFalta}</span> com documento
-              em falta
+              {docs.emFalta} com documento em falta
             </>
           )}
           .{" "}
@@ -689,7 +702,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
               Dos pagamentos, {euros(caixa.documentado)} têm fatura ou recibo
               ligado
               {caixa.pago > 0 &&
-                ` (${percentagem.format(caixa.documentado / caixa.pago)})`}
+                ` (${percentagemFina.format(caixa.documentado / caixa.pago)})`}
               .{" "}
               {caixa.emFalta === 0
                 ? "Não há pagamentos sem documento."

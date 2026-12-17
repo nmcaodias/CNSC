@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { clube } from "@/content/clube";
-import { anosDe, obterRelatorios } from "@/lib/relatorios";
+import { obterRelatorios } from "@/lib/relatorios";
+import { RelatoriosPorAno } from "@/components/relatorios-por-ano";
 import { obterContas } from "@/lib/contas";
 import { obterContasEmPormenor } from "@/lib/contas-em-pormenor";
 import { PainelContas } from "@/components/painel-contas";
 import { PainelEmPormenor } from "@/components/contas-em-pormenor";
-import { formatarData } from "@/lib/format";
 import {
   Aviso,
   ButtonLink,
@@ -42,7 +42,6 @@ export default async function Transparencia() {
     (a) => !pormenor.some((p) => p.ano === a.ano),
   );
   const haRelatorios = relatorios.length > 0;
-  const doAno = (ano: number) => relatorios.filter((d) => d.ano === ano);
   const algumPorPublicar = institucionais.some((d) => !d.ficheiro);
 
   return (
@@ -92,7 +91,7 @@ export default async function Transparencia() {
             <p className="max-w-2xl text-lg leading-relaxed text-tinta-500">
               As contas em números aparecem aqui assim que a Direção as lançar.
               Até lá, estão nos relatórios de cada ano, mais abaixo, e podem ser
-              pedidas à secretaria.
+              pedidas à Direção.
             </p>
           )}
         </div>
@@ -108,74 +107,13 @@ export default async function Transparencia() {
         </SectionTitle>
 
         {haRelatorios ? (
-          <div className="mt-12 divide-y divide-tinta-200 border-y border-tinta-200">
-            {anosDe(relatorios).map((ano, i) => (
-              <details key={ano} open={i === 0} className="group py-6">
-                <summary className="flex cursor-pointer list-none items-baseline gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="text-tinta-400 transition-transform group-open:rotate-90"
-                  >
-                    ▸
-                  </span>
-                  <span className="text-2xl font-medium tracking-tight tabular-nums text-tinta-950">
-                    {ano}
-                  </span>
-                  <span className="numeral">
-                    {doAno(ano).length}{" "}
-                    {doAno(ano).length === 1 ? "documento" : "documentos"}
-                  </span>
-                </summary>
-
-                <ul className="mt-5 ml-8 divide-y divide-tinta-200 border-t border-tinta-200">
-                  {doAno(ano).map((d) => (
-                    <li
-                      key={d.titulo}
-                      className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-4"
-                    >
-                      <div className="max-w-xl">
-                        {d.ficheiro ? (
-                          <a
-                            href={d.ficheiro}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-lg font-medium tracking-tight text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
-                          >
-                            {d.titulo}
-                            <span className="sr-only">
-                              {" "}
-                              ({d.tipo ?? "PDF"}, abre noutro separador)
-                            </span>
-                          </a>
-                        ) : (
-                          <span className="text-lg font-medium tracking-tight text-tinta-500">
-                            {d.titulo}
-                          </span>
-                        )}
-                        {d.descricao && (
-                          <p className="mt-1 text-[0.9375rem] leading-relaxed text-tinta-500">
-                            {d.descricao}
-                          </p>
-                        )}
-                      </div>
-
-                      <span className="numeral shrink-0">
-                        {d.ficheiro
-                          ? (d.tipo ?? (d.data ? formatarData(d.data) : "PDF"))
-                          : "por publicar"}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ))}
-          </div>
+          <RelatoriosPorAno documentos={relatorios} />
         ) : (
           <div className="mt-10 max-w-2xl">
             {doDrive ? (
               <p className="text-lg leading-relaxed text-tinta-500">
                 Ainda não há relatórios publicados. Enquanto não estiverem aqui,
-                podem ser consultados na sede ou pedidos por email à secretaria.
+                podem ser consultados na sede ou pedidos por email à Direção.
               </p>
             ) : (
               <Aviso tom="atencao" titulo="Ainda não há documentos publicados">
@@ -233,8 +171,8 @@ export default async function Transparencia() {
         <div className="mt-12 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <p className="text-tinta-700">
             {algumPorPublicar
-              ? "Enquanto não estiverem aqui, estes documentos podem ser consultados na sede ou pedidos por email à secretaria."
-              : "Os documentos abrem no Google Drive, só para consulta. Para outro documento do clube, peça-o à secretaria."}
+              ? "Enquanto não estiverem aqui, estes documentos podem ser consultados na sede ou pedidos por email à Direção."
+              : "Os documentos abrem no Google Drive, só para consulta. Para outro documento do clube, peça-o à Direção."}
           </p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink

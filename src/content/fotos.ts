@@ -321,6 +321,7 @@ import boavistaComPagaias from "@/fotos/boavista-com-pagaias.jpg";
 import remadoraDePagaia from "@/fotos/remadora-de-pagaia.jpg";
 import arquivoPretoEBrancoNoBote from "@/fotos/arquivo-preto-e-branco-no-bote.jpg";
 import casaDosBotesGrupoESaoJoao from "@/fotos/casa-dos-botes-grupo-e-sao-joao.jpg";
+import casaDosBotesECompanhasNaRampa from "@/fotos/casa-dos-botes-e-companhas-na-rampa.jpg";
 import saoJoaquimCompanhaAoPorDoSol from "@/fotos/sao-joaquim-companha-ao-por-do-sol.jpg";
 import arquivoRemadoresEmTroncoNu from "@/fotos/arquivo-remadores-em-tronco-nu.jpg";
 import saoJoaquimCompanhaNoCais from "@/fotos/sao-joaquim-companha-no-cais.jpg";
@@ -380,7 +381,7 @@ export type Foto = {
   legenda?: string;
   /** Só para imagens que não sejam do clube. */
   credito?: Credito;
-  /** Ano da fotografia. Agrupa a galeria; sem ele, fica em "sem data". */
+  /** Ano da fotografia. A galeria só separa por ano a partir de 2026; antes disso, ou sem ano, fica em "Outros anos". */
   ano?: number;
   /** Assunto da fotografia: é o filtro de temas da galeria. */
   tema: Tema;
@@ -909,6 +910,11 @@ export const fotos = {
     tema: "cais",
     ano: 2016,
     alt: "Bote a entrar pelo molhe do porto, rebocado por uma lancha.",
+  },
+  casaDosBotesECompanhasNaRampa: {
+    src: casaDosBotesECompanhasNaRampa,
+    tema: "cais",
+    alt: "A Casa dos Botes, branca com portões azuis e o nome do clube na fachada, com dois botes na rampa e companhas a prepará-los.",
   },
   velaDaAncoraPerto: {
     src: velaDaAncoraPerto,

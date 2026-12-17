@@ -48,8 +48,8 @@ export default function Historia() {
         <div className="grid gap-4 sm:grid-cols-3 sm:gap-6">
           {[
             fotos.companhaAoRemo,
-            fotos.tripulacaoAoPano,
-            fotos.aEntrarNoPorto,
+            fotos.oficialAoRemoDeEsparrela,
+            fotos.remoEGaivotas,
           ].map((f) => (
             <Foto
               key={f.src.src}

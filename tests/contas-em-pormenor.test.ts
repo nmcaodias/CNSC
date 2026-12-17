@@ -650,12 +650,16 @@ describe("filtrarLivro", () => {
 
 describe("contas em conferência", () => {
   it("conta as despesas em cada estado do documento", () => {
-    expect(documentacao(contas)).toEqual({
+    const d = documentacao(contas);
+    expect(d).toMatchObject({
       total: 5,
       documentado: 3,
       emParte: 1,
       emFalta: 1,
     });
+    // Em valor: o que tem documento nunca passa do que foi pago.
+    expect(d.valorDocumentado).toBeGreaterThan(0);
+    expect(d.valorDocumentado).toBeLessThan(d.valor);
   });
 
   it("num ano provisório não põe o nome de uma pessoa singular em título", () => {

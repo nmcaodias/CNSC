@@ -598,6 +598,9 @@ export function documentacao(c: ContasEmPormenor): {
   documentado: number;
   emParte: number;
   emFalta: number;
+  /** Cêntimos pagos e, desses, os que têm documento. */
+  valor: number;
+  valorDocumentado: number;
 } {
   const despesas = c.movimentos.filter((m) => m.sentido === "Despesa");
   const com = (estado: string) =>
@@ -607,6 +610,8 @@ export function documentacao(c: ContasEmPormenor): {
     documentado: com("Documentado"),
     emParte: com("Documentado em parte"),
     emFalta: com("Documento em falta"),
+    valor: somar(despesas, (m) => m.centimos),
+    valorDocumentado: somar(despesas, (m) => m.documentado),
   };
 }
 

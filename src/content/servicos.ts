@@ -20,8 +20,8 @@ export const servicos: readonly Servico[] = [
     nome: "Apoio a Sócios",
     descricao: "Informação, esclarecimentos e apoio na relação com o clube.",
     detalhe:
-      "A secretaria responde a dúvidas sobre inscrição, quotas, participação nas atividades e documentação do clube.",
-    acao: { texto: "Falar com a secretaria", href: "/contactos" },
+      "A Direção responde a dúvidas sobre inscrição, quotas, participação nas atividades e documentação do clube.",
+    acao: { texto: "Falar com a Direção", href: "/contactos" },
   },
   {
     slug: "quotas-adesao",
@@ -56,7 +56,7 @@ export const servicos: readonly Servico[] = [
   {
     slug: "contacto",
     nome: "Contacto e Esclarecimentos",
-    descricao: "A secretaria responde por email, no endereço geral do clube.",
+    descricao: "A Direção responde por email, no endereço geral do clube.",
     acao: { texto: "Ver contactos", href: "/contactos" },
   },
 ] as const;

@@ -78,31 +78,31 @@ export default function Servicos() {
         </div>
       </Section>
 
-      {/* Pedidos — faixa escura sobre a vila: a secretaria recebe na
-          sede, e é a vila que diz onde isso é. */}
+      {/* Pedidos: faixa escura sobre a Casa dos Botes, onde a Direção
+          recebe os sócios. */}
       <section className="relative isolate overflow-hidden bg-noite-950 text-white">
         <Image
-          src={fotos.vilaEIgreja.src}
+          src={fotos.casaDosBotesECompanhasNaRampa.src}
           alt=""
           fill
           sizes="100vw"
           placeholder="blur"
-          className="absolute inset-0 -z-20 object-cover object-[42%_60%]"
+          className="absolute inset-0 -z-20 object-cover object-[60%_22%]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-noite-950/70 via-noite-950/88 to-noite-950/94"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-noite-950/85 via-noite-950/88 to-noite-950/92"
         />
         <div className="container-page py-20 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <SectionTitle rotulo="Pedidos" claro>
-              Falar com a secretaria
+              Falar com a Direção
             </SectionTitle>
             <div>
               <p className="text-lg leading-relaxed text-white/80">
-                A secretaria responde por email, no endereço geral do clube.
-                Diga no assunto do que se trata, para chegar mais depressa a
-                quem responde.
+                A Direção responde por email, no endereço geral do clube. Diga
+                no assunto do que se trata, para chegar mais depressa a quem
+                responde.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <ButtonLink href="/contactos" variante="claro">

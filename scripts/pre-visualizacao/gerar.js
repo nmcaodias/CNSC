@@ -122,6 +122,7 @@ const carregarTudo = async (p) => {
   let casca = null;
   let css = '';
   let painelAnos = null;
+  let relatoriosDocs = null;
 
   for (const c of caminhos) {
     const res = await p.goto(B + c, { waitUntil: 'networkidle' });
@@ -155,6 +156,29 @@ const carregarTudo = async (p) => {
       return null;
     });
     if (anos) painelAnos = anos;
+    // Os relatórios por ano: o mesmo, para os botões dos anos funcionarem.
+    const docs = await p.evaluate(() => {
+      for (const el of document.querySelectorAll('main *')) {
+        const chave = Object.keys(el).find((k) => k.startsWith('__reactFiber$'));
+        if (!chave) continue;
+        for (let f = el[chave]; f; f = f.return) {
+          const props = f.memoizedProps;
+          if (typeof f.type !== 'function' || !props || !Array.isArray(props.documentos) || !props.documentos[0] || props.documentos[0].ano === undefined) continue;
+          const nos = [];
+          const apanhar = (g) => { for (let h = g; h; h = h.sibling) { if (h.stateNode instanceof Node) nos.push(h.stateNode); else apanhar(h.child); } };
+          apanhar(f.child);
+          if (!nos.length) return null;
+          const caixa = document.createElement('div');
+          caixa.setAttribute('data-pv-relatorios', '');
+          caixa.style.display = 'contents';
+          nos[0].before(caixa);
+          nos.forEach((n) => caixa.appendChild(n));
+          return props.documentos;
+        }
+      }
+      return null;
+    });
+    if (docs) relatoriosDocs = docs;
     const r = await p.evaluate(transformar, { rotas, rotaAtual: rota(c) });
     Object.assign(imagens, r.imagens);
     paginas.push({ rota: rota(c), titulo, corpo: await p.evaluate(() => document.body.innerHTML) });
@@ -231,7 +255,7 @@ const carregarTudo = async (p) => {
     });
     const codigo = (Array.isArray(saida) ? saida[0] : saida).output[0].code;
     const seguro = (s) => s.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
-    painel = '<script>window.PV_ANOS = ' + seguro(JSON.stringify(painelAnos)) + ';</script>\n<script>' + seguro(codigo) + '</script>';
+    painel = '<script>window.PV_ANOS = ' + seguro(JSON.stringify(painelAnos)) + ';window.PV_RELATORIOS = ' + seguro(JSON.stringify(relatoriosDocs)) + ';</script>\n<script>' + seguro(codigo) + '</script>';
     // A única imagem que os desenhos pedem pelo endereço do site.
     fs.mkdirSync(path.join(OUT, 'apoios'), { recursive: true });
     fs.copyFileSync(path.join(raiz, 'public/apoios/municipio-lajes-do-pico-claro.png'), path.join(OUT, 'apoios/municipio-lajes-do-pico-claro.png'));
