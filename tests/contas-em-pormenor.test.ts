@@ -10,6 +10,8 @@ import {
   filtrarLivro,
   NOME_RESERVADO,
   nomesReservados,
+  PARTICULAR,
+  semNomesDePessoas,
   porAtividade,
   porFinalidade,
   receitaPorOrigem,
@@ -676,6 +678,48 @@ describe("contas em conferência", () => {
     expect(nomesReservados(aprovado).size).toBe(0);
     expect(JSON.stringify(detalheDosResultados(aprovado))).toContain(
       "Carpinteiro de exemplo",
+    );
+  });
+
+  it("tira os nomes de pessoas singulares de todos os campos, em qualquer ano", () => {
+    const comNome = {
+      ...contas,
+      estado: "Aprovado" as const,
+      compromissos: [
+        ...contas.compromissos,
+        {
+          ...contas.compromissos[0],
+          id: "Z1",
+          quem: "Carpinteiro de exemplo",
+          rotulo: "Carpinteiro de exemplo, fatura FT/9",
+          descricao: "Proposta de Carpinteiro de exemplo, de 01-10-2020",
+        },
+      ],
+      movimentos: [
+        ...contas.movimentos,
+        {
+          ...contas.movimentos[0],
+          id: "Z2",
+          sentido: "Receita" as const,
+          quem: "Doadora de exemplo",
+          natureza: "Pessoa singular",
+        },
+      ],
+    };
+    const [limpo] = semNomesDePessoas([comNome]);
+    const tudo = JSON.stringify(limpo);
+    expect(tudo).not.toContain("Carpinteiro de exemplo");
+    expect(tudo).not.toContain("Doadora de exemplo");
+    expect(tudo).toContain(`Proposta de ${NOME_RESERVADO}, de 01-10-2020`);
+    expect(limpo.movimentos.find((m) => m.id === "Z2")?.quem).toBe(PARTICULAR);
+    expect(limpo.obras.every((o) => o.quem !== "Carpinteiro de exemplo")).toBe(
+      true,
+    );
+    // Empresas e rótulos como "Sócio" ficam como estão.
+    expect(tudo).toContain("Fornecedor de exemplo");
+    // Os totais não mudam.
+    expect(limpo.movimentos.map((m) => m.centimos)).toEqual(
+      comNome.movimentos.map((m) => m.centimos),
     );
   });
 });

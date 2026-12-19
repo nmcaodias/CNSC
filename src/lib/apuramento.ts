@@ -568,9 +568,9 @@ export const NOME_RESERVADO = "Fornecedor em nome individual";
 /**
  * Os nomes de pessoas singulares que, enquanto as contas estão em
  * conferência ("Provisório"), não se destacam nos títulos nem nos gráficos.
- * Continuam nas tabelas (livro de despesas, créditos e dívidas): o que se
- * evita é pôr uma pessoa em título antes de as contas serem aprovadas. Num
- * ano aprovado ou num orçamento a lista vem vazia.
+ * No site as contas já chegam sem esses nomes (ver `semNomesDePessoas`):
+ * isto fica como segunda proteção. Num ano aprovado ou num orçamento a
+ * lista vem vazia.
  */
 export function nomesReservados(c: ContasEmPormenor): ReadonlySet<string> {
   if (c.estado !== "Provisório") return new Set();
@@ -583,6 +583,63 @@ export function nomesReservados(c: ContasEmPormenor): ReadonlySet<string> {
       )
       .map((m) => m.quem),
   );
+}
+
+/** O que aparece em vez do nome de uma pessoa singular de quem se recebeu. */
+export const PARTICULAR = "Particular";
+
+/** "João Silva" → expressão que o encontra no meio de outro texto. */
+const procurar = (nome: string) =>
+  new RegExp(nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+
+/** Troca o texto de todas as cadeias, a qualquer profundidade. */
+function trocarTextos<T>(valor: T, trocar: (s: string) => string): T {
+  if (typeof valor === "string") return trocar(valor) as T;
+  if (Array.isArray(valor))
+    return valor.map((v) => trocarTextos(v, trocar)) as T;
+  if (valor && typeof valor === "object")
+    return Object.fromEntries(
+      Object.entries(valor).map(([k, v]) => [k, trocarTextos(v, trocar)]),
+    ) as T;
+  return valor;
+}
+
+/**
+ * Tira das contas os nomes de pessoas singulares, em todos os anos e em
+ * todos os campos: no livro, nos créditos e dívidas, nas obras, no plano e
+ * nas notas. Um fornecedor passa a "Fornecedor em nome individual" e quem
+ * pagou ao clube a "Particular"; os rótulos ("Sócio", "Pescador") ficam.
+ * Corre no servidor, antes de as contas chegarem à página: o nome não vai
+ * nem no texto nem nos dados escondidos.
+ *
+ * Os nomes vêm da coluna "natureza" do livro. Uma pessoa que só apareça
+ * nos créditos e dívidas, sem nenhum movimento no livro, não é apanhada:
+ * nesse caso o ficheiro deve trazer já o rótulo em vez do nome.
+ */
+export function semNomesDePessoas(
+  anos: ContasEmPormenor[],
+): ContasEmPormenor[] {
+  const nomes = new Map<string, string>();
+  for (const c of anos)
+    for (const m of c.movimentos) {
+      const quem = m.quem.trim();
+      if (
+        m.natureza !== PESSOA_SINGULAR ||
+        !quem ||
+        ROTULOS_DE_PESSOAS.includes(quem)
+      )
+        continue;
+      if (m.sentido === "Despesa" || !nomes.has(quem))
+        nomes.set(quem, m.sentido === "Despesa" ? NOME_RESERVADO : PARTICULAR);
+    }
+  if (nomes.size === 0) return anos;
+  // Os nomes mais compridos primeiro: "Ana Maria Silva" antes de "Ana Maria".
+  const trocas = [...nomes]
+    .sort(([a], [b]) => b.length - a.length)
+    .map(([nome, rotulo]) => [procurar(nome), rotulo] as const);
+  const trocar = (s: string) =>
+    trocas.reduce((t, [nome, rotulo]) => t.replace(nome, rotulo), s);
+  return anos.map((c) => trocarTextos(c, trocar));
 }
 
 /** O nome a mostrar num título ou gráfico. */
