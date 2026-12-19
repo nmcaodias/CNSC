@@ -40,7 +40,7 @@ export default function Servicos() {
             </p>
           </div>
 
-          <ul className="divide-y divide-tinta-200 border-y border-tinta-200">
+          <ul className="divide-y divide-tinta-200">
             {servicos.map((s) => (
               <li
                 key={s.slug}
