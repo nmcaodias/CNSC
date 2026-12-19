@@ -152,7 +152,7 @@ export default function Atividades() {
             <div>
               <ul className="space-y-4">
                 {[
-                  "Não é preciso experiência prévia: quase toda a gente começa pelo remo.",
+                  "Não é preciso experiência prévia.",
                   "Menores precisam de autorização escrita do encarregado de educação.",
                   "Comunique ao responsável qualquer condição de saúde relevante.",
                   "As sessões dependem do estado do mar e podem ser canceladas no próprio dia.",
