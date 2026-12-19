@@ -16,10 +16,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/galeria" },
 };
 
-/** As fotografias que vivem no site, em `src/fotos/`. */
+/**
+ * As fotografias que vivem no site, em `src/fotos/`. Vão só com o endereço,
+ * sem a versão desfocada que o Next lhes junta: eram centenas de pequenas
+ * imagens metidas na página (mais de 800 KB). O fundo cinzento de cada
+ * quadrado faz as vezes delas enquanto a fotografia carrega.
+ */
 const doSite: FotoGaleria[] = Object.entries(fotos).map(([nome, f]) => ({
   id: nome,
-  src: f.src,
+  src: f.src.src,
   largura: f.src.width,
   altura: f.src.height,
   alt: f.alt,

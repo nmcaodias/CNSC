@@ -34,6 +34,23 @@ const anoConfirmado = (f: FotoGaleria) =>
 
 const anoDe = (f: FotoGaleria): Ano => anoConfirmado(f) ?? "sem";
 
+/**
+ * Altura de cada fila de fotografias, em rem, por largura do ecrã. Têm de
+ * ser as mesmas do `--fila` na lista da `Grelha`.
+ */
+const FILA = { base: 6.5, sm: 11, lg: 14 };
+
+/**
+ * O `sizes` de cada miniatura: a largura com que vai aparecer, que é a
+ * altura da fila vezes a proporção da fotografia. Com um `sizes` igual para
+ * todas, as fotografias ao alto vinham com o dobro dos píxeis precisos. A
+ * folga de 25% cobre o que as filas esticam para chegar à margem.
+ */
+const tamanhos = (r: number) => {
+  const largura = (fila: number) => `${Math.ceil(fila * r * 1.25)}rem`;
+  return `(min-width: 1024px) ${largura(FILA.lg)}, (min-width: 640px) ${largura(FILA.sm)}, min(100vw, ${largura(FILA.base)})`;
+};
+
 const plural = (n: number) => `${n} ${n === 1 ? "fotografia" : "fotografias"}`;
 
 /**
@@ -117,6 +134,10 @@ function Grelha({
   }, []);
 
   const total = ordem.length;
+  const indice = useMemo(
+    () => new Map(ordem.map((f, i) => [f, i])),
+    [ordem],
+  );
   const andar = useCallback(
     (passo: number) =>
       setAberta((i) => (i === null ? null : (i + passo + total) % total)),
@@ -164,7 +185,7 @@ function Grelha({
           <ul className="mt-8 flex flex-wrap gap-2 [--fila:6.5rem] after:grow-[999] after:content-[''] sm:gap-3 sm:[--fila:11rem] lg:[--fila:14rem]">
             {g.fotos.map((f) => {
               const r = acertos[f.id] ?? f.largura / f.altura;
-              const i = ordem.indexOf(f);
+              const i = indice.get(f) ?? 0;
               return (
                 <li
                   key={f.id}
@@ -181,8 +202,7 @@ function Grelha({
                       alt={f.alt}
                       fill
                       quality={60}
-                      sizes="(min-width: 1024px) 28rem, (min-width: 640px) 22rem, 60vw"
-                      placeholder={typeof f.src === "string" ? "empty" : "blur"}
+                      sizes={tamanhos(r)}
                       onLoad={(e) => {
                         if (typeof f.src !== "string") return;
                         const img = e.currentTarget;
@@ -220,7 +240,6 @@ function Grelha({
               alt={foto.alt}
               width={foto.largura}
               height={foto.altura}
-              placeholder={typeof foto.src === "string" ? "empty" : "blur"}
               sizes="92vw"
               className="max-h-[74vh] w-full object-contain"
             />

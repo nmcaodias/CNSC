@@ -50,6 +50,12 @@ export type FicheiroDrive = {
   modifiedTime: string;
   description?: string;
   webViewLink?: string;
+  /**
+   * Só nas imagens: uma miniatura que o próprio Google gera, válida por
+   * algumas horas. Acaba em "=s220" (o lado maior); trocando o número tem-se
+   * a fotografia já reduzida, sem descarregar o original.
+   */
+  thumbnailLink?: string;
   /** Só nas fotografias: tamanho em píxeis e rodagem feita no Drive. */
   imageMediaMetadata?: { width?: number; height?: number; rotation?: number };
 };
@@ -85,7 +91,7 @@ export async function listarPasta(pasta: string): Promise<FicheiroDrive[]> {
     const params = new URLSearchParams({
       q: `'${pasta.replace(/'/g, "\\'")}' in parents and trashed = false`,
       fields:
-        "nextPageToken,files(id,name,mimeType,createdTime,modifiedTime,description,webViewLink,imageMediaMetadata(width,height,rotation))",
+        "nextPageToken,files(id,name,mimeType,createdTime,modifiedTime,description,webViewLink,thumbnailLink,imageMediaMetadata(width,height,rotation))",
       orderBy: "name",
       pageSize: "1000",
       supportsAllDrives: "true",
@@ -151,6 +157,35 @@ export async function lerConteudo(id: string): Promise<Response> {
     // cancelamento de uma das cópias pode nunca acabar.
     void resposta.body?.cancel().catch(() => {});
     await new Promise((feito) => setTimeout(feito, espera));
+  }
+}
+
+/**
+ * Uma fotografia do Drive já reduzida pelo Google a `lado` px no lado maior,
+ * a partir da miniatura (`thumbnailLink`). Muito mais leve que o original:
+ * uma foto de telemóvel de 5 MB chega com umas centenas de KB. Devolve
+ * `null` se não houver miniatura ou ela já não servir (o endereço expira
+ * em horas); quem chama lê então o original com `lerConteudo`.
+ */
+export async function lerMiniatura(
+  f: FicheiroDrive,
+  lado: number,
+): Promise<Buffer | null> {
+  const link = f.thumbnailLink;
+  if (!link || !/=s\d+$/.test(link)) return null;
+  try {
+    const resposta = await fetch(link.replace(/=s\d+$/, `=s${lado}`), {
+      cache: "no-store",
+      signal: AbortSignal.timeout(15_000),
+    });
+    const tipo = resposta.headers.get("Content-Type") ?? "";
+    if (!resposta.ok || !tipo.startsWith("image/")) {
+      void resposta.body?.cancel().catch(() => {});
+      return null;
+    }
+    return Buffer.from(await resposta.arrayBuffer());
+  } catch {
+    return null;
   }
 }
 

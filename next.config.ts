@@ -57,6 +57,11 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Menos larguras que as do Next (que vão até 3840): cada largura a mais
+    // é mais uma versão de cada fotografia para o servidor reduzir e
+    // guardar. Com menos, a primeira visita depois de publicar encontra mais
+    // depressa as versões já feitas. 2560 chega para a capa num ecrã grande.
+    deviceSizes: [640, 828, 1080, 1440, 1920, 2560],
     // 75 é o normal; 60 só nas miniaturas da galeria, que são muitas e
     // pequenas: um terço mais leves sem diferença que se veja.
     qualities: [60, 75],

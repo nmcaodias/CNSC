@@ -53,7 +53,7 @@ recurso de `src/content/`, para os testes não dependerem do Drive.
 
 - **Site**: Netlify, plano gratuito (300 créditos por mês). Se um mês
   passar do limite, o Netlify não cobra: suspende o site até ao fim do mês.
-  Em _Usage_ vê-se o consumo. Ver [Créditos do Netlify](#créditos-do-netlify).
+  Em _Usage_ vê-se o consumo.
 - **Domínio `clubenauticosantacruz.pt` e emails**: continuam no Hostinger.
   Só os registos DNS do site apontam para o Netlify; os de email (MX) não
   se mexem.
@@ -149,46 +149,33 @@ Branches → Add branch ruleset** (ou _Branch protection rules_) para `main`:
 
 E para o `producao`: só a pipeline lhe deve escrever. Não se trabalha nele.
 
-## Créditos do Netlify
+## Velocidade
 
-O plano gratuito dá **300 créditos por mês** e não deixa comprar mais:
-se acabarem, o site fica suspenso até ao mês seguinte. O que gasta:
+No Hostinger não há créditos a poupar: o que conta é o site abrir depressa
+num servidor partilhado, com pouco processador.
 
-| O quê | Custo |
-| --- | --- |
-| Cada publicação (deploy de produção) | 15 créditos |
-| Tráfego (bandwidth) | 20 créditos por GB |
-| Pedidos ao site (web requests) | 2 créditos por 10 000 |
-| Computação (páginas refeitas, funções) | 10 créditos por GB-hora |
-
-Publicações que falham e voltar a uma publicação anterior não gastam.
-
-**O que o site faz para gastar pouco**
-
-- **Só publica quando se pede, e quando o site mudou.** O merge não
-  publica: junta-se o que se quiser no `main` e publica-se de uma vez com
-  _Run workflow_, e cada publicação são 15 créditos. Se só mudou
-  documentação, testes ou a pipeline, nem com _Run workflow_ se publica
-  (ver `.github/workflows/pipeline.yml`).
-- **Não pede páginas às cegas.** As ligações só preparam a página de
-  destino quando o visitante passa o rato, toca ou chega lá com o teclado
-  (`src/components/ligacao.tsx`). Antes, cada página vista fazia 30 a 50
-  pedidos destes.
-- **Imagens ao tamanho certo.** Todas passam pelo `next/image`, incluindo
-  o emblema do cabeçalho (190 KB → 5 KB). As miniaturas da galeria vão com
+- **As páginas preparam-se antes do clique.** As ligações internas
+  (`src/components/ligacao.tsx`) são o `Link` normal do Next: as páginas
+  cujas ligações aparecem no ecrã são pedidas em segundo plano e abrem logo.
+- **As fotografias do Drive não se descarregam inteiras.** Uma foto de
+  telemóvel tem vários MB. O site pede ao Google a miniatura que ele já
+  gera, com 2048 px, guarda-a no disco do servidor
+  (`.next/cache/fotos-drive`) e só depois o Next a reduz ao tamanho de cada
+  ecrã. Se a miniatura falhar, lê o original e reduz ele próprio, duas de
+  cada vez (`src/lib/fotos-reduzidas.ts`). Antes, o original vinha do Drive
+  para cada tamanho pedido, e com a galeria aberta muitas fotografias
+  ficavam em branco.
+- **A galeria é leve.** As miniaturas vão sem a versão desfocada que o Next
+  junta às fotografias do site (eram mais de 800 KB na página) e cada uma é
+  pedida ao tamanho com que aparece na sua fila.
+- **Imagens ao tamanho certo.** Todas passam pelo `next/image`, com menos
+  larguras possíveis que as do Next (`next.config.ts`), para o servidor ter
+  menos versões de cada uma a fazer. As miniaturas da galeria vão com
   qualidade 60.
-- **Lê o Drive de hora a hora**, e não de minuto a minuto: cada leitura é
-  computação. Para ver logo uma alteração, abre-se `/api/drive/atualizar`.
-- **As fotografias do Drive ficam guardadas na rede do Netlify**
-  (`Netlify-CDN-Cache-Control: durable`): são lidas do Drive uma vez, não
-  uma vez por visita nem por servidor.
 
-**Quanto dá isto?** Medido com o site a correr localmente (primeira visita, sem
-nada guardado no browser): uma página típica faz 20 a 30 pedidos e pesa
-0,4 a 1,3 MB; a galeria vista até ao fim pesa uns 8 MB. Mil páginas vistas
-gastam perto de 20 créditos. Com 4 publicações por mês (60 créditos),
-sobram créditos para umas 10 000 páginas vistas por mês. Se o consumo
-subir, em _Usage_ vê-se o que está a pesar.
+A primeira visita depois de publicar é a mais lenta: as versões reduzidas
+das imagens fazem-se na primeira vez que alguém as pede e ficam guardadas
+para as visitas seguintes.
 
 ## Voltar atrás
 
