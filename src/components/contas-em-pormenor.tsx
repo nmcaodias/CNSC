@@ -859,7 +859,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
         titulo="Livro de despesas"
         texto={`Todos os pagamentos do ano, um por linha, com o que se comprou e a quem.${
           caixa.comPdf > 0
-            ? ` Na coluna Documento, cada fatura, recibo ou talão abre o seu PDF no arquivo do clube: ${caixa.comPdf} dos ${plural(caixa.pagamentos, "pagamento tem", "pagamentos têm")} pelo menos um. As ligações só abrem a quem tem acesso ao arquivo.`
+            ? ` Na coluna Documento, as faturas e os recibos sublinhados abrem o seu PDF: ${caixa.comPdf} dos ${plural(caixa.pagamentos, "pagamento tem", "pagamentos têm")} pelo menos um.`
             : ""
         }`}
       >
@@ -1490,7 +1490,7 @@ function Livro({
   );
 }
 
-/** Abre o PDF de um comprovativo no arquivo do clube, noutro separador. */
+/** Abre o PDF de uma fatura ou recibo, noutro separador. */
 function Comprovativo({ href, children }: { href: string; children: string }) {
   return (
     <a
@@ -1514,9 +1514,11 @@ function Comprovativo({ href, children }: { href: string; children: string }) {
 function Documentos({ movimento: m }: { movimento: Movimento }) {
   const referencias = m.documento.split(" + ").filter(Boolean);
   const aPar = m.pdfs.length === referencias.length;
+  // Uma ligação vazia é de um documento que não é público: fica em texto.
+  const soltos = aPar ? [] : m.pdfs.filter(Boolean);
   const partes: ReactNode[] = [
     ...referencias.map((nome, i) =>
-      aPar ? (
+      aPar && m.pdfs[i] ? (
         <Comprovativo key={`d${i}`} href={m.pdfs[i]}>
           {nome}
         </Comprovativo>
@@ -1524,9 +1526,9 @@ function Documentos({ movimento: m }: { movimento: Movimento }) {
         nome
       ),
     ),
-    ...(aPar ? [] : m.pdfs).map((pdf, i) => (
+    ...soltos.map((pdf, i) => (
       <Comprovativo key={`p${i}`} href={pdf}>
-        {m.pdfs.length > 1 ? `PDF ${i + 1}` : "PDF"}
+        {soltos.length > 1 ? `PDF ${i + 1}` : "PDF"}
       </Comprovativo>
     )),
   ];

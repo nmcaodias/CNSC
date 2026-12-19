@@ -43,9 +43,11 @@
  * célula, o ano inteiro é recusado.
  *
  * As colunas "pdf" e "pdf_talao" do livro trazem as ligações aos
- * comprovativos no arquivo do Clube, no Drive. O site só as mostra: não
- * copia nem abre ficheiros, e a ligação só abre a quem tiver acesso ao
- * arquivo. Uma ligação que não seja do Google Drive recusa o ano.
+ * comprovativos no arquivo do Clube, no Drive. O site só mostra as dos
+ * documentos que estão na pasta pública "Documentos do livro de despesas"
+ * (ver `soDocumentosPublicos`): as outras não abririam a quem não tem
+ * acesso ao arquivo. Os talões do banco nunca se mostram. Uma ligação que
+ * não seja do Google Drive recusa o ano.
  *
  * As outras colunas e os outros ficheiros da pasta são ignorados.
  *
@@ -60,7 +62,7 @@
 import "server-only";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { semNomesDePessoas } from "./apuramento";
+import { semNomesDePessoas, soDocumentosPublicos } from "./apuramento";
 import type {
   Apoio,
   Compromisso,
@@ -542,8 +544,48 @@ const FOLHA_GOOGLE = "application/vnd.google-apps.spreadsheet";
 export async function obterContasEmPormenor(
   estados: ReadonlyMap<number, Estado> = new Map(),
 ): Promise<ContasEmPormenor[]> {
-  // Os nomes de pessoas singulares saem aqui, antes de chegarem à página.
-  return semNomesDePessoas(await lerContasEmPormenor(estados));
+  const [anos, publicos] = await Promise.all([
+    lerContasEmPormenor(estados),
+    documentosPublicos(),
+  ]);
+  // As ligações que não abrem a toda a gente e os nomes de pessoas
+  // singulares saem aqui, antes de chegarem à página.
+  return semNomesDePessoas(
+    publicos ? soDocumentosPublicos(anos, publicos) : anos,
+  );
+}
+
+/**
+ * A pasta "Documentos do livro de despesas", em "CNSC - Site": as faturas e
+ * os recibos que qualquer pessoa pode abrir a partir do livro. Está
+ * partilhada como "Qualquer pessoa com o link: Leitor"; pode ter subpastas
+ * (por ano, por exemplo).
+ */
+const PASTA_DOS_DOCUMENTOS = "1xaA0gfJIPDx0itqF_a_0LVQ015vZB_vp";
+const PASTA = "application/vnd.google-apps.folder";
+
+/**
+ * Os ids dos ficheiros da pasta pública, ou nulo com as contas lidas do
+ * computador (CONTAS_PASTA_LOCAL), onde as ligações ficam todas. Se o Drive
+ * falhar, nenhuma ligação aparece: mais vale nenhuma do que uma que não abre.
+ */
+async function documentosPublicos(): Promise<ReadonlySet<string> | null> {
+  if (process.env.CONTAS_PASTA_LOCAL) return null;
+  const pasta = process.env.DRIVE_PASTA_DOCUMENTOS || PASTA_DOS_DOCUMENTOS;
+  const ids = new Set<string>();
+  if (!driveConfigurado(pasta)) return ids;
+  try {
+    let pastas = [pasta];
+    for (let nivel = 0; nivel < 3 && pastas.length; nivel++) {
+      const ficheiros = (await Promise.all(pastas.map(listarPasta))).flat();
+      for (const f of ficheiros) if (f.mimeType !== PASTA) ids.add(f.id);
+      pastas = ficheiros.filter((f) => f.mimeType === PASTA).map((f) => f.id);
+    }
+  } catch (erro) {
+    console.warn("[drive] pasta dos documentos do livro:", erro);
+    return new Set();
+  }
+  return ids;
 }
 
 async function lerContasEmPormenor(

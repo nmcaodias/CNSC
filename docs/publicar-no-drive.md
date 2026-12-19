@@ -259,9 +259,10 @@ colunas:
   ordem das referências da coluna `documento` (separadas por « + »), com
   as ligações separadas por um espaço; `pdf_talao` traz a do talão de
   pagamento. No livro de despesas do site, cada referência abre o seu PDF
-  noutro separador. O site só mostra as ligações: não guarda nem copia os
-  PDF, e cada um só abre a quem tiver acesso ao ficheiro no Drive. Uma
-  ligação que não seja do Google Drive recusa o ano. As duas colunas são
+  noutro separador, mas só se o PDF estiver na pasta pública **Documentos
+  do livro de despesas** (ver abaixo); as outras referências ficam em
+  texto, e os talões de pagamento nunca aparecem. O site não guarda nem
+  copia os PDF. Uma ligação que não seja do Google Drive recusa o ano. As duas colunas são
   facultativas: sem elas, o livro aparece sem ligações.
 
 - Os ficheiros são separados por ponto e vírgula, com os decimais por
@@ -328,6 +329,28 @@ conta do clube e preenche `pdf` e `pdf_talao`. Quando encontra todos os
 documentos de uma linha «Documento em falta», passa-a a «Documentado».
 Só escreve em células vazias e, se houver dois ficheiros possíveis, não
 escolhe: fica para ligar à mão. Documentos sem número (`OU`) ligam-se à mão.
+
+#### As faturas que o público pode abrir
+
+A pasta **Documentos do livro de despesas**, em **CNSC - Site**, está
+partilhada como «Qualquer pessoa com o link: Leitor». O site só abre os
+documentos que lá estão:
+
+- **Vão para lá** as faturas e os recibos de empresas e entidades. O
+  mais simples é o dono **movê-los** de **Faturas e recibos**: um ficheiro
+  movido guarda a sua ligação, e o livro continua a apontar para ele. Se
+  os quiser ver também na pasta antiga, deixa lá um atalho (_Organizar_ ›
+  _Adicionar atalho_). Pode arrumá-los em subpastas (por ano, por
+  exemplo).
+- **Copiá-los** dá ficheiros novos, com ligações novas. Quando o livro é
+  uma Folha de cálculo Google (`livro-AAAA`), o script troca na hora
+  seguinte a ligação do original pela da cópia com o mesmo nome. Num
+  livro em CSV ninguém a troca: a cópia só abre depois de mudar a
+  ligação no livro.
+- **Não vão** os documentos de pagamentos a pessoas singulares (trazem
+  nome e NIF) nem os talões do banco (podem trazer o IBAN). Mesmo que lá
+  caiam por engano, o site não os mostra nas linhas de pessoas singulares,
+  e os talões nunca.
 
 Instala-se uma vez, por quem é dono das pastas: em
 [script.google.com](https://script.google.com), _Novo projeto_, colar o
