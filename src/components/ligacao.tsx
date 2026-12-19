@@ -1,44 +1,10 @@
-"use client";
-
-import Link from "next/link";
-import { useState, type ComponentProps } from "react";
-
 /**
- * Ligação interna do site: o `Link` do Next, mas só prepara a página de
- * destino quando o visitante mostra intenção de lá ir (passa o rato, toca
- * no ecrã ou chega lá com o teclado).
+ * Ligação interna do site: o `Link` do Next, tal e qual.
  *
- * Por omissão, o Next pede em segundo plano todas as páginas cujas
- * ligações aparecem no ecrã: o menu, o rodapé e os cartões davam 30 a 50
- * pedidos por cada página vista, metade de todo o tráfego do site. No
- * Netlify cada pedido conta para os créditos do mês; assim só se pede o
- * que o visitante provavelmente vai abrir, e a navegação continua rápida.
+ * No Netlify, esta ligação só preparava a página de destino quando o
+ * visitante passava o rato ou tocava nela, para poupar os pedidos que
+ * contavam para os créditos do mês. No Hostinger os pedidos não se pagam,
+ * por isso volta o comportamento normal do Next: as páginas cujas ligações
+ * aparecem no ecrã são preparadas em segundo plano e abrem logo.
  */
-export default function Ligacao({
-  prefetch,
-  onMouseEnter,
-  onTouchStart,
-  onFocus,
-  ...props
-}: ComponentProps<typeof Link>) {
-  const [intencao, setIntencao] = useState(false);
-
-  return (
-    <Link
-      {...props}
-      prefetch={prefetch ?? (intencao ? null : false)}
-      onMouseEnter={(e) => {
-        setIntencao(true);
-        onMouseEnter?.(e);
-      }}
-      onTouchStart={(e) => {
-        setIntencao(true);
-        onTouchStart?.(e);
-      }}
-      onFocus={(e) => {
-        setIntencao(true);
-        onFocus?.(e);
-      }}
-    />
-  );
-}
+export { default } from "next/link";

@@ -84,6 +84,32 @@ function paraFoto(f: FicheiroDrive, pasta: string): FotoGaleria {
 }
 
 /**
+ * Os ficheiros de imagem da pasta "Galeria" do Drive e das suas subpastas,
+ * cada um com o nome da pasta onde está ("" na raiz).
+ */
+export async function imagensDaGaleria(
+  pasta: string,
+): Promise<{ ficheiro: FicheiroDrive; pasta: string }[]> {
+  const raiz = await listarPasta(pasta);
+  const subpastas = raiz.filter((f) => f.mimeType === PASTA);
+  const grupos = [
+    { nome: "", ficheiros: raiz },
+    ...(await Promise.all(
+      subpastas.map(async (p) => ({
+        nome: p.name,
+        ficheiros: await listarPasta(p.id),
+      })),
+    )),
+  ];
+
+  return grupos.flatMap(({ nome, ficheiros }) =>
+    ficheiros
+      .filter((f) => IMAGEM.test(f.mimeType))
+      .map((ficheiro) => ({ ficheiro, pasta: nome })),
+  );
+}
+
+/**
  * As fotografias da pasta "Galeria" do Drive. Sem pasta configurada, ou se
  * o Drive falhar durante a construção do site, não há nenhuma — a galeria
  * mostra só as fotografias do site.
@@ -92,23 +118,11 @@ export async function fotosDoDrive(): Promise<FotoGaleria[]> {
   const pasta = process.env.DRIVE_PASTA_GALERIA;
   if (!driveConfigurado(pasta)) return [];
 
-  return lerDoDrive(async () => {
-    const raiz = await listarPasta(pasta);
-    const subpastas = raiz.filter((f) => f.mimeType === PASTA);
-    const grupos = [
-      { nome: "", ficheiros: raiz },
-      ...(await Promise.all(
-        subpastas.map(async (p) => ({
-          nome: p.name,
-          ficheiros: await listarPasta(p.id),
-        })),
-      )),
-    ];
-
-    return grupos.flatMap(({ nome, ficheiros }) =>
-      ficheiros
-        .filter((f) => IMAGEM.test(f.mimeType))
-        .map((f) => paraFoto(f, nome)),
-    );
-  }, []);
+  return lerDoDrive(
+    async () =>
+      (await imagensDaGaleria(pasta)).map(({ ficheiro, pasta }) =>
+        paraFoto(ficheiro, pasta),
+      ),
+    [],
+  );
 }

@@ -6,6 +6,10 @@
  * (/api/drive/imagem/<documento>/<versão>/<n.º>) e esta rota tira a imagem
  * n.º <n> do documento. Só serve documentos que estejam na pasta das
  * notícias — não é um proxy para qualquer ficheiro do Drive.
+ *
+ * Como as fotografias da galeria, a imagem fica com no máximo 2048 px e é guardada
+ * no disco (`src/lib/fotos-reduzidas.ts`): o documento só é aberto e a
+ * imagem só é reduzida da primeira vez.
  */
 
 import {
@@ -14,6 +18,7 @@ import {
   exportarHtml,
   listarPasta,
 } from "@/lib/drive";
+import { fotoReduzida, tipoDe } from "@/lib/fotos-reduzidas";
 import { imagensDe, lerDocumentoGoogle } from "@/lib/google-docs";
 
 export async function GET(
@@ -31,27 +36,35 @@ export async function GET(
     return new Response("Não encontrada", { status: 404 });
   }
 
-  const naPasta = (await listarPasta(pasta)).some(
+  const documento = (await listarPasta(pasta)).find(
     (f) => f.id === id && f.mimeType === DOCUMENTO_GOOGLE,
   );
-  if (!naPasta) return new Response("Não encontrada", { status: 404 });
+  if (!documento) return new Response("Não encontrada", { status: 404 });
 
-  const imagem = imagensDe(lerDocumentoGoogle(await exportarHtml(id)).blocos)[
-    indice
-  ];
-  const partes = imagem?.src.match(/^data:(image\/[\w+.-]+);base64,(.+)$/);
-  if (!partes) return new Response("Não encontrada", { status: 404 });
+  const versao = Date.parse(documento.modifiedTime).toString(36);
+  const foto = await fotoReduzida(
+    `doc-${id}-${versao}-${indice}`,
+    async () => {
+      const imagem = imagensDe(
+        lerDocumentoGoogle(await exportarHtml(id)).blocos,
+      )[indice];
+      const partes = imagem?.src.match(/^data:image\/[\w+.-]+;base64,(.+)$/);
+      if (!partes) throw new SemImagem();
+      return Buffer.from(partes[1], "base64");
+    },
+  ).catch((erro) => {
+    if (erro instanceof SemImagem) return null;
+    throw erro;
+  });
+  if (!foto) return new Response("Não encontrada", { status: 404 });
 
-  return new Response(Buffer.from(partes[2], "base64"), {
+  return new Response(new Uint8Array(foto), {
     headers: {
-      "Content-Type": partes[1],
+      "Content-Type": tipoDe(foto) ?? "image/jpeg",
       // O endereço muda quando o documento muda: pode guardar-se para sempre.
       "Cache-Control": "public, max-age=31536000, immutable",
-      // No Netlify, a cópia guardada é partilhada por todos os servidores
-      // (durable): a fotografia só é lida do Drive uma vez, e não uma vez
-      // por servidor, o que poupa execuções da função.
-      "Netlify-CDN-Cache-Control":
-        "public, durable, max-age=31536000, immutable",
     },
   });
 }
+
+class SemImagem extends Error {}
