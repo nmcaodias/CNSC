@@ -5,11 +5,10 @@
 # - O merge para o main NÃO publica. Publica-se à mão, quando se quiser:
 #   GitHub → Actions → Pipeline → Run workflow, no branch main. Verifica o
 #   main outra vez e, se tudo passar, atualiza o branch `producao`, que é o
-#   branch que o Netlify está ligado a publicar.
-# - Cada publicação gasta 15 dos 300 créditos mensais do Netlify. Se desde a
-#   última publicação só mudou o que não vai para o site (documentação,
-#   testes, esta pipeline, scripts de apoio), não se publica, a não ser que
-#   se marque "Publicar mesmo assim".
+#   branch que o Hostinger está ligado a publicar.
+# - Se desde a última publicação só mudou o que não vai para o site
+#   (documentação, testes, esta pipeline, scripts de apoio), não se publica,
+#   a não ser que se marque "Publicar mesmo assim".
 # - Run workflow noutro branch só verifica; nunca publica.
 #
 # Ver docs/deploy.md.
@@ -17,10 +16,10 @@
 name: Pipeline
 
 # Nome de cada execução no separador Actions: o título do pull request, ou
-# "Publicar no Netlify" quando se corre à mão no main.
+# "Publicar no Hostinger" quando se corre à mão no main.
 run-name: >-
   ${{ github.event_name == 'pull_request' && github.event.pull_request.title
-  || (github.ref == 'refs/heads/main' && 'Publicar no Netlify'
+  || (github.ref == 'refs/heads/main' && 'Publicar no Hostinger'
   || format('Verificar {0}', github.ref_name)) }}
 
 on:
@@ -119,7 +118,7 @@ jobs:
             echo "$mudou"
             echo "publicar=sim" >> "$GITHUB_OUTPUT"
           else
-            echo "Só mudou documentação, testes ou ferramentas: não se publica (poupa 15 créditos)."
+            echo "Só mudou documentação, testes ou ferramentas: não há nada a publicar."
             echo "publicar=nao" >> "$GITHUB_OUTPUT"
             {
               echo "### Não foi publicado"
@@ -128,13 +127,13 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      # O Netlify publica sozinho quando o branch `producao` muda.
+      # O Hostinger constrói e publica sozinho quando o branch `producao` muda.
       - name: Atualizar o branch producao
         if: steps.alteracoes.outputs.publicar == 'sim'
         run: |
           git push --force origin HEAD:refs/heads/producao
           {
-            echo "### Enviado para o Netlify"
+            echo "### Enviado para o Hostinger"
             echo "O branch \`producao\` está agora em \`$(git rev-parse --short HEAD)\`: $(git log -1 --format=%s)."
-            echo "O Netlify constrói e põe no ar em poucos minutos."
+            echo "O Hostinger constrói e põe no ar em poucos minutos."
           } >> "$GITHUB_STEP_SUMMARY"
