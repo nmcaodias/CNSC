@@ -26,7 +26,6 @@ const documentos = [
     href: "/transparencia#regulamento-interno",
     label: "Regulamento interno",
   },
-  { href: "/transparencia", label: "Portal da transparência" },
   { href: "/privacidade", label: "Política de privacidade" },
   { href: "/creditos", label: "Créditos das imagens" },
 ];
