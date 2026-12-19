@@ -20,9 +20,10 @@ site deixa de as ver.
   site.
 
 Quer que apareça já? Depois de publicar, carregue no **↻** pequeno no fundo
-de qualquer página do site, à direita de "Associação sem fins lucrativos"
-(é o mesmo que abrir `https://clubenauticosantacruz.pt/api/drive/atualizar`). O site
-volta a ler o Drive logo, e a alteração aparece na visita seguinte.
+de qualquer página do site, à direita de "Associação sem fins lucrativos".
+O site volta a ler o Drive logo e a página onde está recarrega-se com o que
+mudou. (Também serve abrir
+`https://clubenauticosantacruz.pt/api/drive/atualizar`.)
 
 O site só volta a ler o Drive sozinho de hora a hora porque, no Netlify,
 cada leitura gasta créditos do plano gratuito.
