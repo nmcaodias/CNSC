@@ -19,10 +19,10 @@ site deixa de as ver.
 - **Galeria** — fotografias, numa subpasta por ano. Aparecem na galeria do
   site.
 
-Quer que apareça já? Depois de publicar, abra **`<endereço do site>/api/drive/atualizar`**
-(por exemplo `https://clubenauticosantacruz.pt/api/drive/atualizar`). O site
-volta a ler o Drive logo, e a alteração aparece na visita seguinte. Vale a
-pena guardar esse endereço nos favoritos.
+Quer que apareça já? Depois de publicar, carregue no **↻** pequeno no fundo
+de qualquer página do site, à direita de "Associação sem fins lucrativos"
+(é o mesmo que abrir `https://clubenauticosantacruz.pt/api/drive/atualizar`). O site
+volta a ler o Drive logo, e a alteração aparece na visita seguinte.
 
 O site só volta a ler o Drive sozinho de hora a hora porque, no Netlify,
 cada leitura gasta créditos do plano gratuito.

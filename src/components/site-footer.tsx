@@ -163,7 +163,19 @@ export function SiteFooter() {
           <p className="rotulo">
             © {new Date().getFullYear()} {clube.nomeCurto}
           </p>
-          <p className="rotulo">Associação sem fins lucrativos</p>
+          <p className="rotulo">
+            Associação sem fins lucrativos
+            {/* Para quem publica no Drive: o site volta a ler as pastas já,
+                sem esperar pela hora. Discreto de propósito. */}
+            <a
+              href="/api/drive/atualizar"
+              rel="nofollow"
+              title="Atualizar com o Google Drive"
+              className="ml-3 text-tinta-300 no-underline transition-colors hover:text-tinta-600"
+            >
+              ↻<span className="sr-only">Atualizar com o Google Drive</span>
+            </a>
+          </p>
         </div>
       </div>
     </footer>
