@@ -51,12 +51,13 @@ export type Movimento = {
   documento: string;
   /**
    * As ligações aos PDF dos documentos, uma por referência e pela mesma
-   * ordem. Abrem no arquivo do Clube, a quem lá tiver acesso.
+   * ordem. No site só ficam as que qualquer pessoa abre (ver
+   * `soDocumentosPublicos`); as outras ficam "".
    */
   pdfs: string[];
   /** Há talão do pagamento no arquivo. */
   talao: boolean;
-  /** As ligações aos PDF dos talões de pagamento. */
+  /** As ligações aos PDF dos talões de pagamento. Não chegam ao site. */
   pdfsDoTalao: string[];
   /** Para que serviu o dinheiro. */
   finalidade: string;
@@ -583,6 +584,45 @@ export function nomesReservados(c: ContasEmPormenor): ReadonlySet<string> {
       )
       .map((m) => m.quem),
   );
+}
+
+/** O id do ficheiro numa ligação do Drive: ".../d/<id>/..." ou "...?id=<id>". */
+export function idDaLigacao(ligacao: string): string | undefined {
+  return (
+    /\/d\/([\w-]+)/.exec(ligacao)?.[1] ?? /[?&]id=([\w-]+)/.exec(ligacao)?.[1]
+  );
+}
+
+/**
+ * Só ficam as ligações que qualquer pessoa consegue abrir: as dos
+ * documentos que estão na pasta pública "Documentos do livro de despesas"
+ * (`publicos`, os ids dos ficheiros). Nunca ficam:
+ *
+ *  - os talões do banco (podem trazer o IBAN);
+ *  - os documentos de pagamentos a pessoas singulares (trazem nome e NIF),
+ *    mesmo que alguém os ponha na pasta pública por engano.
+ *
+ * No lugar de uma ligação que sai fica "", para as outras continuarem a par
+ * das referências da coluna Documento.
+ */
+export function soDocumentosPublicos(
+  anos: ContasEmPormenor[],
+  publicos: ReadonlySet<string>,
+): ContasEmPormenor[] {
+  const abre = (ligacao: string) => {
+    const id = idDaLigacao(ligacao);
+    return id !== undefined && publicos.has(id);
+  };
+  return anos.map((c) => ({
+    ...c,
+    movimentos: c.movimentos.map((m) => ({
+      ...m,
+      pdfs: m.pdfs.map((p) =>
+        m.natureza !== PESSOA_SINGULAR && abre(p) ? p : "",
+      ),
+      pdfsDoTalao: [],
+    })),
+  }));
 }
 
 /** O que aparece em vez do nome de uma pessoa singular de quem se recebeu. */

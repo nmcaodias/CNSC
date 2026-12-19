@@ -104,4 +104,42 @@ describe("ligar comprovativos", () => {
     };
     expect(L.mudancasDaLinha(dois, faturas, pagamentos)).toEqual({});
   });
+
+  describe("a pasta pública", () => {
+    const publicas = [
+      { id: "pub1", nome: faturas[0].nome },
+      { id: "pub3", nome: faturas[2].nome },
+    ];
+
+    it("liga primeiro à cópia pública, sem a contar como segundo candidato", () => {
+      const linha = { documento: "FT A01/1234 + NC B02/555", pdf: "" };
+      expect(L.mudancasDaLinha(linha, faturas, pagamentos, publicas).pdf).toBe(
+        [url("pub1"), url("a2")].join(" "),
+      );
+    });
+
+    it("troca uma ligação já escrita pela da cópia pública com o mesmo nome", () => {
+      const linha = {
+        documento: "FT A01/1234 + NC B02/555",
+        pdf: [url("a1"), url("a2")].join(" "),
+      };
+      expect(L.mudancasDaLinha(linha, faturas, pagamentos, publicas)).toEqual({
+        pdf: [url("pub1"), url("a2")].join(" "),
+      });
+    });
+
+    it("não mexe em ligações que não são de Faturas e recibos, nem sem cópia", () => {
+      const linha = {
+        documento: "FT A01/1234",
+        pdf: "https://drive.google.com/file/d/outro/view",
+      };
+      expect(L.mudancasDaLinha(linha, faturas, pagamentos, publicas)).toEqual(
+        {},
+      );
+      const semCopia = { documento: "NC B02/555", pdf: url("a2") };
+      expect(
+        L.mudancasDaLinha(semCopia, faturas, pagamentos, publicas),
+      ).toEqual({});
+    });
+  });
 });

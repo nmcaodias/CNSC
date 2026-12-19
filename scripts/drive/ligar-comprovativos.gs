@@ -4,10 +4,15 @@
  * Corre na conta Google do clube (Apps Script), de hora a hora. Para cada
  * Folha "livro-AAAA" da pasta "Contas em pormenor":
  *
- *  - coluna "pdf": procura em "Faturas e recibos" um ficheiro por cada
- *    documento escrito na coluna "documento" (por exemplo
- *    "FT A01/1234 + NC B02/555"). O número do documento tem de estar no
- *    nome do ficheiro, com "-" no lugar de "/" ("A01-1234").
+ *  - coluna "pdf": procura um ficheiro por cada documento escrito na
+ *    coluna "documento" (por exemplo "FT A01/1234 + NC B02/555"), primeiro
+ *    na pasta pública "Documentos do livro de despesas" e depois em
+ *    "Faturas e recibos". O número do documento tem de estar no nome do
+ *    ficheiro, com "-" no lugar de "/" ("A01-1234").
+ *  - uma ligação já escrita a um ficheiro de "Faturas e recibos" passa para
+ *    a cópia com o mesmo nome na pasta pública, se lá houver uma: é o que
+ *    faz a fatura abrir a toda a gente no site. Só o site mostra as
+ *    ligações da pasta pública.
  *  - coluna "pdf_talao": se "talao" for "Sim", procura em "Comprovativos
  *    de pagamento" o ficheiro com a data e o valor da linha no nome
  *    ("2020-03-10_..._80,00.pdf").
@@ -15,7 +20,8 @@
  * Só preenche células vazias e só quando encontra um ficheiro sem
  * hesitação: com dois candidatos, não escolhe. Quando encontra todos os
  * documentos de uma linha "Documento em falta", passa-a a "Documentado".
- * Nunca apaga nem muda o que alguém escreveu.
+ * Nunca apaga o que alguém escreveu; só troca uma ligação pela da cópia
+ * pública do mesmo ficheiro.
  *
  * Instalar: script.google.com → Novo projeto → colar este ficheiro →
  * escolher a função "instalar" → Executar → autorizar. Fica a correr de
@@ -24,6 +30,8 @@
 
 const PASTA_CONTAS = "13AbA8jJanNz7WpzdgvxKifCQvcYiQoAD";
 const PASTA_FATURAS = "Faturas e recibos";
+/** "Documentos do livro de despesas", em "CNSC - Site": a que é pública. */
+const PASTA_PUBLICA = "1xaA0gfJIPDx0itqF_a_0LVQ015vZB_vp";
 const PASTA_PAGAMENTOS = "Comprovativos de pagamento";
 /** Só contam as pastas que estão dentro desta, no Drive do clube. */
 const PASTA_DO_CLUBE = "CNSC";
@@ -128,15 +136,38 @@ function talaoDaLinha(data, valor, ficheiros) {
 
 const ligacao = (f) => `https://drive.google.com/file/d/${f.id}/view`;
 
+/** O id do ficheiro numa ligação do Drive. */
+const idDaLigacao = (l) =>
+  (/\/d\/([\w-]+)/.exec(l) || /[?&]id=([\w-]+)/.exec(l) || [])[1] || "";
+
+/**
+ * A ligação de uma célula "pdf", trocada pela da cópia pública com o mesmo
+ * nome, se o ficheiro estiver em "Faturas e recibos" e houver uma só cópia.
+ */
+function paraAPublica(l, faturas, publicas) {
+  const original = faturas.find((f) => f.id === idDaLigacao(l));
+  if (!original) return l;
+  const copias = publicas.filter((f) => f.nome === original.nome);
+  return copias.length === 1 ? ligacao(copias[0]) : l;
+}
+
 /**
  * O que mudar numa linha: { pdf, pdf_talao, estado, documentado }, só com
- * as chaves a escrever.
+ * as chaves a escrever. `publicas` são os ficheiros da pasta pública.
  */
-function mudancasDaLinha(linha, faturas, pagamentos) {
+function mudancasDaLinha(linha, faturas, pagamentos, publicas = []) {
   const mud = {};
   const docs = documentosDe(linha.documento);
-  if (docs.length && !String(linha.pdf || "").trim()) {
-    const achados = docs.map((d) => ficheiroDoDocumento(d, faturas));
+  const escrito = String(linha.pdf || "").trim();
+  if (escrito) {
+    const antes = escrito.split(/\s+/);
+    const depois = antes.map((l) => paraAPublica(l, faturas, publicas));
+    if (depois.some((l, i) => l !== antes[i])) mud.pdf = depois.join(" ");
+  } else if (docs.length) {
+    const achados = docs.map(
+      (d) =>
+        ficheiroDoDocumento(d, publicas) || ficheiroDoDocumento(d, faturas),
+    );
     if (achados.every(Boolean)) {
       mud.pdf = achados.map(ligacao).join(" ");
       if (/^documento em falta$/i.test(String(linha.estado || "").trim())) {
@@ -191,7 +222,28 @@ function ficheirosDaPasta(nome) {
   return lista;
 }
 
+/** Os ficheiros da pasta pública e das suas subpastas. */
+function ficheirosDaPublica() {
+  const lista = [];
+  let pastas = [DriveApp.getFolderById(PASTA_PUBLICA)];
+  for (let nivel = 0; nivel < 3 && pastas.length; nivel++) {
+    const abaixo = [];
+    for (const pasta of pastas) {
+      const ficheiros = pasta.getFiles();
+      while (ficheiros.hasNext()) {
+        const f = ficheiros.next();
+        lista.push({ id: f.getId(), nome: f.getName() });
+      }
+      const sub = pasta.getFolders();
+      while (sub.hasNext()) abaixo.push(sub.next());
+    }
+    pastas = abaixo;
+  }
+  return lista;
+}
+
 function ligarAgora() {
+  const publicas = ficheirosDaPublica();
   const faturas = ficheirosDaPasta(PASTA_FATURAS);
   const pagamentos = ficheirosDaPasta(PASTA_PAGAMENTOS);
   const folhas = DriveApp.getFolderById(PASTA_CONTAS).getFilesByType(
@@ -208,7 +260,7 @@ function ligarAgora() {
     for (let r = 1; r < valores.length; r++) {
       const linha = {};
       cab.forEach((c, i) => (linha[c] = valores[r][i]));
-      const mud = mudancasDaLinha(linha, faturas, pagamentos);
+      const mud = mudancasDaLinha(linha, faturas, pagamentos, publicas);
       for (const [chave, valor] of Object.entries(mud)) {
         const c = col(chave);
         if (c >= 0) folha.getRange(r + 1, c + 1).setValue(valor);

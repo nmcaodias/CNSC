@@ -265,9 +265,9 @@ describe("PainelEmPormenor", () => {
       );
     });
 
-    it("diz quantos pagamentos têm PDF e que só abre a quem tem acesso", () => {
+    it("diz quantos pagamentos têm PDF", () => {
       expect(pagina).toContain(
-        "cada fatura, recibo ou talão abre o seu PDF no arquivo do clube: 4 dos 5 pagamentos têm pelo menos um. As ligações só abrem a quem tem acesso ao arquivo.",
+        "as faturas e os recibos sublinhados abrem o seu PDF: 4 dos 5 pagamentos têm pelo menos um.",
       );
     });
 

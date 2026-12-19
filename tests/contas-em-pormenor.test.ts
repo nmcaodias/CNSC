@@ -12,6 +12,7 @@ import {
   nomesReservados,
   PARTICULAR,
   semNomesDePessoas,
+  soDocumentosPublicos,
   porAtividade,
   porFinalidade,
   receitaPorOrigem,
@@ -721,5 +722,34 @@ describe("contas em conferência", () => {
     expect(limpo.movimentos.map((m) => m.centimos)).toEqual(
       comNome.movimentos.map((m) => m.centimos),
     );
+  });
+
+  it("só deixa as ligações a documentos da pasta pública, e nunca talões nem particulares", () => {
+    const url = (id: string) => `https://drive.google.com/file/d/${id}/view`;
+    const base = contas.movimentos[0];
+    const comLigacoes = {
+      ...contas,
+      movimentos: [
+        {
+          ...base,
+          id: "L1",
+          natureza: "Pessoa coletiva",
+          pdfs: [url("publico"), url("privado")],
+          pdfsDoTalao: [url("talao")],
+        },
+        {
+          ...base,
+          id: "L2",
+          natureza: "Pessoa singular",
+          pdfs: [url("publico")],
+          pdfsDoTalao: [],
+        },
+      ],
+    };
+    const [limpo] = soDocumentosPublicos([comLigacoes], new Set(["publico"]));
+    expect(limpo.movimentos.map((m) => [m.pdfs, m.pdfsDoTalao])).toEqual([
+      [[url("publico"), ""], []],
+      [[""], []],
+    ]);
   });
 });
