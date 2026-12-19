@@ -82,14 +82,20 @@ export default async function Noticias() {
 
         {/* Arquivo, mês a mês */}
         {meses.map(({ mes, noticias: doMes }) => (
-          <section key={mes} aria-labelledby={`mes-${mes}`} className="pt-12">
+          // O mês abre um grupo novo: mais espaço por cima, linha forte por
+          // cima e letra maior, para não parecer parte da notícia anterior.
+          <section
+            key={mes}
+            aria-labelledby={`mes-${mes}`}
+            className="pt-16 sm:pt-24"
+          >
             <h2
               id={`mes-${mes}`}
-              className="rotulo border-b border-tinta-200 pb-4"
+              className="border-t-2 border-tinta-950 pt-4 text-2xl font-medium tracking-tight text-tinta-950 sm:text-3xl"
             >
               {formatarMes(mes)}
             </h2>
-            <ul className="divide-y divide-tinta-200">
+            <ul className="mt-2 divide-y divide-tinta-200">
               {doMes.map((n) => (
                 <li key={n.slug}>
                   <Link
