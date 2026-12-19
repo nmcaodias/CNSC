@@ -1,12 +1,8 @@
 /**
  * Notícias do clube.
  *
- * Há duas origens, que o site junta (ver `src/lib/noticias.ts`):
- *
- *  - os artigos do Clube, escritos pela Direção e guardados no site, em
- *    `src/content/artigos.ts`: aparecem sempre;
- *  - os Documentos Google da pasta de notícias do Drive (ver
- *    `docs/publicar-no-drive.md`), para o dia a dia.
+ * As notícias são os Documentos Google da pasta Notícias do Drive (ver
+ * `src/lib/noticias.ts` e `docs/publicar-no-drive.md`).
  *
  * A lista abaixo é a de recurso: só se vê enquanto o site não estiver
  * ligado ao Drive, e as mesmas notícias estão publicadas nessa pasta.
@@ -33,9 +29,8 @@ export type ImagemRemota = {
 };
 
 /**
- * Um bloco do corpo da notícia. Um texto simples é um parágrafo. A citação,
- * a tabela e a galeria só existem nos artigos guardados no site: os
- * Documentos Google não as trazem.
+ * Um bloco do corpo da notícia. Um texto simples é um parágrafo. Como se
+ * escreve cada um num Documento Google: ver `src/lib/google-docs.ts`.
  */
 export type Bloco =
   | string
@@ -76,7 +71,12 @@ export type Noticia = {
  * pelo endereço da notícia. Serve para quando a capa que veio do Drive não
  * mostra aquilo de que a notícia fala.
  */
-export const capasTrocadas: Readonly<Record<string, NomeFoto>> = {};
+export const capasTrocadas: Readonly<Record<string, NomeFoto>> = {
+  "programa-de-formacao-em-vela-e-remo-tradicional-com-o-municipio":
+    "escolaDeVelaIgreja",
+  "pesca-desportiva-a-8-prova-do-campeonato-foi-em-santa-cruz":
+    "pescaEmProvaCanal",
+};
 
 export const noticiasLocais: readonly Noticia[] = [
   {

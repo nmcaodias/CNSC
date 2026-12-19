@@ -3,18 +3,41 @@
  * blocos que a página de uma notícia sabe mostrar.
  *
  * Não tenta reproduzir o documento: guarda o que um texto de notícia usa —
- * parágrafos, títulos, listas, negrito, itálico, ligações e imagens — e
- * deita fora o resto (tipos de letra, cores, cabeçalhos e rodapés da
- * página, comentários, notas de rodapé). Assim, o aspeto é sempre o do
- * site, escreva-se o documento como se escrever.
+ * parágrafos, títulos, listas, negrito, itálico, ligações, imagens,
+ * citações, tabelas e galerias de fotografias — e deita fora o resto (tipos
+ * de letra, cores, cabeçalhos e rodapés da página, comentários, notas de
+ * rodapé). Assim, o aspeto é sempre o do site, escreva-se o documento como
+ * se escrever.
+ *
+ * Combinações que quem escreve pode usar (ver `docs/publicar-no-drive.md`):
+ *
+ *  - um parágrafo entre aspas («…» ou “…”) é uma CITAÇÃO; o parágrafo a
+ *    seguir, se começar por um travessão (— Fulano), diz de quem é;
+ *  - uma TABELA do Google Docs é uma tabela: a primeira linha é o
+ *    cabeçalho; uma primeira linha com as células juntas é o título; um
+ *    parágrafo logo a seguir começado por "Nota:" é a nota por baixo;
+ *  - uma tabela com FOTOGRAFIAS nas células é uma galeria: o texto de cada
+ *    célula é a legenda da fotografia (uma só fotografia fica sozinha, com
+ *    a legenda);
+ *  - um parágrafo todo entre parênteses retos ([Fotografia: festa.jpg]) é
+ *    uma nota para quem escreve e não aparece.
  */
 
 import { HTMLElement, NodeType, parse, type Node } from "node-html-parser";
 import type { Bloco, ImagemRemota, Trecho } from "@/content/noticias";
 
 export type DocumentoLido = {
-  /** Linhas "Data:", "Categoria:" e "Autor:" do topo do documento. */
-  meta: { data?: string; categoria?: string; autor?: string };
+  /**
+   * Linhas "Data:", "Categoria:", "Autor:", "Legenda:" (por baixo da capa)
+   * e "Descrição:" (o que a capa mostra, para quem não a vê) do topo.
+   */
+  meta: {
+    data?: string;
+    categoria?: string;
+    autor?: string;
+    legenda?: string;
+    descricao?: string;
+  };
   /** Texto em estilo "Subtítulo" do Google Docs, se houver. */
   subtitulo?: string;
   blocos: Bloco[];
@@ -163,7 +186,18 @@ function lerTrechos(el: HTMLElement, estilos: Map<string, Estilo>): Trecho[] {
 export const textoDe = (trechos: readonly Trecho[]) =>
   trechos.map((t) => t.texto).join("");
 
-const META = /^\s*(data|categoria|autor|por)\s*:\s*(.+?)\s*$/i;
+const META =
+  /^\s*(data|categoria|autor|por|legenda|descri[cç][aã]o)\s*:\s*(.+?)\s*$/i;
+
+/** "[Fotografia: festa.jpg]": notas para quem escreve, que não aparecem. */
+const NOTA_PARA_QUEM_ESCREVE = /\[[^\]]*\]/g;
+const semNotas = (texto: string) =>
+  texto.replace(NOTA_PARA_QUEM_ESCREVE, " ").replace(/\s+/g, " ").trim();
+
+/** «…», ou «…» (de quem é). */
+const CITACAO = /^\s*[«“"]([\s\S]+)[»”"]\s*(?:\(([^()]+)\))?\s*$/;
+const ORIGEM = /^\s*[—–]\s*(.+?)\s*$/;
+const NOTA = /^\s*nota\s*:\s*(.+?)\s*$/i;
 
 /**
  * @param titulo O nome do documento: se o texto o repetir na primeira linha,
@@ -180,13 +214,101 @@ export function lerDocumentoGoogle(
   const blocos: Bloco[] = [];
   let subtitulo: string | undefined;
 
+  const anterior = () => {
+    const b = blocos.at(-1);
+    return b && typeof b !== "string" ? b : undefined;
+  };
+
   const paragrafo = (el: HTMLElement) => {
     for (const img of el.querySelectorAll("img")) {
       const imagem = lerImagem(img);
       if (imagem) blocos.push({ tipo: "imagem", imagem });
     }
     const trechos = lerTrechos(el, estilos);
-    if (textoDe(trechos).trim()) blocos.push({ tipo: "paragrafo", trechos });
+    const texto = textoDe(trechos).trim();
+    if (!texto || !semNotas(texto)) return;
+
+    const ultimo = anterior();
+    const origem = texto.match(ORIGEM);
+    if (origem && ultimo?.tipo === "citacao" && !ultimo.origem) {
+      blocos[blocos.length - 1] = { ...ultimo, origem: origem[1] };
+      return;
+    }
+    const nota = texto.match(NOTA);
+    if (nota && ultimo?.tipo === "tabela" && !ultimo.nota) {
+      blocos[blocos.length - 1] = { ...ultimo, nota: nota[1] };
+      return;
+    }
+    const citacao = texto.match(CITACAO);
+    if (citacao && !texto.includes("\n")) {
+      const origem = citacao[2]?.trim();
+      blocos.push({
+        tipo: "citacao",
+        texto: citacao[1].trim(),
+        ...(origem ? { origem } : {}),
+      });
+      return;
+    }
+    blocos.push({ tipo: "paragrafo", trechos });
+  };
+
+  const textoDaCelula = (td: HTMLElement) =>
+    semNotas(
+      td
+        .querySelectorAll("p, li")
+        .map((p) => textoDe(lerTrechos(p, estilos)))
+        .join(" ") || textoDe(lerTrechos(td, estilos)),
+    );
+
+  const tabela = (el: HTMLElement) => {
+    const linhas = el
+      .querySelectorAll("tr")
+      .map((tr) => tr.childNodes.filter(eElemento))
+      .map((tds) => tds.filter((td) => /^t[dh]$/i.test(td.tagName)))
+      .filter((tds) => tds.length);
+
+    // Com fotografias (ou com o lugar delas marcado): é uma galeria.
+    const comFotografias =
+      el.querySelector("img") ||
+      linhas.some((tds) => tds.some((td) => /\[\s*fotografia/i.test(td.text)));
+    if (comFotografias) {
+      const imagens = linhas.flat().flatMap((td) => {
+        const legenda = textoDaCelula(td) || undefined;
+        return td
+          .querySelectorAll("img")
+          .map(lerImagem)
+          .filter((i) => i !== undefined)
+          .map((i) => ({ ...i, alt: i.alt || legenda || "", legenda }));
+      });
+      if (imagens.length === 1)
+        blocos.push({ tipo: "imagem", imagem: imagens[0] });
+      else if (imagens.length > 1) blocos.push({ tipo: "galeria", imagens });
+      return;
+    }
+
+    let celulas = linhas
+      .map((tds) => tds.map(textoDaCelula))
+      .filter((l) => l.some(Boolean));
+    const colunas = Math.max(0, ...celulas.map((l) => l.length));
+    // Uma tabela de uma só coluna é só uma caixa à volta do texto.
+    if (colunas < 2) {
+      for (const p of el.querySelectorAll("p")) paragrafo(p);
+      return;
+    }
+    // Uma primeira linha com as células juntas é o título da tabela.
+    let legenda: string | undefined;
+    if (celulas.length > 1 && celulas[0].filter(Boolean).length === 1) {
+      legenda = celulas[0].find(Boolean);
+      celulas = celulas.slice(1);
+    }
+    const [cabecalho, ...resto] = celulas;
+    if (!cabecalho) return;
+    blocos.push({
+      tipo: "tabela",
+      ...(legenda ? { legenda } : {}),
+      cabecalho,
+      linhas: resto,
+    });
   };
 
   for (const el of corpo.childNodes.filter(eElemento)) {
@@ -209,21 +331,17 @@ export function lerDocumentoGoogle(
         .filter((t) => textoDe(t).trim());
       if (!itens.length) continue;
       // O Google parte uma lista em várias <ul> seguidas: voltam a juntar-se.
-      const anterior = blocos.at(-1);
-      if (
-        anterior &&
-        typeof anterior !== "string" &&
-        anterior.tipo === "lista"
-      ) {
+      const ultimo = anterior();
+      if (ultimo?.tipo === "lista") {
         blocos[blocos.length - 1] = {
-          ...anterior,
-          itens: [...anterior.itens, ...itens],
+          ...ultimo,
+          itens: [...ultimo.itens, ...itens],
         };
       } else {
         blocos.push({ tipo: "lista", ordenada: tag === "ol", itens });
       }
     } else if (tag === "table") {
-      for (const p of el.querySelectorAll("p")) paragrafo(p);
+      tabela(el);
     }
     // <div> (cabeçalhos, rodapés, comentários, notas) e <hr> ficam de fora.
   }
@@ -260,6 +378,8 @@ export function lerDocumentoGoogle(
       const k = chave.toLowerCase();
       if (k === "data") meta.data = valor;
       else if (k === "categoria") meta.categoria = valor;
+      else if (k === "legenda") meta.legenda = valor;
+      else if (k.startsWith("descri")) meta.descricao = valor;
       else meta.autor = valor;
     }
     blocos.shift();
@@ -301,8 +421,29 @@ export function lerData(texto: string | undefined): string | undefined {
   return `${a}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 }
 
-/** As imagens do documento, pela ordem em que aparecem. */
+/** As imagens do documento (soltas e das galerias), pela ordem em que aparecem. */
 export const imagensDe = (blocos: readonly Bloco[]) =>
   blocos.flatMap((b) =>
-    typeof b !== "string" && b.tipo === "imagem" ? [b.imagem] : [],
+    typeof b === "string"
+      ? []
+      : b.tipo === "imagem"
+        ? [b.imagem]
+        : b.tipo === "galeria"
+          ? b.imagens
+          : [],
   );
+
+/** Troca cada imagem do documento, pela mesma ordem de `imagensDe`. */
+export function trocarImagens(
+  blocos: readonly Bloco[],
+  trocar: (imagem: ImagemRemota, n: number) => ImagemRemota,
+): Bloco[] {
+  let n = 0;
+  return blocos.map((b) => {
+    if (typeof b === "string") return b;
+    if (b.tipo === "imagem") return { ...b, imagem: trocar(b.imagem, n++) };
+    if (b.tipo === "galeria")
+      return { ...b, imagens: b.imagens.map((i) => trocar(i, n++)) };
+    return b;
+  });
+}

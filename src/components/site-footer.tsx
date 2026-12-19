@@ -16,9 +16,9 @@ const socios = [
 ];
 
 const documentos = [
-  { href: "/transparencia#estatutos", label: "Estatutos" },
+  { href: "/transparencia/documentos#estatutos", label: "Estatutos" },
   {
-    href: "/transparencia#regulamento-interno",
+    href: "/transparencia/documentos#regulamento-interno",
     label: "Regulamento interno",
   },
   { href: "/privacidade", label: "Política de privacidade" },
@@ -163,7 +163,19 @@ export function SiteFooter() {
           <p className="rotulo">
             © {new Date().getFullYear()} {clube.nomeCurto}
           </p>
-          <p className="rotulo">Associação sem fins lucrativos</p>
+          <p className="rotulo">
+            Associação sem fins lucrativos
+            {/* Para quem publica no Drive: o site volta a ler as pastas já,
+                sem esperar pela hora. Discreto de propósito. */}
+            <a
+              href="/api/drive/atualizar"
+              rel="nofollow"
+              title="Atualizar com o Google Drive"
+              className="ml-3 no-underline opacity-40 transition-opacity hover:opacity-100"
+            >
+              ↻<span className="sr-only">Atualizar com o Google Drive</span>
+            </a>
+          </p>
         </div>
       </div>
     </footer>

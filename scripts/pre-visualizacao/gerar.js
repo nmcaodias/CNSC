@@ -114,7 +114,7 @@ const carregarTudo = async (p) => {
   // Páginas: as fixas e uma por notícia.
   await p.goto(B + '/noticias', { waitUntil: 'networkidle' });
   const noticias = await p.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="/noticias/"]')].map((a) => a.getAttribute('href')))]);
-  const caminhos = ['/', '/o-clube', '/o-clube/historia', '/atividades', '/competicao/regatas', '/competicao/pesca', '/servicos', '/socios', '/socios/adesao', '/socios/quotas', '/apoiar', '/noticias', '/galeria', '/transparencia', '/contactos', '/privacidade', '/creditos', ...noticias];
+  const caminhos = ['/', '/o-clube', '/o-clube/historia', '/atividades', '/competicao/regatas', '/competicao/pesca', '/servicos', '/socios', '/socios/adesao', '/socios/quotas', '/apoiar', '/noticias', '/galeria', '/transparencia', '/transparencia/relatorios', '/transparencia/documentos', '/contactos', '/privacidade', '/creditos', ...noticias];
   const rotas = caminhos.map(rota);
 
   const imagens = {};

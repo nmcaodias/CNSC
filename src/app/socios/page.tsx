@@ -60,8 +60,7 @@ const perguntas = [
 export default function Socios() {
   // A grelha de benefícios tem filetes de 1px: sem estas células o fundo
   // cinzento fica à vista no fim da última linha.
-  const faltamSm = (2 - (beneficios.length % 2)) % 2;
-  const faltamLg = (4 - (beneficios.length % 4)) % 4;
+  const faltam = (3 - (beneficios.length % 3)) % 3;
 
   return (
     <>
@@ -130,7 +129,7 @@ export default function Socios() {
         className="scroll-mt-20 border-t border-tinta-200 !pt-16"
       >
         <SectionTitle rotulo="Benefícios">Porquê fazer parte</SectionTitle>
-        <dl className="mt-12 grid gap-px bg-tinta-200 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-12 grid gap-px bg-tinta-200 md:grid-cols-3">
           {beneficios.map((b, i) => (
             <div key={b.titulo} className="bg-papel p-7">
               <span className="numeral">{String(i + 1).padStart(2, "0")}</span>
@@ -141,11 +140,11 @@ export default function Socios() {
             </div>
           ))}
           {/* Células vazias: fecham a grelha sem deixar buracos cinzentos. */}
-          {Array.from({ length: Math.max(faltamSm, faltamLg) }).map((_, i) => (
+          {Array.from({ length: faltam }).map((_, i) => (
             <div
               key={`vazio-${i}`}
               aria-hidden="true"
-              className={`hidden bg-papel ${i < faltamSm ? "sm:block" : "sm:hidden"} ${i < faltamLg ? "lg:block" : "lg:hidden"}`}
+              className="hidden bg-papel md:block"
             />
           ))}
         </dl>

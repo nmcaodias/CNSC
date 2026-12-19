@@ -38,7 +38,8 @@
  * servidor.
  *
  * O livro é público: traz o nome de quem recebeu, mas nunca NIF, IBAN ou
- * morada. Se um ficheiro trouxer uma coluna dessas, ou um IBAN em qualquer
+ * morada. Os nomes de pessoas singulares não chegam à página: saem em
+ * `semNomesDePessoas`. Se um ficheiro trouxer uma coluna dessas, ou um IBAN em qualquer
  * célula, o ano inteiro é recusado.
  *
  * As colunas "pdf" e "pdf_talao" do livro trazem as ligações aos
@@ -59,6 +60,7 @@
 import "server-only";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { semNomesDePessoas } from "./apuramento";
 import type {
   Apoio,
   Compromisso,
@@ -539,6 +541,13 @@ const FOLHA_GOOGLE = "application/vnd.google-apps.spreadsheet";
  */
 export async function obterContasEmPormenor(
   estados: ReadonlyMap<number, Estado> = new Map(),
+): Promise<ContasEmPormenor[]> {
+  // Os nomes de pessoas singulares saem aqui, antes de chegarem à página.
+  return semNomesDePessoas(await lerContasEmPormenor(estados));
+}
+
+async function lerContasEmPormenor(
+  estados: ReadonlyMap<number, Estado>,
 ): Promise<ContasEmPormenor[]> {
   const estadoDe = (ano: number) => estados.get(ano) ?? "Provisório";
 

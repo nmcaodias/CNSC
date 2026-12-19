@@ -3,7 +3,8 @@ import { fotos } from "@/content/fotos";
 import { PageHeader, Section } from "@/components/ui";
 import { Galeria, type FotoGaleria } from "@/components/galeria";
 import { fotosDoDrive, temaDoTexto } from "@/lib/galeria";
-import { artigosDoClube } from "@/content/artigos";
+import { obterNoticias } from "@/lib/noticias";
+import type { Noticia } from "@/content/noticias";
 
 // As fotografias da pasta "Galeria" do Drive aparecem numa hora, no máximo.
 export const revalidate = 3600;
@@ -28,40 +29,45 @@ const doSite: FotoGaleria[] = Object.entries(fotos).map(([nome, f]) => ({
 }));
 
 /**
- * As fotografias dos artigos do Clube (a capa e as do texto) também são
- * memórias: entram no ano do artigo, com a legenda que lá têm.
+ * As fotografias das notícias (a capa, as do texto e as das galerias)
+ * também são memórias: entram no ano da notícia, com a legenda que lá têm.
  */
-const dosArtigos: FotoGaleria[] = artigosDoClube.flatMap((a) => {
-  const imagens = [
-    ...(a.capa ? [a.capa] : []),
-    ...a.corpo.flatMap((b) =>
-      typeof b === "string"
-        ? []
-        : b.tipo === "imagem"
-          ? [b.imagem]
-          : b.tipo === "galeria"
-            ? b.imagens
-            : [],
-    ),
-  ];
-  return imagens.map((i) => ({
-    id: i.src,
-    src: i.src,
-    largura: i.largura,
-    altura: i.altura,
-    alt: i.alt,
-    legenda: i.legenda,
-    ano: Number(a.data.slice(0, 4)),
-    tema: temaDoTexto(i.alt),
-  }));
-});
+const dasNoticias = (noticias: readonly Noticia[]): FotoGaleria[] =>
+  noticias.flatMap((n) => {
+    const imagens = [
+      ...(n.capa ? [n.capa] : []),
+      ...n.corpo.flatMap((b) =>
+        typeof b === "string"
+          ? []
+          : b.tipo === "imagem"
+            ? [b.imagem]
+            : b.tipo === "galeria"
+              ? b.imagens
+              : [],
+      ),
+    ];
+    return imagens.map((i) => ({
+      id: i.src,
+      src: i.src,
+      largura: i.largura,
+      altura: i.altura,
+      alt: i.alt,
+      legenda: i.legenda,
+      ano: Number(n.data.slice(0, 4)),
+      tema: temaDoTexto(i.alt),
+    }));
+  });
 
 export default async function GaleriaPagina() {
   // As do Drive vêm primeiro: são as mais recentes de cada ano.
   const vistas = new Set<string>();
-  const todas = [...(await fotosDoDrive()), ...dosArtigos, ...doSite].filter(
+  const [doDrive, { noticias }] = await Promise.all([
+    fotosDoDrive(),
+    obterNoticias(),
+  ]);
+  const todas = [...doDrive, ...dasNoticias(noticias), ...doSite].filter(
     (f) => {
-      // A mesma imagem pode vir de um artigo e de `fotos`: conta uma vez.
+      // A mesma imagem pode vir de uma notícia e de `fotos`: conta uma vez.
       const imagem = typeof f.src === "string" ? f.src : f.src.src;
       return !vistas.has(imagem) && vistas.add(imagem);
     },
