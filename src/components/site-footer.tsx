@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "@/components/ligacao";
 import { apoios, clube, ligacoesMenu } from "@/content/clube";
 import { Redes } from "@/components/redes";
+import { BotaoAtualizar } from "@/components/botao-atualizar";
 
 // No rodapé não há submenus: "Quem somos" volta a chamar-se "O Clube".
 const navegacaoRodape = ligacoesMenu.map((l) =>
@@ -165,16 +166,7 @@ export function SiteFooter() {
           </p>
           <p className="rotulo">
             Associação sem fins lucrativos
-            {/* Para quem publica no Drive: o site volta a ler as pastas já,
-                sem esperar pela hora. Discreto de propósito. */}
-            <a
-              href="/api/drive/atualizar"
-              rel="nofollow"
-              title="Atualizar com o Google Drive"
-              className="ml-3 no-underline opacity-40 transition-opacity hover:opacity-100"
-            >
-              ↻<span className="sr-only">Atualizar com o Google Drive</span>
-            </a>
+            <BotaoAtualizar />
           </p>
         </div>
       </div>

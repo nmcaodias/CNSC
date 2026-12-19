@@ -1,7 +1,8 @@
 /**
- * "Atualizar agora": quem acabou de publicar no Drive abre
- * /api/drive/atualizar e o site volta a ler o Drive logo no pedido
- * seguinte, sem esperar pela hora.
+ * "Atualizar agora": quem acabou de publicar no Drive carrega no ↻ do
+ * rodapé (que faz um POST aqui e recarrega a página onde está) ou abre
+ * /api/drive/atualizar. O site volta a ler o Drive logo no pedido seguinte,
+ * sem esperar pela hora.
  *
  * Não precisa de senha: o pior que alguém pode fazer é obrigar o site a
  * reler o Drive — e mesmo isso no máximo uma vez a cada 20 segundos.
@@ -31,21 +32,35 @@ h1{font-size:1.6rem;letter-spacing:-.02em;margin:0 0 .5rem}a{color:inherit}ul{pa
     },
   );
 
-export async function GET() {
+/** Falso se o site já foi atualizado há menos de 20 segundos. */
+function atualizar(): boolean {
   const agora = Date.now();
-  if (agora - ultima < INTERVALO) {
-    return pagina(
-      "Já está a atualizar",
-      "O site foi atualizado há poucos segundos. As alterações do Drive já aparecem nas páginas.",
-    );
-  }
+  if (agora - ultima < INTERVALO) return false;
   ultima = agora;
 
   // Deita fora as leituras do Drive guardadas e as páginas já feitas: a
   // próxima visita a cada página volta a ler o Drive.
   revalidateTag(ETIQUETA, { expire: 0 });
   revalidatePath("/", "layout");
+  return true;
+}
 
+/** O botão do rodapé: atualiza e a página recarrega-se sozinha. */
+export async function POST() {
+  return Response.json(
+    { atualizado: atualizar() },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
+
+/** Quem abre o endereço no navegador vê uma página a dizer que está feito. */
+export async function GET() {
+  if (!atualizar()) {
+    return pagina(
+      "Já está a atualizar",
+      "O site foi atualizado há poucos segundos. As alterações do Drive já aparecem nas páginas.",
+    );
+  }
   return pagina(
     "Site atualizado",
     "As alterações feitas no Google Drive já aparecem no site. Abra a página que quer ver:",
