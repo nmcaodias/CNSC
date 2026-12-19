@@ -86,12 +86,36 @@ Opcionalmente, nas primeiras linhas do documento (não aparecem no site):
 Data: 20/09/2026
 Categoria: Competição
 Autor: Direção do CNSC
+Legenda: Na baía de Santa Cruz. Fotografia: Paul Foster.
+Descrição: Botes baleeiros a remos na baía de Santa Cruz.
 ```
 
 - Sem `Data:`, conta o dia em que o documento foi criado.
 - Sem `Categoria:`, fica "Clube". As habituais são Competição, Clube,
   Formação e Comunidade.
 - `Por:` serve tanto como `Autor:`.
+- `Legenda:` é o que se lê por baixo da fotografia de capa.
+- `Descrição:` diz o que a capa mostra, para quem não a vê. Se a
+  fotografia da pasta tiver descrição no Drive, vale essa.
+
+**Mais coisas que o site percebe no texto:**
+
+- **Citação:** um parágrafo só entre aspas, `«…»`. Para dizer de quem é,
+  escreva no parágrafo a seguir `— Fulano`, ou ponha-o entre parênteses
+  depois das aspas: `«…» (Fulano)`.
+- **Tabela** (_Inserir_ → _Tabela_): a primeira linha é o cabeçalho. Para
+  lhe dar um título, junte as células da primeira linha (selecione-as →
+  botão direito → _Unir células_) e escreva lá o título. Um parágrafo logo
+  a seguir à tabela começado por `Nota:` aparece por baixo dela, em letra
+  pequena (para a fonte, por exemplo).
+- **Fotografias com legenda:** ponha-as numa tabela, uma fotografia por
+  célula, com a legenda por baixo, na mesma célula. Uma tabela com várias
+  fotografias vira uma galeria; com uma só, a fotografia aparece em grande
+  com a legenda. O texto alternativo de cada fotografia (botão direito →
+  _Texto alternativo_) é o que se lê a quem não a vê; sem ele, serve a
+  legenda.
+- **Notas para quem escreve:** um parágrafo todo entre parênteses retos,
+  `[assim]`, não aparece no site.
 
 **Rascunhos.** Um documento cujo nome comece por `Rascunho` não aparece no
 site. Também pode escrever numa subpasta (por exemplo `Rascunhos`, dentro de

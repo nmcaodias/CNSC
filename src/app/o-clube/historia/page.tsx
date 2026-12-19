@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { clube } from "@/content/clube";
-import { artigoDaHistoria } from "@/content/artigos";
+import { textoDosVinteECincoAnos } from "@/content/historia";
 import { cronologia } from "@/content/orgaos";
 import { formatarData } from "@/lib/format";
 import { ButtonLink, PageHeader, Section, SectionTitle } from "@/components/ui";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function Historia() {
-  const artigo = artigoDaHistoria;
+  const artigo = textoDosVinteECincoAnos;
 
   return (
     <>

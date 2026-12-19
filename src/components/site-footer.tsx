@@ -171,7 +171,7 @@ export function SiteFooter() {
               href="/api/drive/atualizar"
               rel="nofollow"
               title="Atualizar com o Google Drive"
-              className="ml-3 text-tinta-300 no-underline transition-colors hover:text-tinta-600"
+              className="ml-3 no-underline opacity-40 transition-opacity hover:opacity-100"
             >
               ↻<span className="sr-only">Atualizar com o Google Drive</span>
             </a>

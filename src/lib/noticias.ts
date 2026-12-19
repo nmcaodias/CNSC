@@ -19,16 +19,11 @@
  * Um documento cujo nome começa por "Rascunho" não aparece, e as subpastas
  * também não são lidas: é lá que se pode ir escrevendo antes de publicar.
  *
- * A estas juntam-se sempre os artigos do Clube guardados no site
- * (`src/content/artigos.ts`). Um documento do Drive com o mesmo título de um
- * artigo, ou que o artigo diz substituir, não aparece.
- *
  * Sem Drive configurado, em vez dos documentos mostram-se as notícias de
  * recurso de `src/content/noticias.ts`.
  */
 
 import "server-only";
-import { artigosDoClube } from "@/content/artigos";
 import {
   capasTrocadas,
   noticiasLocais,
@@ -43,7 +38,12 @@ import {
   listarPasta,
   type FicheiroDrive,
 } from "./drive";
-import { lerData, lerDocumentoGoogle, textoDe } from "./google-docs";
+import {
+  lerData,
+  lerDocumentoGoogle,
+  textoDe,
+  trocarImagens,
+} from "./google-docs";
 
 export type Noticias = {
   /** Da mais recente para a mais antiga. */
@@ -76,7 +76,12 @@ const capitalizar = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const IMAGEM = /^image\/(jpeg|png|webp)$/;
 
 /** A imagem da pasta que é a capa de uma notícia: tem o mesmo nome. */
-function capaDaPasta(f: FicheiroDrive, titulo: string): Noticia["capa"] {
+function capaDaPasta(
+  f: FicheiroDrive,
+  titulo: string,
+  legenda?: string,
+  descricao?: string,
+): Noticia["capa"] {
   const meta = f.imageMediaMetadata ?? {};
   let largura = meta.width || 1600;
   let altura = meta.height || 1067;
@@ -85,9 +90,10 @@ function capaDaPasta(f: FicheiroDrive, titulo: string): Noticia["capa"] {
   }
   return {
     src: `/api/drive/foto/${f.id}/${Date.parse(f.modifiedTime).toString(36)}`,
-    alt: f.description?.trim() || titulo,
+    alt: f.description?.trim() || descricao || legenda || titulo,
     largura,
     altura,
+    ...(legenda ? { legenda } : {}),
   };
 }
 
@@ -107,28 +113,25 @@ function paraNoticia(
   // as tira do documento. A versão no endereço muda quando o documento muda,
   // para nenhuma cache servir a fotografia antiga.
   const versao = Date.parse(f.modifiedTime).toString(36);
-  let n = 0;
-  const blocos: Bloco[] = lido.blocos.map((b) => {
-    if (typeof b === "string" || b.tipo !== "imagem") return b;
-    const i = n++;
-    return b.imagem.src.startsWith("data:")
-      ? {
-          ...b,
-          imagem: {
-            ...b.imagem,
-            src: `/api/drive/imagem/${f.id}/${versao}/${i}`,
-          },
-        }
-      : b;
-  });
+  const blocos = trocarImagens(lido.blocos, (imagem, i) =>
+    imagem.src.startsWith("data:")
+      ? { ...imagem, src: `/api/drive/imagem/${f.id}/${versao}/${i}` }
+      : imagem,
+  );
   const corpo: Bloco[] = [...blocos];
 
   // A imagem com o mesmo nome na pasta é a capa; sem ela, a imagem antes
   // de qualquer texto.
-  let capa = imagemDaPasta && capaDaPasta(imagemDaPasta, titulo);
+  let capa =
+    imagemDaPasta &&
+    capaDaPasta(imagemDaPasta, titulo, meta.legenda, meta.descricao);
   const topo = corpo[0];
   if (!capa && topo && typeof topo !== "string" && topo.tipo === "imagem") {
-    capa = topo.imagem;
+    capa = {
+      ...topo.imagem,
+      alt: topo.imagem.alt || meta.descricao || meta.legenda || titulo,
+      ...(meta.legenda ? { legenda: meta.legenda } : {}),
+    };
     corpo.shift();
   }
 
@@ -183,20 +186,13 @@ async function lerPasta(pasta: string): Promise<Noticias> {
     }),
   );
 
-  // Os artigos do Clube tomam o lugar dos documentos com o mesmo título e
-  // dos que dizem substituir.
-  const doDrive = lidas
+  // Mais recente primeiro; o mesmo dia desempata pela hora de criação.
+  const ordenadas = lidas
     .filter((n) => n !== null)
-    .filter((n) => !ocupados.has(criarSlug(n.titulo)));
-
-  // Mais recente primeiro; o mesmo dia desempata pela hora de criação (os
-  // artigos do site, sem hora, ficam pela ordem em que estão escritos).
-  const ordenadas = [
-    ...artigos.map((n, i) => ({ ...n, criado: `9999-${String(999 - i)}` })),
-    ...doDrive,
-  ].sort(
-    (a, b) => b.data.localeCompare(a.data) || b.criado.localeCompare(a.criado),
-  );
+    .sort(
+      (a, b) =>
+        b.data.localeCompare(a.data) || b.criado.localeCompare(a.criado),
+    );
 
   // Endereços a partir do título. Dois títulos iguais: o mais antigo fica
   // com o endereço simples, para não mudar quando sai uma notícia nova.
@@ -215,40 +211,18 @@ async function lerPasta(pasta: string): Promise<Noticias> {
   return { noticias: comSlug.reverse(), doDrive: true };
 }
 
-/** Os artigos do Clube, sem o campo que só serve para arrumar. */
-const artigos: Omit<Noticia, "slug">[] = artigosDoClube.map((a) => {
-  const { substitui, ...n } = a;
-  void substitui;
-  return n;
-});
-
-/** Endereços que os artigos do Clube ocupam ou substituem. */
-const ocupados = new Set(
-  artigosDoClube.flatMap((a) => [criarSlug(a.titulo), ...(a.substitui ?? [])]),
-);
-
 const porData = (a: Noticia, b: Noticia) => b.data.localeCompare(a.data);
 
-const artigosComEndereco = (): Noticia[] =>
-  artigos.map((n) => ({ ...n, slug: criarSlug(n.titulo) })).sort(porData);
+/** As notícias de recurso, para quando o Drive não está ligado. */
+const deRecurso = (): Noticias => ({
+  noticias: [...noticiasLocais].sort(porData),
+  doDrive: false,
+});
 
 export async function obterNoticias(): Promise<Noticias> {
   const pasta = process.env.DRIVE_PASTA_NOTICIAS;
-  if (!driveConfigurado(pasta)) {
-    // Sem Drive: os artigos do Clube e as notícias de recurso.
-    return {
-      noticias: [
-        ...artigosComEndereco(),
-        ...noticiasLocais.filter((n) => !ocupados.has(n.slug)),
-      ].sort(porData),
-      doDrive: false,
-    };
-  }
-  // Se o Drive falhar, os artigos do Clube continuam a ver-se.
-  return lerDoDrive(() => lerPasta(pasta), {
-    noticias: artigosComEndereco(),
-    doDrive: true,
-  });
+  if (!driveConfigurado(pasta)) return deRecurso();
+  return lerDoDrive(() => lerPasta(pasta), deRecurso());
 }
 
 export async function obterNoticia(slug: string) {
