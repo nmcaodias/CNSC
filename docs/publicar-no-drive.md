@@ -118,14 +118,15 @@ Descrição: Botes baleeiros a remos na baía de Santa Cruz.
 - **Notas para quem escreve:** um parágrafo todo entre parênteses retos,
   `[assim]`, não aparece no site.
 
-**Rascunhos.** Um documento cujo nome comece por `Rascunho` não aparece no
-site. Também pode escrever numa subpasta (por exemplo `Rascunhos`, dentro de
-`Notícias`): o site só lê os documentos que estão diretamente na pasta.
-Para publicar, tire o `Rascunho` do nome ou mova o documento para fora da
-subpasta.
+**Rascunhos.** Escreva-os na pasta `Rascunhos`, em `CNSC - Site`, que é
+privada. Tudo o que está dentro de `Notícias`, subpastas incluídas, abre a
+qualquer pessoa com o link, porque o site precisa de ler essa pasta. Para
+publicar, mova o documento para `Notícias`. Um documento em `Notícias` cujo
+nome comece por `Rascunho` também não aparece no site, mas abre a quem tiver
+o link.
 
 **Corrigir:** basta editar o documento. **Tirar do site:** apague-o, ou
-mova-o para a subpasta de rascunhos.
+mova-o para `Rascunhos`.
 
 > O endereço da notícia no site vem do título. Se mudar o título depois de
 > publicada, o endereço muda e as ligações antigas deixam de funcionar.
