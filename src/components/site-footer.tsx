@@ -16,7 +16,7 @@ const navegacaoRodape = ligacoesMenu.flatMap((l) =>
 const socios = [
   { href: "/socios/adesao", label: "Pedido de adesão" },
   { href: "/socios/quotas", label: "Pagar quotas" },
-  { href: "/socios", label: "Benefícios" },
+  { href: "/socios#beneficios", label: "Benefícios" },
   { href: "/apoiar", label: "Donativos e patrocínios" },
 ];
 

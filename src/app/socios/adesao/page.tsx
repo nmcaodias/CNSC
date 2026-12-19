@@ -49,7 +49,7 @@ export default function Adesao() {
                 <li>
                   A quota é única e anual. Veja os{" "}
                   <Link
-                    href="/socios"
+                    href="/socios#beneficios"
                     className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
                   >
                     benefícios de sócio

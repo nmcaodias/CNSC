@@ -58,10 +58,6 @@ export const beneficios = [
     texto: "Fazer parte das companhas do clube nas regatas e provas.",
   },
   {
-    titulo: "Formação náutica",
-    texto: "As sessões e os cursos de vela e remo tradicional do clube.",
-  },
-  {
     titulo: "Comunidade e pertença",
     texto: "Associação com história, raízes e propósito.",
   },
@@ -90,7 +86,6 @@ export const passosAdesao = [
 ] as const;
 
 export const deveresSocio = [
-  "Pagar a quota anual.",
   "Cumprir os estatutos, os regulamentos internos e as regras de segurança no mar.",
   "Tratar com cuidado os botes, as instalações e o material do clube.",
   "Comunicar ao clube qualquer alteração dos dados pessoais ou de contacto.",

@@ -288,7 +288,7 @@ export default async function Home() {
                 >
                   Tornar-me sócio
                 </ButtonLink>
-                <ButtonLink href="/socios" variante="contorno">
+                <ButtonLink href="/socios#beneficios" variante="contorno">
                   Ver benefícios
                 </ButtonLink>
               </div>
