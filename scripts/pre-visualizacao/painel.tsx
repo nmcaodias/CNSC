@@ -9,6 +9,7 @@ import {
   RelatoriosPorAno,
   type DocumentoDoAno,
 } from "@/components/relatorios-por-ano";
+import { PatrocinioBone } from "@/components/patrocinio-bone";
 
 declare global {
   interface Window {
@@ -20,6 +21,7 @@ declare global {
 
 let raiz: Root | null = null;
 let raizRelatorios: Root | null = null;
+let raizBone: Root | null = null;
 
 // Dentro da pré-visualização as âncoras e as imagens têm outros endereços.
 function acertar(caixa: HTMLElement, rota: string) {
@@ -35,6 +37,18 @@ function acertar(caixa: HTMLElement, rota: string) {
 }
 
 window.PVMontarPainel = (onde, rota) => {
+  // O bloco do Boné Companha (página Apoiar): o boné desenhado só existe
+  // com o componente a correr, por isso monta-se o verdadeiro.
+  raizBone?.unmount();
+  raizBone = null;
+  const caixaBone = onde.querySelector<HTMLElement>("#bone-companha > .grid");
+  if (caixaBone) {
+    const novo = document.createElement("div");
+    caixaBone.replaceWith(novo);
+    raizBone = createRoot(novo);
+    raizBone.render(<PatrocinioBone />);
+  }
+
   raizRelatorios?.unmount();
   raizRelatorios = null;
   const caixaRelatorios = onde.querySelector<HTMLElement>(
