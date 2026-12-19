@@ -1,4 +1,8 @@
-import type { AdesaoInput, PagamentoQuotaInput } from "@/lib/schemas";
+import type {
+  AdesaoInput,
+  PagamentoQuotaInput,
+  PedidoPatrocinioInput,
+} from "@/lib/schemas";
 import { entregarAoClube } from "@/lib/entrega";
 import {
   COLUNAS_ADESOES,
@@ -176,6 +180,27 @@ export async function registarSugestao(sugestao: {
       sugestao.email ? `Email: ${sugestao.email}` : "Sem email para resposta.",
     ].join("\n"),
     responderA: sugestao.email || undefined,
+  });
+}
+
+/** O email, se o contacto for um, para o clube responder com um clique. */
+const emailDe = (contacto: string) =>
+  contacto.includes("@") ? contacto : undefined;
+
+/** Patrocínio: o pedido de condições de uma empresa. */
+export async function registarPedidoPatrocinio(
+  p: PedidoPatrocinioInput,
+): Promise<boolean> {
+  return entregarAoClube({
+    assunto: `Patrocínio: pedido de condições de ${p.empresa}`,
+    texto: [
+      `Empresa: ${p.empresa}`,
+      `Pessoa de contacto: ${p.pessoa}`,
+      `Contacto: ${p.contacto}`,
+      "",
+      p.mensagem || "Sem mensagem.",
+    ].join("\n"),
+    responderA: emailDe(p.contacto),
   });
 }
 

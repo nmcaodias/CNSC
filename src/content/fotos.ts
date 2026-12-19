@@ -10,7 +10,7 @@ import boteAmarelo from "@/fotos/bote-amarelo.jpg";
 import boteRosa from "@/fotos/bote-rosa.jpg";
 import casaDosBotes from "@/fotos/sede-do-clube.jpg";
 import botesNoCais from "@/fotos/botes-no-cais.jpg";
-import vistaRibeiras from "@/fotos/vista-ribeiras.jpg";
+import vistaRibeiras from "@/fotos/ribeiras-vistas-do-ar.jpg";
 import porto from "@/fotos/porto.jpg";
 import piscina from "@/fotos/piscina.jpg";
 import costa from "@/fotos/costa.jpg";
@@ -477,9 +477,13 @@ export const fotos = {
   vistaRibeiras: {
     src: vistaRibeiras,
     tema: "vila",
-    ano: 2018,
-    alt: "Santa Cruz das Ribeiras vista do ar: o cais em primeiro plano, a piscina natural à esquerda, as casas de telhado vermelho e a igreja encostadas à encosta verde.",
+    ano: 2026,
+    alt: "Santa Cruz das Ribeiras vista do ar ao fim da tarde: a piscina junto ao mar, o porto com os barcos em terra, a igreja e as casas de telhado vermelho encostadas à encosta verde.",
     legenda: "Santa Cruz das Ribeiras, vista do mar",
+    credito: {
+      autor: "Enfocus Collective",
+      licenca: "Direitos reservados ao autor",
+    },
   },
   porto: {
     src: porto,

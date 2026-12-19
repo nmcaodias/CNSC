@@ -37,7 +37,7 @@ export const LIMITES = {
   diasAdesaoRepetida: 30,
 } as const;
 
-export type Formulario = "adesao" | "quotas" | "sugestoes";
+export type Formulario = "adesao" | "quotas" | "sugestoes" | "patrocinio";
 
 export type Veredito = { ok: true } | { ok: false; mensagem: string };
 
