@@ -16,9 +16,9 @@ const socios = [
 ];
 
 const documentos = [
-  { href: "/transparencia#estatutos", label: "Estatutos" },
+  { href: "/transparencia/documentos#estatutos", label: "Estatutos" },
   {
-    href: "/transparencia#regulamento-interno",
+    href: "/transparencia/documentos#regulamento-interno",
     label: "Regulamento interno",
   },
   { href: "/privacidade", label: "Política de privacidade" },

@@ -51,17 +51,17 @@ const galeria = [
 /** O que se encontra no Portal da transparência. */
 const transparencia = [
   {
-    href: "/transparencia#contas",
+    href: "/transparencia",
     titulo: "Contas à vista",
     texto: "Receitas e despesas do ano, por categoria, em gráficos.",
   },
   {
-    href: "/transparencia#relatorios",
+    href: "/transparencia/relatorios",
     titulo: "Relatórios",
     texto: "O relatório de atividades e contas de cada ano.",
   },
   {
-    href: "/transparencia#documentos",
+    href: "/transparencia/documentos",
     titulo: "Documentos",
     texto: "Os estatutos e os regulamentos que regem o clube.",
   },
