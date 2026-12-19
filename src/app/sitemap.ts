@@ -24,8 +24,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: "/noticias", priority: 0.7 },
     { url: "/contactos", priority: 0.7 },
     { url: "/transparencia", priority: 0.6 },
-    { url: "/transparencia/relatorios", priority: 0.5 },
-    { url: "/transparencia/documentos", priority: 0.5 },
     { url: "/privacidade", priority: 0.3 },
     { url: "/creditos", priority: 0.2 },
   ];
