@@ -54,10 +54,6 @@ export const beneficios = [
     texto: "Vela, remo, botes baleeiros, pesca desportiva, formação e eventos.",
   },
   {
-    titulo: "Participação em competições",
-    texto: "Fazer parte das companhas do clube nas regatas e provas.",
-  },
-  {
     titulo: "Comunidade e pertença",
     texto: "Associação com história, raízes e propósito.",
   },
