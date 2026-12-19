@@ -61,7 +61,7 @@ export default function Socios() {
   // A grelha de benefícios tem filetes de 1px: sem estas células o fundo
   // cinzento fica à vista no fim da última linha.
   const faltamSm = (2 - (beneficios.length % 2)) % 2;
-  const faltamLg = (3 - (beneficios.length % 3)) % 3;
+  const faltamLg = (4 - (beneficios.length % 4)) % 4;
 
   return (
     <>
@@ -72,9 +72,10 @@ export default function Socios() {
         retrato="baleeiroNationalGeographic"
       />
 
-      {/* Quota */}
+      {/* Quota e adesão juntas: o preço, os passos e os botões ficam no
+          mesmo sítio, para quem decide aderir não ter de andar à procura. */}
       <Section>
-        <div className="grid items-start gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
+        <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
             <p className="rotulo">Quota anual</p>
             <p className="mt-5 text-6xl leading-none font-medium tracking-tight text-tinta-950 tabular-nums sm:text-7xl">
@@ -82,6 +83,11 @@ export default function Socios() {
             </p>
             <p className="mt-5 text-tinta-500">
               Por ano civil. A inscrição é gratuita.
+            </p>
+            <p className="mt-8 text-lg leading-relaxed text-tinta-700">
+              É pouco, e é o que mantém vivos os nossos botes, as nossas
+              atividades e as tradições da comunidade. A quota paga tinta,
+              madeira, cabo e pano, e ajuda quem leva os botes ao mar.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <ButtonLink href="/socios/adesao">Tornar-me sócio</ButtonLink>
@@ -91,31 +97,40 @@ export default function Socios() {
             </div>
           </div>
 
-          <div className="lg:pt-10">
-            <p className="text-xl leading-relaxed text-tinta-700">
-              É pouco, e é o que mantém vivos os nossos botes, as nossas
-              atividades e as tradições da comunidade. A quota paga tinta,
-              madeira, cabo e pano, e ajuda quem leva os botes ao mar.
-            </p>
-            <p className="mt-6 leading-relaxed text-tinta-500">
-              Paga-se por transferência bancária para o IBAN do clube. Qualquer
-              dúvida:{" "}
-              <a
-                href={`mailto:${clube.contactos.email}`}
-                className="text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
-              >
-                {clube.contactos.email}
-              </a>
-              .
-            </p>
+          <div>
+            <p className="rotulo">Como aderir</p>
+            <h2 className="mt-5 text-3xl leading-[1.1] sm:text-4xl">
+              Três passos, três minutos
+            </h2>
+            <ol className="mt-8 divide-y divide-tinta-200 border-t border-tinta-200">
+              {passosAdesao.map((p, i) => (
+                <li
+                  key={p.titulo}
+                  className="grid gap-2 py-6 last:pb-0 sm:grid-cols-[3rem_1fr] sm:gap-6"
+                >
+                  <span className="numeral pt-1.5">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="text-xl">{p.titulo}</h3>
+                    <p className="mt-2 leading-relaxed text-tinta-700">
+                      {p.texto}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </Section>
 
       {/* Benefícios */}
-      <Section className="border-t border-tinta-200 !pt-16">
+      <Section
+        id="beneficios"
+        className="scroll-mt-20 border-t border-tinta-200 !pt-16"
+      >
         <SectionTitle rotulo="Benefícios">Porquê fazer parte</SectionTitle>
-        <dl className="mt-12 grid gap-px bg-tinta-200 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-12 grid gap-px bg-tinta-200 sm:grid-cols-2 lg:grid-cols-4">
           {beneficios.map((b, i) => (
             <div key={b.titulo} className="bg-papel p-7">
               <span className="numeral">{String(i + 1).padStart(2, "0")}</span>
@@ -134,34 +149,6 @@ export default function Socios() {
             />
           ))}
         </dl>
-      </Section>
-
-      {/* Como aderir */}
-      <Section className="border-t border-tinta-200 !pt-16">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <SectionTitle rotulo="Como aderir">
-            Três passos, cinco minutos
-          </SectionTitle>
-
-          <ol className="divide-y divide-tinta-200 border-y border-tinta-200">
-            {passosAdesao.map((p, i) => (
-              <li
-                key={p.titulo}
-                className="grid gap-2 py-7 sm:grid-cols-[4rem_1fr] sm:gap-6"
-              >
-                <span className="numeral pt-1.5">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="text-xl">{p.titulo}</h3>
-                  <p className="mt-2 leading-relaxed text-tinta-700">
-                    {p.texto}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
       </Section>
 
       {/* A vida do clube, em fotografias tiradas à sorte da galeria. */}
@@ -229,6 +216,27 @@ export default function Socios() {
                 </p>
               </details>
             ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* Convite final: quem chega ao fim da página tem os dois caminhos à mão. */}
+      <Section className="border-t border-tinta-200 !py-16">
+        <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-8">
+          <div>
+            <h2 className="text-3xl leading-[1.1] sm:text-4xl">
+              Faça parte do clube
+            </h2>
+            <p className="mt-4 text-tinta-500">
+              {formatarEuros(categoriaPadrao.quotaAnualCentimos)} por ano, com
+              inscrição gratuita.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href="/socios/adesao">Tornar-me sócio</ButtonLink>
+            <ButtonLink href="/socios/quotas" variante="secundario">
+              Pagar quota
+            </ButtonLink>
           </div>
         </div>
       </Section>

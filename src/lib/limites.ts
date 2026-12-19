@@ -113,7 +113,11 @@ async function impressao(valor: string): Promise<string> {
  * perder cinco vezes seguidas, há uma enxurrada de pedidos iguais: conta
  * como acima do limite.
  */
-async function somar(chave: string, maximo: number): Promise<boolean> {
+async function somar(
+  chave: string,
+  maximo: number,
+  agora = new Date(),
+): Promise<boolean> {
   const a = armazem();
   for (let tentativa = 0; tentativa < 5; tentativa++) {
     if (tentativa > 0) {
@@ -123,7 +127,10 @@ async function somar(chave: string, maximo: number): Promise<boolean> {
     const n = Number((lido?.dados as { n?: number } | undefined)?.n ?? 0);
     if (n >= maximo) return false;
     if (await a.escreverSe(chave, { n: n + 1 }, lido?.etag ?? null)) {
-      if (n === 0 && chave.endsWith("/geral")) await varrer();
+      // O primeiro pedido do dia arruma os dias anteriores. A data é a do
+      // pedido, não a do relógio: nos testes, que simulam outros dias, a
+      // contagem acabada de criar era apagada logo a seguir.
+      if (n === 0 && chave.endsWith("/geral")) await varrer(agora);
       return true;
     }
   }
@@ -209,6 +216,7 @@ export async function verificarTetoDoDia(
       const dentro = await somar(
         `${diaNosAcores(agora)}/geral`,
         LIMITES.registosPorDia,
+        agora,
       );
       if (!dentro) {
         console.warn("[limites] teto diário atingido");

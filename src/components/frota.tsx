@@ -9,9 +9,9 @@ import {
 import { epocaAtual, obras2026 } from "@/content/competicao";
 
 const regrasABordo = [
-  "Todos a bordo usam colete de salvação, sempre.",
+  "Todos a bordo usam colete de salvação.",
   "Cada saída tem um patrão, que decide se se sai e quem vai a bordo.",
-  "Menores só saem com autorização escrita do encarregado de educação.",
+  "Menores só saem com autorização do encarregado de educação.",
   "O mar e as indicações da Capitania mandam: uma saída pode ser cancelada no próprio dia.",
 ];
 

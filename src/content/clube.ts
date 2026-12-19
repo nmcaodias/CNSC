@@ -83,6 +83,8 @@ export const navegacao: readonly ItemMenu[] = [
     filhos: [
       { href: "/o-clube", label: "Quem somos" },
       { href: "/o-clube/historia", label: "História" },
+      { href: "/servicos", label: "Serviços" },
+      { href: "/galeria", label: "Galeria" },
     ],
   },
   { href: "/atividades", label: "Atividades" },
@@ -93,9 +95,9 @@ export const navegacao: readonly ItemMenu[] = [
       { href: "/competicao/pesca", label: "Pesca" },
     ],
   },
-  { href: "/servicos", label: "Serviços" },
   { href: "/socios", label: "Sócios" },
   { href: "/noticias", label: "Notícias" },
+  { href: "/transparencia", label: "Transparência" },
   { href: "/contactos", label: "Contactos" },
 ];
 

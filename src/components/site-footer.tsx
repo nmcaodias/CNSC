@@ -3,20 +3,15 @@ import Link from "@/components/ligacao";
 import { apoios, clube, ligacoesMenu } from "@/content/clube";
 import { Redes } from "@/components/redes";
 
-// A Galeria saiu do menu do cabeçalho e fica só aqui, a seguir às Notícias.
 // No rodapé não há submenus: "Quem somos" volta a chamar-se "O Clube".
-const navegacaoRodape = ligacoesMenu.flatMap((l) =>
-  l.href === "/noticias"
-    ? [l, { href: "/galeria", label: "Galeria" }]
-    : l.href === "/o-clube"
-      ? [{ ...l, label: "O Clube" }]
-      : [l],
+const navegacaoRodape = ligacoesMenu.map((l) =>
+  l.href === "/o-clube" ? { ...l, label: "O Clube" } : l,
 );
 
 const socios = [
   { href: "/socios/adesao", label: "Pedido de adesão" },
   { href: "/socios/quotas", label: "Pagar quotas" },
-  { href: "/socios", label: "Benefícios" },
+  { href: "/socios#beneficios", label: "Benefícios" },
   { href: "/apoiar", label: "Donativos e patrocínios" },
 ];
 
@@ -26,7 +21,6 @@ const documentos = [
     href: "/transparencia#regulamento-interno",
     label: "Regulamento interno",
   },
-  { href: "/transparencia", label: "Portal da transparência" },
   { href: "/privacidade", label: "Política de privacidade" },
   { href: "/creditos", label: "Créditos das imagens" },
 ];

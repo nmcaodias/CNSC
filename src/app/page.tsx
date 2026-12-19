@@ -288,7 +288,7 @@ export default async function Home() {
                 >
                   Tornar-me sócio
                 </ButtonLink>
-                <ButtonLink href="/socios" variante="contorno">
+                <ButtonLink href="/socios#beneficios" variante="contorno">
                   Ver benefícios
                 </ButtonLink>
               </div>
@@ -333,8 +333,8 @@ export default async function Home() {
         </Section>
       )}
 
-      {/* Transparência: fora do menu, para não o encher; tem aqui o seu
-          lugar e o rodapé leva lá em todas as páginas. */}
+      {/* Transparência: também está no menu; aqui mostra-se o que há no
+          portal, com atalhos para cada parte. */}
       <Section className="border-t border-tinta-200">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
