@@ -34,6 +34,7 @@ import {
   CASA_DOS_BOTES,
   contaDaCasa,
   contasDaFrota,
+  materialComum,
   type ContaDaCasa,
   type ContaDaEmbarcacao,
   type EstadoDaObra,
@@ -77,15 +78,6 @@ const classeDoComprimido = (premido: boolean) =>
       : "border-tinta-200 text-tinta-700 hover:border-tinta-950 hover:text-tinta-950"
   }`;
 
-/**
- * "Proposta de Fulano, de 26-10-2026" → "Fulano": o nome de quem faz a obra,
- * sem a referência interna da proposta.
- */
-const soNome = (quem: string) =>
-  quem
-    .replace(/^proposta de\s+/i, "")
-    .replace(/,\s*de\s+\d{1,2}-\d{1,2}-\d{4}$/, "");
-
 /** Uma linha de obra, de trabalho ou de calendário. */
 type Linha = {
   titulo: string;
@@ -113,6 +105,7 @@ export function BotesECasa({
   const { ano } = contas;
   const frota = contasDaFrota(contas);
   const casa = contaDaCasa(contas);
+  const comum = materialComum(contas);
 
   const [escolhido, setEscolhido] = useState(
     abrirEm ?? frota[0]?.embarcacao.nome ?? CASA_DOS_BOTES,
@@ -124,7 +117,7 @@ export function BotesECasa({
 
   return (
     <div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-4">
+      <div className="-mx-1 flex snap-x gap-3 overflow-x-auto p-1 sm:grid sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] sm:gap-4">
         {frota.map((f) => {
           const { nome, tipo, registo } = f.embarcacao;
           const cafre = tipo === "cafre";
@@ -205,6 +198,9 @@ export function BotesECasa({
       </div>
 
       <Nota>
+        {comum > 0 &&
+          !seguinte &&
+          `O total de ${ano} inclui ${euros(comum)} de material comum aos botes. `}
         Arraste um modelo para o rodar e passe por uma obra, ou toque em
         &quot;Ver no modelo&quot;, para ver onde fica.
       </Nota>
@@ -232,7 +228,7 @@ function Cartao({
       type="button"
       aria-pressed={premido}
       onClick={escolher}
-      className={`flex min-w-0 flex-col gap-1 rounded-xl border p-4 text-left transition-colors ${
+      className={`flex w-36 min-w-0 shrink-0 snap-start flex-col gap-1 rounded-xl border p-3 text-left transition-colors sm:w-auto sm:p-4 ${
         premido
           ? "border-tinta-950 ring-1 ring-tinta-950"
           : "border-tinta-200 hover:border-tinta-400"
@@ -369,7 +365,7 @@ function Lista({
                 onClick={() => fixar(fixa === zona ? "" : zona)}
                 onFocus={() => ver?.(zona)}
                 onBlur={() => ver?.("")}
-                className="mt-1 text-[0.8125rem] text-tinta-700 underline decoration-tinta-300 decoration-dotted underline-offset-4 hover:text-tinta-950 aria-pressed:font-medium aria-pressed:text-tinta-950 aria-pressed:decoration-solid"
+                className="mt-1 py-1.5 text-[0.8125rem] text-tinta-700 underline decoration-tinta-300 decoration-dotted underline-offset-4 hover:text-tinta-950 aria-pressed:font-medium aria-pressed:text-tinta-950 aria-pressed:decoration-solid"
               >
                 Ver no modelo
               </button>
@@ -414,7 +410,7 @@ function Embarcacao({
     texto: [
       o.estado,
       o.tipo,
-      nomePublico(reservados, soNome(o.quem)),
+      nomePublico(reservados, o.quem),
       o.centimos === 0
         ? ""
         : o.apoio
@@ -437,7 +433,7 @@ function Embarcacao({
             ? "Investimento previsto, candidatura por decidir"
             : "Investimento previsto, por estimativa",
       o.tipo,
-      nomePublico(reservados, soNome(o.quem)),
+      nomePublico(reservados, o.quem),
       o.centimos === 0 || !o.apoio
         ? ""
         : o.apoioRecebido

@@ -1,3 +1,4 @@
+import type { ContasEmPormenor } from "@/lib/apuramento";
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -12,6 +13,7 @@ import {
   nomesReservados,
   PARTICULAR,
   semNomesDePessoas,
+  semNotasInternas,
   soDocumentosPublicos,
   porAtividade,
   porFinalidade,
@@ -751,5 +753,46 @@ describe("contas em conferência", () => {
       [[url("publico"), ""], []],
       [[""], []],
     ]);
+  });
+});
+
+describe("semNotasInternas", () => {
+  it("tira as notas de trabalho, a referência das propostas e quem doa", () => {
+    const obra = {
+      bote: "Bote de exemplo",
+      obra: "Pintura",
+      tipo: "Conservação",
+      quem: "Proposta de Fulano de Exemplo, de 26-10-2020",
+      centimos: 100,
+      pago: 0,
+      porPagar: 0,
+      apoio: "",
+      apoioCentimos: 0,
+      apoioEstimado: 0,
+      movimentos: [],
+      zona: "",
+      nota: "NOTA INTERNA",
+    };
+    const [limpo] = semNotasInternas([
+      {
+        obras: [obra],
+        plano: [{ ...obra, tipo: "Doação em espécie", quem: "Beltrana" }],
+        casa: [
+          {
+            trabalho: "Janelas",
+            zona: "",
+            centimos: 1,
+            estado: "NOTA INTERNA",
+            nota: "NOTA INTERNA",
+            apoio: "",
+          },
+        ],
+        dinheiro: [{ id: "P1", onde: "Caixa", nota: "NOTA INTERNA" }],
+      } as unknown as ContasEmPormenor,
+    ]);
+    expect(limpo.obras[0].quem).toBe("Fulano de Exemplo");
+    expect(limpo.plano[0].quem).toBe("Particular");
+    // Não basta não mostrar: o que chega à página lê-se no código-fonte.
+    expect(JSON.stringify(limpo)).not.toMatch(/NOTA INTERNA|Beltrana|26-10/);
   });
 });

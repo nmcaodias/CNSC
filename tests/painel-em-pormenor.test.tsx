@@ -55,17 +55,18 @@ describe("PainelEmPormenor", () => {
   );
   const pagina = texto();
 
-  it("abre pela conservação dos botes e pelo resultado corrente, antes do resultado líquido", () => {
+  it("abre por quanto entrou, quanto saiu, quanto há e o resultado", () => {
     const topo = [
-      "Conservação e reparação dos botes, 2020 460,00 € Financiamento: subsídios 250,00 €, indemnização de seguro 60,00 €, donativos 50,00 € e autofinanciamento do clube 100,00 €",
-      "Resultado da atividade corrente 1490,25 € Antes da conservação dos botes: rendimentos de 2140,50 € e gastos de 650,25 €",
-      "Resultado líquido do período, provisório 1390,25 € Rendimentos de 2500,50 € e gastos de 1110,25 €",
-      "Caixa e depósitos bancários, a 15 de dezembro de 2020 3760,50 € Contas no banco e numerário. Inclui 500,00 € de subsídios recebidos e ainda por reconhecer, afetos a obras por fazer",
+      "Recebido em 2020 1810,50 € A maior origem:",
+      "Pago em 2020 1060,00 € 5 pagamentos",
+      "Caixa e depósitos, a 15 de dezembro de 2020 3760,50 € A 1 de janeiro: 3000,00 €. Do saldo, 500,00 € são subsídios afetos a obras por fazer",
+      "Resultado líquido do período, provisório 1390,25 € Rendimentos de 2500,50 € e gastos de 1110,25 €, já com o que falta receber e pagar",
+      "Em 2020 o clube comprometeu-se a investir 460,00 € na conservação e reparação dos botes baleeiros, 78",
     ].map((numero) => pagina.indexOf(numero));
     expect(topo.every((i) => i >= 0)).toBe(true);
     expect([...topo].sort((a, b) => a - b)).toEqual(topo);
     expect(pagina).toMatch(
-      /o clube comprometeu-se a investir 460,00 € na conservação e reparação dos botes baleeiros, 78 ?% com financiamento externo: subsídios, indemnização de seguro e donativos\. A atividade corrente deu um resultado de 1490,25 € e o resultado líquido do período, provisório, é de 1390,25 €\./,
+      /78 ?% com financiamento externo: subsídios, indemnização de seguro e donativos\./,
     );
   });
 
@@ -170,7 +171,7 @@ describe("PainelEmPormenor", () => {
       <PainelEmPormenor anos={[{ ...contas("Provisório"), obras: [] }]} />,
     );
     expect(semObras).not.toContain("comprometeu-se a investir");
-    expect(semObras).toContain("Sem obras faturadas neste período");
+    expect(semObras).toContain("Em 2020 não houve obras faturadas nos botes.");
     expect(semObras).not.toContain("Financiamento externo da conservação");
   });
 
@@ -199,13 +200,14 @@ describe("PainelEmPormenor", () => {
     expect(pagina).not.toContain("por reconhecer, Apoio 2020");
   });
 
-  it("mostra os quatro indicadores", () => {
+  it("mostra só os indicadores que não dependem do inventário", () => {
     expect(pagina).toMatch(
       /Financiamento externo da conservação dos botes 78 ?% Subsídios, seguro e donativos a dividir pelo gasto com os botes/,
     );
-    expect(pagina).toMatch(/Autonomia financeira 86 ?% /);
-    expect(pagina).toContain("Liquidez imediata 25,03 ");
     expect(pagina).toMatch(/Peso dos subsídios e doações 67 ?% /);
+    expect(pagina).toContain("Peso da maior origem de receita");
+    expect(pagina).not.toContain("Autonomia financeira");
+    expect(pagina).not.toContain("Liquidez");
   });
 
   it("faz o mapa de recebimentos e pagamentos", () => {
@@ -219,20 +221,22 @@ describe("PainelEmPormenor", () => {
     ]);
   });
 
-  it("diz a conta do balanço de cada valor por receber e por pagar", () => {
-    expect(pagina).toContain(
-      "Compromisso assumido Fornecedores Fornecedor de exemplo D Fatura de dezembro 150,25 €",
-    );
+  it("lista o que falta receber e pagar em separado, cada lado com o total", () => {
+    pelaOrdem(pagina, [
+      "Direito a receber 850,00 €",
+      "Compromisso assumido 150,25 €",
+      "Fornecedor de exemplo D 150,25 € Fatura de dezembro",
+    ]);
   });
 
-  it("tem os sete blocos, pela ordem das contas", () => {
+  it("tem os blocos pela ordem de quem lê: primeiro o dinheiro, depois as demonstrações", () => {
     pelaOrdem(pagina, [
-      "Demonstrações financeiras de 2020",
-      "Direitos e compromissos: créditos a receber e dívidas a pagar",
-      "Recebimentos e pagamentos: o regime de caixa",
       "De onde veio o dinheiro e para que serviu",
       "Receitas e despesas por atividade",
       "Apoios públicos, um a um",
+      "Direitos e compromissos: o que falta receber e pagar",
+      "Demonstrações financeiras de 2020",
+      "Recebimentos e pagamentos: o regime de caixa",
       "Livro de despesas",
     ]);
   });
@@ -299,7 +303,9 @@ describe("PainelEmPormenor", () => {
       const destinos = [...html.matchAll(/href="([^"#][^"]*)"/g)].map(
         (m) => m[1],
       );
-      expect(destinos).toHaveLength(6);
+      // Cada ligação está duas vezes: na coluna Documento e, no telemóvel,
+      // por baixo da descrição.
+      expect(destinos).toHaveLength(12);
       for (const d of destinos)
         expect(d.startsWith("https://drive.google.com/")).toBe(true);
     });
@@ -378,17 +384,13 @@ describe("os botes, o cafre e a Casa dos Botes", () => {
     expect(sem).not.toContain("Investimento para 2021");
   });
 
-  it("entra entre os apoios e o livro, com o que se investiu e o que se prevê", () => {
+  it("entra antes dos apoios, com o que se prevê para o ano seguinte", () => {
     pelaOrdem(pagina, [
-      "Apoios públicos, um a um",
       "Os botes, o cafre e a Casa dos Botes",
-      "Em 2020 o clube comprometeu-se a investir 460,00 € na conservação e reparação dos botes. Para 2021 estão previstos 590,00 € nos botes e na construção do cafre, e a obra da Casa dos Botes. Escolha um bote, o cafre ou a Casa dos Botes e depois o ano",
-      "Em 2021 os apoios e os meios próprios são estimativas.",
+      "Para 2021 estão previstos 590,00 € nos botes e na construção do cafre, e a obra da Casa dos Botes, com apoios e meios próprios por estimativa. Escolha um bote, o cafre ou a Casa dos Botes e depois o ano",
+      "Apoios públicos, um a um",
       "Livro de despesas Todos os pagamentos do ano",
     ]);
-    expect(pagina).toContain(
-      "Apoios públicos Os botes e a Casa Livro de despesas",
-    );
   });
 
   it("tem um cartão por bote, um para o cafre e um para a Casa, e a escolha do ano", () => {
@@ -446,7 +448,7 @@ describe("os botes, o cafre e a Casa dos Botes", () => {
       "do máximo legal, que neste bote é de 150,00 €",
       "Obras previstas para 2021",
       "Pintura geral 300,00 € Compromisso assumido · Conservação · A adjudicar · Apoio Apoio 2019, já recebido: 200,00 €",
-      "Mastro novo 200,00 € Investimento previsto, candidatura por decidir · Recuperação · um carpinteiro · Apoio Apoio 2021: estimativa de 120,00 €, máximo legal de 150,00 €",
+      "Mastro novo 200,00 € Investimento previsto, candidatura por decidir · Recuperação · Proposta de um carpinteiro · Apoio Apoio 2021: estimativa de 120,00 €, máximo legal de 150,00 €",
       "Atividades de 2021, comuns aos botes",
       "Regresso aos treinos Abril",
       "Regata de exemplo Junho Data provisória",

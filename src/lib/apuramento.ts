@@ -682,6 +682,37 @@ export function semNomesDePessoas(
   return anos.map((c) => trocarTextos(c, trocar));
 }
 
+/**
+ * "Proposta de Fulano, de 26-10-2026" → "Fulano": quem faz a obra, sem a
+ * referência interna da proposta.
+ */
+const soNome = (quem: string) =>
+  quem
+    .replace(/^proposta de\s+/i, "")
+    .replace(/,\s*de\s+\d{1,2}-\d{1,2}-\d{4}$/, "");
+
+/**
+ * Tira o que é de trabalho interno: as notas das obras, da Casa e das contas
+ * de dinheiro (quem contou, quem estimou, o que falta), a referência das
+ * propostas e o nome de quem doa em espécie. Corre no servidor: não basta
+ * não mostrar, porque o que chega à página lê-se no código-fonte. A nota de
+ * cada apoio fica, porque é escrita para publicar.
+ */
+export function semNotasInternas(anos: ContasEmPormenor[]): ContasEmPormenor[] {
+  const limpar = (o: Obra): Obra => ({
+    ...o,
+    quem: /^doação/i.test(o.tipo) ? PARTICULAR : soNome(o.quem),
+    nota: "",
+  });
+  return anos.map((c) => ({
+    ...c,
+    obras: c.obras.map(limpar),
+    plano: c.plano.map(limpar),
+    casa: c.casa.map((t) => ({ ...t, estado: "", nota: "" })),
+    dinheiro: c.dinheiro.map((d) => ({ ...d, nota: "" })),
+  }));
+}
+
 /** O nome a mostrar num título ou gráfico. */
 export const nomePublico = (reservados: ReadonlySet<string>, quem: string) =>
   reservados.has(quem) ? NOME_RESERVADO : quem;
