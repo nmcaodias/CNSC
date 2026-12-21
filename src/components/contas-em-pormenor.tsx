@@ -185,7 +185,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
       : temCasa
         ? ` Para ${ano + 1} está prevista a obra da Casa dos Botes.`
         : "";
-  const textoDosBotes = `Em ${ano} o clube assumiu um investimento de ${euros(a.investimento)} na conservação e reparação dos botes.${paraOAnoSeguinte} Escolha ${enumerar(
+  const textoDosBotes = `Em ${ano} o clube comprometeu-se a investir ${euros(a.investimento)} na conservação e reparação dos botes.${paraOAnoSeguinte} Escolha ${enumerar(
     [
       contas.frota.length > 0 ? "um bote" : "",
       temCafre ? "o cafre" : "",
@@ -216,7 +216,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
     {
       rotulo: liquido,
       valor: euros(a.resultado),
-      nota: `Rendimentos de ${euros(a.rendimentos)} e gastos de ${euros(a.gastos)}${a.donativosPorReceber > 0 ? `. Inclui ${euros(a.donativosPorReceber)} de donativos ainda por receber` : ""}`,
+      nota: `Rendimentos de ${euros(a.rendimentos)} e gastos de ${euros(a.gastos)}`,
     },
     {
       rotulo: `Caixa e depósitos bancários, ${naData}`,
@@ -336,7 +336,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
 
       <p className="mt-6 max-w-3xl text-lg leading-relaxed text-tinta-700">
         {a.investimento > 0
-          ? `Em ${ano} o clube investiu ${euros(a.investimento)} na conservação e reparação dos botes baleeiros${
+          ? `Em ${ano} o clube comprometeu-se a investir ${euros(a.investimento)} na conservação e reparação dos botes baleeiros${
               deFora > 0
                 ? `, ${percentagem.format(deFora / a.investimento)} com financiamento externo: ${enumerar(fontes.map(([nome]) => nome))}`
                 : ""
@@ -416,8 +416,6 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
               {provisorio &&
                 ", e antes do apuramento do imposto sobre o rendimento"}
               .
-              {a.donativosPorReceber > 0 &&
-                ` Os subsídios e doações incluem ${euros(a.donativosPorReceber)} de donativos prometidos e ainda por receber; sem eles, o resultado seria de ${euros(a.semDonativosPorReceber)}.`}
             </Nota>
 
             <div className="mt-10">
@@ -711,21 +709,17 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
           </div>
 
           <div className="mt-12">
+            {/* Sem a nota de cada conta: é de trabalho interno (contagens,
+                quem contou), não é para publicar. */}
             <Subtitulo>Caixa e depósitos bancários, conta a conta</Subtitulo>
             <Tabela
               legenda="Caixa e depósitos bancários do clube"
-              colunas={["Onde", "A 1 de janeiro", "Saldo", "Em", "Nota"]}
+              colunas={["Onde", "A 1 de janeiro", "Saldo", "Em"]}
               numericas={[1, 2]}
               semQuebra={[3]}
               linhas={contas.dinheiro.map((d) => ({
                 chave: d.id,
-                celulas: [
-                  d.onde,
-                  euros(d.inicio),
-                  euros(d.fim),
-                  dia(d.data),
-                  d.nota,
-                ],
+                celulas: [d.onde, euros(d.inicio), euros(d.fim), dia(d.data)],
               }))}
             />
           </div>
@@ -736,35 +730,38 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
       <Bloco
         id="dinheiro"
         titulo="De onde veio o dinheiro e para que serviu"
-        texto="Cada pagamento do ano está classificado pelo que o clube comprou com ele. Escolha uma barra da despesa para ver, no livro, os pagamentos que a compõem."
+        texto="Cada recebimento está classificado pela origem e cada pagamento pelo que o clube comprou com ele. Escolha uma finalidade para ver, no livro, os pagamentos que a compõem."
       >
-        <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.875rem] text-tinta-700">
-          <Legenda cor="bg-receita">Receita</Legenda>
-          <Legenda cor="bg-despesa">Despesa com documento</Legenda>
-          <Legenda cor="bg-tinta-300">
-            Despesa ainda sem documento ligado
-          </Legenda>
-        </ul>
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <Subtitulo>Recebimentos por origem</Subtitulo>
-            <ul className="mt-5 space-y-4">
-              {receitas.map((r) => (
-                <li key={r.nome}>
-                  <CabecalhoDaBarra nome={r.nome} valor={euros(r.centimos)} />
-                  <Barra
-                    partes={[[r.centimos, "bg-receita"]]}
-                    largura={r.centimos / (receitas[0]?.centimos || 1)}
-                  />
-                </li>
-              ))}
-            </ul>
+            <Circular
+              centro="recebido"
+              outras="Outras origens"
+              itens={receitas.map((r) => ({
+                nome: r.nome,
+                centimos: r.centimos,
+              }))}
+            />
           </div>
           <div>
             <Subtitulo>Pagamentos por finalidade</Subtitulo>
-            <ListaDeFinalidades
-              grupos={finalidades}
-              escolher={(g) => verNoLivro({ finalidade: g.nome })}
+            <Circular
+              centro="pago"
+              outras="Outras finalidades"
+              itens={finalidades.map((g) => ({
+                nome: g.nome,
+                centimos: g.despesa,
+                pormenor: [
+                  plural(g.pagamentos, "pagamento", "pagamentos"),
+                  g.documentado < g.despesa
+                    ? `${euros(g.despesa - g.documentado)} ainda sem documento`
+                    : "",
+                ]
+                  .filter(Boolean)
+                  .join(" · "),
+                escolher: () => verNoLivro({ finalidade: g.nome }),
+              }))}
             />
           </div>
         </div>
@@ -1207,6 +1204,180 @@ function Barra({
         />
       ))}
     </span>
+  );
+}
+
+type Fatia = {
+  nome: string;
+  centimos: number;
+  /** Uma linha pequena por baixo do nome. */
+  pormenor?: string;
+  /** Com ela, a linha da legenda é um botão. */
+  escolher?: () => void;
+};
+
+/**
+ * Seis cores do site, distintas entre si nos dois temas. A sexta é sempre a
+ * das "Outras", quando há mais fatias do que cores.
+ */
+const CORES = [
+  "var(--color-receita)",
+  "var(--color-despesa)",
+  "var(--color-alerta-600)",
+  "var(--color-mar-700)",
+  "var(--color-alerta-300)",
+  "var(--color-tinta-400)",
+];
+
+/** Abaixo de 1 %, uma casa decimal: 0,4 % não pode aparecer como 0 %. */
+const parte = (c: number, total: number) =>
+  (c / total < 0.01 ? percentagemFina : percentagem).format(c / total);
+
+/**
+ * Um gráfico circular com a legenda ao lado: cada fatia é uma parte do
+ * total, da maior para a menor. Com mais de seis, as cinco maiores têm a sua
+ * cor e as restantes juntam-se em "Outras", que abre para as mostrar uma a
+ * uma. Cada linha da legenda tem o valor e a percentagem: a cor nunca diz
+ * nada sozinha.
+ */
+function Circular({
+  itens,
+  centro,
+  outras,
+}: {
+  itens: Fatia[];
+  /** A palavra por baixo do total, no meio do círculo. */
+  centro: string;
+  /** Como se chama o grupo das mais pequenas: "Outras origens". */
+  outras: string;
+}) {
+  const visiveis = itens.filter((x) => x.centimos > 0);
+  const total = visiveis.reduce((t, x) => t + x.centimos, 0);
+  if (total === 0)
+    return <p className="mt-5 text-tinta-500">Sem movimentos.</p>;
+
+  const MAX = CORES.length;
+  const principais =
+    visiveis.length <= MAX ? visiveis : visiveis.slice(0, MAX - 1);
+  const resto = visiveis.length <= MAX ? [] : visiveis.slice(MAX - 1);
+  const somaDoResto = resto.reduce((t, x) => t + x.centimos, 0);
+  const fatias = [
+    ...principais.map((x) => x.centimos),
+    ...(resto.length > 0 ? [somaDoResto] : []),
+  ];
+
+  const R = 48;
+  const C = 2 * Math.PI * R;
+  const folga = fatias.length > 1 ? 1.2 : 0;
+  const comprimentos = fatias.map((c) => (c / total) * C);
+  const inicios = comprimentos.map((_, i) =>
+    comprimentos.slice(0, i).reduce((t, c) => t + c, 0),
+  );
+
+  const linha = (x: Fatia, cor: string | null) => {
+    const conteudo = (
+      <>
+        <span className="flex items-baseline gap-2 text-[0.9375rem]">
+          <span
+            aria-hidden="true"
+            className="size-2.5 shrink-0 rounded-[3px]"
+            style={{ background: cor ?? "transparent" }}
+          />
+          <span className="min-w-0 flex-1 leading-snug text-tinta-900">
+            {x.nome}
+          </span>
+          <span className="whitespace-nowrap text-tinta-700 tabular-nums">
+            {euros(x.centimos)}
+          </span>
+          <span className="w-12 shrink-0 text-right text-[0.8125rem] whitespace-nowrap text-tinta-500 tabular-nums">
+            {parte(x.centimos, total)}
+          </span>
+        </span>
+        {x.pormenor && (
+          <span className="mt-0.5 block pl-[1.125rem] text-[0.8125rem] text-tinta-500">
+            {x.pormenor}
+          </span>
+        )}
+      </>
+    );
+    return (
+      <li key={x.nome} className="border-b border-tinta-200 last:border-b-0">
+        {x.escolher ? (
+          <button
+            type="button"
+            onClick={x.escolher}
+            aria-label={`${x.nome}: ${euros(x.centimos)}, ${parte(x.centimos, total)}. Ver os pagamentos no livro.`}
+            className="block w-full rounded-md py-2 text-left outline-none hover:bg-tinta-50 focus-visible:ring-2 focus-visible:ring-tinta-950"
+          >
+            {conteudo}
+          </button>
+        ) : (
+          <div className="py-2">{conteudo}</div>
+        )}
+      </li>
+    );
+  };
+
+  return (
+    <div className="mt-5 grid items-start gap-6 sm:grid-cols-[10rem_minmax(0,1fr)]">
+      <div className="relative mx-auto w-40 sm:mx-0">
+        <svg viewBox="0 0 120 120" aria-hidden="true" className="block w-full">
+          <g transform="rotate(-90 60 60)">
+            {fatias.map((c, i) => (
+              <circle
+                key={i}
+                cx="60"
+                cy="60"
+                r={R}
+                fill="none"
+                stroke={CORES[i]}
+                strokeWidth="18"
+                strokeDasharray={`${Math.max(comprimentos[i] - folga, 0.5)} ${C}`}
+                strokeDashoffset={-inicios[i]}
+              />
+            ))}
+          </g>
+        </svg>
+        <p className="absolute inset-0 flex flex-col items-center justify-center text-center">
+          <span className="text-[0.875rem] font-medium tabular-nums">
+            {euros(total)}
+          </span>
+          <span className="text-[0.75rem] text-tinta-500">{centro}</span>
+        </p>
+      </div>
+      <div className="min-w-0">
+        <ul>{principais.map((x, i) => linha(x, CORES[i]))}</ul>
+        {resto.length > 0 && (
+          <details className="group border-t border-tinta-200">
+            <summary className="flex cursor-pointer list-none items-baseline gap-2 py-2 text-[0.9375rem] [&::-webkit-details-marker]:hidden">
+              <span
+                aria-hidden="true"
+                className="size-2.5 shrink-0 rounded-[3px]"
+                style={{ background: CORES[MAX - 1] }}
+              />
+              <span className="min-w-0 flex-1 leading-snug text-tinta-900">
+                {outras} ({resto.length})
+                <span
+                  aria-hidden="true"
+                  className="ml-2 inline-block text-tinta-400 transition-transform group-open:rotate-90"
+                >
+                  ▸
+                </span>
+              </span>
+              <span className="whitespace-nowrap text-tinta-700 tabular-nums">
+                {euros(somaDoResto)}
+              </span>
+              <span className="w-12 shrink-0 text-right text-[0.8125rem] whitespace-nowrap text-tinta-500 tabular-nums">
+                {parte(somaDoResto, total)}
+              </span>
+            </summary>
+            <ul className="pl-[1.125rem]">
+              {resto.map((x) => linha(x, null))}
+            </ul>
+          </details>
+        )}
+      </div>
+    </div>
   );
 }
 

@@ -16,6 +16,11 @@
  * - Uma linha de valor zero é "em espécie", sem valor.
  * - No ano seguinte os apoios e os meios próprios são estimativas, e
  *   diz-se sempre que o são.
+ * - As notas de cada obra no ficheiro são de trabalho interno (números de
+ *   fatura, prazos, quem estimou): não se publicam. O estado e o apoio
+ *   dizem o que interessa a quem lê.
+ * - A Casa dos Botes não tem calendário: as datas da obra ainda não são
+ *   certas.
  */
 
 import { useState, type ReactNode } from "react";
@@ -29,7 +34,6 @@ import {
   CASA_DOS_BOTES,
   contaDaCasa,
   contasDaFrota,
-  materialComum,
   type ContaDaCasa,
   type ContaDaEmbarcacao,
   type EstadoDaObra,
@@ -73,6 +77,15 @@ const classeDoComprimido = (premido: boolean) =>
       : "border-tinta-200 text-tinta-700 hover:border-tinta-950 hover:text-tinta-950"
   }`;
 
+/**
+ * "Proposta de Fulano, de 26-10-2026" → "Fulano": o nome de quem faz a obra,
+ * sem a referência interna da proposta.
+ */
+const soNome = (quem: string) =>
+  quem
+    .replace(/^proposta de\s+/i, "")
+    .replace(/,\s*de\s+\d{1,2}-\d{1,2}-\d{4}$/, "");
+
 /** Uma linha de obra, de trabalho ou de calendário. */
 type Linha = {
   titulo: string;
@@ -100,7 +113,6 @@ export function BotesECasa({
   const { ano } = contas;
   const frota = contasDaFrota(contas);
   const casa = contaDaCasa(contas);
-  const comum = materialComum(contas);
 
   const [escolhido, setEscolhido] = useState(
     abrirEm ?? frota[0]?.embarcacao.nome ?? CASA_DOS_BOTES,
@@ -109,7 +121,6 @@ export function BotesECasa({
   const [elevacao, setElevacao] = useState(VISTAS[0][1]);
 
   const conta = frota.find((f) => f.embarcacao.nome === escolhido);
-  const temCafre = frota.some((f) => f.embarcacao.tipo === "cafre");
 
   return (
     <div>
@@ -152,8 +163,8 @@ export function BotesECasa({
             sub="Onde se guardam os botes"
             linha={
               seguinte
-                ? `Obra de ${ano + 1}. Com valor conhecido: ${euros(casa.conhecido)}`
-                : `Obra a executar em ${ano + 1}`
+                ? `Obra de ${ano + 1}. ${casa.estimado ? "Estimativa" : "Com valor conhecido"}: ${euros(casa.conhecido)}`
+                : `Compromisso para ${ano + 1}`
             }
           >
             <DesenhoDaCasa descricao="Desenho da Casa dos Botes" />
@@ -194,15 +205,6 @@ export function BotesECasa({
       </div>
 
       <Nota>
-        {comum > 0 &&
-          `Material comum aos botes em ${ano}, sem divisão por bote: ${euros(comum)}. `}
-        Os desenhos são modelos esquemáticos feitos a partir das fotografias do
-        clube, não são levantamentos. Nos botes: casco branco, cinta azul entre
-        dois frisos encarnados, interior cor-de-rosa, o emblema de cada pano, a
-        matrícula à proa e a tábua do nome à popa.
-        {temCafre && " O cafre é pintado como os botes do clube."}
-        {casa &&
-          " Na Casa dos Botes: empena com janela, faixa e rodapé azuis, os dois portões, a lápide e o letreiro; a profundidade do edifício, as janelas laterais e a cor da cobertura são indicativas."}{" "}
         Arraste um modelo para o rodar e passe por uma obra, ou toque em
         &quot;Ver no modelo&quot;, para ver onde fica.
       </Nota>
@@ -412,14 +414,13 @@ function Embarcacao({
     texto: [
       o.estado,
       o.tipo,
-      nomePublico(reservados, o.quem),
+      nomePublico(reservados, soNome(o.quem)),
       o.centimos === 0
         ? ""
         : o.apoio
           ? `${o.apoio === "Seguro" ? "Indemnização de seguro" : `Apoio ${o.apoio}`}: ${euros(o.apoioCentimos)}`
           : "Sem apoio",
     ].filter(Boolean),
-    nota: o.nota,
     zona: o.zona,
   }));
 
@@ -436,14 +437,13 @@ function Embarcacao({
             ? "Investimento previsto, candidatura por decidir"
             : "Investimento previsto, por estimativa",
       o.tipo,
-      nomePublico(reservados, o.quem),
+      nomePublico(reservados, soNome(o.quem)),
       o.centimos === 0 || !o.apoio
         ? ""
         : o.apoioRecebido
           ? `Apoio ${o.apoio}, já recebido: ${euros(o.apoioCentimos)}`
           : `Apoio ${o.apoio}: estimativa de ${euros(o.apoioEstimado)}, máximo legal de ${euros(o.apoioCentimos)}`,
     ].filter(Boolean),
-    nota: o.nota,
     zona: o.zona,
   }));
 
@@ -618,22 +618,22 @@ function Casa({
 }) {
   const { ano } = contas;
   const realce = useZona();
-  const { apoio } = conta;
+  const { apoio, estimado } = conta;
 
+  // Com uma estimativa global, as frentes mostram o que a obra inclui, sem
+  // valores; sem ela, cada frente diz o seu valor ou que está por orçamentar.
   const trabalhos: Linha[] = conta.trabalhos.map((t) => ({
     titulo: t.trabalho,
-    valor: t.centimos > 0 ? euros(t.centimos) : "por orçamentar",
+    valor: estimado
+      ? ""
+      : t.centimos > 0
+        ? euros(t.centimos)
+        : "por orçamentar",
     cor: t.centimos > 0 ? "bg-mar-500" : "bg-tinta-300",
-    texto: t.estado ? [t.estado] : [],
-    nota: t.nota,
+    texto: [],
     zona: t.zona,
   }));
-  const calendario: Linha[] = agendaDe(contas, "casa").map((p) => ({
-    titulo: p.atividade,
-    valor: p.quando,
-    cor: "bg-tinta-300",
-    texto: p.estado ? [p.estado] : [],
-  }));
+  const quanto = estimado ? "por estimativa" : "nos valores conhecidos";
   const fontes: Fonte[] = [
     {
       nome: apoio ? `Apoio ${apoio.apoio}, já recebido e por aplicar` : "Apoio",
@@ -659,15 +659,20 @@ function Casa({
         titulo={CASA_DOS_BOTES}
         sub={
           seguinte
-            ? `Investimento assumido: a obra prevista para ${ano + 1}`
-            : `O que se fez em ${ano}`
+            ? `Investimento para ${ano + 1}: a obra da Casa`
+            : `Compromisso assumido em ${ano}`
         }
       />
       {seguinte ? (
         <>
           <Trio
             itens={[
-              ["Investimento com valor conhecido", euros(conta.conhecido)],
+              [
+                estimado
+                  ? "Investimento estimado"
+                  : "Investimento com valor conhecido",
+                euros(conta.conhecido),
+              ],
               ...(apoio
                 ? [
                     [`Apoio ${apoio.apoio}`, euros(conta.doApoio)] as [
@@ -680,28 +685,47 @@ function Casa({
             ]}
           />
           <Fontes
-            titulo="Fontes de financiamento, nos valores conhecidos"
+            titulo={`Fontes de financiamento, ${quanto}`}
             fontes={fontes}
           />
-          {conta.semValor > 0 && (
+          {estimado ? (
             <Nota>
-              Das {conta.trabalhos.length} frentes da obra, {conta.semValor}{" "}
-              ainda não {conta.semValor === 1 ? "tem" : "têm"} orçamento.
+              O valor da obra é uma estimativa e será confirmado com os
+              orçamentos.
               {apoio &&
-                " Quando tiverem, o apoio mantém-se e o que passar dele fica a cargo dos meios próprios do clube."}
+                " O apoio mantém-se; o que passar dele fica a cargo dos meios próprios do clube."}
             </Nota>
+          ) : (
+            conta.semValor > 0 && (
+              <Nota>
+                Das {conta.trabalhos.length} frentes da obra, {conta.semValor}{" "}
+                ainda não {conta.semValor === 1 ? "tem" : "têm"} orçamento.
+                {apoio &&
+                  " Quando tiverem, o apoio mantém-se e o que passar dele fica a cargo dos meios próprios do clube."}
+              </Nota>
+            )
           )}
           <Lista
-            titulo="A obra, frente a frente"
+            titulo={
+              estimado ? "O que a obra inclui" : "A obra, frente a frente"
+            }
             linhas={trabalhos}
             fixa={realce.fixa}
             fixar={realce.fixar}
             ver={realce.ver}
           />
-          <Lista titulo="Calendário" linhas={calendario} />
         </>
       ) : (
         <>
+          <p className="mt-5 leading-relaxed text-tinta-700">
+            Em {ano} o clube comprometeu-se a fazer a obra da Casa dos Botes em{" "}
+            {ano + 1}
+            {apoio
+              ? `, com o apoio ${apoio.apoio} que ainda está por aplicar`
+              : ""}
+            . O investimento conta em {ano + 1}: escolha esse ano para ver a
+            obra e as fontes de financiamento.
+          </p>
           {apoio && (
             <Trio
               itens={[
@@ -716,10 +740,6 @@ function Casa({
               {rubrica}&quot;: {euros(centimos)}.
             </p>
           ))}
-          <Nota>
-            A obra está no plano para {ano + 1}: escolha esse ano para ver os
-            trabalhos e as fontes de financiamento.
-          </Nota>
         </>
       )}
     </Grelha>

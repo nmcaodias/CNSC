@@ -256,6 +256,7 @@ describe("a conta da Casa dos Botes", () => {
   it("o apoio cobre o que tem por aplicar; o resto é do clube", () => {
     const casa = contaDaCasa(contas)!;
     expect(casa.conhecido).toBe(40000);
+    expect(casa.estimado).toBe(false);
     expect(casa.semValor).toBe(2);
     expect(casa.apoio?.apoio).toBe("Contrato 2020");
     expect(casa.doApoio).toBe(30000);
@@ -270,6 +271,28 @@ describe("a conta da Casa dos Botes", () => {
     expect(casa.apoio).toBeNull();
     expect(casa.doApoio).toBe(0);
     expect(casa.doClube).toBe(40000);
+  });
+
+  it("uma linha de estimativa mede a obra e não é uma frente", () => {
+    const casa = contaDaCasa({
+      ...contas,
+      casa: [
+        ...contas.casa,
+        {
+          trabalho: "Estimativa da obra",
+          zona: "",
+          centimos: 50000,
+          estado: "",
+          nota: "",
+          apoio: "",
+        },
+      ],
+    })!;
+    expect(casa.estimado).toBe(true);
+    expect(casa.conhecido).toBe(50000);
+    expect(casa.trabalhos).toHaveLength(3);
+    expect(casa.doApoio).toBe(30000);
+    expect(casa.doClube).toBe(20000);
   });
 
   it("se o ficheiro nomear o apoio, vale esse", () => {

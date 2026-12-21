@@ -35,7 +35,11 @@ const somar = <T>(itens: T[], valor: (i: T) => number) =>
 
 /** De onde vem o dinheiro; decide a cor na barra. */
 export type TipoDeFonte =
-  "apoio" | "estimativa" | "seguro" | "donativos" | "proprios";
+  | "apoio"
+  | "estimativa"
+  | "seguro"
+  | "donativos"
+  | "proprios";
 
 export type Fonte = { nome: string; centimos: number; tipo: TipoDeFonte };
 
@@ -104,14 +108,16 @@ function contaDe(c: ContasEmPormenor, embarcacao: Embarcacao) {
   const investimento = somar(doAno, (o) => o.centimos);
   const apoios = distintos(
     doAno.filter((o) => o.apoio !== SEGURO).map((o) => o.apoio),
-  ).map((apoio): Fonte => ({
-    nome: `Apoio ${apoio}`,
-    tipo: "apoio",
-    centimos: somar(
-      doAno.filter((o) => o.apoio === apoio),
-      (o) => o.apoioCentimos,
-    ),
-  }));
+  ).map(
+    (apoio): Fonte => ({
+      nome: `Apoio ${apoio}`,
+      tipo: "apoio",
+      centimos: somar(
+        doAno.filter((o) => o.apoio === apoio),
+        (o) => o.apoioCentimos,
+      ),
+    }),
+  );
   const seguro = somar(
     doAno.filter((o) => o.apoio === SEGURO),
     (o) => o.apoioCentimos,
@@ -200,8 +206,13 @@ export function previstoNaFrota(c: ContasEmPormenor): number {
 }
 
 export type ContaDaCasa = {
-  /** A soma das frentes com valor conhecido. */
+  /**
+   * O valor da obra: a estimativa global, se o ficheiro a trouxer, ou a
+   * soma das frentes com valor conhecido.
+   */
   conhecido: number;
+  /** Vem de uma estimativa global da obra, e não da soma das frentes. */
+  estimado: boolean;
   /** Quantas frentes ainda não têm orçamento. */
   semValor: number;
   /** O apoio que paga a obra, se houver. */
@@ -241,22 +252,35 @@ function apoioDaCasa(c: ContasEmPormenor): Apoio | null {
 }
 
 /**
- * A conta da Casa dos Botes: o que já tem valor, o que o apoio cobre e o
- * que fica para o clube. As frentes por orçamentar ficam sem valor: o
- * painel não inventa números.
+ * Uma linha do ficheiro da obra cujo trabalho comece por "Estimativa" é a
+ * estimativa global da obra: mede o investimento e não é uma frente.
+ */
+export const eEstimativaDaObra = (t: Trabalho) =>
+  semAcentos(t.trabalho).startsWith("estimativa") && t.centimos > 0;
+
+/**
+ * A conta da Casa dos Botes: o valor da obra, o que o apoio cobre e o que
+ * fica para o clube. Com uma estimativa global, é ela que mede a obra; sem
+ * ela, conta só o que já tem valor e as frentes por orçamentar ficam sem
+ * valor: o painel não inventa números.
  */
 export function contaDaCasa(c: ContasEmPormenor): ContaDaCasa | null {
-  if (c.casa.length === 0) return null;
-  const conhecido = somar(c.casa, (t) => t.centimos);
+  const trabalhos = c.casa.filter((t) => !eEstimativaDaObra(t));
+  const estimativa = c.casa.find(eEstimativaDaObra);
+  if (trabalhos.length === 0 && !estimativa) return null;
+  const conhecido = estimativa
+    ? estimativa.centimos
+    : somar(trabalhos, (t) => t.centimos);
   const apoio = apoioDaCasa(c);
   const doApoio = apoio ? Math.min(conhecido, apoio.porJustificar) : 0;
   return {
     conhecido,
-    semValor: c.casa.filter((t) => t.centimos === 0).length,
+    estimado: Boolean(estimativa),
+    semValor: trabalhos.filter((t) => t.centimos === 0).length,
     apoio,
     doApoio,
     doClube: conhecido - doApoio,
-    trabalhos: c.casa,
+    trabalhos,
   };
 }
 
