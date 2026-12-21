@@ -342,9 +342,10 @@ export default async function Home() {
               As contas do clube, à vista de todos
             </SectionTitle>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-tinta-700">
-              O clube vive de quotas, de apoios públicos e do trabalho dos
-              sócios. Quem contribui tem direito a saber de onde vem cada euro
-              e para onde vai.
+              O clube vive das quotas, dos apoios públicos, das receitas das
+              suas atividades e do trabalho e empenho dos sócios e de toda a
+              comunidade. Quem contribui tem direito a saber de onde vem cada
+              euro e para onde vai.
             </p>
             <div className="mt-9">
               <ButtonLink href="/transparencia">

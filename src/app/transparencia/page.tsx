@@ -49,7 +49,7 @@ export default async function Transparencia() {
       <PageHeader
         sobretitulo="Transparência"
         titulo="Portal da transparência"
-        descricao="O clube vive de quotas, de apoios públicos e do trabalho dos sócios. Quem contribui tem direito a saber de onde vem cada euro e para onde vai."
+        descricao="O clube vive das quotas, dos apoios públicos, das receitas das suas atividades e do trabalho e empenho dos sócios e de toda a comunidade. Quem contribui tem direito a saber de onde vem cada euro e para onde vai."
       />
 
       {/* As contas em números: em pormenor, da pasta do Drive; nos outros
