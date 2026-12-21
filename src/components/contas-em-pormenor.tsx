@@ -106,7 +106,7 @@ const seccoes = [
   ["por-receber-e-pagar", "Por receber e pagar"],
   ["caixa", "Recebimentos e pagamentos"],
   ["dinheiro", "Para que serviu o dinheiro"],
-  ["atividades", "Atividade a atividade"],
+  ["atividades", "Por atividade"],
   ["apoios", "Apoios públicos"],
   ["botes", "Os botes e a Casa"],
   ["livro", "Livro de despesas"],
@@ -767,15 +767,15 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
         </div>
       </Bloco>
 
-      {/* 5, segunda parte. Atividade a atividade */}
+      {/* 5, segunda parte. Receitas e despesas por atividade, em caixa */}
       <Bloco
         id="atividades"
-        titulo="Atividade a atividade: o que entrou e o que custou"
-        texto="Escolha uma atividade para ver em que se gastou. Aqui só conta o dinheiro que já entrou e saiu: o que está por receber e por pagar fica de fora."
+        titulo="Receitas e despesas por atividade"
+        texto="Em regime de caixa: conta só o que já foi recebido e pago, e ficam de fora os valores por receber e por pagar. Por isso fala-se de receitas e despesas, e não de rendimentos e gastos. Escolha uma atividade para ver a despesa por finalidade."
       >
         <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.875rem] text-tinta-700">
-          <Legenda cor="bg-receita">Recebido</Legenda>
-          <Legenda cor="bg-despesa">Pago</Legenda>
+          <Legenda cor="bg-receita">Receita</Legenda>
+          <Legenda cor="bg-despesa">Despesa</Legenda>
         </ul>
         <Atividades
           contas={contas}
@@ -1418,7 +1418,7 @@ function ListaDeFinalidades({
             />
             <span className="mt-1.5 block text-[0.8125rem] text-tinta-500">
               {total
-                ? `${percentagem.format(g.despesa / total)} do que esta atividade pagou`
+                ? `${percentagem.format(g.despesa / total)} da despesa da atividade`
                 : `${percentagem.format(g.despesa > 0 ? g.documentado / g.despesa : 0)} com documento`}
               {" · "}
               {plural(g.pagamentos, "pagamento", "pagamentos")}
@@ -1458,7 +1458,7 @@ function Atividades({
   return (
     <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
       <div>
-        <Subtitulo>Recebido e pago por atividade</Subtitulo>
+        <Subtitulo>Saldo de cada atividade</Subtitulo>
         <ul className="mt-3">
           {atividades.map((x) => (
             <li key={x.nome} className="border-b border-tinta-200">
@@ -1483,7 +1483,7 @@ function Atividades({
                   largura={x.despesa / maior}
                 />
                 <span className="mt-1.5 block text-[0.8125rem] text-tinta-500">
-                  Recebeu {euros(x.receita)} · pagou {euros(x.despesa)}
+                  Receita {euros(x.receita)} · despesa {euros(x.despesa)}
                 </span>
               </button>
             </li>
@@ -1495,12 +1495,12 @@ function Atividades({
         <Subtitulo>{atual.nome}</Subtitulo>
         <Trio
           itens={[
-            ["Recebido", euros(atual.receita)],
-            ["Pago", euros(atual.despesa)],
-            ["Diferença", euros(atual.resultado)],
+            ["Receita", euros(atual.receita)],
+            ["Despesa", euros(atual.despesa)],
+            ["Saldo", euros(atual.resultado)],
           ]}
         />
-        <p className="rotulo mt-6">Em que se gastou</p>
+        <p className="rotulo mt-6">Despesa por finalidade</p>
         <ListaDeFinalidades
           grupos={gastos}
           total={atual.despesa}

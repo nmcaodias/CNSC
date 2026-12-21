@@ -231,10 +231,18 @@ describe("PainelEmPormenor", () => {
       "Direitos e compromissos: créditos a receber e dívidas a pagar",
       "Recebimentos e pagamentos: o regime de caixa",
       "De onde veio o dinheiro e para que serviu",
-      "Atividade a atividade",
+      "Receitas e despesas por atividade",
       "Apoios públicos, um a um",
       "Livro de despesas",
     ]);
+  });
+
+  it("por atividade fala de receitas e despesas, porque é regime de caixa", () => {
+    expect(pagina).toContain(
+      "Receitas e despesas por atividade Em regime de caixa",
+    );
+    expect(pagina).toMatch(/Receita [\d\s]+,\d\d € · despesa [\d\s]+,\d\d €/);
+    expect(pagina).not.toContain("Recebeu ");
   });
 
   it("não usa os termos que o modelo oficial não tem", () => {
