@@ -391,6 +391,31 @@ describe("apurar", () => {
     });
   });
 
+  it("um donativo particular que paga uma fatura não vai para os botes", () => {
+    const [despesa, receita] = [
+      contas.movimentos.find((x) => x.sentido === "Despesa")!,
+      contas.movimentos.find((x) => x.sentido === "Receita")!,
+    ];
+    const com = apurar({
+      ...contas,
+      movimentos: [
+        ...contas.movimentos,
+        { ...despesa, id: "X10", rubrica: "Outras despesas", centimos: 2000 },
+        {
+          ...receita,
+          id: "X11",
+          rubrica: "Donativo particular",
+          centimos: 2000,
+        },
+      ],
+    });
+    expect(com.resultado).toBe(a.resultado);
+    expect(com.donativos).toBe(a.donativos);
+    expect(com.meiosProprios).toBe(a.meiosProprios);
+    expect(com.naturezas.vendas).toBe(a.naturezas.vendas);
+    expect(com.naturezas.subsidios).toBe(a.naturezas.subsidios + 2000);
+  });
+
   it("colunas a mais, obras em espécie e outros destinos não mudam as contas", () => {
     // O que a contabilidade acrescenta para os painéis dos botes: uma
     // coluna de apoio estimado, obras de valor zero (contributos em

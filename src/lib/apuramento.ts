@@ -139,7 +139,11 @@ const OUTROS_GASTOS = [
   "Filiações, inscrições e licenças desportivas",
   "Licenças, taxas e policiamento de eventos",
 ];
-const RUBRICA_DE_SUBSIDIO = /^(Apoios|Donativos)/;
+/**
+ * "Donativos..." são os que se deram para os botes. "Donativo particular" é
+ * de quem pagou uma despesa do clube: soma aos donativos, mas não aos botes.
+ */
+const RUBRICA_DE_SUBSIDIO = /^(Apoios|Donativo)/;
 const RUBRICA_DE_INDEMNIZACAO = /^Indemniza/;
 
 /** Um valor a receber com este destino é um donativo para os botes. */
