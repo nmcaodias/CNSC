@@ -340,6 +340,10 @@ import companhaJuntoAoMariaDaBoaViagem from "@/fotos/companha-junto-ao-maria-da-
 import companhaDePeAFestejar from "@/fotos/companha-de-pe-a-festejar.jpg";
 import saoJoaquimCompanhaEBandeira from "@/fotos/sao-joaquim-companha-e-bandeira.jpg";
 
+// Enviadas pela Direção a 22 de dezembro de 2026.
+import boteAVelaAoEntardecer from "@/fotos/bote-a-vela-ao-entardecer.jpg";
+import remadorNaBordaDoBote from "@/fotos/remador-na-borda-do-bote.jpg";
+
 /**
  * FOTOGRAFIAS DO CLUBE
  *
@@ -1540,6 +1544,24 @@ export const fotos = {
     credito: {
       autor: "Magda Oliveira",
       licenca: "Direitos reservados à autora",
+    },
+  },
+  // Enviadas pela Direção a 22 de dezembro de 2026, sem data. A segunda traz
+  // a marca do autor, que não se corta.
+  boteAVelaAoEntardecer: {
+    src: boteAVelaAoEntardecer,
+    tema: "vela",
+    alt: "A proa do bote São Miguel à vela, com LP 51 B e uma seta vermelha pintados na vela de proa, um tripulante de pé junto ao mastro e o céu do fim do dia.",
+    legenda: "O São Miguel (LP-51-B) à vela, ao fim do dia.",
+  },
+  remadorNaBordaDoBote: {
+    src: remadorNaBordaDoBote,
+    tema: "remo",
+    alt: "Um remador de camisola vermelha e óculos escuros, debruçado na borda de um bote de faixa azul e filete vermelho, a puxar pela pagaia.",
+    legenda: "À pagaia, com toda a força.",
+    credito: {
+      autor: "Anxo Cao",
+      licenca: "Direitos reservados ao autor",
     },
   },
   mariaDaBoaViagemAVela: {
