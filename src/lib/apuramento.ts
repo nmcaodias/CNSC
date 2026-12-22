@@ -700,7 +700,8 @@ const soNome = (quem: string) =>
  * de dinheiro (quem contou, quem estimou, o que falta), a referência das
  * propostas e o nome de quem doa em espécie. Corre no servidor: não basta
  * não mostrar, porque o que chega à página lê-se no código-fonte. A nota de
- * cada apoio fica, porque é escrita para publicar.
+ * cada apoio fica, porque é escrita para publicar. O calendário da obra da
+ * Casa também sai, enquanto não houver datas certas.
  */
 export function semNotasInternas(anos: ContasEmPormenor[]): ContasEmPormenor[] {
   const limpar = (o: Obra): Obra => ({
@@ -714,6 +715,7 @@ export function semNotasInternas(anos: ContasEmPormenor[]): ContasEmPormenor[] {
     plano: c.plano.map(limpar),
     casa: c.casa.map((t) => ({ ...t, estado: "", nota: "" })),
     dinheiro: c.dinheiro.map((d) => ({ ...d, nota: "" })),
+    agenda: c.agenda.filter((p) => p.onde !== "casa"),
   }));
 }
 

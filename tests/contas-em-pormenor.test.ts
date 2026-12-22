@@ -813,10 +813,16 @@ describe("semNotasInternas", () => {
           },
         ],
         dinheiro: [{ id: "P1", onde: "Caixa", nota: "NOTA INTERNA" }],
+        agenda: [
+          { quando: "Abril", atividade: "Treinos", onde: "botes", estado: "" },
+          { quando: "Maio", atividade: "Obra", onde: "casa", estado: "" },
+        ],
       } as unknown as ContasEmPormenor,
     ]);
     expect(limpo.obras[0].quem).toBe("Fulano de Exemplo");
     expect(limpo.plano[0].quem).toBe("Particular");
+    // A obra da Casa ainda não tem datas certas.
+    expect(limpo.agenda.map((p) => p.onde)).toEqual(["botes"]);
     // Não basta não mostrar: o que chega à página lê-se no código-fonte.
     expect(JSON.stringify(limpo)).not.toMatch(/NOTA INTERNA|Beltrana|26-10/);
   });
