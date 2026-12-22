@@ -139,7 +139,11 @@ const OUTROS_GASTOS = [
   "Filiações, inscrições e licenças desportivas",
   "Licenças, taxas e policiamento de eventos",
 ];
-const RUBRICA_DE_SUBSIDIO = /^(Apoios|Donativos)/;
+/**
+ * "Donativos..." são os que se deram para os botes. "Donativo particular" é
+ * de quem pagou uma despesa do clube: soma aos donativos, mas não aos botes.
+ */
+const RUBRICA_DE_SUBSIDIO = /^(Apoios|Donativo)/;
 const RUBRICA_DE_INDEMNIZACAO = /^Indemniza/;
 
 /** Um valor a receber com este destino é um donativo para os botes. */
@@ -680,6 +684,39 @@ export function semNomesDePessoas(
   const trocar = (s: string) =>
     trocas.reduce((t, [nome, rotulo]) => t.replace(nome, rotulo), s);
   return anos.map((c) => trocarTextos(c, trocar));
+}
+
+/**
+ * "Proposta de Fulano, de 26-10-2026" → "Fulano": quem faz a obra, sem a
+ * referência interna da proposta.
+ */
+const soNome = (quem: string) =>
+  quem
+    .replace(/^proposta de\s+/i, "")
+    .replace(/,\s*de\s+\d{1,2}-\d{1,2}-\d{4}$/, "");
+
+/**
+ * Tira o que é de trabalho interno: as notas das obras, da Casa e das contas
+ * de dinheiro (quem contou, quem estimou, o que falta), a referência das
+ * propostas e o nome de quem doa em espécie. Corre no servidor: não basta
+ * não mostrar, porque o que chega à página lê-se no código-fonte. A nota de
+ * cada apoio fica, porque é escrita para publicar. O calendário da obra da
+ * Casa também sai, enquanto não houver datas certas.
+ */
+export function semNotasInternas(anos: ContasEmPormenor[]): ContasEmPormenor[] {
+  const limpar = (o: Obra): Obra => ({
+    ...o,
+    quem: /^doação/i.test(o.tipo) ? PARTICULAR : soNome(o.quem),
+    nota: "",
+  });
+  return anos.map((c) => ({
+    ...c,
+    obras: c.obras.map(limpar),
+    plano: c.plano.map(limpar),
+    casa: c.casa.map((t) => ({ ...t, estado: "", nota: "" })),
+    dinheiro: c.dinheiro.map((d) => ({ ...d, nota: "" })),
+    agenda: c.agenda.filter((p) => p.onde !== "casa"),
+  }));
 }
 
 /** O nome a mostrar num título ou gráfico. */

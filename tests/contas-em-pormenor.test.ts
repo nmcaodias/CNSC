@@ -1,3 +1,4 @@
+import type { ContasEmPormenor } from "@/lib/apuramento";
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -12,6 +13,7 @@ import {
   nomesReservados,
   PARTICULAR,
   semNomesDePessoas,
+  semNotasInternas,
   soDocumentosPublicos,
   porAtividade,
   porFinalidade,
@@ -389,6 +391,31 @@ describe("apurar", () => {
     });
   });
 
+  it("um donativo particular que paga uma fatura não vai para os botes", () => {
+    const [despesa, receita] = [
+      contas.movimentos.find((x) => x.sentido === "Despesa")!,
+      contas.movimentos.find((x) => x.sentido === "Receita")!,
+    ];
+    const com = apurar({
+      ...contas,
+      movimentos: [
+        ...contas.movimentos,
+        { ...despesa, id: "X10", rubrica: "Outras despesas", centimos: 2000 },
+        {
+          ...receita,
+          id: "X11",
+          rubrica: "Donativo particular",
+          centimos: 2000,
+        },
+      ],
+    });
+    expect(com.resultado).toBe(a.resultado);
+    expect(com.donativos).toBe(a.donativos);
+    expect(com.meiosProprios).toBe(a.meiosProprios);
+    expect(com.naturezas.vendas).toBe(a.naturezas.vendas);
+    expect(com.naturezas.subsidios).toBe(a.naturezas.subsidios + 2000);
+  });
+
   it("colunas a mais, obras em espécie e outros destinos não mudam as contas", () => {
     // O que a contabilidade acrescenta para os painéis dos botes: uma
     // coluna de apoio estimado, obras de valor zero (contributos em
@@ -751,5 +778,52 @@ describe("contas em conferência", () => {
       [[url("publico"), ""], []],
       [[""], []],
     ]);
+  });
+});
+
+describe("semNotasInternas", () => {
+  it("tira as notas de trabalho, a referência das propostas e quem doa", () => {
+    const obra = {
+      bote: "Bote de exemplo",
+      obra: "Pintura",
+      tipo: "Conservação",
+      quem: "Proposta de Fulano de Exemplo, de 26-10-2020",
+      centimos: 100,
+      pago: 0,
+      porPagar: 0,
+      apoio: "",
+      apoioCentimos: 0,
+      apoioEstimado: 0,
+      movimentos: [],
+      zona: "",
+      nota: "NOTA INTERNA",
+    };
+    const [limpo] = semNotasInternas([
+      {
+        obras: [obra],
+        plano: [{ ...obra, tipo: "Doação em espécie", quem: "Beltrana" }],
+        casa: [
+          {
+            trabalho: "Janelas",
+            zona: "",
+            centimos: 1,
+            estado: "NOTA INTERNA",
+            nota: "NOTA INTERNA",
+            apoio: "",
+          },
+        ],
+        dinheiro: [{ id: "P1", onde: "Caixa", nota: "NOTA INTERNA" }],
+        agenda: [
+          { quando: "Abril", atividade: "Treinos", onde: "botes", estado: "" },
+          { quando: "Maio", atividade: "Obra", onde: "casa", estado: "" },
+        ],
+      } as unknown as ContasEmPormenor,
+    ]);
+    expect(limpo.obras[0].quem).toBe("Fulano de Exemplo");
+    expect(limpo.plano[0].quem).toBe("Particular");
+    // A obra da Casa ainda não tem datas certas.
+    expect(limpo.agenda.map((p) => p.onde)).toEqual(["botes"]);
+    // Não basta não mostrar: o que chega à página lê-se no código-fonte.
+    expect(JSON.stringify(limpo)).not.toMatch(/NOTA INTERNA|Beltrana|26-10/);
   });
 });

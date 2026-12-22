@@ -32,9 +32,12 @@ export function Nota({ children }: { children: ReactNode }) {
 
 export function Trio({ itens }: { itens: [rotulo: string, valor: string][] }) {
   return (
-    <dl className="mt-5 mb-4 grid gap-4 sm:grid-cols-3">
+    <dl className="mt-5 mb-4 grid gap-1.5 sm:grid-cols-3 sm:items-end sm:gap-4">
       {itens.map(([rotulo, valor]) => (
-        <div key={rotulo}>
+        <div
+          key={rotulo}
+          className="flex items-baseline justify-between gap-4 sm:block"
+        >
           <dt className="text-[0.875rem] text-tinta-500">{rotulo}</dt>
           <dd className="mt-1 text-xl font-medium tracking-tight whitespace-nowrap tabular-nums">
             {valor}

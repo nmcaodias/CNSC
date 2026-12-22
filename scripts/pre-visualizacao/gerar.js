@@ -26,9 +26,12 @@ function transformar({ rotas, rotaAtual }) {
     let chave, pedido;
     if (u.pathname === '/_next/image') {
       const original = u.searchParams.get('url');
-      const w = Number(u.searchParams.get('w')) > 640 ? 1200 : 640;
-      chave = hash(original) + '-' + w;
-      pedido = '/_next/image?url=' + encodeURIComponent(original) + '&w=' + w + '&q=75';
+      // Duas larguras chegam: 640 e 1080 (uma das larguras do next.config).
+      // A chave grande continua a terminar em 1200, como antes de o site
+      // deixar de servir essa largura: as imagens já publicadas mantêm o nome.
+      const grande = Number(u.searchParams.get('w')) > 640;
+      chave = hash(original) + '-' + (grande ? 1200 : 640);
+      pedido = '/_next/image?url=' + encodeURIComponent(original) + '&w=' + (grande ? 1080 : 640) + '&q=75';
     } else if (u.origin === location.origin) {
       chave = hash(u.pathname + u.search);
       pedido = u.pathname + u.search;

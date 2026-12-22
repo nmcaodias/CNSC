@@ -62,7 +62,11 @@
 import "server-only";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { semNomesDePessoas, soDocumentosPublicos } from "./apuramento";
+import {
+  semNomesDePessoas,
+  semNotasInternas,
+  soDocumentosPublicos,
+} from "./apuramento";
 import type {
   Apoio,
   Compromisso,
@@ -548,10 +552,10 @@ export async function obterContasEmPormenor(
     lerContasEmPormenor(estados),
     documentosPublicos(),
   ]);
-  // As ligações que não abrem a toda a gente e os nomes de pessoas
-  // singulares saem aqui, antes de chegarem à página.
+  // As ligações que não abrem a toda a gente, as notas internas e os nomes
+  // de pessoas singulares saem aqui, antes de chegarem à página.
   return semNomesDePessoas(
-    publicos ? soDocumentosPublicos(anos, publicos) : anos,
+    semNotasInternas(publicos ? soDocumentosPublicos(anos, publicos) : anos),
   );
 }
 
