@@ -343,6 +343,7 @@ import saoJoaquimCompanhaEBandeira from "@/fotos/sao-joaquim-companha-e-bandeira
 // Enviadas pela Direção a 22 de dezembro de 2026.
 import boteAVelaAoEntardecer from "@/fotos/bote-a-vela-ao-entardecer.jpg";
 import remadorNaBordaDoBote from "@/fotos/remador-na-borda-do-bote.jpg";
+import companhaDeVermelhoABordo from "@/fotos/companha-de-vermelho-a-bordo.jpg";
 
 /**
  * FOTOGRAFIAS DO CLUBE
@@ -1546,13 +1547,20 @@ export const fotos = {
       licenca: "Direitos reservados à autora",
     },
   },
-  // Enviadas pela Direção a 22 de dezembro de 2026, sem data. A segunda traz
-  // a marca do autor, que não se corta.
+  // Enviadas pela Direção a 22 de dezembro de 2026, sem data. A do
+  // remador traz a marca do autor, que não se corta.
   boteAVelaAoEntardecer: {
     src: boteAVelaAoEntardecer,
     tema: "vela",
     alt: "A proa do bote São Miguel à vela, com LP 51 B e uma seta vermelha pintados na vela de proa, um tripulante de pé junto ao mastro e o céu do fim do dia.",
     legenda: "O São Miguel (LP-51-B) à vela, ao fim do dia.",
+  },
+  // Publicada com o consentimento de quem aparece, confirmado pela Direção.
+  companhaDeVermelhoABordo: {
+    src: companhaDeVermelhoABordo,
+    tema: "vela",
+    alt: "Sete tripulantes a festejar a bordo de um bote de interior rosa e azul, quase todos de camisola vermelha, com o mastro e a vela arrumados no casco.",
+    legenda: "A companha em festa, a bordo.",
   },
   remadorNaBordaDoBote: {
     src: remadorNaBordaDoBote,
