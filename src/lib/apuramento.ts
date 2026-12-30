@@ -585,7 +585,14 @@ export type DetalheDosResultados = {
  * recebimento de pessoa singular com outro nome não se mostra movimento a
  * movimento.
  */
-const ROTULOS_DE_PESSOAS = ["Sócio", "Sócios", "Pescador", "Pescadores"];
+const ROTULOS_DE_PESSOAS = [
+  "Sócio",
+  "Sócios",
+  "Pescador",
+  "Pescadores",
+  // O rótulo de quem dá: já não é um nome, por isso não se esconde outra vez.
+  "Particular",
+];
 const PESSOA_SINGULAR = "Pessoa singular";
 
 /** O que aparece em vez do nome de uma pessoa singular, ver nomesReservados. */
@@ -1353,17 +1360,20 @@ export function filtrarLivro(
   f: FiltroDoLivro,
 ): Movimento[] {
   const q = semAcentos(f.busca.trim());
-  return movimentos.filter(
-    (m) =>
-      m.sentido === "Despesa" &&
-      (!f.finalidade || (m.finalidade || POR_CLASSIFICAR) === f.finalidade) &&
-      (!f.atividade || (m.atividade || POR_CLASSIFICAR) === f.atividade) &&
-      (!f.estado || m.estado === f.estado) &&
-      (!q ||
-        semAcentos(
-          [m.descricao, m.quem, m.documento, m.finalidade, m.atividade].join(
-            " ",
-          ),
-        ).includes(q)),
-  );
+  // Por ordem de data: no ficheiro a ordem é a do número interno.
+  return movimentos
+    .filter(
+      (m) =>
+        m.sentido === "Despesa" &&
+        (!f.finalidade || (m.finalidade || POR_CLASSIFICAR) === f.finalidade) &&
+        (!f.atividade || (m.atividade || POR_CLASSIFICAR) === f.atividade) &&
+        (!f.estado || m.estado === f.estado) &&
+        (!q ||
+          semAcentos(
+            [m.descricao, m.quem, m.documento, m.finalidade, m.atividade].join(
+              " ",
+            ),
+          ).includes(q)),
+    )
+    .sort((a, b) => (a.data ?? "").localeCompare(b.data ?? ""));
 }

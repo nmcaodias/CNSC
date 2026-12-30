@@ -659,8 +659,8 @@ describe("filtrarLivro", () => {
   const ids = (f: Partial<typeof SEM_FILTRO>) =>
     filtrarLivro(contas.movimentos, { ...SEM_FILTRO, ...f }).map((m) => m.id);
 
-  it("sem filtros, mostra todos os pagamentos e nenhuma receita", () => {
-    expect(ids({})).toEqual(["X01", "X04", "X05", "X06", "X08"]);
+  it("sem filtros, mostra todos os pagamentos por ordem de data, e nenhuma receita", () => {
+    expect(ids({})).toEqual(["X01", "X04", "X05", "X08", "X06"]);
   });
 
   it("filtra por finalidade, atividade e estado", () => {
@@ -668,7 +668,7 @@ describe("filtrarLivro", () => {
       ids({ finalidade: "Filiações, inscrições e licenças desportivas" }),
     ).toEqual(["X05"]);
     expect(ids({ atividade: "Regata de exemplo" })).toEqual(["X04", "X05"]);
-    expect(ids({ atividade: "Por classificar" })).toEqual(["X06", "X08"]);
+    expect(ids({ atividade: "Por classificar" })).toEqual(["X08", "X06"]);
     expect(ids({ estado: "Documento em falta" })).toEqual(["X06"]);
   });
 

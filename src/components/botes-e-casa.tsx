@@ -643,12 +643,6 @@ function Casa({
     },
   ].filter((f) => f.centimos > 0);
 
-  // A despesa corrente da Casa está no livro, numa rubrica com o nome dela.
-  const rubricas = new Map<string, number>();
-  for (const m of contas.movimentos)
-    if (m.sentido === "Despesa" && m.rubrica.includes(CASA_DOS_BOTES))
-      rubricas.set(m.rubrica, (rubricas.get(m.rubrica) ?? 0) + m.centimos);
-
   return (
     <Grelha modelo={<ModeloDaCasa zona={seguinte ? realce.zona : ""} />}>
       <Cabecalho
@@ -730,12 +724,6 @@ function Casa({
               ]}
             />
           )}
-          {[...rubricas].map(([rubrica, centimos]) => (
-            <p key={rubrica} className="mt-5 leading-relaxed text-tinta-700">
-              A despesa corrente de {ano} está no livro, na rubrica &quot;
-              {rubrica}&quot;: {euros(centimos)}.
-            </p>
-          ))}
         </>
       )}
     </Grelha>
