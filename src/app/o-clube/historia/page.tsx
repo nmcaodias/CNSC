@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { emailParaOArquivo } from "@/content/arquivo";
 import { clube } from "@/content/clube";
 import { textoDosVinteECincoAnos } from "@/content/historia";
 import { cronologia } from "@/content/orgaos";
@@ -13,20 +14,6 @@ export const metadata: Metadata = {
   description: `A história do ${clube.nome}, contada por um sócio fundador: dos homens das armações baleeiras aos 25 anos do clube.`,
   alternates: { canonical: "/o-clube/historia" },
 };
-
-/** O email já aberto com o que o arquivo precisa de saber. */
-const mensagemArquivo = `Olá,
-
-Quero partilhar com o arquivo do clube (fotografia, documento ou memória, em anexo ou contada aqui):
-
-O que é:
-Quem aparece:
-Onde foi:
-Ano, mesmo que aproximado:
-
-O meu nome:
-Podem publicar no site do clube? Sim / Não
-`;
 
 export default function Historia() {
   const artigo = textoDosVinteECincoAnos;
@@ -92,10 +79,7 @@ export default function Historia() {
               consigo.
             </p>
             <div className="mt-8">
-              <ButtonLink
-                href={`mailto:${clube.contactos.email}?subject=${encodeURIComponent("Para o arquivo do clube")}&body=${encodeURIComponent(mensagemArquivo)}`}
-                variante="secundario"
-              >
+              <ButtonLink href={emailParaOArquivo} variante="secundario">
                 Enviar para o arquivo
               </ButtonLink>
             </div>

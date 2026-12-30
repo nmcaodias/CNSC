@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { emailParaOArquivo } from "@/content/arquivo";
 import { fotos } from "@/content/fotos";
 import { PageHeader, Section } from "@/components/ui";
 import { Galeria, type FotoGaleria } from "@/components/galeria";
@@ -88,6 +89,32 @@ export default async function GaleriaPagina() {
 
       <Section className="!pt-10">
         <Galeria fotos={todas} />
+
+        {/* Convite discreto, no fim das fotografias. */}
+        <aside
+          aria-labelledby="contribuir"
+          className="mt-16 grid gap-4 border-t border-tinta-200 pt-8 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-10"
+        >
+          <div>
+            <h2
+              id="contribuir"
+              className="text-lg font-medium tracking-tight text-tinta-950"
+            >
+              Como contribuir para a galeria
+            </h2>
+            <p className="mt-2 max-w-2xl leading-relaxed text-tinta-500">
+              Tem fotografias do clube, dos botes ou das Ribeiras, antigas ou de
+              agora? Envie-as com o nome de quem aparece, o local e o ano. Ficam
+              guardadas no nosso arquivo e podem entrar aqui.
+            </p>
+          </div>
+          <a
+            href={emailParaOArquivo}
+            className="font-medium text-tinta-950 underline decoration-tinta-300 underline-offset-4 hover:decoration-tinta-950"
+          >
+            Enviar fotografias
+          </a>
+        </aside>
       </Section>
     </>
   );
