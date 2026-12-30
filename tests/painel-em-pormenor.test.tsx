@@ -273,6 +273,12 @@ describe("PainelEmPormenor", () => {
     expect(t).not.toContain("Anos anteriores");
   });
 
+  it("explica por baixo do quadro porque a caixa começa em zero", () => {
+    expect(pagina).toContain(
+      "Caixa em numerário: os registos não indicam numerário a 1 de janeiro.",
+    );
+  });
+
   it("acaba as contas do ano com o convite à caixa de sugestões", () => {
     expect(pagina).toContain("Todos os contributos são bem-vindos.");
     expect(html).toContain('href="/contactos#sugestoes"');

@@ -583,6 +583,15 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
               celulas: [d.onde, euros(d.inicio), euros(d.fim), dia(d.data)],
             }))}
           />
+          {contas.dinheiro.some(
+            (d) => /numerário/i.test(d.onde) && d.inicio === 0 && d.fim > 0,
+          ) && (
+            <Nota>
+              Caixa em numerário: os registos não indicam numerário a 1 de
+              janeiro. O saldo resulta dos recebimentos e pagamentos do ano,
+              como se explica nas notas às contas.
+            </Nota>
+          )}
         </div>
 
         <div className="mt-14">
