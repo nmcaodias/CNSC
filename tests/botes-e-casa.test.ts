@@ -172,6 +172,32 @@ describe("a conta de cada embarcação", () => {
     expect(a.fontes.reduce((t, f) => t + f.centimos, 0)).toBe(a.investimento);
   });
 
+  it("um donativo já recebido para um bote deixa de ser prometido", () => {
+    const [bote] = contasDaFrota({
+      ...contas,
+      compromissos: contas.compromissos.filter(
+        (x) => x.para !== "donativos-botes",
+      ),
+      movimentos: [
+        ...contas.movimentos,
+        {
+          ...contas.movimentos[1],
+          id: "X11",
+          sentido: "Receita",
+          rubrica: "Donativos para os botes",
+          finalidade: a.embarcacao.nome,
+          centimos: 5000,
+        },
+      ],
+    });
+    expect(bote.fontes).toContainEqual({
+      nome: "Donativos de sócios e simpatizantes",
+      tipo: "donativos",
+      centimos: 5000,
+    });
+    expect(bote.proprios).toBe(10000);
+  });
+
   it("cada obra do ano diz o estado da fatura, nunca o que está pago", () => {
     expect(a.obras.map((o) => [o.obra, o.estado])).toEqual([
       ["Reparação do casco", "Documento em falta"],

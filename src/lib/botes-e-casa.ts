@@ -122,21 +122,40 @@ function contaDe(c: ContasEmPormenor, embarcacao: Embarcacao) {
     doAno.filter((o) => o.apoio === SEGURO),
     (o) => o.apoioCentimos,
   );
-  const donativos = somar(
+  const prometidos = somar(
     c.compromissos.filter(
       (x) => x.para === DONATIVOS_PARA_OS_BOTES && x.bote === nome,
     ),
     (x) => x.centimos,
   );
+  // Os recebidos vêm do livro: a finalidade diz para que bote são.
+  const donativos = somar(
+    c.movimentos.filter(
+      (m) =>
+        m.sentido === "Receita" &&
+        m.rubrica.startsWith("Donativos") &&
+        m.finalidade === nome,
+    ),
+    (m) => m.centimos,
+  );
   const proprios =
-    investimento - somar(apoios, (f) => f.centimos) - seguro - donativos;
+    investimento -
+    somar(apoios, (f) => f.centimos) -
+    seguro -
+    donativos -
+    prometidos;
   const fontes: Fonte[] = [
     ...apoios,
     { nome: "Indemnização de seguro", tipo: "seguro", centimos: seguro },
     {
-      nome: "Donativos de sócios e simpatizantes, prometidos",
+      nome: "Donativos de sócios e simpatizantes",
       tipo: "donativos",
       centimos: donativos,
+    },
+    {
+      nome: "Donativos de sócios e simpatizantes, prometidos",
+      tipo: "donativos",
+      centimos: prometidos,
     },
     { nome: "Meios próprios do clube", tipo: "proprios", centimos: proprios },
   ];
