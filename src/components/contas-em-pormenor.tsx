@@ -288,13 +288,15 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
           className="mt-6 max-w-3xl rounded-lg border border-alerta-600 px-4 py-3 text-[0.9375rem] leading-relaxed text-tinta-900"
         >
           <strong className="font-semibold">
-            Contas provisórias{caixa.data && `, ${naData}`}.
+            Contas provisórias
+            {caixa.data && `, com referência a ${formatarData(caixa.data)}`}.
           </strong>{" "}
-          Vão à Assembleia Geral de janeiro de {ano + 1} e podem ainda mudar.
+          Sujeitas a parecer do Conselho Fiscal e a aprovação em Assembleia
+          Geral.
           {(contas.notas ?? []).length > 0 && (
             <>
               {" "}
-              O que falta confirmar está nas{" "}
+              Os critérios seguidos e as matérias em curso constam das{" "}
               <a href="#notas" className="underline underline-offset-4">
                 notas às contas
               </a>
