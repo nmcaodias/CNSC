@@ -283,6 +283,9 @@ colunas:
 As contas do ano mostram-se nos três mapas do regime de caixa (anexo 17 da
 Portaria n.º 220/2015). Dois ficheiros facultativos completam-nos:
 
+- Em `posicao-caixa-2026.csv`, a coluna facultativa `juros_anteriores`
+  regista juros de anos já fechados. As contas aprovadas não se reabrem:
+  contam no ano em que se registam, em linha própria.
 - `patrimonio-2026.csv`, com `bem`, `entrada`, `valor` e `nota`: os bens que
   não são botes (os botes vêm de `botes.csv`). Sem valor, o bem aparece como
   «valor por definir», e enquanto

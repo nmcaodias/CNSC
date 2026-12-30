@@ -273,6 +273,37 @@ describe("PainelEmPormenor", () => {
     expect(t).not.toContain("Anos anteriores");
   });
 
+  it("juros de anos fechados registam-se agora, em linha própria, e a diferença desaparece", () => {
+    const dinheiro = ler("posicao-caixa-2020.csv")
+      .trimEnd()
+      .split("\n")
+      .map(
+        (l, i) =>
+          l + (i === 0 ? ";juros_anteriores" : i === 2 ? ";-10.00" : ";"),
+      )
+      .join("\n");
+    const t = textoDe(
+      renderToStaticMarkup(
+        <PainelEmPormenor
+          anos={[
+            interpretarPormenor(2020, "Provisório", {
+              livro: ler("livro-2020.csv"),
+              compromissos: ler("por-pagar-receber-2020.csv"),
+              apoios: ler("apoios-2020.csv"),
+              dinheiro,
+              obras: ler("obras-botes-2020.csv"),
+            })!,
+          ]}
+        />,
+      ),
+    );
+    expect(t).toContain(
+      "Juros de anos anteriores, registados em 2020 −10,00 €",
+    );
+    expect(t).not.toContain("Acerto do depósito a prazo");
+    expect(t).not.toContain("acerto ao saldo do banco");
+  });
+
   it("explica por baixo do quadro porque a caixa começa em zero", () => {
     expect(pagina).toContain(
       "Caixa em numerário: os registos não indicam numerário a 1 de janeiro.",

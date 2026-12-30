@@ -369,6 +369,7 @@ export function interpretarPormenor(
       data: dataIso(ler("data")),
       nota: ler("nota"),
       juros: valor(ler("juros"), onde),
+      jurosAnteriores: valor(ler("juros_anteriores"), onde),
     }));
     if (dinheiro.length === 0) throw new Recusa(`${nome("dinheiro")}: vazio`);
 

@@ -246,6 +246,11 @@ export type ContaDeDinheiro = {
   nota: string;
   /** Juros do ano, que são rendimento e não passam pelo livro. */
   juros: number;
+  /**
+   * Juros de anos já fechados que só agora se registam. As contas aprovadas
+   * não se reabrem: contam no ano em que se registam, em linha própria.
+   */
+  jurosAnteriores: number;
 };
 
 /** Um bem do património fixo, no mapa do regime de caixa. */
@@ -409,7 +414,7 @@ export function apurar(c: ContasEmPormenor): Apuramento {
     (a) => a.recebido - a.doAno,
   );
 
-  const juros = somar(c.dinheiro, (d) => d.juros);
+  const juros = somar(c.dinheiro, (d) => d.juros + d.jurosAnteriores);
   const inicio = somar(c.dinheiro, (d) => d.inicio);
   const dinheiro = somar(c.dinheiro, (d) => d.fim);
 
@@ -872,6 +877,7 @@ export function mapaDeCaixa(c: ContasEmPormenor): {
   const receitas = c.movimentos.filter((m) => m.sentido === "Receita");
   const comercial = (m: Movimento) => /^Prestação/.test(m.rubrica);
   const juros = somar(c.dinheiro, (d) => d.juros);
+  const jurosAnteriores = somar(c.dinheiro, (d) => d.jurosAnteriores);
   const recebimentos = [
     grupo(
       "Recebimentos da atividade",
@@ -889,7 +895,13 @@ export function mapaDeCaixa(c: ContasEmPormenor): {
     ),
     grupo(
       "Recebimentos de capitais",
-      juros ? [{ nome: "Juros de depósitos", centimos: juros }] : [],
+      [
+        { nome: "Juros de depósitos", centimos: juros },
+        {
+          nome: `Juros de anos anteriores, registados em ${c.ano}`,
+          centimos: jurosAnteriores,
+        },
+      ].filter((l) => l.centimos !== 0),
     ),
   ].filter((g) => g.linhas.length > 0);
   const pagamentos = [
@@ -1127,7 +1139,13 @@ export function detalheDosResultados(
           "Juros e rendimentos similares obtidos",
           1,
           a.juros,
-          c.dinheiro.flatMap((d) => uma(d.onde, d.juros)),
+          c.dinheiro.flatMap((d) => [
+            ...uma(d.onde, d.juros),
+            ...uma(
+              `${d.onde}: juros de anos anteriores, registados em ${c.ano}`,
+              d.jurosAnteriores,
+            ),
+          ]),
         ),
       ],
     },
