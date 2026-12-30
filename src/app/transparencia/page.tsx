@@ -42,7 +42,9 @@ export default async function Transparencia() {
     (a) => !pormenor.some((p) => p.ano === a.ano),
   );
   const haRelatorios = relatorios.length > 0;
-  const algumPorPublicar = institucionais.some((d) => !d.ficheiro);
+  const algumPorPublicar = institucionais.some(
+    (d) => !d.ficheiro && !d.emPreparacao,
+  );
 
   return (
     <>
@@ -160,10 +162,14 @@ export default async function Transparencia() {
                   </span>
                 )}
                 {!d.ficheiro && (
-                  <span className="numeral mt-1 block">por publicar</span>
+                  <span className="numeral mt-1 block">
+                    {d.emPreparacao?.estado ?? "por publicar"}
+                  </span>
                 )}
               </dt>
-              <dd className="leading-relaxed text-tinta-700">{d.descricao}</dd>
+              <dd className="leading-relaxed text-tinta-700">
+                {(!d.ficheiro && d.emPreparacao?.descricao) || d.descricao}
+              </dd>
             </div>
           ))}
         </dl>

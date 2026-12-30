@@ -30,6 +30,11 @@ export type DocumentoInstitucional = {
   titulo: string;
   descricao: string;
   ficheiro?: string;
+  /**
+   * O documento ainda não existe em versão final: o que se diz em vez de
+   * "por publicar" e da descrição, até o ficheiro aparecer no Drive.
+   */
+  emPreparacao?: { estado: string; descricao: string };
 };
 
 /**
@@ -63,5 +68,10 @@ export const documentosInstitucionais: readonly DocumentoInstitucional[] = [
     titulo: "Regulamento interno",
     descricao:
       "As regras do dia a dia: utilização dos botes e do material, segurança no mar, treinos e participação nas provas.",
+    emPreparacao: {
+      estado: "em preparação",
+      descricao:
+        "Está a ser definido pela Direção e será levado à Assembleia Geral para aprovação. Vai reunir as regras do dia a dia: utilização dos botes e do material, segurança no mar, treinos e participação nas provas.",
+    },
   },
 ];

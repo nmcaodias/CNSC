@@ -202,9 +202,8 @@ export default function OClube() {
           <div>
             <SectionTitle rotulo="Governação">Órgãos sociais</SectionTitle>
             <p className="mt-6 leading-relaxed text-tinta-700">
-              Eleitos em Assembleia Geral. Os estatutos, o regulamento interno e
-              os relatórios de atividades podem ser consultados na sede ou
-              pedidos por email.
+              Eleitos em Assembleia Geral. Os estatutos e os relatórios de
+              atividades podem ser consultados na sede ou pedidos por email.
             </p>
             <div className="mt-8">
               <ButtonLink
