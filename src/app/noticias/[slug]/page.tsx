@@ -36,11 +36,12 @@ export async function generateStaticParams() {
  * A fotografia de capa, para a partilha nas redes e para os motores de
  * busca. Sem capa, a notícia partilha-se com a imagem geral do site.
  *
- * Vai pelo otimizador de imagens do Next, a 1200 px de largura: uma
+ * Vai pelo otimizador de imagens do Next, a 1080 px de largura (tem de ser uma
+ * das larguras aceites em next.config.ts, senão o otimizador recusa): uma
  * fotografia posta no Drive tal como saiu do telemóvel pesa vários MB, e
  * o WhatsApp não mostra pré-visualizações desse tamanho.
  */
-const LARGURA_PARTILHA = 1200;
+const LARGURA_PARTILHA = 1080;
 
 function imagemDePartilha(noticia: Noticia) {
   const capa = noticia.imagem
@@ -83,7 +84,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `/noticias/${noticia.slug}`,
       locale: "pt_PT",
       siteName: clube.nome,
-      ...(imagem && { images: [imagem] }),
+      images: [imagem ?? "/opengraph-image"],
     },
   };
 }
