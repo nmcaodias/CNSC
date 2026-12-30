@@ -926,7 +926,9 @@ export function mapaDeCaixa(c: ContasEmPormenor): {
 }
 
 /** O mapa do património fixo: os botes do Clube e os outros bens. */
-export function patrimonioFixo(c: ContasEmPormenor): Bem[] {
+export function patrimonioFixo(
+  c: ContasEmPormenor,
+): (Bem & { historico: boolean })[] {
   return [
     ...c.frota
       .filter((e) => e.tipo === "bote")
@@ -935,8 +937,10 @@ export function patrimonioFixo(c: ContasEmPormenor): Bem[] {
         entrada: "Anos anteriores",
         centimos: null,
         nota: "",
+        // Os botes são património regional; o resto é equipamento.
+        historico: true,
       })),
-    ...(c.patrimonio ?? []),
+    ...(c.patrimonio ?? []).map((b) => ({ ...b, historico: false })),
   ];
 }
 
