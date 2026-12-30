@@ -22,7 +22,14 @@
  *   casa-dos-botes-2027.csv      a obra da Casa prevista para o ano seguinte
  *   atividades-2027.csv          o calendário do ano seguinte
  *
- * Os dois últimos levam no nome o ano a que dizem respeito: aparecem nas
+ * E dois do próprio ano, também facultativos:
+ *
+ *   patrimonio-2026.csv          os bens que não são botes (bem, entrada,
+ *                                valor, nota); sem valor é "por inventariar"
+ *   notas-2026.csv               as notas às contas (titulo, texto), que se
+ *                                publicam tal como estão
+ *
+ * O calendário e a obra da Casa levam no nome o ano a que dizem respeito: aparecem nas
  * contas do ano anterior.
  *
  * Cada peça pode ser, em vez do CSV, uma Folha de cálculo Google com o
@@ -69,11 +76,13 @@ import {
 } from "./apuramento";
 import type {
   Apoio,
+  Bem,
   Compromisso,
   ContaDeDinheiro,
   ContasEmPormenor,
   Embarcacao,
   Movimento,
+  NotaAsContas,
   Obra,
   Previsto,
   Trabalho,
@@ -100,6 +109,12 @@ const DO_ANO_SEGUINTE = {
   casa: "casa-dos-botes",
   agenda: "atividades",
 } as const;
+
+/** Os que vêm a mais, com o próprio ano no nome. */
+const DO_PROPRIO_ANO = {
+  patrimonio: "patrimonio",
+  notas: "notas",
+} as const;
 /** A frota é a mesma de ano para ano: o ficheiro não leva ano no nome. */
 const FROTA = "botes";
 
@@ -116,7 +131,9 @@ const semCsv = (nome: string) =>
     .toLowerCase();
 
 type Peca = keyof typeof FICHEIROS;
-type PecaAMais = keyof typeof DO_ANO_SEGUINTE;
+type PecaDoAnoSeguinte = keyof typeof DO_ANO_SEGUINTE;
+type PecaDoProprioAno = keyof typeof DO_PROPRIO_ANO;
+type PecaAMais = PecaDoAnoSeguinte | PecaDoProprioAno;
 export type TextosDoAno = Record<Peca, string> &
   Partial<Record<PecaAMais | "frota", string>>;
 
@@ -145,8 +162,13 @@ export function pecaAMais(
 ): { peca: PecaAMais; ano: number } | null {
   const m = NOME.exec(nome.trim());
   if (!m) return null;
-  const peca = (Object.keys(DO_ANO_SEGUINTE) as PecaAMais[]).find(
-    (p) => DO_ANO_SEGUINTE[p] === m[1].toLowerCase(),
+  const nomeDaPeca = m[1].toLowerCase();
+  const doAno = (Object.keys(DO_PROPRIO_ANO) as PecaDoProprioAno[]).find(
+    (p) => DO_PROPRIO_ANO[p] === nomeDaPeca,
+  );
+  if (doAno) return { peca: doAno, ano: Number(m[2]) };
+  const peca = (Object.keys(DO_ANO_SEGUINTE) as PecaDoAnoSeguinte[]).find(
+    (p) => DO_ANO_SEGUINTE[p] === nomeDaPeca,
   );
   return peca ? { peca, ano: Number(m[2]) - 1 } : null;
 }
@@ -398,7 +420,8 @@ export function interpretarPormenor(
           };
         })
       : [];
-    const aMais = (p: PecaAMais) => `${DO_ANO_SEGUINTE[p]}-${ano + 1}.csv`;
+    const aMais = (p: PecaDoAnoSeguinte) =>
+      `${DO_ANO_SEGUINTE[p]}-${ano + 1}.csv`;
     const casa: Trabalho[] = textos.casa
       ? tabela(textos.casa, aMais("casa"), ["trabalho", "valor"]).map(
           ({ ler, onde }) => {
@@ -429,6 +452,28 @@ export function interpretarPormenor(
         }))
       : [];
 
+    const patrimonio: Bem[] = textos.patrimonio
+      ? tabela(textos.patrimonio, `patrimonio-${ano}.csv`, [
+          "bem",
+          "valor",
+        ]).map(({ ler, onde }) => {
+          if (!ler("bem")) throw new Recusa(`${onde}: falta o bem`);
+          return {
+            bem: ler("bem"),
+            entrada: ler("entrada"),
+            // Vazio é "por inventariar", que não é o mesmo que zero.
+            centimos: ler("valor") ? valor(ler("valor"), onde) : null,
+            nota: ler("nota"),
+          };
+        })
+      : [];
+
+    const notas: NotaAsContas[] = textos.notas
+      ? tabela(textos.notas, `notas-${ano}.csv`, ["titulo", "texto"])
+          .map(({ ler }) => ({ titulo: ler("titulo"), texto: ler("texto") }))
+          .filter((n) => n.texto)
+      : [];
+
     return {
       ano,
       estado,
@@ -441,6 +486,8 @@ export function interpretarPormenor(
       frota,
       casa,
       agenda,
+      patrimonio,
+      notas,
     };
   } catch (erro) {
     if (!(erro instanceof Recusa)) throw erro;
@@ -506,13 +553,21 @@ async function juntar(
         return null;
       }
       const aMais = aMaisPorAno.get(ano) ?? {};
-      const [textos, textoDaFrota, textoDaCasa, textoDaAgenda] =
-        await Promise.all([
-          Promise.all(pecas.map((p) => doAno[p]!.ler())),
-          frota?.ler(),
-          aMais.casa?.ler(),
-          aMais.agenda?.ler(),
-        ]);
+      const [
+        textos,
+        textoDaFrota,
+        textoDaCasa,
+        textoDaAgenda,
+        textoDoPatrimonio,
+        textoDasNotas,
+      ] = await Promise.all([
+        Promise.all(pecas.map((p) => doAno[p]!.ler())),
+        frota?.ler(),
+        aMais.casa?.ler(),
+        aMais.agenda?.ler(),
+        aMais.patrimonio?.ler(),
+        aMais.notas?.ler(),
+      ]);
       return interpretarPormenor(ano, estadoDe(ano), {
         ...(Object.fromEntries(pecas.map((p, i) => [p, textos[i]])) as Record<
           Peca,
@@ -521,6 +576,8 @@ async function juntar(
         frota: textoDaFrota,
         casa: textoDaCasa,
         agenda: textoDaAgenda,
+        patrimonio: textoDoPatrimonio,
+        notas: textoDasNotas,
       });
     }),
   );

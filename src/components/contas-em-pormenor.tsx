@@ -35,17 +35,21 @@ import {
   fazerCaixa,
   filtrarLivro,
   nomePublico,
+  mapaDeCaixa,
   nomesReservados,
+  patrimonioFixo,
   porAtividade,
   porFinalidade,
   POR_CLASSIFICAR,
   receitaPorOrigem,
   SEM_FILTRO,
+  tiposDeDocumento,
   type Compromisso,
   type ContasEmPormenor,
   type DetalheDosResultados,
   type FiltroDoLivro,
   type Grupo,
+  type GrupoDoMapa,
   type Movimento,
   type Parcela,
 } from "@/lib/apuramento";
@@ -95,17 +99,10 @@ const seccoes = [
   ["atividades", "Atividades"],
   ["botes", "Botes e Casa"],
   ["apoios", "Apoios"],
-  ["por-receber-e-pagar", "Por receber e pagar"],
-  ["resultado", "Demonstrações"],
-  ["caixa", "Caixa"],
+  ["caixa", "Contas do ano"],
+  ["resultado", "Resultado e balanço"],
   ["livro", "Livro"],
 ] as const;
-
-/** Como se diz, na tabela, o que o clube tem a haver e o que assumiu. */
-const nomeDoSentido: Record<Compromisso["sentido"], string> = {
-  "A receber": "Direito a receber",
-  "A pagar": "Compromisso assumido",
-};
 
 const corDoEstado: Record<string, string> = {
   Documentado: "bg-mar-500",
@@ -127,12 +124,21 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
   const receitas = receitaPorOrigem(contas.movimentos);
   const provisorio = estado !== "Aprovado";
   const docs = documentacao(contas);
+  const tipos = tiposDeDocumento(contas);
+  const mapa = mapaDeCaixa(contas);
+  const bens = patrimonioFixo(contas);
   const reservados = nomesReservados(contas);
   /** "Fornecedores: quem", sem destacar uma pessoa enquanto em conferência. */
   const linhaDoBalanco = (c: Compromisso): LinhaDaPonte => [
     `${c.conta}: ${reservados.has(c.quem) ? nomePublico(reservados, c.quem) : c.rotulo || c.quem}`,
     euros(c.centimos),
   ];
+  const comoValor = (c: Compromisso): Valor => ({
+    chave: c.id,
+    nome: c.quem,
+    centimos: c.centimos,
+    pormenor: [c.descricao, c.prazo, c.estado].filter(Boolean).join(" · "),
+  });
   const naData = caixa.data ? `a ${formatarData(caixa.data)}` : "hoje";
 
   const mudarDeAno = (novo: number) => {
@@ -182,6 +188,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
       ].filter(Boolean),
       "ou",
     )} e depois o ano, para ver as obras e quem as financia.`,
+    "Aqui chama-se investimento ao que se gasta a conservar os botes; nas contas é um gasto do ano, de conservação e reparação.",
   ]
     .filter(Boolean)
     .join(" ");
@@ -195,7 +202,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
       valor: euros(caixa.recebido),
       nota:
         maiorOrigem && caixa.recebido > 0
-          ? `A maior origem: ${maiorOrigem.nome}, ${percentagem.format(maiorOrigem.centimos / caixa.recebido)}`
+          ? `A maior origem: ${maiorOrigem.nome}, ${percentagem.format(maiorOrigem.centimos / caixa.recebido)}${a.paraDepois > 0 ? `. Inclui ${euros(a.paraDepois)} de subsídios para gastos de anos seguintes` : ""}`
           : "Sem recebimentos neste período",
     },
     {
@@ -206,7 +213,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
     {
       rotulo: `Caixa e depósitos, ${naData}`,
       valor: euros(a.dinheiro),
-      nota: `A 1 de janeiro: ${euros(caixa.inicio)}${a.porAplicar > 0 ? `. Do saldo, ${euros(a.porAplicar)} são subsídios afetos a obras por fazer` : ""}`,
+      nota: `A 1 de janeiro: ${euros(caixa.inicio)}${a.porAplicar > 0 ? `. Do saldo, ${euros(a.porAplicar)} são subsídios já recebidos e ainda por aplicar` : ""}`,
     },
     {
       rotulo: liquido,
@@ -283,6 +290,16 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
             Contas provisórias{caixa.data && `, ${naData}`}.
           </strong>{" "}
           Vão à Assembleia Geral de janeiro de {ano + 1} e podem ainda mudar.
+          {(contas.notas ?? []).length > 0 && (
+            <>
+              {" "}
+              O que falta confirmar está nas{" "}
+              <a href="#notas" className="underline underline-offset-4">
+                notas às contas
+              </a>
+              .
+            </>
+          )}
         </p>
       )}
 
@@ -312,7 +329,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
 
       <p className="mt-8 max-w-3xl text-lg leading-relaxed text-tinta-700">
         {a.investimento > 0
-          ? `Em ${ano} o clube comprometeu-se a investir ${euros(a.investimento)} na conservação e reparação dos botes baleeiros${
+          ? `Em ${ano} a conservação e a reparação dos botes baleeiros custaram ${euros(a.investimento)}${
               deFora > 0
                 ? `, ${percentagem.format(deFora / a.investimento)} com financiamento externo: ${enumerar(fontes.map(([nome]) => nome))}`
                 : ""
@@ -347,6 +364,8 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
               {docs.emFalta} com documento em falta
             </>
           )}
+          {tipos.length > 1 &&
+            `: ${enumerar(tipos.map((x) => `${x.pagamentos} ${x.nome} (${euros(x.centimos)})`))}`}
           {caixa.comPdf > 0 && (
             <>
               {" · "}
@@ -504,51 +523,153 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
         )}
       </Bloco>
 
-      {/* O que falta receber e pagar */}
+      {/* As contas do ano: os três mapas do regime de caixa */}
       <Bloco
-        id="por-receber-e-pagar"
-        titulo="Direitos e compromissos: o que falta receber e pagar"
-        texto={`O que é de ${ano} e ainda não passou pelo banco nem pela caixa.`}
+        id="caixa"
+        titulo={`Contas de ${ano}: os três mapas`}
+        texto="O clube presta contas em regime de caixa, o regime das entidades do setor não lucrativo da sua dimensão, com os três mapas do modelo oficial (anexo 17 da Portaria n.º 220/2015): pagamentos e recebimentos, património fixo, e direitos e compromissos futuros."
       >
-        {contas.compromissos.length === 0 ? (
-          <p className="text-tinta-500">Nada por receber nem por pagar.</p>
-        ) : (
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-            {(["A receber", "A pagar"] as const).map((sentido) => {
-              const lista = contas.compromissos.filter(
-                (c) => c.sentido === sentido,
-              );
-              if (lista.length === 0) return null;
-              return (
-                <div key={sentido}>
-                  <p className="flex items-baseline justify-between gap-4 border-b-2 border-tinta-300 pb-2.5">
-                    <span className="text-lg">{nomeDoSentido[sentido]}</span>
-                    <span className="font-medium whitespace-nowrap tabular-nums">
-                      {euros(lista.reduce((t, c) => t + c.centimos, 0))}
-                    </span>
+        <Subtitulo>1. Pagamentos e recebimentos</Subtitulo>
+        <p className="mt-2 max-w-3xl text-[0.9375rem] leading-relaxed text-tinta-700">
+          Só o dinheiro que entrou e saiu.
+          {a.doAnoAnterior > 0 &&
+            ` Inclui ${euros(a.doAnoAnterior)} de contas de ${ano - 1} pagas em ${ano}.`}
+          {a.juros > 0 &&
+            ` Aos ${euros(caixa.recebido)} do livro juntam-se ${euros(a.juros)} de juros.`}
+        </p>
+        <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <LadoDoMapa
+            nome="Recebimentos"
+            grupos={mapa.recebimentos}
+            total={mapa.recebido}
+          />
+          <LadoDoMapa
+            nome="Pagamentos"
+            grupos={mapa.pagamentos}
+            total={mapa.pago}
+          />
+        </div>
+        <div className="mt-8 max-w-xl">
+          <Ponte
+            linhas={[
+              ["Saldo do ano anterior, a 1 de janeiro", euros(caixa.inicio)],
+              ["Mais: recebimentos", euros(mapa.recebido)],
+              ["Menos: pagamentos", euros(mapa.pago)],
+              ...(mapa.porConfirmar !== 0
+                ? [
+                    [
+                      "Diferença nos saldos iniciais, por confirmar",
+                      euros(mapa.porConfirmar),
+                    ] as LinhaDaPonte,
+                  ]
+                : []),
+              [`Saldo ${naData}`, euros(caixa.fim), "total"],
+            ]}
+          />
+        </div>
+        <div className="mt-10">
+          {/* Sem a nota de cada conta: é de trabalho interno (contagens,
+              quem contou), não é para publicar. */}
+          <Tabela
+            legenda="Caixa e depósitos bancários, conta a conta"
+            colunas={["Onde", "A 1 de janeiro", "Saldo", "Em"]}
+            numericas={[1, 2]}
+            semQuebra={[3]}
+            linhas={contas.dinheiro.map((d) => ({
+              chave: d.id,
+              celulas: [d.onde, euros(d.inicio), euros(d.fim), dia(d.data)],
+            }))}
+          />
+        </div>
+
+        <div className="mt-14">
+          <Subtitulo>2. Património fixo</Subtitulo>
+          {bens.length > 0 ? (
+            <>
+              <div className="mt-5">
+                <Tabela
+                  legenda="Património fixo do clube"
+                  colunas={["Bem", "Entrada", "Valor"]}
+                  numericas={[2]}
+                  linhas={bens.map((b, i) => ({
+                    chave: `${i}-${b.bem}`,
+                    celulas: [
+                      b.bem,
+                      b.entrada,
+                      b.centimos === null
+                        ? "por inventariar"
+                        : euros(b.centimos),
+                    ],
+                  }))}
+                />
+              </div>
+              {bens.some((b) => b.centimos === null) && (
+                <Nota>
+                  O inventário está por fazer. Um bem sem valor nesta lista não
+                  é um bem que não valha nada: falta avaliá-lo.
+                </Nota>
+              )}
+            </>
+          ) : (
+            <p className="mt-4 text-tinta-500">Inventário por fazer.</p>
+          )}
+        </div>
+
+        <div id="por-receber-e-pagar" className="mt-14 scroll-mt-36">
+          <Subtitulo>3. Direitos e compromissos futuros</Subtitulo>
+          <p className="mt-2 max-w-3xl text-[0.9375rem] leading-relaxed text-tinta-700">
+            O que o clube tem a receber, o que já deve e os subsídios que já
+            recebeu e tem de aplicar no fim a que se destinam.
+          </p>
+          <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <ListaDeValores
+              nome="Direitos a receber"
+              itens={contas.compromissos
+                .filter((c) => c.sentido === "A receber")
+                .map(comoValor)}
+            />
+            <div className="space-y-10">
+              <ListaDeValores
+                nome="Compromissos: já devido"
+                itens={contas.compromissos
+                  .filter((c) => c.sentido === "A pagar")
+                  .map(comoValor)}
+              />
+              <ListaDeValores
+                nome="Compromissos: subsídios por aplicar"
+                itens={contas.apoios
+                  .filter((x) => x.recebido > 0 && x.porJustificar > 0)
+                  .map((x) => ({
+                    chave: x.apoio,
+                    nome: `${x.apoio}, ${x.entidade}`,
+                    centimos: x.porJustificar,
+                    pormenor: [
+                      x.nota,
+                      x.prazo ? `Até ${formatarData(x.prazo)}` : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" · "),
+                  }))}
+              />
+            </div>
+          </div>
+        </div>
+
+        {(contas.notas ?? []).length > 0 && (
+          <div id="notas" className="mt-14 max-w-3xl scroll-mt-36">
+            <Subtitulo>Notas às contas</Subtitulo>
+            <ol className="mt-4 divide-y divide-tinta-200 border-y border-tinta-200">
+              {contas.notas!.map((n, i) => (
+                <li key={n.titulo} className="py-3.5 text-[0.9375rem]">
+                  <p className="font-medium text-tinta-950">
+                    {i + 1}. {n.titulo}
                   </p>
-                  <ul>
-                    {lista.map((c) => (
-                      <li key={c.id} className="border-b border-tinta-200 py-3">
-                        <p className="flex items-baseline justify-between gap-4 text-[0.9375rem]">
-                          <span className="leading-snug text-tinta-900">
-                            {c.quem}
-                          </span>
-                          <span className="whitespace-nowrap tabular-nums">
-                            {euros(c.centimos)}
-                          </span>
-                        </p>
-                        <p className="mt-1 text-[0.875rem] leading-snug text-tinta-500">
-                          {[c.descricao, c.prazo, c.estado]
-                            .filter(Boolean)
-                            .join(" · ")}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
+                  <p className="mt-1 leading-relaxed text-tinta-700">
+                    {n.texto}
+                  </p>
+                </li>
+              ))}
+            </ol>
           </div>
         )}
       </Bloco>
@@ -556,8 +677,8 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
       {/* Resultados e balanço, pelo acréscimo */}
       <Bloco
         id="resultado"
-        titulo={`Demonstrações financeiras de ${ano}`}
-        texto="Em regime de acréscimo: contam os rendimentos e os gastos do ano, recebidos e pagos ou não, e cada subsídio conta no ano do gasto que financia."
+        titulo="Resultado e balanço, para leitura complementar"
+        texto="Informação que o clube junta por sua vontade: não substitui os três mapas nem é uma demonstração certificada. Em regime de acréscimo: contam os rendimentos e os gastos do ano, recebidos e pagos ou não, e cada subsídio conta no ano do gasto que financia."
       >
         <div className="max-w-3xl">
           <div>
@@ -782,58 +903,6 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
         </div>
       </Bloco>
 
-      {/* Recebimentos e pagamentos, à parte */}
-      <Bloco
-        id="caixa"
-        titulo="Recebimentos e pagamentos: o regime de caixa"
-        texto={`Só o dinheiro que entrou e saiu. Não é o resultado do ano: aqui entram contas de ${ano - 1} pagas em ${ano} e fica de fora o que falta receber e pagar.`}
-      >
-        <div>
-          <div className="max-w-xl">
-            <Subtitulo>Mapa de recebimentos e pagamentos</Subtitulo>
-            <Ponte
-              linhas={[
-                [
-                  "Saldo do ano anterior: caixa e depósitos a 1 de janeiro",
-                  euros(caixa.inicio),
-                ],
-                ["Mais: recebimentos do período", euros(caixa.recebido)],
-                ["Menos: pagamentos do período", euros(caixa.pago)],
-                ...(caixa.outros !== 0
-                  ? [
-                      [
-                        "Mais: juros e ajustamentos, que não passam pelo livro",
-                        euros(caixa.outros),
-                      ] as LinhaDaPonte,
-                    ]
-                  : []),
-                [
-                  `Saldo para o período seguinte: caixa e depósitos, ${naData}`,
-                  euros(caixa.fim),
-                  "total",
-                ],
-              ]}
-            />
-          </div>
-
-          <div className="mt-12">
-            {/* Sem a nota de cada conta: é de trabalho interno (contagens,
-                quem contou), não é para publicar. */}
-            <Subtitulo>Caixa e depósitos bancários, conta a conta</Subtitulo>
-            <Tabela
-              legenda="Caixa e depósitos bancários do clube"
-              colunas={["Onde", "A 1 de janeiro", "Saldo", "Em"]}
-              numericas={[1, 2]}
-              semQuebra={[3]}
-              linhas={contas.dinheiro.map((d) => ({
-                chave: d.id,
-                celulas: [d.onde, euros(d.inicio), euros(d.fim), dia(d.data)],
-              }))}
-            />
-          </div>
-        </div>
-      </Bloco>
-
       {/* O livro de despesas */}
       <Bloco
         id="livro"
@@ -904,6 +973,70 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
           </li>
         </ul>
       </Recolhido>
+    </div>
+  );
+}
+
+type Valor = {
+  chave: string;
+  nome: string;
+  centimos: number;
+  pormenor: string;
+};
+
+/** Uma lista de valores com o total em cima; sem itens não aparece. */
+function ListaDeValores({ nome, itens }: { nome: string; itens: Valor[] }) {
+  if (itens.length === 0) return null;
+  return (
+    <div>
+      <p className="flex items-baseline justify-between gap-4 border-b-2 border-tinta-300 pb-2.5">
+        <span>{nome}</span>
+        <span className="font-medium whitespace-nowrap tabular-nums">
+          {euros(itens.reduce((t, x) => t + x.centimos, 0))}
+        </span>
+      </p>
+      <ul>
+        {itens.map((x) => (
+          <li key={x.chave} className="border-b border-tinta-200 py-3">
+            <p className="flex items-baseline justify-between gap-4 text-[0.9375rem]">
+              <span className="leading-snug text-tinta-900">{x.nome}</span>
+              <span className="whitespace-nowrap tabular-nums">
+                {euros(x.centimos)}
+              </span>
+            </p>
+            <p className="mt-1 text-[0.875rem] leading-snug text-tinta-500">
+              {x.pormenor}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Um lado do mapa: os grupos do modelo, as linhas de cada um e o total. */
+function LadoDoMapa({
+  nome,
+  grupos,
+  total,
+}: {
+  nome: string;
+  grupos: GrupoDoMapa[];
+  total: number;
+}) {
+  return (
+    <div>
+      <p className="rotulo">{nome}</p>
+      <Ponte
+        junto
+        linhas={[
+          ...grupos.flatMap((g): LinhaDaPonte[] => [
+            [g.nome, euros(g.centimos), "grupo"],
+            ...g.linhas.map((l): LinhaDaPonte => [l.nome, euros(l.centimos)]),
+          ]),
+          [`Total dos ${nome.toLowerCase()}`, euros(total), "total"],
+        ]}
+      />
     </div>
   );
 }
@@ -979,7 +1112,11 @@ function Legenda({ cor, children }: { cor: string; children: ReactNode }) {
   );
 }
 
-type LinhaDaPonte = [rotulo: string, valor: string, tipo?: "soma" | "total"];
+type LinhaDaPonte = [
+  rotulo: string,
+  valor: string,
+  tipo?: "soma" | "total" | "grupo",
+];
 
 /** Uma conta de somar e subtrair, linha a linha, até ao total. */
 function Ponte({
@@ -998,9 +1135,11 @@ function Ponte({
           className={`flex items-baseline justify-between gap-6 py-2.5 ${
             tipo === "total"
               ? "font-medium text-tinta-950"
-              : tipo === "soma"
-                ? "border-b-2 border-tinta-300 font-medium text-tinta-950"
-                : "border-b border-tinta-200 text-tinta-700"
+              : tipo === "grupo"
+                ? "border-b border-tinta-200 pt-5 font-medium text-tinta-950"
+                : tipo === "soma"
+                  ? "border-b-2 border-tinta-300 font-medium text-tinta-950"
+                  : "border-b border-tinta-200 text-tinta-700"
           }`}
         >
           <dt className="text-[0.9375rem] leading-snug">{rotulo}</dt>

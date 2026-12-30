@@ -280,6 +280,15 @@ colunas:
   pareceriam um erro. Os outros anos da folha continuam a aparecer.
 - Os outros ficheiros que estiverem na pasta são ignorados.
 
+As contas do ano mostram-se nos três mapas do regime de caixa (anexo 17 da
+Portaria n.º 220/2015). Dois ficheiros facultativos completam-nos:
+
+- `patrimonio-2026.csv`, com `bem`, `entrada`, `valor` e `nota`: os bens que
+  não são botes (os botes vêm de `botes.csv`). Sem valor, o bem aparece como
+  «por inventariar».
+- `notas-2026.csv`, com `titulo` e `texto`: as notas às contas. Publicam-se
+  tal como estão, por isso não levam nomes de pessoas.
+
 O painel **Os botes, o cafre e a Casa dos Botes** precisa de mais três
 ficheiros na mesma pasta. São facultativos: sem eles, o ano aparece na
 mesma, sem esse painel. Mas se lá estiverem e uma linha não se perceber, o

@@ -248,6 +248,19 @@ export type ContaDeDinheiro = {
   juros: number;
 };
 
+/** Um bem do património fixo, no mapa do regime de caixa. */
+export type Bem = {
+  bem: string;
+  /** "Anos anteriores" ou o ano em que entrou. */
+  entrada: string;
+  /** Nulo enquanto não houver inventário: não é o mesmo que valer zero. */
+  centimos: number | null;
+  nota: string;
+};
+
+/** Uma nota às contas, escrita para publicar. */
+export type NotaAsContas = { titulo: string; texto: string };
+
 export type ContasEmPormenor = {
   ano: number;
   estado: Estado;
@@ -265,6 +278,9 @@ export type ContasEmPormenor = {
   casa: Trabalho[];
   /** O calendário do ano seguinte. */
   agenda: Previsto[];
+  /** Os bens que não são botes; os botes vêm da frota. */
+  patrimonio?: Bem[];
+  notas?: NotaAsContas[];
 };
 
 export const PROVISORIO =
@@ -747,6 +763,181 @@ export function documentacao(c: ContasEmPormenor): {
     valor: somar(despesas, (m) => m.centimos),
     valorDocumentado: somar(despesas, (m) => m.documentado),
   };
+}
+
+/** Referências de fatura, fatura-recibo, fatura simplificada ou recibo. */
+const FISCAL = /^(FT|FR|FS|FAC|RC)\b/;
+/** Declarações de pagamento emitidas pelo próprio Clube: "DC DP-2026-01". */
+const DECLARACAO = /^DC DP-/;
+
+/**
+ * Que documento sustenta cada pagamento. "Ter documento" não chega: uma
+ * fatura prova mais do que uma declaração feita pelo próprio Clube, e o
+ * leitor tem de ver a diferença.
+ */
+export function tiposDeDocumento(
+  c: ContasEmPormenor,
+): { nome: string; pagamentos: number; centimos: number }[] {
+  const grupos = [
+    { nome: "com fatura ou recibo", serve: (d: string) => FISCAL.test(d) },
+    {
+      nome: "com declaração de pagamento emitida pelo clube",
+      serve: (d: string) => DECLARACAO.test(d),
+    },
+    {
+      nome: "com outro comprovativo, como guia, apólice, licença ou bilhete",
+      serve: (d: string) => !FISCAL.test(d) && !DECLARACAO.test(d),
+    },
+  ];
+  const despesas = c.movimentos.filter(
+    (m) => m.sentido === "Despesa" && m.estado !== "Documento em falta",
+  );
+  return grupos
+    .map(({ nome, serve }) => {
+      const meus = despesas.filter((m) => serve(m.documento.trim()));
+      return {
+        nome,
+        pagamentos: meus.length,
+        centimos: somar(meus, (m) => m.documentado),
+      };
+    })
+    .filter((g) => g.pagamentos > 0);
+}
+
+export type LinhaDoMapa = { nome: string; centimos: number };
+export type GrupoDoMapa = {
+  nome: string;
+  centimos: number;
+  linhas: LinhaDoMapa[];
+};
+
+/**
+ * O mapa de pagamentos e recebimentos do regime de caixa, com os grupos e
+ * as linhas do anexo 17 da Portaria n.º 220/2015. A linha decide-se pela
+ * rubrica (receitas) e pela finalidade (despesas); o que não se reconhece
+ * cai em "Outros" ou "Outras", para os totais darem sempre os do livro.
+ * Os juros não estão no livro: vêm da posição de caixa. O que ainda sobrar
+ * é `porConfirmar`, e nunca se junta a outra linha.
+ */
+export function mapaDeCaixa(c: ContasEmPormenor): {
+  recebimentos: GrupoDoMapa[];
+  pagamentos: GrupoDoMapa[];
+  recebido: number;
+  pago: number;
+  porConfirmar: number;
+} {
+  const daReceita = (m: Movimento) => {
+    if (/^(Quotas|Joias)/.test(m.rubrica)) return "Joias e quotas";
+    if (/^Donativo/.test(m.rubrica)) return "Doações";
+    if (/^Apoios/.test(m.rubrica)) return "Subsídios";
+    if (/^(Festival|Festa|Bar|Licenças)/.test(m.rubrica)) return "Atividades";
+    return "Outros";
+  };
+  const daDespesa = (m: Movimento) => {
+    const f = m.finalidade;
+    if (/eletricidade|água da sede/i.test(m.descricao))
+      return "Água, eletricidade e gás";
+    if (/^Seguros/.test(f)) return "Seguros";
+    if (/^aluguer/i.test(m.descricao)) return "Rendas e alugueres";
+    if (/^Botes/.test(f)) return "Manutenção";
+    if (/^Sede/.test(f))
+      return /^Festival/.test(m.atividade)
+        ? "Despesas específicas das atividades"
+        : "Manutenção";
+    if (/^Deslocações/.test(f)) return "Representação e deslocações";
+    if (/^Comunicações/.test(f))
+      return /comunicaç/i.test(m.descricao) ? "Comunicações" : "Outras";
+    return f ? "Despesas específicas das atividades" : "Outras";
+  };
+  const agrupar = (
+    movimentos: Movimento[],
+    linhaDe: (m: Movimento) => string,
+    ordem: string[],
+  ): LinhaDoMapa[] =>
+    ordem
+      .map((nome) => ({
+        nome,
+        centimos: somar(
+          movimentos.filter((m) => linhaDe(m) === nome),
+          (m) => m.centimos,
+        ),
+      }))
+      .filter((l) => l.centimos !== 0);
+  const grupo = (nome: string, linhas: LinhaDoMapa[]): GrupoDoMapa => ({
+    nome,
+    linhas,
+    centimos: somar(linhas, (l) => l.centimos),
+  });
+
+  const receitas = c.movimentos.filter((m) => m.sentido === "Receita");
+  const comercial = (m: Movimento) => /^Prestação/.test(m.rubrica);
+  const juros = somar(c.dinheiro, (d) => d.juros);
+  const recebimentos = [
+    grupo(
+      "Recebimentos da atividade",
+      agrupar(
+        receitas.filter((m) => !comercial(m)),
+        daReceita,
+        ["Joias e quotas", "Atividades", "Doações", "Subsídios", "Outros"],
+      ),
+    ),
+    grupo(
+      "Recebimentos comerciais",
+      agrupar(receitas.filter(comercial), () => "Prestação de serviços", [
+        "Prestação de serviços",
+      ]),
+    ),
+    grupo(
+      "Recebimentos de capitais",
+      juros ? [{ nome: "Juros de depósitos", centimos: juros }] : [],
+    ),
+  ].filter((g) => g.linhas.length > 0);
+  const pagamentos = [
+    grupo(
+      "Funcionamento",
+      agrupar(
+        c.movimentos.filter((m) => m.sentido === "Despesa"),
+        daDespesa,
+        [
+          "Seguros",
+          "Rendas e alugueres",
+          "Manutenção",
+          "Água, eletricidade e gás",
+          "Representação e deslocações",
+          "Comunicações",
+          "Despesas específicas das atividades",
+          "Outras",
+        ],
+      ),
+    ),
+    // Sem inventário não há compras registadas como bens do Clube.
+    grupo("Investimento", []),
+  ];
+  const recebido = somar(recebimentos, (g) => g.centimos);
+  const pago = somar(pagamentos, (g) => g.centimos);
+  const caixa = fazerCaixa(c);
+  return {
+    recebimentos,
+    pagamentos,
+    recebido,
+    pago,
+    porConfirmar: caixa.fim - caixa.inicio - recebido + pago,
+  };
+}
+
+/** O mapa do património fixo: os botes do Clube e os outros bens. */
+export function patrimonioFixo(c: ContasEmPormenor): Bem[] {
+  return [
+    ...c.frota
+      .filter((e) => e.tipo === "bote")
+      .map((e) => ({
+        bem: `Bote baleeiro ${e.nome}${e.registo ? `, ${e.registo}` : ""}`,
+        entrada: "Anos anteriores",
+        centimos: null,
+        nota: "",
+      })),
+    ...(c.patrimonio ?? []),
+  ];
 }
 
 /** Um recebimento que traz o nome de uma pessoa, e não um rótulo. */

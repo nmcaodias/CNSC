@@ -51,6 +51,7 @@ describe("os ficheiros a mais: frota, Casa dos Botes e calendário", () => {
       peca: "agenda",
       ano: 2026,
     });
+    expect(pecaAMais("notas-2026.csv")).toEqual({ peca: "notas", ano: 2026 });
     expect(pecaAMais("livro-2026.csv")).toBeNull();
     expect(pecaAMais("botes.csv")).toBeNull();
   });

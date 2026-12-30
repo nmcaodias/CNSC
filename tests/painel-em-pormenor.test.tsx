@@ -59,9 +59,9 @@ describe("PainelEmPormenor", () => {
     const topo = [
       "Recebido em 2020 1810,50 € A maior origem:",
       "Pago em 2020 1060,00 € 5 pagamentos",
-      "Caixa e depósitos, a 15 de dezembro de 2020 3760,50 € A 1 de janeiro: 3000,00 €. Do saldo, 500,00 € são subsídios afetos a obras por fazer",
+      "Caixa e depósitos, a 15 de dezembro de 2020 3760,50 € A 1 de janeiro: 3000,00 €. Do saldo, 500,00 € são subsídios já recebidos e ainda por aplicar",
       "Resultado líquido do período, provisório 1390,25 € Rendimentos de 2500,50 € e gastos de 1110,25 €, já com o que falta receber e pagar",
-      "Em 2020 o clube comprometeu-se a investir 460,00 € na conservação e reparação dos botes baleeiros, 78",
+      "Em 2020 a conservação e a reparação dos botes baleeiros custaram 460,00 €, 78",
     ].map((numero) => pagina.indexOf(numero));
     expect(topo.every((i) => i >= 0)).toBe(true);
     expect([...topo].sort((a, b) => a - b)).toEqual(topo);
@@ -170,7 +170,7 @@ describe("PainelEmPormenor", () => {
     const semObras = renderToStaticMarkup(
       <PainelEmPormenor anos={[{ ...contas("Provisório"), obras: [] }]} />,
     );
-    expect(semObras).not.toContain("comprometeu-se a investir");
+    expect(semObras).not.toContain("botes baleeiros custaram");
     expect(semObras).toContain("Em 2020 não houve obras faturadas nos botes.");
     expect(semObras).not.toContain("Financiamento externo da conservação");
   });
@@ -210,33 +210,67 @@ describe("PainelEmPormenor", () => {
     expect(pagina).not.toContain("Liquidez");
   });
 
-  it("faz o mapa de recebimentos e pagamentos", () => {
+  it("presta contas nos três mapas do modelo oficial, com as linhas do anexo 17", () => {
     pelaOrdem(pagina, [
-      "Mapa de recebimentos e pagamentos",
-      "Saldo do ano anterior: caixa e depósitos a 1 de janeiro 3000,00 €",
-      "Mais: recebimentos do período 1810,50 €",
-      "Menos: pagamentos do período 1060,00 €",
-      "Mais: juros e ajustamentos, que não passam pelo livro 10,00 €",
-      "Saldo para o período seguinte: caixa e depósitos, a 15 de dezembro de 2020 3760,50 €",
+      "Contas de 2020: os três mapas",
+      "1. Pagamentos e recebimentos",
+      "Recebimentos da atividade 1810,50 €",
+      "Joias e quotas 500,00 €",
+      "Atividades 250,50 €",
+      "Subsídios 1000,00 €",
+      "Recebimentos de capitais 20,00 €",
+      "Total dos recebimentos 1830,50 €",
+      "Total dos pagamentos 1060,00 €",
+      "Saldo do ano anterior, a 1 de janeiro 3000,00 €",
+      "Diferença nos saldos iniciais, por confirmar −10,00 €",
+      "Saldo a 15 de dezembro de 2020 3760,50 €",
+      "2. Património fixo",
+      "3. Direitos e compromissos futuros",
     ]);
   });
 
-  it("lista o que falta receber e pagar em separado, cada lado com o total", () => {
+  it("nos direitos e compromissos separa o que já se deve do que falta aplicar", () => {
     pelaOrdem(pagina, [
-      "Direito a receber 850,00 €",
-      "Compromisso assumido 150,25 €",
+      "Direitos a receber 850,00 €",
+      "Compromissos: já devido 150,25 €",
       "Fornecedor de exemplo D 150,25 € Fatura de dezembro",
+      "Compromissos: subsídios por aplicar 500,00 €",
     ]);
   });
 
-  it("tem os blocos pela ordem de quem lê: primeiro o dinheiro, depois as demonstrações", () => {
+  it("um bem por inventariar não aparece a valer zero, e as notas publicam-se", () => {
+    const t = textoDe(
+      renderToStaticMarkup(
+        <PainelEmPormenor
+          anos={[
+            interpretarPormenor(2020, "Provisório", {
+              livro: ler("livro-2020.csv"),
+              compromissos: ler("por-pagar-receber-2020.csv"),
+              apoios: ler("apoios-2020.csv"),
+              dinheiro: ler("posicao-caixa-2020.csv"),
+              obras: ler("obras-botes-2020.csv"),
+              frota: ler("botes.csv"),
+              patrimonio:
+                "bem;entrada;valor;nota\nVelas;Anos anteriores;;\nMotor;2020;150.00;\n",
+              notas: "titulo;texto\nCaixa por contar;Conta-se em janeiro.\n",
+            })!,
+          ]}
+        />,
+      ),
+    );
+    expect(t).toContain("Velas Anos anteriores por inventariar");
+    expect(t).toContain("Motor 2020 150,00 €");
+    expect(t).toContain("Bote baleeiro");
+    expect(t).toContain("1. Caixa por contar Conta-se em janeiro.");
+  });
+
+  it("tem os blocos pela ordem de quem lê: primeiro o dinheiro, depois os mapas e só então o resultado", () => {
     pelaOrdem(pagina, [
       "De onde veio o dinheiro e para que serviu",
       "Receitas e despesas por atividade",
       "Apoios públicos, um a um",
-      "Direitos e compromissos: o que falta receber e pagar",
-      "Demonstrações financeiras de 2020",
-      "Recebimentos e pagamentos: o regime de caixa",
+      "Contas de 2020: os três mapas",
+      "Resultado e balanço, para leitura complementar",
       "Livro de despesas",
     ]);
   });
