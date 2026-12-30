@@ -178,7 +178,7 @@ describe("PainelEmPormenor", () => {
   it("faz o balanço pelas linhas do modelo: ativo, fundos patrimoniais e passivo", () => {
     pelaOrdem(pagina, [
       "Balanço em 15 de dezembro de 2020 (provisório)",
-      "Bens do património histórico e cultural e ativos fixos tangíveis em avaliação",
+      "Bens do património histórico e cultural e ativos fixos tangíveis valor por definir",
       "Créditos a receber: apoio de 2020, contratado 800,00 €",
       "Associados e doadores: donativos para um bote, por receber 50,00 €",
       "Caixa e depósitos bancários: conta à ordem 1700,50 €",
@@ -258,18 +258,18 @@ describe("PainelEmPormenor", () => {
         />,
       ),
     );
-    expect(t).toContain("Velas Anos anteriores em avaliação");
+    expect(t).toContain("Velas Anos anteriores valor por definir");
     expect(t).toContain("Motor 2020 150,00 €");
     expect(t).toContain("Bote baleeiro");
     expect(t).toContain("1. Caixa por contar Conta-se em janeiro.");
   });
 
-  it("sem nenhum valor, lista só os bens e diz como se vão avaliar", () => {
+  it("sem nenhum valor, lista só os bens e diz que a avaliação está em estudo", () => {
     const t = textoDe(
       renderToStaticMarkup(<PainelEmPormenor anos={[comBotes()]} />),
     );
     expect(t).toContain("Património histórico e cultural Bote baleeiro");
-    expect(t).toContain("O clube está a definir o método para atribuir valor");
+    expect(t).toContain("O clube está a estudar a melhor forma de inventariar");
     expect(t).not.toContain("Anos anteriores");
   });
 

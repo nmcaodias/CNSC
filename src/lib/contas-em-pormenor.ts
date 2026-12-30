@@ -25,7 +25,7 @@
  * E dois do próprio ano, também facultativos:
  *
  *   patrimonio-2026.csv          os bens que não são botes (bem, entrada,
- *                                valor, nota); sem valor é "em avaliação"
+ *                                valor, nota); sem valor é "valor por definir"
  *   notas-2026.csv               as notas às contas (titulo, texto), que se
  *                                publicam tal como estão
  *
@@ -461,7 +461,7 @@ export function interpretarPormenor(
           return {
             bem: ler("bem"),
             entrada: ler("entrada"),
-            // Vazio é "em avaliação", que não é o mesmo que zero.
+            // Vazio é "valor por definir", que não é o mesmo que zero.
             centimos: ler("valor") ? valor(ler("valor"), onde) : null,
             nota: ler("nota"),
           };

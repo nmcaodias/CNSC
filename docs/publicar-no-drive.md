@@ -285,7 +285,7 @@ Portaria n.º 220/2015). Dois ficheiros facultativos completam-nos:
 
 - `patrimonio-2026.csv`, com `bem`, `entrada`, `valor` e `nota`: os bens que
   não são botes (os botes vêm de `botes.csv`). Sem valor, o bem aparece como
-  «em avaliação», e enquanto
+  «valor por definir», e enquanto
   nenhum tiver valor mostram-se só os nomes.
 - `notas-2026.csv`, com `titulo` e `texto`: as notas às contas. Publicam-se
   tal como estão, por isso não levam nomes de pessoas.

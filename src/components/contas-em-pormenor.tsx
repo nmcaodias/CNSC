@@ -586,7 +586,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
           <Subtitulo>2. Património fixo</Subtitulo>
           {bens.length === 0 ? (
             <p className="mt-4 text-tinta-500">
-              O clube está a definir o método para inventariar os seus bens.
+              O clube está a estudar a melhor forma de inventariar os seus bens.
             </p>
           ) : bens.every((b) => b.centimos === null) ? (
             <>
@@ -618,10 +618,8 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                 })}
               </div>
               <p className="mt-5 max-w-3xl text-[0.9375rem] leading-relaxed text-tinta-700">
-                O clube está a definir o método para atribuir valor a estes
-                bens: os botes, pelo custo documentado ou por avaliação
-                especializada; o equipamento, pela fatura ou pelo valor de
-                mercado.
+                O clube está a estudar a melhor forma de inventariar e atribuir
+                valor a estes bens.
               </p>
             </>
           ) : (
@@ -635,7 +633,9 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                   celulas: [
                     b.bem,
                     b.entrada,
-                    b.centimos === null ? "em avaliação" : euros(b.centimos),
+                    b.centimos === null
+                      ? "valor por definir"
+                      : euros(b.centimos),
                   ],
                 }))}
               />
@@ -846,7 +846,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
               linhas={[
                 [
                   "Bens do património histórico e cultural e ativos fixos tangíveis",
-                  "em avaliação",
+                  "valor por definir",
                 ],
                 ...creditos(contas.compromissos).map(linhaDoBalanco),
                 ...contas.dinheiro.map(
