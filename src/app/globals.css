@@ -171,7 +171,7 @@
 
 /** Numeração editorial dos cartões (01, 02, …). */
 @utility numeral {
-  @apply font-mono text-[0.6875rem] tracking-[0.08em] text-tinta-400 tabular-nums;
+  @apply font-mono text-[0.6875rem] tracking-[0.08em] text-tinta-500 tabular-nums;
 }
 
 /* Aproximação muito lenta da fotografia de capa: dá vida sem distrair.

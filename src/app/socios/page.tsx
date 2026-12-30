@@ -20,7 +20,7 @@ import { fotos } from "@/content/fotos";
 
 export const metadata: Metadata = {
   title: "Sócios",
-  description: `${introSocios} Quota anual de ${formatarEuros(categoriaPadrao.quotaAnualCentimos)}, com adesão e pagamento online.`,
+  description: `${introSocios} Quota anual de ${formatarEuros(categoriaPadrao.quotaAnualCentimos)}, com adesão online e pagamento por transferência.`,
   alternates: { canonical: "/socios" },
 };
 

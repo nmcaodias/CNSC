@@ -41,10 +41,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_PT",
     siteName: clube.nome,
-    title: `${clube.nome} · ${clube.localidade}`,
-    description:
-      "Vela e remo de botes baleeiros, formação náutica e pesca desportiva na ilha do Pico. Torne-se sócio online.",
-    url: SITE_URL,
+    // Sem título, descrição nem endereço: cada página partilha os seus.
   },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
@@ -55,6 +52,10 @@ export const viewport: Viewport = {
   themeColor: "#0e0e0d",
   colorScheme: "dark",
 };
+
+// As páginas fixas voltam a fazer-se uma vez por dia: o ano do rodapé e o da
+// quota têm de mudar a 1 de janeiro sem ser preciso publicar.
+export const revalidate = 86400;
 
 export default function RootLayout({
   children,

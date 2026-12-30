@@ -35,8 +35,8 @@ export default function Servicos() {
               posicao="58% 50%"
             />
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-tinta-500">
-              O clube responde por email, e cada área tem o seu endereço na
-              página de contactos.
+              O clube responde por email, num endereço só, que está na página de
+              contactos.
             </p>
           </div>
 
