@@ -561,7 +561,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
               ...(mapa.porConfirmar !== 0
                 ? [
                     [
-                      "Diferença nos saldos iniciais, por confirmar",
+                      "Acerto do depósito a prazo ao saldo do banco",
                       euros(mapa.porConfirmar),
                     ] as LinhaDaPonte,
                   ]
@@ -898,7 +898,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                 ...(a.acerto !== 0
                   ? [
                       [
-                        "Ajustamento de saldos iniciais, por confirmar",
+                        "Depósito a prazo: acerto ao saldo do banco",
                         euros(a.acerto),
                       ] as LinhaDaPonte,
                     ]
@@ -934,7 +934,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
               até a obra ser feita. Os botes, as velas e o equipamento estão por
               inventariar e por isso não têm valor no ativo.
               {a.acerto !== 0 &&
-                " O ajustamento de saldos iniciais confirma-se com os extratos do ano anterior; se forem juros, passa a rendimento do período."}
+                " O acerto do depósito a prazo explica-se nas notas às contas."}
             </Nota>
           </Recolhido>
 

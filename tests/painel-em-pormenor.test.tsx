@@ -186,7 +186,7 @@ describe("PainelEmPormenor", () => {
       "Caixa e depósitos bancários: caixa em numerário 30,00 €",
       "Total do ativo 4610,50 €",
       "Fundos e resultados transitados, a 1 de janeiro 2580,00 €",
-      "Ajustamento de saldos iniciais, por confirmar −10,00 €",
+      "Depósito a prazo: acerto ao saldo do banco −10,00 €",
       "Resultado líquido do período 1390,25 €",
       "Total dos fundos patrimoniais 3960,25 €",
       // Sem rótulo próprio, a linha diz a quem se deve.
@@ -222,7 +222,7 @@ describe("PainelEmPormenor", () => {
       "Total dos recebimentos 1830,50 €",
       "Total dos pagamentos 1060,00 €",
       "Saldo do ano anterior, a 1 de janeiro 3000,00 €",
-      "Diferença nos saldos iniciais, por confirmar −10,00 €",
+      "Acerto do depósito a prazo ao saldo do banco −10,00 €",
       "Saldo a 15 de dezembro de 2020 3760,50 €",
       "2. Património fixo",
       "3. Direitos e compromissos futuros",
