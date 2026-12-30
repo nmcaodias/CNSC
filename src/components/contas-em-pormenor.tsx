@@ -57,6 +57,7 @@ import { previstoNaFrota } from "@/lib/botes-e-casa";
 import type { Estado } from "@/lib/contas";
 import { formatarData } from "@/lib/format";
 import { BotesECasa } from "./botes-e-casa";
+import { ButtonLink } from "./ui";
 import {
   euros,
   Nota,
@@ -700,6 +701,23 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
             </ol>
           </div>
         )}
+
+        <div className="mt-14 max-w-3xl rounded-xl border border-tinta-200 p-6 sm:p-8">
+          <Subtitulo>Ajude-nos a melhorar</Subtitulo>
+          <p className="mt-3 leading-relaxed text-tinta-700">
+            O clube trabalha continuamente para mostrar, de forma mais concreta
+            e objetiva, como é gerido e como funciona. Se encontrou um erro, tem
+            uma dúvida ou uma sugestão, diga-nos. Todos os contributos são
+            bem-vindos.
+          </p>
+          <ButtonLink
+            href="/contactos#sugestoes"
+            variante="secundario"
+            className="mt-5"
+          >
+            Abrir a caixa de sugestões
+          </ButtonLink>
+        </div>
       </Bloco>
 
       {/* Resultados e balanço, pelo acréscimo */}

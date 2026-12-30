@@ -273,6 +273,11 @@ describe("PainelEmPormenor", () => {
     expect(t).not.toContain("Anos anteriores");
   });
 
+  it("acaba as contas do ano com o convite à caixa de sugestões", () => {
+    expect(pagina).toContain("Todos os contributos são bem-vindos.");
+    expect(html).toContain('href="/contactos#sugestoes"');
+  });
+
   it("tem os blocos pela ordem de quem lê: primeiro o dinheiro, depois os mapas e só então o resultado", () => {
     pelaOrdem(pagina, [
       "De onde veio o dinheiro e para que serviu",
@@ -343,9 +348,10 @@ describe("PainelEmPormenor", () => {
     });
 
     it("só há ligações para o Drive, e só no livro", () => {
-      const destinos = [...html.matchAll(/href="([^"#][^"]*)"/g)].map(
-        (m) => m[1],
-      );
+      // Fora do livro só há o convite para a caixa de sugestões, no site.
+      const destinos = [...html.matchAll(/href="([^"#][^"]*)"/g)]
+        .map((m) => m[1])
+        .filter((d) => d !== "/contactos#sugestoes");
       // Cada ligação está duas vezes: na coluna Documento e, no telemóvel,
       // por baixo da descrição.
       expect(destinos).toHaveLength(12);
