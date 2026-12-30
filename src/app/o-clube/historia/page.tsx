@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   alternates: { canonical: "/o-clube/historia" },
 };
 
+/** O email já aberto com o que o arquivo precisa de saber. */
+const mensagemArquivo = `Olá,
+
+Quero partilhar com o arquivo do clube (fotografia, documento ou memória, em anexo ou contada aqui):
+
+O que é:
+Quem aparece:
+Onde foi:
+Ano, mesmo que aproximado:
+
+O meu nome:
+Podem publicar no site do clube? Sim / Não
+`;
+
 export default function Historia() {
   const artigo = textoDosVinteECincoAnos;
 
@@ -67,16 +81,22 @@ export default function Historia() {
           <div>
             <SectionTitle rotulo="Cronologia">Os marcos</SectionTitle>
             <p className="mt-6 leading-relaxed text-tinta-700">
-              Tem fotografias, documentos ou memórias do clube e das armações
-              baleeiras das Ribeiras? A história também se escreve com o que
-              está guardado em casa.
+              Tem em casa fotografias, documentos ou memórias do clube e das
+              armações baleeiras das Ribeiras? Partilhe-os connosco. Cada um
+              fica guardado no arquivo do clube e fortalece a história que é de
+              todos.
+            </p>
+            <p className="mt-4 leading-relaxed text-tinta-700">
+              Basta uma fotografia tirada com o telemóvel. Se souber, diga-nos
+              quem aparece, onde foi e em que ano. O original fica sempre
+              consigo.
             </p>
             <div className="mt-8">
               <ButtonLink
-                href={`mailto:${clube.contactos.email}?subject=${encodeURIComponent("História do clube")}`}
+                href={`mailto:${clube.contactos.email}?subject=${encodeURIComponent("Para o arquivo do clube")}&body=${encodeURIComponent(mensagemArquivo)}`}
                 variante="secundario"
               >
-                Contar o que sabe
+                Enviar para o arquivo
               </ButtonLink>
             </div>
           </div>
