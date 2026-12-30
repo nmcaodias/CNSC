@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createVerify, generateKeyPairSync } from "node:crypto";
 import {
+  adesaoSchema,
   anosDeQuota,
+  eMenor,
   errosPorCampo,
   pagamentoQuotaSchema,
 } from "@/lib/schemas";
@@ -85,6 +87,53 @@ describe("aviso de quota paga", () => {
     expect(anosDeQuota(new Date("2026-12-16"))).toEqual([
       2022, 2023, 2024, 2025, 2026, 2027,
     ]);
+  });
+});
+
+describe("pedido de adesão de menores", () => {
+  const pedido = {
+    nome: "Maria da Silva",
+    dataNascimento: "1990-05-12",
+    email: "maria@exemplo.pt",
+    telefone: "912 345 678",
+    morada: "Rua de Baixo, 1",
+    codigoPostal: "9930-309",
+    localidade: "Lajes do Pico",
+    categoria: "socio",
+    responsavel: "",
+    rgpd: true,
+    estatutos: true,
+  };
+  const erros = (mudanca: object) => {
+    const r = adesaoSchema.safeParse({ ...pedido, ...mudanca });
+    return r.success ? [] : r.error.issues.map((i) => i.path[0]);
+  };
+  const nascidoHa = (anos: number) =>
+    `${new Date().getFullYear() - anos}-01-01`;
+
+  it("faz 18 anos no próprio dia", () => {
+    const hoje = new Date("2026-12-30T12:00:00Z");
+    expect(eMenor("2008-12-30", hoje)).toBe(false);
+    expect(eMenor("2008-12-31", hoje)).toBe(true);
+  });
+
+  it("um menor precisa do encarregado de educação, um adulto não", () => {
+    expect(erros({})).toEqual([]);
+    expect(erros({ dataNascimento: nascidoHa(10) })).toEqual(["responsavel"]);
+    expect(
+      erros({ dataNascimento: nascidoHa(10), responsavel: "Ana da Silva" }),
+    ).toEqual([]);
+  });
+
+  it("mostra a falta do encarregado junto com os outros erros", () => {
+    expect(
+      erros({ dataNascimento: nascidoHa(10), localidade: "" }).sort(),
+    ).toEqual(["localidade", "responsavel"]);
+  });
+
+  it("recusa anos de nascimento e telefones impossíveis", () => {
+    expect(erros({ dataNascimento: "1800-01-01" })).toEqual(["dataNascimento"]);
+    expect(erros({ telefone: "(((((())))))" })).toEqual(["telefone"]);
   });
 });
 

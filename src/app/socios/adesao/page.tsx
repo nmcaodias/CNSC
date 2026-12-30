@@ -23,7 +23,7 @@ export default function Adesao() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
           <div>
-            <FormularioAdesao />
+            <FormularioAdesao ano={new Date().getFullYear()} />
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">

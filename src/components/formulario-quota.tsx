@@ -7,6 +7,7 @@ import { categoriaPadrao } from "@/content/quotas";
 import { clube } from "@/content/clube";
 import { formatarEuros } from "@/lib/format";
 import { Aviso, Button } from "@/components/ui";
+import { useIrAoErro } from "@/components/ir-ao-erro";
 import {
   Campo,
   Checkbox,
@@ -61,6 +62,7 @@ export function FormularioQuota({
     porEmail: string | null;
   } | null>(null);
   const { token, renovar } = useTokenFormulario("quotas");
+  const formulario = useIrAoErro(erros, mensagem);
 
   const total = escolhidos.length * categoriaPadrao.quotaAnualCentimos;
 
@@ -120,9 +122,6 @@ export function FormularioQuota({
       if (json.novoToken) void renovar();
       if (json.erros) {
         setErros(json.erros);
-        document
-          .querySelector<HTMLElement>('[role="alert"]')
-          ?.scrollIntoView({ block: "center" });
       }
       if (json.mensagem) setMensagem(json.mensagem);
       if (!json.erros && !json.mensagem) {
@@ -196,6 +195,7 @@ export function FormularioQuota({
 
   return (
     <form
+      ref={formulario}
       onSubmit={submeter}
       noValidate
       encType="multipart/form-data"

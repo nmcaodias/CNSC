@@ -33,9 +33,20 @@ const telefone = texto("Indique o telefone.")
   .regex(
     /^[+\d\s()-]+$/,
     "O telefone só pode conter dígitos, espaços, +, - e ().",
+  )
+  .refine(
+    (v) => v.replace(/\D/g, "").length >= 9,
+    "Indique um número de telefone válido.",
   );
 
-export const adesaoSchema = z.object({
+/** Quem ainda não fez 18 anos na data indicada (nascimento em AAAA-MM-DD). */
+export function eMenor(nascimento: string, hoje = new Date()): boolean {
+  const limite = new Date(hoje);
+  limite.setFullYear(limite.getFullYear() - 18);
+  return nascimento > limite.toISOString().slice(0, 10);
+}
+
+const camposDaAdesao = z.object({
   nome: texto("Indique o nome completo.")
     .trim()
     .min(3, "Indique o nome completo.")
@@ -46,7 +57,8 @@ export const adesaoSchema = z.object({
     .refine((v) => {
       const d = new Date(`${v}T12:00:00Z`);
       return !Number.isNaN(d.getTime()) && d < new Date();
-    }, "A data de nascimento tem de ser no passado."),
+    }, "A data de nascimento tem de ser no passado.")
+    .refine((v) => v >= "1900-01-01", "Confirme o ano de nascimento."),
   email: texto("Indique um email válido.")
     .trim()
     .toLowerCase()
@@ -96,6 +108,18 @@ export const adesaoSchema = z.object({
     .boolean({ error: "É necessário declarar que aceita os estatutos." })
     .refine((v) => v, "É necessário declarar que aceita os estatutos."),
 });
+
+export const adesaoSchema = camposDaAdesao.refine(
+  (d) => !eMenor(d.dataNascimento) || (d.responsavel ?? "").length >= 3,
+  {
+    path: ["responsavel"],
+    error: "Os menores de 18 anos precisam do nome do encarregado de educação.",
+    // Aparece junto com os outros erros, assim que houver data de nascimento.
+    when: ({ value }) =>
+      typeof (value as { dataNascimento?: unknown })?.dataNascimento ===
+      "string",
+  },
+);
 
 export type AdesaoInput = z.infer<typeof adesaoSchema>;
 

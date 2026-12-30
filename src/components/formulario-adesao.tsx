@@ -12,6 +12,7 @@ import { atividades } from "@/content/atividades";
 import { clube } from "@/content/clube";
 import { formatarEuros } from "@/lib/format";
 import { Button, Aviso } from "@/components/ui";
+import { useIrAoErro } from "@/components/ir-ao-erro";
 import { DadosTransferencia } from "@/components/dados-transferencia";
 import {
   Campo,
@@ -42,7 +43,12 @@ type Resposta =
       novoToken?: boolean;
     };
 
-export function FormularioAdesao() {
+export function FormularioAdesao({
+  ano,
+}: {
+  /** O ano da quota, calculado no servidor: no navegador podia ser outro. */
+  ano: number;
+}) {
   const [categoria, setCategoria] = useState(categoriaPadrao.id);
   const [erros, setErros] = useState<Record<string, string>>({});
   const [aEnviar, setAEnviar] = useState(false);
@@ -57,6 +63,7 @@ export function FormularioAdesao() {
     porEmail: string | null;
   } | null>(null);
   const { token, renovar } = useTokenFormulario("adesao");
+  const formulario = useIrAoErro(erros, mensagem);
 
   const escolhida = categorias.find((c) => c.id === categoria)!;
   const total = escolhida.joiaCentimos + escolhida.quotaAnualCentimos;
@@ -134,9 +141,6 @@ export function FormularioAdesao() {
       if (json.novoToken) void renovar();
       if (json.erros) {
         setErros(json.erros);
-        document
-          .querySelector<HTMLElement>('[role="alert"]')
-          ?.scrollIntoView({ block: "center" });
       }
       if (json.mensagem) setMensagem(json.mensagem);
       if (!json.erros && !json.mensagem) {
@@ -220,7 +224,12 @@ export function FormularioAdesao() {
   }
 
   return (
-    <form onSubmit={submeter} noValidate className="space-y-10">
+    <form
+      ref={formulario}
+      onSubmit={submeter}
+      noValidate
+      className="space-y-10"
+    >
       <ResumoErros erros={erros} />
 
       {mensagem && (
@@ -284,7 +293,7 @@ export function FormularioAdesao() {
                 {...p}
                 name="nif"
                 inputMode="numeric"
-                maxLength={9}
+                maxLength={20}
                 erro={erros.nif}
               />
             )}
@@ -410,9 +419,7 @@ export function FormularioAdesao() {
                 </div>
               )}
               <div className="flex justify-between gap-4">
-                <dt className="text-tinta-700">
-                  Quota de {new Date().getFullYear()}
-                </dt>
+                <dt className="text-tinta-700">Quota de {ano}</dt>
                 <dd className="font-medium text-tinta-900">
                   {formatarEuros(escolhida.quotaAnualCentimos)}
                 </dd>
@@ -468,8 +475,14 @@ export function FormularioAdesao() {
             erro={erros.estatutos}
             etiqueta={
               <>
-                Declaro que conheço e aceito os estatutos e o regulamento
-                interno do clube.{" "}
+                Declaro que conheço e aceito os{" "}
+                <Link
+                  href="/transparencia#estatutos"
+                  className="font-medium text-mar-700 underline underline-offset-4"
+                >
+                  estatutos
+                </Link>{" "}
+                do clube.{" "}
                 <span className="text-alerta-600" aria-hidden="true">
                   *
                 </span>
