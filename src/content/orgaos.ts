@@ -130,7 +130,7 @@ export const orgaosSociais: readonly Orgao[] = [
   {
     nome: "Mesa da Assembleia Geral",
     membros: [
-      { cargo: "Presidente", nome: "Jéssica Azevedo" },
+      { cargo: "Presidente", nome: "Jessica Azevedo" },
       { cargo: "Vice-presidente", nome: "César Tavares" },
       { cargo: "Secretário", nome: "Walter Machado" },
     ],

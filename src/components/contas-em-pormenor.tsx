@@ -909,7 +909,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
         titulo="Livro de despesas"
         texto={`Todos os pagamentos do ano, um por linha, com o que se comprou e a quem.${
           caixa.comPdf > 0
-            ? ` Na coluna Documento, as faturas e os recibos sublinhados abrem o seu PDF: ${caixa.comPdf} dos ${plural(caixa.pagamentos, "pagamento tem", "pagamentos têm")} pelo menos um.`
+            ? ` Na coluna Documento, as faturas e os recibos sublinhados abrem o seu PDF: ${caixa.comPdf} dos ${plural(caixa.pagamentos, "pagamento tem", "pagamentos têm")} pelo menos um. Os restantes documentos estão no arquivo e os associados podem consultá-los junto da Direção.`
             : ""
         }`}
       >
