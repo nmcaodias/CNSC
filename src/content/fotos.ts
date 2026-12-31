@@ -592,7 +592,7 @@ export const fotos = {
     src: botesNaRampa,
     tema: "cais",
     ano: 2023,
-    alt: "Botes baleeiros a serem metidos à água na rampa do porto, com outros alinhados no cais.",
+    alt: "Botes baleeiros de outros clubes na rampa e no cais do porto, com o Ester em primeiro plano.",
   },
   publicoNoMolhe: {
     src: publicoNoMolhe,
@@ -1053,7 +1053,7 @@ export const fotos = {
     src: companhaAoRemoNoPorto,
     tema: "remo",
     ano: 2023,
-    alt: "Companha a remar um bote do clube dentro do porto.",
+    alt: "A companha feminina do bote Ester, de outro clube, a remar dentro do porto.",
   },
   companhaFemininaNoPorto: {
     src: companhaFemininaNoPorto,
@@ -1143,7 +1143,7 @@ export const fotos = {
     src: remoFemininoNoPorto,
     tema: "remo",
     ano: 2019,
-    alt: "Companha feminina a remar um bote do clube dentro do porto.",
+    alt: "Companha feminina a remar o bote SR-27-B, de outro clube, dentro do porto.",
   },
   remoNoPorto: {
     src: remoNoPorto,
@@ -1167,7 +1167,7 @@ export const fotos = {
     src: remosAoAlto,
     tema: "remo",
     ano: 2019,
-    alt: "Companha com os remos ao alto, a bordo de um bote do clube.",
+    alt: "Companha com os remos ao alto, a bordo do bote SR-27-B, de outro clube.",
   },
   companhaVermelha: {
     src: companhaVermelha,
