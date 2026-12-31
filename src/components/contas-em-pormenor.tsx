@@ -128,6 +128,8 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
   const tipos = tiposDeDocumento(contas);
   const mapa = mapaDeCaixa(contas);
   const bens = patrimonioFixo(contas);
+  const semValor = bens.filter((b) => b.centimos === null);
+  const comValor = bens.filter((b) => b.centimos !== null);
   const reservados = nomesReservados(contas);
   /** "Fornecedores: quem", sem destacar uma pessoa enquanto em conferência. */
   const linhaDoBalanco = (c: Compromisso): LinhaDaPonte => [
@@ -676,58 +678,68 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
             <p className="mt-4 text-tinta-500">
               O clube está a estudar a melhor forma de inventariar os seus bens.
             </p>
-          ) : bens.every((b) => b.centimos === null) ? (
-            <>
-              <div className="mt-5 grid gap-8 sm:grid-cols-2 lg:gap-16">
-                {(
-                  [
-                    ["Património histórico e cultural", true],
-                    ["Equipamento", false],
-                  ] as const
-                ).map(([grupo, historico]) => {
-                  const lista = bens.filter((b) => b.historico === historico);
-                  return (
-                    lista.length > 0 && (
-                      <div key={grupo}>
-                        <p className="rotulo">{grupo}</p>
-                        <ul className="mt-2">
-                          {lista.map((b) => (
-                            <li
-                              key={b.bem}
-                              className="border-b border-tinta-200 py-2.5 text-[0.9375rem] leading-snug text-tinta-900"
-                            >
-                              {b.bem}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )
-                  );
-                })}
-              </div>
-              <p className="mt-5 max-w-3xl text-[0.9375rem] leading-relaxed text-tinta-700">
-                O clube está a estudar a melhor forma de inventariar e atribuir
-                valor a estes bens.
-              </p>
-            </>
           ) : (
-            <div className="mt-5">
-              <Tabela
-                legenda="Património fixo do clube"
-                colunas={["Bem", "Entrada", "Valor"]}
-                numericas={[2]}
-                linhas={bens.map((b, i) => ({
-                  chave: `${i}-${b.bem}`,
-                  celulas: [
-                    b.bem,
-                    b.entrada,
-                    b.centimos === null
-                      ? "valor por definir"
-                      : euros(b.centimos),
-                  ],
-                }))}
-              />
-            </div>
+            <>
+              {semValor.length > 0 && (
+                <>
+                  <p className="mt-3 max-w-3xl text-[0.9375rem] leading-relaxed text-tinta-700">
+                    Os botes são património baleeiro classificado e, como as
+                    velas e o equipamento, foram entrando ao longo dos anos sem
+                    um inventário que dissesse quanto custou cada um. Também não
+                    há um preço de mercado que sirva de referência, e o que
+                    valem para a comunidade não se mede só em dinheiro. O clube
+                    prefere não apresentar um valor que não consegue provar.
+                    Está a estudar a melhor forma de inventariar e avaliar estes
+                    bens
+                    {comValor.length > 0 &&
+                      ": até lá, só têm valor nas contas as recuperações com fatura"}
+                    .
+                  </p>
+                  <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:gap-16">
+                    {(
+                      [
+                        ["Património histórico e cultural", true],
+                        ["Equipamento", false],
+                      ] as const
+                    ).map(([grupo, historico]) => {
+                      const lista = semValor.filter(
+                        (b) => b.historico === historico,
+                      );
+                      return (
+                        lista.length > 0 && (
+                          <div key={grupo}>
+                            <p className="rotulo">{grupo}, por inventariar</p>
+                            <ul className="mt-2">
+                              {lista.map((b) => (
+                                <li
+                                  key={b.bem}
+                                  className="border-b border-tinta-200 py-2.5 text-[0.9375rem] leading-snug text-tinta-900"
+                                >
+                                  {b.bem}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+              {comValor.length > 0 && (
+                <div className="mt-8">
+                  <Tabela
+                    legenda="Bens com valor nas contas"
+                    colunas={["Já com valor nas contas", "Entrada", "Valor"]}
+                    numericas={[2]}
+                    linhas={comValor.map((b, i) => ({
+                      chave: `${i}-${b.bem}`,
+                      celulas: [b.bem, b.entrada, euros(b.centimos ?? 0)],
+                    }))}
+                  />
+                </div>
+              )}
+            </>
           )}
         </div>
 
@@ -985,7 +997,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
               linhas={[
                 [
                   "Bens do património histórico e cultural e ativos fixos tangíveis",
-                  "valor por definir",
+                  "por inventariar",
                 ],
                 ...(a.ativoFixo.custo > 0
                   ? [
