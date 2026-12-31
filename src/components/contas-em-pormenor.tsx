@@ -593,7 +593,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                   {x.atribuido > 0 &&
                     `${percentagem.format(x.justificado / x.atribuido)} justificado${obrasDoApoio(x) ? `, com as obras concluídas: ${obrasDoApoio(x)!.feitas}` : ""}. `}
                   {x.porJustificar > 0 &&
-                    `Falta justificar ${euros(x.porJustificar)}${x.prazo ? ` até ${formatarData(x.prazo)}` : ""}${obrasDoApoio(x)?.faltam ? `: ${obrasDoApoio(x)!.faltam}` : ""}. `}
+                    `Falta justificar ${euros(x.porJustificar)}${x.prazo ? ` até ${formatarData(x.prazo)}` : ""}${obrasDoApoio(x)?.faltam ? `, com as obras já adjudicadas e em curso: ${obrasDoApoio(x)!.faltam}` : ""}. `}
                   {x.nota && `${x.nota}.`}
                 </p>
               </article>
