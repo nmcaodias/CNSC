@@ -61,12 +61,12 @@ describe("PainelEmPormenor", () => {
       "Pago em 2020 1060,00 € 5 pagamentos",
       "Caixa e depósitos, a 15 de dezembro de 2020 3760,50 € A 1 de janeiro: 3000,00 €. Do saldo, 500,00 € são subsídios já recebidos e ainda por aplicar",
       "Resultado líquido do período, provisório 1390,25 € Rendimentos de 2500,50 € e gastos de 1110,25 €, já com o que falta receber e pagar",
-      "Em 2020 a conservação e a reparação dos botes baleeiros custaram 460,00 €, 78",
+      "Em 2020 a conservação e a reparação dos botes baleeiros custaram 460,00 €. O clube autofinanciou 22",
     ].map((numero) => pagina.indexOf(numero));
     expect(topo.every((i) => i >= 0)).toBe(true);
     expect([...topo].sort((a, b) => a - b)).toEqual(topo);
     expect(pagina).toMatch(
-      /78 ?% com financiamento externo: subsídios, indemnização de seguro e donativos\./,
+      /22 ?%, com receitas próprias; o resto vem de subsídios, indemnização de seguro e donativos\./,
     );
   });
 

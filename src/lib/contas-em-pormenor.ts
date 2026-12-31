@@ -74,6 +74,7 @@ import "server-only";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import {
+  nomeDaFinalidade,
   semNomesDePessoas,
   semNotasInternas,
   soDocumentosPublicos,
@@ -304,7 +305,7 @@ export function interpretarPormenor(
         pdfs: ligacoes(ler("pdf"), onde),
         talao: normalizar(ler("talao")) === "sim",
         pdfsDoTalao: ligacoes(ler("pdf_talao"), onde),
-        finalidade: ler("finalidade"),
+        finalidade: nomeDaFinalidade(ler("finalidade")),
         descricao: ler("descricao"),
       };
     });

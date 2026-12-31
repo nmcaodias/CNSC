@@ -128,7 +128,12 @@ export function dividas(compromissos: Compromisso[]): {
  * da demonstração dos resultados. São os nomes que a contabilidade do
  * Clube usa no livro: se mudarem lá, mudam aqui.
  */
-const MERCADORIAS = ["Comida e bebida para vender na festa"];
+const COMIDA_DA_FESTA =
+  "Comida e bebida da festa, com almoço oferecido às tripulações";
+const MERCADORIAS = [COMIDA_DA_FESTA];
+/** Como o site chama a uma finalidade que no livro tem outro nome. */
+export const nomeDaFinalidade = (nome: string) =>
+  nome === "Comida e bebida para vender na festa" ? COMIDA_DA_FESTA : nome;
 /** Os pagamentos desta rubrica já estão contados nas obras dos botes. */
 const RUBRICA_DOS_BOTES = "Obras e manutenção dos botes";
 /** Um valor a pagar com este destino também já está nas obras. */

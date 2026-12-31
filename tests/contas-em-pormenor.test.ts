@@ -623,7 +623,11 @@ describe("agrupamentos", () => {
     const grupos = porFinalidade(contas.movimentos);
     expect(grupos.map((g) => [g.nome, g.despesa, g.documentado])).toEqual([
       ["Botes: mão-de-obra", 46000, 6000],
-      ["Comida e bebida para vender na festa", 30000, 30000],
+      [
+        "Comida e bebida da festa, com almoço oferecido às tripulações",
+        30000,
+        30000,
+      ],
       ["Filiações, inscrições e licenças desportivas", 20000, 15000],
       ["Sede e funcionamento", 10000, 10000],
     ]);

@@ -222,6 +222,38 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
     0,
   );
 
+  // O apoio que entrou este ano e se gasta depois: de quem é e para quê.
+  const guardados = contas.apoios
+    .map((x) => ({ ...x, falta: x.recebido - x.doAno }))
+    .filter((x) => x.anoRecebido === ano && x.falta > 0);
+  const deQuem = [...new Set(guardados.map((x) => x.entidade))];
+  const paraDepois = `Inclui ${euros(a.paraDepois)} para gastar depois${deQuem.length === 1 ? `, de ${deQuem[0]}` : ""}: ${enumerar(
+    guardados.map((x) => {
+      const doAno = /\d{4}$/.exec(x.apoio)?.[0];
+      const nota =
+        x.nota && Number(doAno) <= ano ? ` (${minuscula(x.nota)})` : "";
+      return `${euros(x.falta)} do apoio ${doAno ? `de ${doAno}` : x.apoio}${nota}`;
+    }),
+  )}`;
+
+  /** As obras que já justificam o apoio e as que faltam, se somarem certo. */
+  const obrasDoApoio = (x: (typeof contas.apoios)[number]) => {
+    const obras = contas.obras.filter((o) => o.apoio === x.apoio);
+    const feitas = obras.filter((o) => o.pago > 0 && o.porPagar === 0);
+    const faltam = obras.filter((o) => o.porPagar > 0);
+    const soma = (os: typeof obras) =>
+      os.reduce((t, o) => t + o.apoioCentimos, 0);
+    if (
+      feitas.length === 0 ||
+      soma(feitas) !== x.justificado ||
+      soma(faltam) !== x.porJustificar
+    )
+      return null;
+    const botes = (os: typeof obras) =>
+      enumerar([...new Set(os.map((o) => o.bote))]);
+    return { feitas: botes(feitas), faltam: botes(faltam) };
+  };
+
   // O que se quer saber primeiro: quanto entrou, quanto saiu, quanto há e
   // o que deu o ano, contando também o que falta receber e pagar.
   const maiorOrigem = receitas[0];
@@ -231,7 +263,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
       valor: euros(caixa.recebido),
       nota:
         maiorOrigem && caixa.recebido > 0
-          ? `A maior origem: ${maiorOrigem.nome}, ${percentagem.format(maiorOrigem.centimos / caixa.recebido)}${a.paraDepois > 0 ? `. Inclui ${euros(a.paraDepois)} de subsídios para gastos de anos seguintes` : ""}`
+          ? `A maior origem: ${maiorOrigem.nome}, ${percentagem.format(maiorOrigem.centimos / caixa.recebido)}${a.paraDepois > 0 ? `. ${paraDepois}` : ""}`
           : "Sem recebimentos neste período",
     },
     {
@@ -559,9 +591,9 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                 />
                 <p className="mt-3 text-[0.875rem] leading-relaxed text-tinta-500">
                   {x.atribuido > 0 &&
-                    `${percentagem.format(x.justificado / x.atribuido)} justificado. `}
+                    `${percentagem.format(x.justificado / x.atribuido)} justificado${obrasDoApoio(x) ? `, com as obras concluídas: ${obrasDoApoio(x)!.feitas}` : ""}. `}
                   {x.porJustificar > 0 &&
-                    `Falta justificar ${euros(x.porJustificar)}${x.prazo ? ` até ${formatarData(x.prazo)}` : ""}. `}
+                    `Falta justificar ${euros(x.porJustificar)}${x.prazo ? ` até ${formatarData(x.prazo)}` : ""}${obrasDoApoio(x)?.faltam ? `: ${obrasDoApoio(x)!.faltam}` : ""}. `}
                   {x.nota && `${x.nota}.`}
                 </p>
               </article>
