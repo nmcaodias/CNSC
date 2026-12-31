@@ -627,25 +627,29 @@ const PASTA_DOS_DOCUMENTOS = "1xaA0gfJIPDx0itqF_a_0LVQ015vZB_vp";
 const PASTA = "application/vnd.google-apps.folder";
 
 /**
- * Os ids dos ficheiros da pasta pública, ou nulo com as contas lidas do
+ * O id e o nome dos ficheiros da pasta pública, ou nulo com as contas lidas do
  * computador (CONTAS_PASTA_LOCAL), onde as ligações ficam todas. Se o Drive
  * falhar, nenhuma ligação aparece: mais vale nenhuma do que uma que não abre.
  */
-async function documentosPublicos(): Promise<ReadonlySet<string> | null> {
+async function documentosPublicos(): Promise<ReadonlyMap<
+  string,
+  string
+> | null> {
   if (process.env.CONTAS_PASTA_LOCAL) return null;
   const pasta = process.env.DRIVE_PASTA_DOCUMENTOS || PASTA_DOS_DOCUMENTOS;
-  const ids = new Set<string>();
+  const ids = new Map<string, string>();
   if (!driveConfigurado(pasta)) return ids;
   try {
     let pastas = [pasta];
     for (let nivel = 0; nivel < 3 && pastas.length; nivel++) {
       const ficheiros = (await Promise.all(pastas.map(listarPasta))).flat();
-      for (const f of ficheiros) if (f.mimeType !== PASTA) ids.add(f.id);
+      for (const f of ficheiros)
+        if (f.mimeType !== PASTA) ids.set(f.id, f.name);
       pastas = ficheiros.filter((f) => f.mimeType === PASTA).map((f) => f.id);
     }
   } catch (erro) {
     console.warn("[drive] pasta dos documentos do livro:", erro);
-    return new Set();
+    return new Map();
   }
   return ids;
 }

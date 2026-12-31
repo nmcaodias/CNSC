@@ -628,29 +628,30 @@ export function idDaLigacao(ligacao: string): string | undefined {
 /**
  * Só ficam as ligações que qualquer pessoa consegue abrir: as dos
  * documentos que estão na pasta pública "Documentos do livro de despesas"
- * (`publicos`, os ids dos ficheiros). Nunca ficam:
- *
- *  - os talões do banco (podem trazer o IBAN);
- *  - os documentos de pagamentos a pessoas singulares (trazem nome e NIF),
- *    mesmo que alguém os ponha na pasta pública por engano.
+ * (`publicos`, o id de cada ficheiro e o seu nome). Os talões da coluna
+ * "pdf_talao" nunca ficam (podem trazer o IBAN). Os documentos de pagamentos
+ * a pessoas singulares trazem nome, morada e NIF: só abrem as cópias com
+ * esses dados tapados, que têm "dados-tapados" no nome do ficheiro. O
+ * original, se alguém o puser na pasta pública por engano, não se mostra.
  *
  * No lugar de uma ligação que sai fica "", para as outras continuarem a par
  * das referências da coluna Documento.
  */
 export function soDocumentosPublicos(
   anos: ContasEmPormenor[],
-  publicos: ReadonlySet<string>,
+  publicos: ReadonlyMap<string, string>,
 ): ContasEmPormenor[] {
-  const abre = (ligacao: string) => {
+  const abre = (ligacao: string, singular: boolean) => {
     const id = idDaLigacao(ligacao);
-    return id !== undefined && publicos.has(id);
+    const nome = id === undefined ? undefined : publicos.get(id);
+    return nome !== undefined && (!singular || /dados-tapados/i.test(nome));
   };
   return anos.map((c) => ({
     ...c,
     movimentos: c.movimentos.map((m) => ({
       ...m,
       pdfs: m.pdfs.map((p) =>
-        m.natureza !== PESSOA_SINGULAR && abre(p) ? p : "",
+        abre(p, m.natureza === PESSOA_SINGULAR) ? p : "",
       ),
       pdfsDoTalao: [],
     })),

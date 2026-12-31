@@ -16,7 +16,7 @@ export const valores = [
   {
     titulo: "Transparência",
     texto:
-      "As contas são aprovadas em Assembleia Geral. Os relatórios, as contas e os estatutos ficam publicados neste site, para os sócios e para quem os quiser ler.",
+      "Quem quiser pode estar por dentro do clube: da visão, das ideias, dos projetos e das contas, que são aprovadas em Assembleia Geral. Os relatórios, as contas e os estatutos ficam publicados neste site, para os sócios e para quem os quiser ler.",
   },
   {
     titulo: "Tradição",
@@ -72,7 +72,7 @@ export const cronologia = [
     ano: "Março de 2026",
     titulo: "Nova Direção, Mar Aberto",
     texto:
-      "A nova Direção toma posse a 15 de março, com um programa de transparência e de abertura do clube à comunidade.",
+      "A nova Direção toma posse a 15 de março, com a missão de digitalizar o clube e abri-lo à comunidade: que todos possam conhecer a visão, as ideias, os projetos e as contas. Este site nasce daí.",
   },
   {
     ano: "2026",

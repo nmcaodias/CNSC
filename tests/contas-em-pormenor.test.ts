@@ -751,7 +751,7 @@ describe("contas em conferência", () => {
     );
   });
 
-  it("só deixa as ligações a documentos da pasta pública, e nunca talões nem particulares", () => {
+  it("só deixa as ligações a documentos da pasta pública, nunca talões, e de particulares só cópias tapadas", () => {
     const url = (id: string) => `https://drive.google.com/file/d/${id}/view`;
     const base = contas.movimentos[0];
     const comLigacoes = {
@@ -768,15 +768,21 @@ describe("contas em conferência", () => {
           ...base,
           id: "L2",
           natureza: "Pessoa singular",
-          pdfs: [url("publico")],
+          pdfs: [url("publico"), url("tapado")],
           pdfsDoTalao: [],
         },
       ],
     };
-    const [limpo] = soDocumentosPublicos([comLigacoes], new Set(["publico"]));
+    const [limpo] = soDocumentosPublicos(
+      [comLigacoes],
+      new Map([
+        ["publico", "fatura.pdf"],
+        ["tapado", "fatura_dados-tapados.pdf"],
+      ]),
+    );
     expect(limpo.movimentos.map((m) => [m.pdfs, m.pdfsDoTalao])).toEqual([
       [[url("publico"), ""], []],
-      [[""], []],
+      [["", url("tapado")], []],
     ]);
   });
 });
