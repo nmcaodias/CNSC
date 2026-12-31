@@ -227,7 +227,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
     .map((x) => ({ ...x, falta: x.recebido - x.doAno }))
     .filter((x) => x.anoRecebido === ano && x.falta > 0);
   const deQuem = [...new Set(guardados.map((x) => x.entidade))];
-  const paraDepois = `Inclui ${euros(a.paraDepois)} para gastar depois${deQuem.length === 1 ? `, de ${deQuem[0]}` : ""}: ${enumerar(
+  const paraDepois = `Inclui ${euros(a.paraDepois)} para gastar depois${deQuem.length === 1 ? ` (${deQuem[0]})` : ""}: ${enumerar(
     guardados.map((x) => {
       const doAno = /\d{4}$/.exec(x.apoio)?.[0];
       const nota =
