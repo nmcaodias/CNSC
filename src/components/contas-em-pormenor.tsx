@@ -360,11 +360,13 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
 
       <p className="mt-8 max-w-3xl text-lg leading-relaxed text-tinta-700">
         {a.investimento > 0
-          ? `Em ${ano} a conservação e a reparação dos botes baleeiros custaram ${euros(a.investimento)}${
-              deFora > 0
-                ? `, ${percentagem.format(deFora / a.investimento)} com financiamento externo: ${enumerar(fontes.map(([nome]) => nome))}`
-                : ""
-            }.`
+          ? `Em ${ano} a conservação e a reparação dos botes baleeiros custaram ${euros(a.investimento)}.${
+              a.meiosProprios > 0
+                ? ` O clube autofinanciou ${percentagem.format(a.meiosProprios / a.investimento)}, com receitas próprias${fontes.length > 0 ? `; o resto vem de ${enumerar(fontes.map(([nome]) => nome))}` : ""}.`
+                : deFora > 0
+                  ? ` Foram financiadas por ${enumerar(fontes.map(([nome]) => nome))}.`
+                  : ""
+            }`
           : `Em ${ano} não houve obras faturadas nos botes.`}
       </p>
 
