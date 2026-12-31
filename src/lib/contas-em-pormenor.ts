@@ -15,6 +15,10 @@
  * entram as linhas com o ano do nome do ficheiro na coluna "ano"; as do
  * ano seguinte são o investimento previsto.
  *
+ * Uma obra que serve o bote durante anos vai ao ativo: leva os anos na
+ * coluna "vida_util", o mês em que ficou pronta em "uso_desde" (AAAA-MM) e,
+ * se os teve, os donativos em "donativo". Sem "vida_util" é gasto do ano.
+ *
  * Três ficheiros a mais, que não são obrigatórios, dão o painel dos botes,
  * do cafre e da Casa dos Botes. Sem eles o resto aparece na mesma:
  *
@@ -388,6 +392,11 @@ export function interpretarPormenor(
       const centimos = valor(ler("valor"), onde);
       if (centimos < 0)
         throw new Recusa(`${onde}: o valor de uma obra é positivo`);
+      const vidaUtil = ler("vida_util");
+      if (vidaUtil && !/^[1-9]\d?$/.test(vidaUtil))
+        throw new Recusa(`${onde}: "${vidaUtil}" não é um número de anos`);
+      if (vidaUtil && !/^\d{4}-(0[1-9]|1[0-2])$/.test(ler("uso_desde")))
+        throw new Recusa(`${onde}: falta o mês em que a obra ficou pronta`);
       return {
         bote: ler("bote"),
         ano: Number(ler("ano")),
@@ -403,6 +412,13 @@ export function interpretarPormenor(
         movimentos: ler("movimentos").split(/\s+/).filter(Boolean),
         zona: ler("zona"),
         nota: ler("nota"),
+        ...(vidaUtil
+          ? {
+              vidaUtil: Number(vidaUtil),
+              usoDesde: ler("uso_desde"),
+              donativoCentimos: valor(ler("donativo"), onde),
+            }
+          : {}),
       };
     });
     const obras = todasAsObras.filter((o) => o.ano === ano);

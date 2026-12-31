@@ -197,6 +197,15 @@ export type Obra = {
   /** As zonas do modelo que a obra toca: "cavernas popa". */
   zona: string;
   nota: string;
+  /**
+   * Os anos de vida útil de uma obra que vai ao ativo. Sem eles, a obra é
+   * um gasto do ano, de conservação e reparação.
+   */
+  vidaUtil?: number;
+  /** AAAA-MM: o mês em que a obra ficou pronta e começa a depreciar. */
+  usoDesde?: string;
+  /** Os donativos dados para uma obra que vai ao ativo. */
+  donativoCentimos?: number;
 };
 
 /** Uma embarcação do Clube: um bote baleeiro ou o cafre de formação. */
@@ -300,7 +309,55 @@ const somar = <T>(itens: T[], valor: (i: T) => number) =>
 export const rubricaDoAnoAnterior = (ano: number) =>
   `Compromissos de ${ano - 1} pagos em ${ano}`;
 
+/** Uma obra que está no ativo, com o que já se depreciou. */
+export type ObraNoAtivo = {
+  obra: Obra;
+  /** O que custou. */
+  custo: number;
+  depreciacao: number;
+  /** O subsídio e os donativos que a pagaram. */
+  financiamento: number;
+  /** A parte desse financiamento reconhecida no ano, ao ritmo do desgaste. */
+  reconhecido: number;
+};
+
+/**
+ * As obras do ano que são investimento: grandes recuperações, que servem o
+ * bote durante anos. Depreciam-se por meses, a contar do mês em que ficaram
+ * prontas, e o financiamento reconhece-se ao mesmo ritmo.
+ */
+export function obrasNoAtivo(c: ContasEmPormenor): ObraNoAtivo[] {
+  return c.obras
+    .filter((o) => o.vidaUtil)
+    .map((obra) => {
+      const mes = Number(obra.usoDesde?.slice(5, 7)) || 1;
+      const parte = (13 - mes) / (obra.vidaUtil! * 12);
+      const financiamento =
+        (obra.apoio === SEGURO ? 0 : obra.apoioCentimos) +
+        (obra.donativoCentimos ?? 0);
+      return {
+        obra,
+        custo: obra.centimos,
+        depreciacao: Math.round(obra.centimos * parte),
+        financiamento,
+        reconhecido: Math.round(financiamento * parte),
+      };
+    });
+}
+
 export type Apuramento = {
+  /** O que as obras levadas ao ativo mudam nestas contas; zeros sem elas. */
+  ativoFixo: {
+    custo: number;
+    depreciacao: number;
+    liquido: number;
+    financiamento: number;
+    reconhecido: number;
+    /** O financiamento que fica nos fundos patrimoniais. */
+    porReconhecer: number;
+    /** O que tudo isto soma ao resultado. */
+    noResultado: number;
+  };
   // Resultado
   recebido: number;
   aReceber: number;
@@ -351,6 +408,8 @@ export type Apuramento = {
     fseRestantes: number;
     outrosRendimentos: number;
     outrosGastos: number;
+    /** O desgaste do ano das obras que estão no ativo. */
+    depreciacoes: number;
     /** Resultado antes de depreciações, financiamento e impostos. */
     antesDeJuros: number;
   };
@@ -418,8 +477,32 @@ export function apurar(c: ContasEmPormenor): Apuramento {
   const inicio = somar(c.dinheiro, (d) => d.inicio);
   const dinheiro = somar(c.dinheiro, (d) => d.fim);
 
-  const rendimentos = recebido + aReceber + deAntes - paraDepois + juros;
-  const gastos = pago - doAnoAnterior + aPagar;
+  // As grandes recuperações saem dos gastos e entram no ativo; o que as
+  // financiou sai dos rendimentos e fica nos fundos patrimoniais.
+  const noAtivo = obrasNoAtivo(c);
+  const custo = somar(noAtivo, (o) => o.custo);
+  const depreciacao = somar(noAtivo, (o) => o.depreciacao);
+  const financiamento = somar(noAtivo, (o) => o.financiamento);
+  const reconhecido = somar(noAtivo, (o) => o.reconhecido);
+  const ativoFixo = {
+    custo,
+    depreciacao,
+    liquido: custo - depreciacao,
+    financiamento,
+    reconhecido,
+    porReconhecer: financiamento - reconhecido,
+    noResultado: custo - depreciacao - financiamento + reconhecido,
+  };
+
+  const rendimentos =
+    recebido +
+    aReceber +
+    deAntes -
+    paraDepois +
+    juros -
+    financiamento +
+    reconhecido;
+  const gastos = pago - doAnoAnterior + aPagar - custo + depreciacao;
   const resultado = rendimentos - gastos;
 
   // A 1 de janeiro o Clube devia o que faltava gastar dos apoios de anos
@@ -428,7 +511,7 @@ export function apurar(c: ContasEmPormenor): Apuramento {
     deAnosAnteriores,
     (a) => a.doAno + a.porJustificar,
   );
-  const ativo = dinheiro + aReceber;
+  const ativo = dinheiro + aReceber + ativoFixo.liquido;
   const passivo = aPagar + porAplicar;
   const fundos = ativo - passivo;
   const fundosNoInicio = inicio - antesPorGastar - doAnoAnterior;
@@ -455,8 +538,10 @@ export function apurar(c: ContasEmPormenor): Apuramento {
       (m) => m.centimos,
     );
   const deFora = apoioAosBotes + seguro + donativos;
-  const rendimentosDasAtividades = rendimentos - deFora;
-  const gastosDasAtividades = gastos - investimento;
+  // A atividade corrente é a mesma, vão as obras ao ativo ou não.
+  const rendimentosDasAtividades =
+    rendimentos + financiamento - reconhecido - deFora;
+  const gastosDasAtividades = gastos + custo - depreciacao - investimento;
 
   // Por naturezas: cada rubrica de receita e cada finalidade de despesa na
   // sua linha do modelo. As contas do ano anterior ficam de fora.
@@ -478,20 +563,22 @@ export function apurar(c: ContasEmPormenor): Apuramento {
     doLivro("Receita", (m) => RUBRICA_DE_SUBSIDIO.test(m.rubrica)) +
     porLiquidar("subsidios") +
     deAntes -
-    paraDepois;
-  const outrosRendimentos = doLivro("Receita", (m) =>
-    RUBRICA_DE_INDEMNIZACAO.test(m.rubrica),
-  );
+    paraDepois -
+    financiamento;
+  const outrosRendimentos =
+    doLivro("Receita", (m) => RUBRICA_DE_INDEMNIZACAO.test(m.rubrica)) +
+    reconhecido;
   const mercadorias =
     doLivro("Despesa", (m) => MERCADORIAS.includes(m.finalidade)) +
     porLiquidar("cmvmc");
   const outrosGastos =
     doLivro("Despesa", (m) => OUTROS_GASTOS.includes(m.finalidade)) +
     porLiquidar("outros-gastos");
-  const fse = gastos - mercadorias - outrosGastos;
+  const fse = gastos - depreciacao - mercadorias - outrosGastos;
   const razao = (parte: number, todo: number) => (todo ? parte / todo : null);
 
   return {
+    ativoFixo,
     recebido,
     aReceber,
     deAntes,
@@ -517,11 +604,12 @@ export function apurar(c: ContasEmPormenor): Apuramento {
       vendas: rendimentos - subsidios - outrosRendimentos - juros,
       subsidios,
       mercadorias,
-      fseDosBotes: investimento,
-      fseRestantes: fse - investimento,
+      fseDosBotes: investimento - custo,
+      fseRestantes: fse - (investimento - custo),
       outrosRendimentos,
       outrosGastos,
-      antesDeJuros: resultado - juros,
+      depreciacoes: depreciacao,
+      antesDeJuros: resultado - juros + depreciacao,
     },
     indicadores: {
       financiamentoExterno: razao(deFora, investimento),
@@ -535,7 +623,7 @@ export function apurar(c: ContasEmPormenor): Apuramento {
     passivo,
     fundos,
     fundosNoInicio,
-    acerto: fundos - fundosNoInicio - resultado,
+    acerto: fundos - fundosNoInicio - resultado - ativoFixo.porReconhecer,
   };
 }
 
@@ -882,6 +970,8 @@ export function mapaDeCaixa(c: ContasEmPormenor): {
     centimos: somar(linhas, (l) => l.centimos),
   });
 
+  const investidos = new Set(obrasNoAtivo(c).flatMap((o) => o.obra.movimentos));
+  const despesas = c.movimentos.filter((m) => m.sentido === "Despesa");
   const receitas = c.movimentos.filter((m) => m.sentido === "Receita");
   const comercial = (m: Movimento) => /^Prestação/.test(m.rubrica);
   const juros = somar(c.dinheiro, (d) => d.juros);
@@ -916,7 +1006,7 @@ export function mapaDeCaixa(c: ContasEmPormenor): {
     grupo(
       "Funcionamento",
       agrupar(
-        c.movimentos.filter((m) => m.sentido === "Despesa"),
+        despesas.filter((m) => !investidos.has(m.id)),
         daDespesa,
         [
           "Seguros",
@@ -930,8 +1020,15 @@ export function mapaDeCaixa(c: ContasEmPormenor): {
         ],
       ),
     ),
-    // Sem inventário não há compras registadas como bens do Clube.
-    grupo("Investimento", []),
+    // Só o que está no ativo e já foi pago.
+    grupo(
+      "Investimento",
+      agrupar(
+        despesas.filter((m) => investidos.has(m.id)),
+        () => "Grandes recuperações dos botes",
+        ["Grandes recuperações dos botes"],
+      ),
+    ),
   ];
   const recebido = somar(recebimentos, (g) => g.centimos);
   const pago = somar(pagamentos, (g) => g.centimos);
@@ -960,6 +1057,13 @@ export function patrimonioFixo(
         // Os botes são património regional; o resto é equipamento.
         historico: true,
       })),
+    ...obrasNoAtivo(c).map(({ obra, custo }) => ({
+      bem: `Recuperação do bote ${obra.bote}: ${obra.obra.charAt(0).toLowerCase()}${obra.obra.slice(1)}`,
+      entrada: String(obra.ano),
+      centimos: custo,
+      nota: "",
+      historico: true,
+    })),
     ...(c.patrimonio ?? []).map((b) => ({ ...b, historico: false })),
   ];
 }
@@ -1057,7 +1161,7 @@ export function detalheDosResultados(
   const outroGasto = (m: Movimento) => OUTROS_GASTOS.includes(m.finalidade);
 
   const obrasPorBote = new Map<string, Obra[]>();
-  for (const o of c.obras)
+  for (const o of c.obras.filter((x) => !x.vidaUtil))
     obrasPorBote.set(o.bote, [...(obrasPorBote.get(o.bote) ?? []), o]);
   const dosBotes = [...obrasPorBote]
     .map(
@@ -1133,6 +1237,10 @@ export function detalheDosResultados(
               `Subsídio recebido em ${c.ano}, diferido para gastos de anos seguintes`,
               -a.paraDepois,
             ),
+            ...uma(
+              "Subsídios e donativos para obras que estão no ativo: ficam nos fundos patrimoniais",
+              -a.ativoFixo.financiamento,
+            ),
           ],
         ),
         linha(
@@ -1140,7 +1248,13 @@ export function detalheDosResultados(
           "Outros rendimentos",
           1,
           naturezas.outrosRendimentos,
-          doLivro(receitas.filter(indemnizacao), (m) => m.rubrica, true),
+          [
+            ...doLivro(receitas.filter(indemnizacao), (m) => m.rubrica, true),
+            ...uma(
+              "Subsídios e donativos ao investimento, parte do ano",
+              a.ativoFixo.reconhecido,
+            ),
+          ],
         ),
         linha(
           "juros",
@@ -1211,6 +1325,19 @@ export function detalheDosResultados(
           ...doLivro(despesas.filter(outroGasto), (m) => m.finalidade, true),
           ...porLiquidar((x) => x.dr === "outros-gastos", "Por pagar: "),
         ]),
+        ...(naturezas.depreciacoes > 0
+          ? [
+              linha(
+                "depreciacoes",
+                "Gastos de depreciação e de amortização",
+                -1,
+                naturezas.depreciacoes,
+                obrasNoAtivo(c).flatMap((o) =>
+                  uma(`${o.obra.bote}, ${o.obra.vidaUtil} anos`, o.depreciacao),
+                ),
+              ),
+            ]
+          : []),
       ],
     },
   };

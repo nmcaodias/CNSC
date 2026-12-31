@@ -9,6 +9,7 @@ import {
   documentacao,
   fazerCaixa,
   filtrarLivro,
+  mapaDeCaixa,
   NOME_RESERVADO,
   nomesReservados,
   PARTICULAR,
@@ -450,6 +451,7 @@ describe("apurar", () => {
       fseRestantes: 15025,
       outrosRendimentos: 6000,
       outrosGastos: 20000,
+      depreciacoes: 0,
       antesDeJuros: 137025,
     });
   });
@@ -784,6 +786,62 @@ describe("contas em conferência", () => {
       [[url("publico"), ""], []],
       [["", url("tapado")], []],
     ]);
+  });
+});
+
+describe("obras no ativo", () => {
+  /** As mesmas contas, com a primeira obra do ano no ativo por 10 anos. */
+  const comAtivo = (vida: string, desde: string) => {
+    const [, primeira, ...resto] = textos.obras.trim().split(/\r?\n/);
+    return interpretarPormenor(2020, "Provisório", {
+      ...textos,
+      obras: [
+        `${textos.obras.split(/\r?\n/)[0]};vida_util;uso_desde;donativo`,
+        `${primeira};${vida};${desde};0.00`,
+        ...resto.map((l) => `${l};;;`),
+      ].join("\n"),
+    });
+  };
+
+  it("sem vida útil, nada muda", () => {
+    expect(apurar(contas).ativoFixo.custo).toBe(0);
+    expect(apurar(contas).ativoFixo.noResultado).toBe(0);
+  });
+
+  it("tira a obra dos gastos, deprecia por meses e o balanço continua a fechar", () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const novas = comAtivo("10", "2020-10")!;
+    const antes = apurar(contas);
+    const depois = apurar(novas);
+    const obra = novas.obras[0];
+    expect(depois.ativoFixo.custo).toBe(obra.centimos);
+    // Outubro a dezembro: 3 meses em 120.
+    expect(depois.ativoFixo.depreciacao).toBe(
+      Math.round((obra.centimos * 3) / 120),
+    );
+    expect(depois.resultado - antes.resultado).toBe(
+      depois.ativoFixo.noResultado,
+    );
+    expect(depois.excedente).toBe(antes.excedente);
+    expect(depois.acerto).toBe(antes.acerto);
+    expect(depois.ativo - depois.passivo).toBe(depois.fundos);
+    expect(depois.fundos - antes.fundos).toBe(depois.ativoFixo.liquido);
+
+    const d = detalheDosResultados(novas);
+    for (const lado of [d.rendimentos, d.gastos])
+      expect(lado.linhas.reduce((t, l) => t + l.centimos, 0)).toBe(
+        lado.centimos,
+      );
+    expect(JSON.stringify(d)).not.toContain("por diferença");
+
+    // O mapa de caixa muda de linha, não de total.
+    expect(mapaDeCaixa(novas).pago).toBe(mapaDeCaixa(contas).pago);
+  });
+
+  it("recusa uma vida útil sem o mês em que a obra ficou pronta", () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(comAtivo("10", "")).toBeNull();
+    expect(comAtivo("dez", "2020-10")).toBeNull();
   });
 });
 

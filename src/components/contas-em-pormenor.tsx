@@ -189,10 +189,38 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
       ].filter(Boolean),
       "ou",
     )} e depois o ano, para ver as obras e quem as financia.`,
-    "Aqui chama-se investimento ao que se gasta a conservar os botes; nas contas é um gasto do ano, de conservação e reparação.",
+    a.ativoFixo.custo > 0
+      ? "Aqui chama-se investimento a tudo o que se gasta nos botes; nas contas, as grandes recuperações vão ao ativo e o resto é gasto do ano."
+      : "Aqui chama-se investimento ao que se gasta a conservar os botes; nas contas é um gasto do ano, de conservação e reparação.",
   ]
     .filter(Boolean)
     .join(" ");
+
+  // A nota das obras no ativo sai das contas, para dizer sempre o mesmo.
+  const anosDeVida = [
+    ...new Set(contas.obras.map((o) => o.vidaUtil).filter(Boolean)),
+  ];
+  const notas = [
+    ...(a.ativoFixo.custo > 0
+      ? [
+          {
+            titulo: "Obras nos botes",
+            texto: `As grandes recuperações (${enumerar([...new Set(contas.obras.filter((o) => o.vidaUtil).map((o) => o.bote))])}), de ${euros(a.ativoFixo.custo)}, servem os botes durante anos. Por isso estão no ativo e perdem valor ao longo de ${enumerar(anosDeVida.map(String))} anos, a contar do mês em que ficaram prontas. Os ${euros(a.ativoFixo.financiamento)} de subsídios e donativos que as financiam são reconhecidos ao mesmo ritmo. A conservação, as pinturas, o material e as pequenas reparações são gasto do ano.`,
+          },
+        ]
+      : []),
+    ...(contas.notas ?? []),
+  ];
+
+  // O apoio contratado que ainda não entrou: as obras já estão feitas, por
+  // isso o saldo de caixa sozinho dava uma ideia errada.
+  const apoiosPorReceber = contas.compromissos.filter(
+    (c) => c.sentido === "A receber" && c.dr === "subsidios",
+  );
+  const subsidiosPorReceber = apoiosPorReceber.reduce(
+    (t, c) => t + c.centimos,
+    0,
+  );
 
   // O que se quer saber primeiro: quanto entrou, quanto saiu, quanto há e
   // o que deu o ano, contando também o que falta receber e pagar.
@@ -214,7 +242,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
     {
       rotulo: `Caixa e depósitos, ${naData}`,
       valor: euros(a.dinheiro),
-      nota: `A 1 de janeiro: ${euros(caixa.inicio)}${a.porAplicar > 0 ? `. Do saldo, ${euros(a.porAplicar)} são subsídios já recebidos e ainda por aplicar` : ""}`,
+      nota: `A 1 de janeiro: ${euros(caixa.inicio)}${a.porAplicar > 0 ? `. Do saldo, ${euros(a.porAplicar)} são subsídios já recebidos e ainda por aplicar` : ""}${subsidiosPorReceber > 0 ? `. Ainda não entrou um subsídio de ${euros(subsidiosPorReceber)}, já contratado` : ""}`,
     },
     {
       rotulo: liquido,
@@ -293,7 +321,7 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
           </strong>{" "}
           Sujeitas a parecer do Conselho Fiscal e a aprovação em Assembleia
           Geral.
-          {(contas.notas ?? []).length > 0 && (
+          {notas.length > 0 && (
             <>
               {" "}
               Os critérios seguidos e as matérias em curso constam das{" "}
@@ -339,6 +367,20 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
             }.`
           : `Em ${ano} não houve obras faturadas nos botes.`}
       </p>
+
+      {apoiosPorReceber.map((c) => (
+        <p
+          key={c.id}
+          className="mt-5 max-w-3xl border-l-2 border-mar-600 pl-4 text-[1.0625rem] leading-relaxed text-tinta-700"
+        >
+          <span className="font-medium text-tinta-950">
+            Falta receber {euros(c.centimos)}.
+          </span>{" "}
+          {c.quem}: {minuscula(c.descricao)}.{" "}
+          {[c.prazo, minuscula(c.estado)].filter(Boolean).join(", ")}. Até o
+          dinheiro entrar, o clube adianta o que vai pagando destas obras.
+        </p>
+      ))}
 
       {docs.total > 0 && (
         <p className="mt-6 text-[0.9375rem] text-tinta-700">
@@ -695,11 +737,11 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
           </div>
         </div>
 
-        {(contas.notas ?? []).length > 0 && (
+        {notas.length > 0 && (
           <div id="notas" className="mt-14 max-w-3xl scroll-mt-36">
             <Subtitulo>Notas às contas</Subtitulo>
             <ol className="mt-4 divide-y divide-tinta-200 border-y border-tinta-200">
-              {contas.notas!.map((n, i) => (
+              {notas.map((n, i) => (
                 <li key={n.titulo} className="py-3.5 text-[0.9375rem]">
                   <p className="font-medium text-tinta-950">
                     {i + 1}. {n.titulo}
@@ -751,8 +793,10 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
             <Nota>
               Abra cada linha para ver de que é feita, até ao movimento.
               Resultado antes de depreciações, gastos de financiamento e
-              impostos: {euros(naturezas.antesDeJuros)}. Sem depreciações,
-              porque os botes e o equipamento ainda não estão inventariados
+              impostos: {euros(naturezas.antesDeJuros)}.{" "}
+              {a.ativoFixo.custo > 0
+                ? "Só se depreciam as obras que estão no ativo: os botes e o equipamento ainda não estão inventariados"
+                : "Sem depreciações, porque os botes e o equipamento ainda não estão inventariados"}
               {provisorio &&
                 ", e antes do apuramento do imposto sobre o rendimento"}
               .
@@ -778,7 +822,9 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                     "soma",
                   ],
                   [
-                    "Conservação e reparação dos botes, gasto do período",
+                    a.ativoFixo.custo > 0
+                      ? "Obras nos botes: conservação e grandes recuperações"
+                      : "Conservação e reparação dos botes, gasto do período",
                     euros(a.investimento),
                   ],
                   [
@@ -810,8 +856,18 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                     euros(a.meiosProprios),
                     "soma",
                   ],
+                  ...(a.ativoFixo.custo > 0
+                    ? [
+                        [
+                          "Mais: obras no ativo, sem o financiamento e o desgaste do ano",
+                          euros(a.ativoFixo.noResultado),
+                        ] as LinhaDaPonte,
+                      ]
+                    : []),
                   [
-                    "Resultado líquido do período: resultado corrente menos autofinanciamento",
+                    a.ativoFixo.custo > 0
+                      ? "Resultado líquido do período"
+                      : "Resultado líquido do período: resultado corrente menos autofinanciamento",
                     euros(a.resultado),
                     "total",
                   ],
@@ -840,6 +896,14 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                     euros(a.paraDepois),
                   ],
                   ["Mais: juros dos depósitos", euros(a.juros)],
+                  ...(a.ativoFixo.financiamento > 0
+                    ? [
+                        [
+                          "Menos: subsídios e donativos que ficam nos fundos patrimoniais",
+                          euros(a.ativoFixo.porReconhecer),
+                        ] as LinhaDaPonte,
+                      ]
+                    : []),
                   [`Rendimentos de ${ano}`, euros(a.rendimentos), "soma"],
                   [
                     `Pago em ${ano}, sem as contas de ${ano - 1}`,
@@ -849,6 +913,18 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                     "Mais: faturado ao clube ou devido, ainda por pagar",
                     euros(a.aPagar),
                   ],
+                  ...(a.ativoFixo.custo > 0
+                    ? [
+                        [
+                          "Menos: obras que vão ao ativo",
+                          euros(a.ativoFixo.custo),
+                        ] as LinhaDaPonte,
+                        [
+                          "Mais: depreciação do ano dessas obras",
+                          euros(a.ativoFixo.depreciacao),
+                        ] as LinhaDaPonte,
+                      ]
+                    : []),
                   [`Gastos de ${ano}`, euros(a.gastos), "soma"],
                   [
                     "Resultado líquido do período: rendimentos menos gastos",
@@ -877,6 +953,14 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                   "Bens do património histórico e cultural e ativos fixos tangíveis",
                   "valor por definir",
                 ],
+                ...(a.ativoFixo.custo > 0
+                  ? [
+                      [
+                        "Grandes recuperações dos botes, já sem a depreciação",
+                        euros(a.ativoFixo.liquido),
+                      ] as LinhaDaPonte,
+                    ]
+                  : []),
                 ...creditos(contas.compromissos).map(linhaDoBalanco),
                 ...contas.dinheiro.map(
                   (d): LinhaDaPonte => [
@@ -900,6 +984,14 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
                       [
                         "Depósito a prazo: acerto ao saldo do banco",
                         euros(a.acerto),
+                      ] as LinhaDaPonte,
+                    ]
+                  : []),
+                ...(a.ativoFixo.porReconhecer > 0
+                  ? [
+                      [
+                        "Subsídios e donativos ao investimento, por reconhecer",
+                        euros(a.ativoFixo.porReconhecer),
                       ] as LinhaDaPonte,
                     ]
                   : []),
@@ -932,7 +1024,10 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
             <Nota>
               Os subsídios recebidos e ainda por aplicar ficam em diferimentos
               até a obra ser feita. Os botes, as velas e o equipamento estão por
-              inventariar e por isso não têm valor no ativo.
+              inventariar e por isso não têm valor no ativo
+              {a.ativoFixo.custo > 0 &&
+                ": só lá estão as grandes recuperações feitas este ano"}
+              .
               {a.acerto !== 0 &&
                 " O acerto do depósito a prazo explica-se nas notas às contas."}
             </Nota>
@@ -993,8 +1088,9 @@ export function PainelEmPormenor({ anos }: { anos: ContasEmPormenor[] }) {
             financia.
           </li>
           <li>
-            Conservação e reparação dos botes: é um gasto do período, não um
-            ativo. Só passa a ativo o que for registado no inventário.
+            {a.ativoFixo.custo > 0
+              ? "Obras nos botes: as grandes recuperações servem o bote durante anos e vão ao ativo, onde perdem valor todos os anos; o que as pagou é reconhecido ao mesmo ritmo. As pinturas, o material e as pequenas reparações são gasto do período."
+              : "Conservação e reparação dos botes: é um gasto do período, não um ativo. Só passa a ativo o que for registado no inventário."}
           </li>
           <li>
             Resultado da atividade corrente: o resultado antes da conservação
