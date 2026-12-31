@@ -461,7 +461,7 @@ export function FormularioAdesao({
       <Fieldset legenda="Mensagem">
         <Campo
           etiqueta="Alguma coisa que devamos saber?"
-          ajuda="Experiência anterior, condições de saúde relevantes, disponibilidade."
+          ajuda="Experiência anterior, disponibilidade."
           erro={erros.mensagem}
         >
           {(p) => <Textarea {...p} name="mensagem" erro={erros.mensagem} />}
