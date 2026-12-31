@@ -629,7 +629,7 @@ describe("os botes, o cafre e a Casa dos Botes", () => {
       "Apoio Contrato 2020 300,00 €",
       "Meios próprios, por estimativa 200,00 €",
       "Fontes de financiamento, por estimativa",
-      "O valor da obra é uma estimativa e será confirmado com os orçamentos.",
+      "O valor da obra é uma estimativa e será confirmado com as faturas.",
       "O que a obra inclui",
       "Pintura da fachada",
       "Janelas",

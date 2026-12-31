@@ -680,8 +680,7 @@ function Casa({
           />
           {estimado ? (
             <Nota>
-              O valor da obra é uma estimativa e será confirmado com os
-              orçamentos.
+              O valor da obra é uma estimativa e será confirmado com as faturas.
               {apoio &&
                 " O apoio mantém-se; o que passar dele fica a cargo dos meios próprios do clube."}
             </Nota>
