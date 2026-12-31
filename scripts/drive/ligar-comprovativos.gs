@@ -2,7 +2,7 @@
  * Liga os comprovativos do arquivo às linhas do livro, sozinho.
  *
  * Corre na conta Google do clube (Apps Script), de hora a hora. Para cada
- * Folha "livro-AAAA" da pasta "Contas em pormenor":
+ * Folha "livro-AAAA" da pasta "Contas em pormenor (pública, sem nomes)":
  *
  *  - coluna "pdf": procura um ficheiro por cada documento escrito na
  *    coluna "documento" (por exemplo "FT A01/1234 + NC B02/555"), primeiro
@@ -28,7 +28,7 @@
  * hora a hora; "ligarAgora" corre uma vez, para ver logo o resultado.
  */
 
-const PASTA_CONTAS = "13AbA8jJanNz7WpzdgvxKifCQvcYiQoAD";
+const PASTA_CONTAS = "1WVVjSYiPIAUQvvDeYtBm-ZY79SOzCLX-";
 const PASTA_FATURAS = "Faturas e recibos";
 /** "Documentos do livro de despesas", em "CNSC - Site": a que é pública. */
 const PASTA_PUBLICA = "1xaA0gfJIPDx0itqF_a_0LVQ015vZB_vp";

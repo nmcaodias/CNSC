@@ -605,13 +605,14 @@ async function juntar(
 }
 
 /**
- * A pasta "Contas em pormenor", em "CNSC - Site", no Drive do clube. Não é
- * segredo: está partilhada como "Qualquer pessoa com o link: Leitor" e é
- * dela que o Portal lê as contas que mostra a toda a gente. Fica aqui, e
+ * A pasta "Contas em pormenor (pública, sem nomes)", em "CNSC - Site", no
+ * Drive do clube. Não é segredo: está partilhada como "Qualquer pessoa com o
+ * link: Leitor" e é dela que o Portal lê as contas que mostra a toda a gente.
+ * Por isso só leva ficheiros sem nomes de pessoas. Fica aqui, e
  * não só no alojamento, para o site publicado e o computador de quem
  * desenvolve lerem a mesma pasta sem mais configuração.
  */
-const PASTA_DO_CLUBE = "13AbA8jJanNz7WpzdgvxKifCQvcYiQoAD";
+const PASTA_DO_CLUBE = "1WVVjSYiPIAUQvvDeYtBm-ZY79SOzCLX-";
 
 const FOLHA_GOOGLE = "application/vnd.google-apps.spreadsheet";
 

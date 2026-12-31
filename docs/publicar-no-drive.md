@@ -183,8 +183,8 @@ demonstração dos resultados e o balanço com os indicadores, o que falta
 receber e pagar, os recebimentos e pagamentos, para que
 serviu o dinheiro, os apoios públicos um a um, os botes, o cafre e a Casa
 dos Botes com os modelos desenhados, e o livro de despesas, pagamento a
-pagamento. São cinco peças por ano, na pasta **Contas em pormenor** do
-Drive.
+pagamento. São cinco peças por ano, na pasta **Contas em pormenor
+(pública, sem nomes)** do Drive.
 
 **A forma recomendada é uma Folha de cálculo Google por peça**, com o nome
 da tabela abaixo sem o `.csv` (`livro-2026`, `obras-botes-2026`, …).
@@ -471,8 +471,10 @@ variables_), acrescente:
 E publique o site uma última vez. A partir daí, relatórios e notícias vão
 só pelo Drive.
 
-A pasta **Contas em pormenor** não precisa de variável: o id dela está no
-código (`src/lib/contas-em-pormenor.ts`). `DRIVE_PASTA_CONTAS` só serve
+A pasta **Contas em pormenor (pública, sem nomes)** não precisa de variável:
+o id dela está no código (`src/lib/contas-em-pormenor.ts`). Qualquer pessoa
+com o link a pode abrir, por isso só leva ficheiros sem nomes de pessoas. Os
+originais ficam numa pasta privada. `DRIVE_PASTA_CONTAS` só serve
 para ler de outra pasta.
 
 Enquanto estas variáveis não existirem, o site mostra as notícias de
