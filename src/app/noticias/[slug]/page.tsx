@@ -150,7 +150,6 @@ export default async function NoticiaPagina({ params }: Props) {
               {noticia.resumo}
             </p>
           )}
-          <Partilhar {...partilha} className="mb-10" />
           <CorpoNoticia corpo={noticia.corpo} />
           <Partilhar
             {...partilha}
