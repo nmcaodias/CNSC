@@ -3,10 +3,10 @@ import Link from "@/components/ligacao";
 import { notFound } from "next/navigation";
 import { obterNoticia, obterNoticias } from "@/lib/noticias";
 import { formatarData } from "@/lib/format";
-import { fotos } from "@/content/fotos";
 import { clube, SITE_URL } from "@/content/clube";
-import type { Noticia } from "@/content/noticias";
+import { enderecosDePartilha, imagemDePartilha } from "@/lib/partilha";
 import { JsonLdNoticia } from "@/components/json-ld";
+import { Partilhar } from "@/components/partilhar";
 import { Section, Seta } from "@/components/ui";
 import {
   CapaDeFundo,
@@ -32,45 +32,10 @@ export async function generateStaticParams() {
   return noticias.map((n) => ({ slug: n.slug }));
 }
 
-/**
- * A fotografia de capa, para a partilha nas redes e para os motores de
- * busca. Sem capa, a notícia partilha-se com a imagem geral do site.
- *
- * Vai pelo otimizador de imagens do Next, a 1080 px de largura (tem de ser uma
- * das larguras aceites em next.config.ts, senão o otimizador recusa): uma
- * fotografia posta no Drive tal como saiu do telemóvel pesa vários MB, e
- * o WhatsApp não mostra pré-visualizações desse tamanho.
- */
-const LARGURA_PARTILHA = 1080;
-
-function imagemDePartilha(noticia: Noticia) {
-  const capa = noticia.imagem
-    ? {
-        src: fotos[noticia.imagem].src.src,
-        alt: fotos[noticia.imagem].alt,
-        largura: fotos[noticia.imagem].src.width,
-        altura: fotos[noticia.imagem].src.height,
-      }
-    : noticia.capa;
-  if (!capa) return null;
-
-  const largura = Math.min(LARGURA_PARTILHA, capa.largura);
-  return {
-    url:
-      capa.largura > LARGURA_PARTILHA
-        ? `/_next/image?url=${encodeURIComponent(capa.src)}&w=${LARGURA_PARTILHA}&q=75`
-        : capa.src,
-    width: largura,
-    height: Math.round((capa.altura * largura) / capa.largura),
-    alt: capa.alt,
-  };
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { noticia } = await obterNoticia(slug);
   if (!noticia) return { title: "Notícia não encontrada" };
-  const imagem = imagemDePartilha(noticia);
 
   return {
     title: noticia.titulo,
@@ -84,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `/noticias/${noticia.slug}`,
       locale: "pt_PT",
       siteName: clube.nome,
-      images: [imagem ?? "/opengraph-image"],
+      images: [imagemDePartilha(noticia)],
     },
   };
 }
@@ -103,7 +68,7 @@ export default async function NoticiaPagina({ params }: Props) {
     .slice(0, 3);
 
   const comFoto = temCapa(noticia);
-  const imagem = imagemDePartilha(noticia);
+  const partilha = { titulo: noticia.titulo, ...enderecosDePartilha(noticia) };
   const data = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
       <span className={`rotulo ${comFoto ? "!text-white/75" : ""}`}>
@@ -122,7 +87,7 @@ export default async function NoticiaPagina({ params }: Props) {
     <>
       <JsonLdNoticia
         noticia={noticia}
-        imagem={imagem ? new URL(imagem.url, SITE_URL).href : undefined}
+        imagem={new URL(imagemDePartilha(noticia).url, SITE_URL).href}
       />
       {comFoto ? (
         /* Abertura com a fotografia de capa e o título por cima */
@@ -185,7 +150,13 @@ export default async function NoticiaPagina({ params }: Props) {
               {noticia.resumo}
             </p>
           )}
+          <Partilhar {...partilha} className="mb-10" />
           <CorpoNoticia corpo={noticia.corpo} />
+          <Partilhar
+            {...partilha}
+            rotulo="Partilhar esta notícia"
+            className="mt-14 border-t border-tinta-200 pt-8"
+          />
         </article>
       </Section>
 
