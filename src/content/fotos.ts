@@ -346,7 +346,27 @@ import remadorNaBordaDoBote from "@/fotos/remador-na-borda-do-bote.jpg";
 import companhaDeVermelhoABordo from "@/fotos/companha-de-vermelho-a-bordo.jpg";
 
 // Enviadas por José Carlos Costa a 31 de dezembro de 2026, com autorização
-// para publicar.
+// para publicar. As que têm marca de outro fotógrafo levam o crédito dele.
+import aReboqueEmDiaCinzento from "@/fotos/a-reboque-em-dia-cinzento.jpg";
+import ultimaLuzNoRegresso from "@/fotos/ultima-luz-no-regresso.jpg";
+import tripulanteDeEncarnadoABordo from "@/fotos/tripulante-de-encarnado-a-bordo.jpg";
+import aoLemeComABandeiraEncarnada from "@/fotos/ao-leme-com-a-bandeira-encarnada.jpg";
+import remoDeEsparrelaAoFimDoDia from "@/fotos/remo-de-esparrela-ao-fim-do-dia.jpg";
+import boteAoLongeAReboque from "@/fotos/bote-ao-longe-a-reboque.jpg";
+import costaVistaDoBote from "@/fotos/costa-vista-do-bote.jpg";
+import boteCheioAReboque from "@/fotos/bote-cheio-a-reboque.jpg";
+import mariaDaBoaViagemAPagaia from "@/fotos/maria-da-boa-viagem-a-pagaia.jpg";
+import tripulanteDoSaoJoaquimAColherOCabo from "@/fotos/tripulante-do-sao-joaquim-a-colher-o-cabo.jpg";
+import mariaDaBoaViagemEAsLanchas from "@/fotos/maria-da-boa-viagem-e-as-lanchas.jpg";
+import boteARemosVistoDoAr from "@/fotos/bote-a-remos-visto-do-ar.jpg";
+import mariaDaBoaViagemLadoALado from "@/fotos/maria-da-boa-viagem-lado-a-lado.jpg";
+import boteARemosEAsLanchasDeApoio from "@/fotos/bote-a-remos-e-as-lanchas-de-apoio.jpg";
+import tresABordoNoNevoeiro from "@/fotos/tres-a-bordo-no-nevoeiro.jpg";
+import remosAbertosDianteDaVila from "@/fotos/remos-abertos-diante-da-vila.jpg";
+import aVelaVistoDeDentro from "@/fotos/a-vela-visto-de-dentro.jpg";
+import saoJoaquimAVelaVistoDoAr from "@/fotos/sao-joaquim-a-vela-visto-do-ar.jpg";
+import saoJoaquimAVelaNoMarClaro from "@/fotos/sao-joaquim-a-vela-no-mar-claro.jpg";
+import companhaDeVelaDoSaoJoaquim from "@/fotos/companha-de-vela-do-sao-joaquim.jpg";
 import remosArrumadosEmTerra from "@/fotos/remos-arrumados-em-terra.jpg";
 import deRegressoAoAnoitecer from "@/fotos/de-regresso-ao-anoitecer.jpg";
 import aoLemeComOSolBaixo from "@/fotos/ao-leme-com-o-sol-baixo.jpg";
@@ -2634,6 +2654,209 @@ export const fotos = {
     src: boteEncostadoAosDegraus,
     tema: "cais",
     alt: "Um bote de interior rosa e azul encostado aos degraus do cais, com um homem a segurá-lo.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  aReboqueEmDiaCinzento: {
+    src: aReboqueEmDiaCinzento,
+    tema: "lanchas",
+    ano: 2024,
+    alt: "Dois homens num bote de interior rosa com o mastro deitado, a reboque, debaixo de um céu cinzento.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  ultimaLuzNoRegresso: {
+    src: ultimaLuzNoRegresso,
+    tema: "lanchas",
+    ano: 2024,
+    alt: "Dois homens de costas num bote, já quase de noite, com as luzes das casas na encosta.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  tripulanteDeEncarnadoABordo: {
+    src: tripulanteDeEncarnadoABordo,
+    tema: "lanchas",
+    ano: 2024,
+    alt: "Um tripulante de camisola e boné encarnados, de costas, num bote com os remos e duas boias a bordo.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  aoLemeComABandeiraEncarnada: {
+    src: aoLemeComABandeiraEncarnada,
+    tema: "lanchas",
+    ano: 2024,
+    alt: "A mão no remo de esparrela e uma bandeira encarnada ao vento, com o sol baixo sobre o mar.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  remoDeEsparrelaAoFimDoDia: {
+    src: remoDeEsparrelaAoFimDoDia,
+    tema: "lanchas",
+    ano: 2024,
+    alt: "O braço de um tripulante no remo de esparrela, com a costa da ilha ao fundo e o sol a pôr-se.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  boteAoLongeAReboque: {
+    src: boteAoLongeAReboque,
+    tema: "lanchas",
+    ano: 2024,
+    alt: "Um bote a reboque ao longe, em contraluz, com o cabo esticado sobre o mar.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  costaVistaDoBote: {
+    src: costaVistaDoBote,
+    tema: "vila",
+    ano: 2024,
+    alt: "A encosta com casas vista do mar, com uma lancha e dois botes junto à costa.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  boteCheioAReboque: {
+    src: boteCheioAReboque,
+    tema: "lanchas",
+    ano: 2024,
+    alt: "Um bote cheio de gente a sorrir, de toalhas pelos ombros, a reboque depois de um dia no mar.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  mariaDaBoaViagemAPagaia: {
+    src: mariaDaBoaViagemAPagaia,
+    tema: "remo",
+    ano: 2026,
+    alt: "Uma companha masculina a remar o LP-53-B à pagaia, com o oficial de pé à popa.",
+    legenda: "O Maria da Boa Viagem (LP-53-B) à pagaia.",
+    credito: {
+      autor: "Enviada por José Carlos Costa",
+      licenca: "Publicada com autorização de quem a enviou",
+    },
+  },
+  tripulanteDoSaoJoaquimAColherOCabo: {
+    src: tripulanteDoSaoJoaquimAColherOCabo,
+    tema: "vela",
+    ano: 2026,
+    alt: "Um tripulante de colete azul e boné do São Joaquim a colher um cabo, a bordo.",
+    legenda: "A colher o cabo, a bordo do São Joaquim.",
+    credito: {
+      autor: "Artur Filipe Simões, CNH",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  mariaDaBoaViagemEAsLanchas: {
+    src: mariaDaBoaViagemEAsLanchas,
+    tema: "remo",
+    ano: 2026,
+    alt: "O LP-53-B a remos, com a companha de tronco nu e o oficial à popa, e duas lanchas e um semirrígido ao fundo.",
+    legenda: "O Maria da Boa Viagem (LP-53-B) a remos, em 2026.",
+    credito: {
+      autor: "Paul Foster",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boteARemosVistoDoAr: {
+    src: boteARemosVistoDoAr,
+    tema: "remo",
+    alt: "Um bote baleeiro a remos visto de cima, pequeno no meio do mar azul-escuro.",
+    credito: {
+      autor: "Álvaro RP",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  mariaDaBoaViagemLadoALado: {
+    src: mariaDaBoaViagemLadoALado,
+    tema: "remo",
+    alt: "O Maria da Boa Viagem, LP-53-B, a remos lado a lado com botes de outros clubes.",
+    legenda: "O Maria da Boa Viagem (LP-53-B) em prova.",
+    credito: {
+      autor: "Artur Filipe Simões, CNH",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  boteARemosEAsLanchasDeApoio: {
+    src: boteARemosEAsLanchasDeApoio,
+    tema: "remo",
+    alt: "Um bote baleeiro a remos, com as lanchas de apoio atrás e um céu muito claro.",
+    legenda: "Na Semana dos Baleeiros.",
+    credito: {
+      autor: "Semana dos Baleeiros",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  tresABordoNoNevoeiro: {
+    src: tresABordoNoNevoeiro,
+    tema: "lanchas",
+    alt: "Três homens a bordo de um bote no meio do nevoeiro, um deles embrulhado num pano escuro.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  remosAbertosDianteDaVila: {
+    src: remosAbertosDianteDaVila,
+    tema: "remo",
+    alt: "Um bote baleeiro com os remos abertos, visto da popa, com uma vila e a igreja de duas torres ao fundo.",
+    legenda: "Na Semana dos Baleeiros.",
+    credito: {
+      autor: "Semana dos Baleeiros",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  aVelaVistoDeDentro: {
+    src: aVelaVistoDeDentro,
+    tema: "vela",
+    ano: 2026,
+    alt: "O interior rosa e azul de um bote à vela, com dois tripulantes e outro bote ao longe.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  saoJoaquimAVelaVistoDoAr: {
+    src: saoJoaquimAVelaVistoDoAr,
+    tema: "vela",
+    ano: 2026,
+    alt: "O São Joaquim à vela visto de cima, com sete tripulantes de colete e a encosta verde atrás.",
+    legenda: "O São Joaquim à vela, em 2026.",
+    credito: {
+      autor: "Pedro Silva",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  saoJoaquimAVelaNoMarClaro: {
+    src: saoJoaquimAVelaNoMarClaro,
+    tema: "vela",
+    alt: "O São Joaquim à vela, com as iniciais SJ numa rosa dos ventos na vela, num mar quase branco.",
+    legenda: "O São Joaquim à vela.",
+    credito: {
+      autor: "Helder Silveira",
+      licenca: "Direitos reservados ao autor",
+    },
+  },
+  companhaDeVelaDoSaoJoaquim: {
+    src: companhaDeVelaDoSaoJoaquim,
+    tema: "vela",
+    ano: 2026,
+    alt: "A companha de vela a bordo, de coletes azuis e camisolas encarnadas, numa fotografia tirada por um dos tripulantes.",
+    legenda: "A companha de vela do São Joaquim, em 2026.",
     credito: {
       autor: "José Carlos Costa",
       licenca: "Publicada com autorização do autor",
