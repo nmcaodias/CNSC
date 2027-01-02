@@ -345,6 +345,18 @@ import boteAVelaAoEntardecer from "@/fotos/bote-a-vela-ao-entardecer.jpg";
 import remadorNaBordaDoBote from "@/fotos/remador-na-borda-do-bote.jpg";
 import companhaDeVermelhoABordo from "@/fotos/companha-de-vermelho-a-bordo.jpg";
 
+// Enviadas por José Carlos Costa a 31 de dezembro de 2026, com autorização
+// para publicar.
+import remosArrumadosEmTerra from "@/fotos/remos-arrumados-em-terra.jpg";
+import deRegressoAoAnoitecer from "@/fotos/de-regresso-ao-anoitecer.jpg";
+import aoLemeComOSolBaixo from "@/fotos/ao-leme-com-o-sol-baixo.jpg";
+import boteAReboqueComOPicoAoFundo from "@/fotos/bote-a-reboque-com-o-pico-ao-fundo.jpg";
+import boteAReboqueEmContraluz from "@/fotos/bote-a-reboque-em-contraluz.jpg";
+import bandaEntreAsVelas from "@/fotos/banda-entre-as-velas.jpg";
+import aCaminhoAReboque from "@/fotos/a-caminho-a-reboque.jpg";
+import boteDebaixoDeNuvens from "@/fotos/bote-debaixo-de-nuvens.jpg";
+import boteEncostadoAosDegraus from "@/fotos/bote-encostado-aos-degraus.jpg";
+
 /**
  * FOTOGRAFIAS DO CLUBE
  *
@@ -2240,7 +2252,8 @@ export const fotos = {
     tema: "festa",
     ano: 2026,
     alt: "A companha feminina do Boavista, de camisola azul-clara com a matrícula LP-59-B, a segurar um troféu de madeira em forma de cauda de baleia, junto a uma adega de pedra negra.",
-    legenda: "A companha feminina do Boavista com o troféu da Regata Terra do Bom Jesus.",
+    legenda:
+      "A companha feminina do Boavista com o troféu da Regata Terra do Bom Jesus.",
   },
   saoJoaquim2025NaBoia: {
     src: saoJoaquim2025NaBoia,
@@ -2470,7 +2483,8 @@ export const fotos = {
     src: arquivoClubeDesportivoRibeirense,
     tema: "cais",
     alt: "Fotografia antiga: sete rapazes de camisola branca do Clube Desportivo Ribeirense, abraçados entre dois botes, na rampa.",
-    legenda: "Do arquivo: a companha com a camisola do Clube Desportivo Ribeirense.",
+    legenda:
+      "Do arquivo: a companha com a camisola do Clube Desportivo Ribeirense.",
   },
   aPrepararOsBotesPretoEBranco: {
     src: aPrepararOsBotesPretoEBranco,
@@ -2490,7 +2504,7 @@ export const fotos = {
   companhaDeVerde: {
     src: companhaDeVerde,
     tema: "cais",
-    alt: "Uma companha de t-shirt verde com a frase \"Vento encanado com velocidade\", encostada a um bote com a vela e os remos arrumados.",
+    alt: 'Uma companha de t-shirt verde com a frase "Vento encanado com velocidade", encostada a um bote com a vela e os remos arrumados.',
     legenda: "Vento encanado, com velocidade.",
   },
   tacaAoAnoitecer: {
@@ -2534,6 +2548,96 @@ export const fotos = {
     src: saoJoaquimCompanhaEBandeira,
     tema: "cais",
     alt: "A companha do S. Joaquim com a bandeira encarnada, à frente do bote, e o público no muro atrás.",
+  },
+  remosArrumadosEmTerra: {
+    src: remosArrumadosEmTerra,
+    tema: "cais",
+    ano: 2024,
+    alt: "Dezenas de remos de madeira arrumados lado a lado no chão, com os mastros ao lado e um bote baleeiro atrás.",
+    legenda: "Os remos arrumados, em 2024.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  deRegressoAoAnoitecer: {
+    src: deRegressoAoAnoitecer,
+    tema: "lanchas",
+    ano: 2024,
+    alt: "Dois homens de costas, sentados num bote de interior rosa com o mastro deitado, a caminho de terra ao anoitecer.",
+    legenda: "De regresso, ao anoitecer.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  aoLemeComOSolBaixo: {
+    src: aoLemeComOSolBaixo,
+    tema: "lanchas",
+    ano: 2024,
+    alt: "A mão de um tripulante no remo de esparrela, com o sol baixo a brilhar no mar e a costa ao fundo.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  boteAReboqueComOPicoAoFundo: {
+    src: boteAReboqueComOPicoAoFundo,
+    tema: "lanchas",
+    ano: 2024,
+    alt: "O interior rosa e azul de um bote com o mastro deitado, a ser rebocado, com a encosta do Pico ao fundo.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  boteAReboqueEmContraluz: {
+    src: boteAReboqueEmContraluz,
+    tema: "lanchas",
+    ano: 2024,
+    alt: "A silhueta de um bote a ser rebocado, com o mar a brilhar em contraluz.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  bandaEntreAsVelas: {
+    src: bandaEntreAsVelas,
+    tema: "festa",
+    ano: 2025,
+    alt: "Uma banda filarmónica a desfilar, vista de trás, entre botes em terra com as velas içadas.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  aCaminhoAReboque: {
+    src: aCaminhoAReboque,
+    tema: "lanchas",
+    ano: 2026,
+    alt: "Duas pessoas de costas num bote de interior rosa, a reboque, com outros botes e a lancha à frente.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  boteDebaixoDeNuvens: {
+    src: boteDebaixoDeNuvens,
+    tema: "lanchas",
+    alt: "O interior de um bote com os remos e o mastro deitados, a reboque, com o sol atrás de nuvens carregadas.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
+  },
+  boteEncostadoAosDegraus: {
+    src: boteEncostadoAosDegraus,
+    tema: "cais",
+    alt: "Um bote de interior rosa e azul encostado aos degraus do cais, com um homem a segurá-lo.",
+    credito: {
+      autor: "José Carlos Costa",
+      licenca: "Publicada com autorização do autor",
+    },
   },
 } as const satisfies Record<string, Foto>;
 
